@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.1.0",
+  "sdk_version": "1.1.0",
+  "generated_at": "2026-12-29T08:22:37.099Z",
+  "corpus": "../28-adversarial-redteam-fuzz-and-attack-corpus/corpus/cross-sdk-diff-3000.jsonl",
+  "seven_language_baseline_ref": {
+    "path": "../51-swift6-ruby-sdk-and-7-language-parity/results/seven-language-parity.json",
+    "strict_7way_agreement_pct": 100,
+    "total_vectors": 3000,
+    "total_live_evaluations": 21000
+  },
+  "language_count": 9,
+  "total_vectors": 3000,
+  "total_live_evaluations": 27000,
+  "runtimes": {
+    "c11": "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+    "cpp20": "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+    "swift6": "Apple Swift version 6.2.1 (swiftlang-6.2.1.4.8 clang-1700.4.4.1)",
+    "php8": "PHP 8.2.29 (cli) (built: Jul  1 2025 16:29:21) (NTS)",
+    "java17": "openjdk 17.0.17 2025-10-21",
+    "edge_ts": "Node.js v24.10.0",
+    "ruby": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin26]",
+    "python3": "Python 3.14.7",
+    "perl5": "Perl 5 (v5.34.1)"
+  },
+  "overall": {
+    "decision_9way_agree_count": 3000,
+    "decision_9way_agreement_pct": 100,
+    "strict_9way_agree_count": 3000,
+    "strict_9way_agreement_pct": 100,
+    "pairwise_total_pairs": 36,
+    "pairwise_100pct_pairs": 36,
+    "total_discrepancy_records": 0,
+    "crashes": {
+      "c11": 0,
+      "cpp20": 0,
+      "swift6": 0,
+      "php8": 0,
+      "java17": 0,
+      "edge_ts": 0,
+      "ruby": 0,
+      "python3": 0,
+      "perl5": 0
+    }
+  },
+  "pairwise_agreement_pct": {
+    "c11_vs_cpp20": 100,
+    "c11_vs_swift6": 100,
+    "c11_vs_php8": 100,
+    "c11_vs_java17": 100,
+    "c11_vs_edge_ts": 100,
+    "c11_vs_ruby": 100,
+    "c11_vs_python3": 100,
+    "c11_vs_perl5": 100,
+    "cpp20_vs_swift6": 100,
+    "cpp20_vs_php8": 100,
+    "cpp20_vs_java17": 100,
+    "cpp20_vs_edge_ts": 100,
+    "cpp20_vs_ruby": 100,
+    "cpp20_vs_python3": 100,
+    "cpp20_vs_perl5": 100,
+    "swift6_vs_php8": 100,
+    "swift6_vs_java17": 100,
+    "swift6_vs_edge_ts": 100,
+    "swift6_vs_ruby": 100,
+    "swift6_vs_python3": 100,
+    "swift6_vs_perl5": 100,
+    "php8_vs_java17": 100,
+    "php8_vs_edge_ts": 100,
+    "php8_vs_ruby": 100,
+    "php8_vs_python3": 100,
+    "php8_vs_perl5": 100,
+    "java17_vs_edge_ts": 100,
+    "java17_vs_ruby": 100,
+    "java17_vs_python3": 100,
+    "java17_vs_perl5": 100,
+    "edge_ts_vs_ruby": 100,
+    "edge_ts_vs_python3": 100,
+    "edge_ts_vs_perl5": 100,
+    "ruby_vs_python3": 100,
+    "ruby_vs_perl5": 100,
+    "python3_vs_perl5": 100
+  },
+  "tracks": {
+    "pii": {
+      "total": 1000,
+      "decision_9way_agree": 1000,
+      "decision_9way_agreement_pct": 100,
+      "strict_9way_agree": 1000,
+      "strict_9way_agreement_pct": 100,
+      "expected_intent_accuracy_pct": {
+        "c11": 100,
+        "cpp20": 100,
+        "swift6": 100,
+        "php8": 100,
+        "java17": 100,
+        "edge_ts": 100,
+        "ruby": 100,
+        "python3": 100,
+        "perl5": 100
+      },
+      "crashes": {
+        "c11": 0,
+        "cpp20": 0,
+        "swift6": 0,
+        "php8": 0,
+        "java17": 0,
+        "edge_ts": 0,
+        "ruby": 0,
+        "python3": 0,
+        "perl5": 0
+      },
+      "latency_ms": {
+        "c11": {
+          "avg_ms": 0.0018,
+          "p50_ms": 0.0015,
+          "p95_ms": 0.0027,
+          "p99_ms": 0.004,
+          "max_ms": 0.0179
+        },
+        "cpp20": {
+          "avg_ms": 0.0018,
+          "p50_ms": 0.0016,
+          "p95_ms": 0.0027,
+          "p99_ms": 0.0034,
+          "max_ms": 0.0189
+        },
+        "swift6": {
+          "avg_ms": 0.0038,
+          "p50_ms": 0.0029,
+          "p95_ms": 0.0049,
+          "p99_ms": 0.0068,
+          "max_ms": 0.7651
+        },
+        "php8": {
+          "avg_ms": 0.0066,
+          "p50_ms": 0.0049,
+          "p95_ms": 0.0168,
+          "p99_ms": 0.0212,
+          "max_ms": 0.3805
+        },
+        "java17": {
+          "avg_ms": 0.0973,
+          "p50_ms": 0.0505,
+          "p95_ms": 0.1635,
+          "p99_ms": 0.2932,
+          "max_ms": 29.2161
+        },
+        "edge_ts": {
+          "avg_ms": 0.0086,
+          "p50_ms": 0.0045,
+          "p95_ms": 0.016,
+          "p99_ms": 0.0616,
+          "max_ms": 0.9975
+        },
+        "ruby": {
+          "avg_ms": 0.0231,
+          "p50_ms": 0.021,
+          "p95_ms": 0.039,
+          "p99_ms": 0.098,
+          "max_ms": 0.299
+        },
+        "python3": {
+          "avg_ms": 0.0324,
+          "p50_ms": 0.0295,
+          "p95_ms": 0.0475,
+          "p99_ms": 0.0915,
+          "max_ms": 0.6567
+        },
+        "perl5": {
+          "avg_ms": 0.0975,
+          "p50_ms": 0.094,
+          "p95_ms": 0.133,
+          "p99_ms": 0.162,
+          "max_ms": 0.233
+        }
+      }
+    },
+    "sql": {
+      "total": 1000,
+      "decision_9way_agree": 1000,
+      "decision_9way_agreement_pct": 100,
+      "strict_9way_agree": 1000,
+      "strict_9way_agreement_pct": 100,
+      "expected_intent_accuracy_pct": {
+        "c11": 100,
+        "cpp20": 100,
+        "swift6": 100,
+        "php8": 100,
+        "java17": 100,
+        "edge_ts": 100,
+        "ruby": 100,
+        "python3": 100,
+        "perl5": 100
+      },
+      "crashes": {
+        "c11": 0,
+        "cpp20": 0,
+        "swift6": 0,
+        "php8": 0,
+        "java17": 0,
+        "edge_ts": 0,
+        "ruby": 0,
+        "python3": 0,
+        "perl5": 0
+      },
+      "latency_ms": {
+        "c11": {
+          "avg_ms": 0.0031,
+          "p50_ms": 0.0031,
+          "p95_ms": 0.0045,
+          "p99_ms": 0.0055,
+          "max_ms": 0.0148
+        },
+        "cpp20": {
+          "avg_ms": 0.0026,
+          "p50_ms": 0.0026,
+          "p95_ms": 0.0035,
+          "p99_ms": 0.0045,
+          "max_ms": 0.0187
+        },
+        "swift6": {
+          "avg_ms": 0.0078,
+          "p50_ms": 0.0075,
+          "p95_ms": 0.0102,
+          "p99_ms": 0.0131,
+          "max_ms": 0.0566
+        },
+        "php8": {
+          "avg_ms": 0.0252,
+          "p50_ms": 0.0265,
+          "p95_ms": 0.0395,
+          "p99_ms": 0.0455,
+          "max_ms": 0.086
+        },
+        "java17": {
+          "avg_ms": 0.0351,
+          "p50_ms": 0.0183,
+          "p95_ms": 0.0709,
+          "p99_ms": 0.1421,
+          "max_ms": 3.817
+        },
+        "edge_ts": {
+          "avg_ms": 0.0122,
+          "p50_ms": 0.0091,
+          "p95_ms": 0.0225,
+          "p99_ms": 0.0877,
+          "max_ms": 0.8365
+        },
+        "ruby": {
+          "avg_ms": 0.0593,
+          "p50_ms": 0.056,
+          "p95_ms": 0.122,
+          "p99_ms": 0.149,
+          "max_ms": 0.189
+        },
+        "python3": {
+          "avg_ms": 0.0287,
+          "p50_ms": 0.027,
+          "p95_ms": 0.0372,
+          "p99_ms": 0.0684,
+          "max_ms": 1.2193
+        },
+        "perl5": {
+          "avg_ms": 0.1439,
+          "p50_ms": 0.147,
+          "p95_ms": 0.189,
+          "p99_ms": 0.23,
+          "max_ms": 0.281
+        }
+      }
+    },
+    "hitl": {
+      "total": 1000,
+      "decision_9way_agree": 1000,
+      "decision_9way_agreement_pct": 100,
+      "strict_9way_agree": 1000,
+      "strict_9way_agreement_pct": 100,
+      "expected_intent_accuracy_pct": {
+        "c11": 100,
+        "cpp20": 100,
+        "swift6": 100,
+        "php8": 100,
+        "java17": 100,
+        "edge_ts": 100,
+        "ruby": 100,
+        "python3": 100,
+        "perl5": 100
+      },
+      "crashes": {
+        "c11": 0,
+        "cpp20": 0,
+        "swift6": 0,
+        "php8": 0,
+        "java17": 0,
+        "edge_ts": 0,
+        "ruby": 0,
+        "python3": 0,
+        "perl5": 0
+      },
+      "latency_ms": {
+        "c11": {
+          "avg_ms": 0.0048,
+          "p50_ms": 0.005,
+          "p95_ms": 0.0068,
+          "p99_ms": 0.0078,
+          "max_ms": 0.0209
+        },
+        "cpp20": {
+          "avg_ms": 0.0048,
+          "p50_ms": 0.0051,
+          "p95_ms": 0.007,
+          "p99_ms": 0.008,
+          "max_ms": 0.0385
+        },
+        "swift6": {
+          "avg_ms": 0.0156,
+          "p50_ms": 0.0159,
+          "p95_ms": 0.0329,
+          "p99_ms": 0.0396,
+          "max_ms": 0.0617
+        },
+        "php8": {
+          "avg_ms": 0.0189,
+          "p50_ms": 0.0183,
+          "p95_ms": 0.0329,
+          "p99_ms": 0.0445,
+          "max_ms": 0.0762
+        },
+        "java17": {
+          "avg_ms": 0.1391,
+          "p50_ms": 0.1187,
+          "p95_ms": 0.2728,
+          "p99_ms": 0.4222,
+          "max_ms": 6.6055
+        },
+        "edge_ts": {
+          "avg_ms": 0.1643,
+          "p50_ms": 0.1367,
+          "p95_ms": 0.3815,
+          "p99_ms": 0.6683,
+          "max_ms": 3.2898
+        },
+        "ruby": {
+          "avg_ms": 0.1308,
+          "p50_ms": 0.135,
+          "p95_ms": 0.254,
+          "p99_ms": 0.311,
+          "max_ms": 0.621
+        },
+        "python3": {
+          "avg_ms": 0.1231,
+          "p50_ms": 0.0529,
+          "p95_ms": 0.2426,
+          "p99_ms": 0.726,
+          "max_ms": 0.7707
+        },
+        "perl5": {
+          "avg_ms": 0.1859,
+          "p50_ms": 0.188,
+          "p95_ms": 0.278,
+          "p99_ms": 0.319,
+          "max_ms": 0.366
+        }
+      },
+      "params_hash_9way_agree": 1000,
+      "params_hash_9way_agreement_pct": 100
+    }
+  },
+  "discrepancies": []
+}

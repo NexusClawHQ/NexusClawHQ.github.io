@@ -1,0 +1,815 @@
+/* ==========================================================================
+   NexusClaw Branded Social Cover Studio (3:4 1080x1440 & 4:3 1440x1080)
+   Zero External CDN / Zero Inline Styles / Strict CSP Compliant
+   ========================================================================== */
+
+:root {
+  --ui-bg: #070d1a;
+  --ui-surface: #0e172a;
+  --ui-surface-2: #15223c;
+  --ui-border: #25365a;
+  --ui-text: #e2e8f0;
+  --ui-muted: #94a3b8;
+  --ui-accent: #38bdf8;
+  --ui-ok: #10b981;
+  --ui-warn: #f59e0b;
+  --ui-err: #ef4444;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Top Studio Chrome ---------- */
+
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.studio-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.studio-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.studio-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Studio Main Grid ---------- */
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  min-height: calc(100vh - 67px);
+}
+
+.editor-panel {
+  background: var(--ui-surface);
+  border-right: 1px solid var(--ui-border);
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-card {
+  background: var(--ui-surface-2);
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.panel-card-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ui-muted);
+}
+
+.input-control,
+.select-control,
+.textarea-control {
+  width: 100%;
+  background: #0a1222;
+  color: #f8fafc;
+  border: 1px solid #30456f;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.input-control:focus,
+.select-control:focus,
+.textarea-control:focus {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+  border-color: var(--ui-accent);
+}
+
+.textarea-control {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.chips-editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Buttons & Pills ---------- */
+
+.btn {
+  appearance: none;
+  border: 1px solid #354c7a;
+  background: #172645;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #21365f;
+  border-color: #4f70ad;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #2563eb, #6d28d9);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(90deg, #1d4ed8, #5b21b6);
+}
+
+.btn-active {
+  background: #0ea5e9;
+  border-color: #38bdf8;
+  color: #031526;
+  font-weight: 700;
+}
+
+.btn-group {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-pass {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.status-warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.status-block {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.6);
+}
+
+.compliance-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compliance-item {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+
+.compliance-item-ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+
+.compliance-item-warn {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+}
+
+.compliance-item-err {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+}
+
+.width-meter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.width-meter-box {
+  background: #0a1222;
+  border: 1px solid #283c63;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.width-meter-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.width-ok {
+  color: #6ee7b7;
+}
+
+.width-over {
+  color: #fcd34d;
+}
+
+.copy-feedback {
+  font-size: 11px;
+  color: #6ee7b7;
+  min-height: 16px;
+  margin-top: 6px;
+}
+
+/* ---------- Preview Stage Area ---------- */
+
+.preview-workspace {
+  padding: 20px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.14), transparent 55%),
+    #060b16;
+}
+
+.preview-toolbar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.preview-meta {
+  font-family: var(--font-mono);
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.stage-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+/* Scaled containers for normal Studio editing (keeps exact 1080x1440 / 1440x1080 inside) */
+.stage-frame.ratio-3x4.zoom-40 { width: 432px; height: 576px; }
+.stage-frame.ratio-3x4.zoom-50 { width: 540px; height: 720px; }
+.stage-frame.ratio-3x4.zoom-65 { width: 702px; height: 936px; }
+.stage-frame.ratio-3x4.zoom-100 { width: 1080px; height: 1440px; }
+
+.stage-frame.ratio-4x3.zoom-40 { width: 576px; height: 432px; }
+.stage-frame.ratio-4x3.zoom-50 { width: 720px; height: 540px; }
+.stage-frame.ratio-4x3.zoom-65 { width: 936px; height: 702px; }
+.stage-frame.ratio-4x3.zoom-100 { width: 1440px; height: 1080px; }
+
+.stage-frame.zoom-40 .cover-stage { transform: scale(0.4); }
+.stage-frame.zoom-50 .cover-stage { transform: scale(0.5); }
+.stage-frame.zoom-65 .cover-stage { transform: scale(0.65); }
+.stage-frame.zoom-100 .cover-stage { transform: scale(1); }
+
+/* ==========================================================================
+   EXACT-PIXEL BRANDED COVER STAGE (#cover-export-stage)
+   Matches public/docs/video-strategy.md (2026-12-26) Specification Verbatim:
+   - Deep navy tech gradient grid base
+   - Top-center white-background NexusClaw Logo capsule
+   - Top episode/lab tag
+   - Centered bright-yellow oversized headline (safe width <= 84%)
+   - Pure-white core selling point
+   - Blue-purple gradient value capsule
+   - Bottom 4 keyword chips
+   - Footer note (NexusClaw 官方实操课程)
+   ========================================================================== */
+
+.cover-stage {
+  position: relative;
+  transform-origin: top left;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  user-select: none;
+  background-color: #050e24;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 14%, rgba(56, 189, 248, 0.24) 0%, rgba(37, 99, 235, 0.10) 45%, transparent 78%),
+    radial-gradient(ellipse 75% 45% at 50% 92%, rgba(124, 58, 237, 0.26) 0%, transparent 72%),
+    linear-gradient(180deg, #061331 0%, #091d49 52%, #050f29 100%);
+}
+
+.cover-stage.ratio-3x4 {
+  width: 1080px;
+  height: 1440px;
+  padding: 86px 54px 72px;
+}
+
+.cover-stage.ratio-4x3 {
+  width: 1440px;
+  height: 1080px;
+  padding: 58px 72px 48px;
+}
+
+/* Crisp Tech Grid Layer */
+.cover-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.095) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+/* Subtle Tech Corner Frame */
+.cover-frame-border {
+  position: absolute;
+  inset: 28px;
+  border: 2px solid rgba(96, 165, 250, 0.24);
+  border-radius: 26px;
+  pointer-events: none;
+}
+
+/* Optional 84% Safe-Width Guide Overlay (Hidden in Export Mode) */
+.safe-width-guides {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8%;
+  right: 8%;
+  border-left: 3px dashed rgba(251, 191, 36, 0.7);
+  border-right: 3px dashed rgba(251, 191, 36, 0.7);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.safe-guide-tag {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  background: rgba(251, 191, 36, 0.92);
+  color: #0b1120;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 1. Top Centered White NexusClaw Logo Capsule */
+.cover-top-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.cover-stage.ratio-4x3 .cover-top-group {
+  gap: 20px;
+}
+
+.cover-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #ffffff;
+  color: #091a3e;
+  border-radius: 999px;
+  padding: 16px 40px;
+  box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45), 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+
+.cover-stage.ratio-4x3 .cover-logo-pill {
+  padding: 13px 34px;
+}
+
+.cover-logo-svg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.cover-stage.ratio-4x3 .cover-logo-svg {
+  width: 38px;
+  height: 38px;
+}
+
+.cover-logo-text {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #091a3e;
+}
+
+.cover-stage.ratio-4x3 .cover-logo-text {
+  font-size: 34px;
+}
+
+/* 2. Top Episode / Practice Tag */
+.cover-episode-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 34px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.16);
+  border: 2px solid rgba(56, 189, 248, 0.62);
+  color: #bae6fd;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.cover-stage.ratio-4x3 .cover-episode-tag {
+  padding: 10px 28px;
+  font-size: 28px;
+}
+
+/* 3. Centered Bright-Yellow Oversized Title + White Subtitle + Blue-Purple Value Pill */
+.cover-hero-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.cover-stage.ratio-4x3 .cover-hero-group {
+  gap: 24px;
+}
+
+.cover-title {
+  margin: 0;
+  max-width: 84%;
+  color: #ffe438;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-shadow:
+    0 6px 26px rgba(0, 0, 0, 0.65),
+    0 2px 0 rgba(12, 22, 52, 0.9);
+}
+
+.cover-stage.ratio-3x4.locale-zh .cover-title {
+  font-size: 92px;
+}
+
+.cover-stage.ratio-3x4.locale-en .cover-title {
+  font-size: 70px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.cover-stage.ratio-4x3.locale-zh .cover-title {
+  font-size: 100px;
+}
+
+.cover-stage.ratio-4x3.locale-en .cover-title {
+  font-size: 82px;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+
+.cover-subtitle {
+  margin: 0;
+  max-width: 84%;
+  color: #f8fafc;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.38;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+}
+
+.cover-stage.ratio-3x4.locale-en .cover-subtitle {
+  font-size: 34px;
+}
+
+.cover-stage.ratio-4x3 .cover-subtitle {
+  font-size: 34px;
+}
+
+.cover-value-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 84%;
+  padding: 22px 46px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+  border: 2px solid rgba(191, 219, 254, 0.55);
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.45);
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cover-stage.ratio-3x4.locale-en .cover-value-pill {
+  font-size: 31px;
+  padding: 20px 38px;
+}
+
+.cover-stage.ratio-4x3 .cover-value-pill {
+  font-size: 33px;
+  padding: 18px 42px;
+}
+
+/* 4. Bottom 4 Keyword Chips + Official Course Footer */
+.cover-bottom-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.cover-stage.ratio-4x3 .cover-bottom-group {
+  gap: 24px;
+}
+
+.cover-chips-grid {
+  display: grid;
+  width: 84%;
+  gap: 18px;
+}
+
+.cover-stage.ratio-3x4 .cover-chips-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cover-stage.ratio-4x3 .cover-chips-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cover-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: rgba(15, 31, 69, 0.86);
+  border: 2px solid rgba(96, 165, 250, 0.48);
+  color: #e0f2fe;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.cover-stage.ratio-3x4.locale-en .cover-chip {
+  font-size: 27px;
+}
+
+.cover-stage.ratio-4x3 .cover-chip {
+  padding: 18px 14px;
+  font-size: 26px;
+}
+
+.cover-stage.ratio-4x3.locale-en .cover-chip {
+  font-size: 23px;
+}
+
+.cover-chip-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #38bdf8;
+  flex-shrink: 0;
+}
+
+.cover-footer {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.cover-stage.ratio-4x3 .cover-footer {
+  font-size: 25px;
+}
+
+/* ==========================================================================
+   1:1 SCREENSHOT EXPORT MODE (Chrome DevTools -> Capture node screenshot)
+   Hides all Studio chrome so #cover-export-stage renders natively unscaled.
+   ========================================================================== */
+
+body.export-mode {
+  background: #020617;
+}
+
+body.export-mode .studio-header,
+body.export-mode .editor-panel,
+body.export-mode .preview-toolbar,
+body.export-mode .safe-width-guides {
+  display: none !important;
+}
+
+body.export-mode .studio-layout {
+  display: block;
+  min-height: auto;
+}
+
+body.export-mode .preview-workspace {
+  padding: 24px;
+  background: #020617;
+  align-items: flex-start;
+}
+
+body.export-mode .stage-frame {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible;
+}
+
+body.export-mode .cover-stage {
+  transform: none !important;
+}
+
+.export-exit-bar {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-size: 13px;
+  align-items: center;
+  gap: 14px;
+}
+
+body.export-mode .export-exit-bar {
+  display: inline-flex;
+}
+
+@media (max-width: 1040px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--ui-border);
+  }
+}
+
+
+/* Auto-extracted CSP utility classes (zero inline style attributes) */
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }

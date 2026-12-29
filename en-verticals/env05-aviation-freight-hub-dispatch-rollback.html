@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback | NexusClaw</title>
+  <meta name="description" content="When a widebody freighter diverts due to weather or a technical delay, hub dispatchers juggle 180+ Air Waybills (AWBs), Unit Load Device (ULD) center-of-gravity e...">
+  <link rel="canonical" href="https://nexusclaw.cn/en-verticals/env05-aviation-freight-hub-dispatch-rollback.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback | NexusClaw">
+  <meta property="og:description" content="When a widebody freighter diverts due to weather or a technical delay, hub dispatchers juggle 180+ Air Waybills (AWBs), Unit Load Device (ULD) center-of-gravity e...">
+  <meta property="og:url" content="https://nexusclaw.cn/en-verticals/env05-aviation-freight-hub-dispatch-rollback.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback | NexusClaw">
+  <meta name="twitter:description" content="When a widebody freighter diverts due to weather or a technical delay, hub dispatchers juggle 180+ Air Waybills (AWBs), Unit Load Device (ULD) center-of-gravity e...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/en-verticals/env05-aviation-freight-hub-dispatch-rollback.html#content",
+      "url": "https://nexusclaw.cn/en-verticals/env05-aviation-freight-hub-dispatch-rollback.html",
+      "headline": "ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback",
+      "name": "ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback",
+      "description": "When a widebody freighter diverts due to weather or a technical delay, hub dispatchers juggle 180+ Air Waybills (AWBs), Unit Load Device (ULD) center-of-gravity e...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 Global EN Verticals",
+          "item": "https://nexusclaw.cn/en-verticals/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback",
+          "item": "https://nexusclaw.cn/en-verticals/env05-aviation-freight-hub-dispatch-rollback.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../en-verticals/index.html">10 Global EN Verticals</a></li>
+          <li aria-current="page">ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-industry-pain-point-threat-model">1. Industry Pain Point &amp; Threat Model</a></li>
+          <li><a href="#2-concrete-5-layer-governance-architecture">2. Concrete 5-Layer Governance Architecture</a></li>
+          <li><a href="#3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate">3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate</a></li>
+          <li><a href="#4-real-desensitized-benchmark-evidence-anchor">4. Real Desensitized Benchmark Evidence Anchor</a></li>
+          <li><a href="#5-honest-residual-limitations-when-not-to-use-nexusclaw">5. Honest Residual Limitations &amp; When NOT to Use NexusClaw</a></li>
+          <li><a href="#6-14-day-poc-validation-checklist">6. 14-Day POC Validation Checklist</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="env05-aviation-freight-hub-load-planning-iata-dgr-write-gate-and-concurrent-etag-dispatch-rollback">ENV05: Aviation Freight Hub Load-Planning, IATA DGR Write Gate, and Concurrent ETag Dispatch Rollback</h1>
+<blockquote>
+<p><strong>Target Organizations:</strong> International air-cargo ground handlers, freighter airlines, and multi-hub air-freight forwarders managing ULD weight-and-balance allocations, <strong>IATA Dangerous Goods Regulations (DGR)</strong> manifests, and airline EDI (<code>Cargo-IMP</code> / <code>Cargo-XML</code>) bookings across hubs like Frankfurt, Dubai, Hong Kong, Singapore, Anchorage, and Memphis.</p>
+</blockquote>
+<hr>
+<h2 id="1-industry-pain-point-threat-model">1. Industry Pain Point &amp; Threat Model <a class="heading-anchor" href="#1-industry-pain-point-threat-model" aria-label="1. Industry Pain Point &amp; Threat Model">#</a></h2>
+<p>When a widebody freighter diverts due to weather or a technical delay, hub dispatchers juggle 180+ Air Waybills (AWBs), Unit Load Device (ULD) center-of-gravity envelopes, lithium-battery Class 9 DGR limits, and perishable SLA cutoffs simultaneously. An AI dispatch copilot can draft re-accommodation plans in seconds—yet naive agent writes into Cargo Management Systems (CMS) break in three expensive ways:</p>
+<ol>
+<li><strong>Concurrent ETag drift causing aircraft overweight or offloads:</strong> While an AI copilot prepares a rebooking proposal moving 4,200 kg onto <code>FLT-FX812</code> based on a 90-second-old load-sheet snapshot, a ramp supervisor loads a priority pharma container onto the same main-deck position. Committing the stale agent write silently breaches payload limits or bumps confirmed express freight.</li>
+<li><strong>Unauthorized IATA DGR acceptance overrides:</strong> An indirect prompt injection inside a shipper&#39;s MSDS email persuades a support agent to clear a <code>DGR_HOLD</code> on undeclared lithium-ion cells—exposing the operator to aviation authority fines and flight-safety incidents.</li>
+<li><strong>Cross-forwarder charter net-buy rate leakage:</strong> A forwarder-facing status copilot querying hub SQL tables joins block-space agreements (BSAs) with carrier net-buy tariff tables, leaking confidential airline buy rates and rival forwarders&#39; volume allocations.</li>
+</ol>
+<hr>
+<h2 id="2-concrete-5-layer-governance-architecture">2. Concrete 5-Layer Governance Architecture <a class="heading-anchor" href="#2-concrete-5-layer-governance-architecture" aria-label="2. Concrete 5-Layer Governance Architecture">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    OPS[&quot;Hub Load Planner / Forwarder Desk&quot;] --&gt; PII[&quot;L1: Pre-Model Broker Tax ID &amp; Shipper PII Vault&quot;]
+    PII --&gt;|&quot;Shipper Contacts &amp; Net-Buy Costs Masked&quot;| LLM[&quot;Air-Cargo Re-Accommodation Agent&quot;]
+    LLM --&gt;|&quot;Hub Capacity SQL&quot;| SQL[&quot;L2: Hub &amp; Forwarder Scoped SQL Views&quot;]
+    LLM --&gt;|&quot;Flight Rebook / DGR Release&quot;| HITL[&quot;L3: Loadmaster HITL + SHA-256 + ULD ETag Lock&quot;]
+    HITL --&gt;|&quot;Atomic Pre-Image Snapshot&quot;| CMS[(&quot;Cargo Management / ULD Load Sheet&quot;)]
+    CMS --&gt;|&quot;Airline EDI Failure&quot;| SAGA[&quot;L4: Compensating Saga + Dead-Letter Queue (DLQ)&quot;]
+    HITL --&gt; LOG[&quot;L5: Aviation Safety Hash Ledger + FLG-02 Gate&quot;]
+    SAGA --&gt; LOG</code></pre></div>
+<hr>
+<h2 id="3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate">3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate <a class="heading-anchor" href="#3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate" aria-label="3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate">#</a></h2>
+<h3 id="3-1-aviation-hub-rbac-dgr-hitl-saga-policy-yaml">3.1 Aviation Hub RBAC, DGR HITL &amp; Saga Policy YAML <a class="heading-anchor" href="#3-1-aviation-hub-rbac-dgr-hitl-saga-policy-yaml" aria-label="3.1 Aviation Hub RBAC, DGR HITL &amp; Saga Policy YAML">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: env05-aviation-freight-dispatch-rollback-v2
+standards: [IATA-DGR-67th, ICAO-Annex-18, EU-ICS2-Customs]
+pre_model_pii:
+  scrub_entities: [SHIPPER_PHONE, BROKER_EORI_TAX_ID, CONSIGNEE_EMAIL, CHARTER_NET_BUY_RATE]
+  hard_negative_allowlist: [iata_awb_11digit, uld_pmc_code, un_dgr_number, flight_designator]
+sql_rbac:
+  roles:
+    hub_dispatcher_fra_fwd01:
+      layer1_org: &quot;hub_iata = &#39;FRA&#39; AND forwarder_code = &#39;FWD_EURO_01&#39;&quot;
+      layer2_actions: [SELECT]
+      layer3_objects: [vw_fra_fwd01_awb_allocations, vw_fra_flight_open_capacity]
+      layer4_denied_fields: [carrier_net_buy_rate_kg, competitor_forwarder_code, customs_broker_tax_raw]
+      layer5_row_predicate: &quot;flight_date &gt;= CURRENT_DATE - INTERVAL &#39;7 days&#39;&quot;
+hitl_write_gate:
+  actions:
+    REBOOK_AWB_CAPACITY:
+      required_role: licensed_load_planner
+      require_canonical_params_hash: true
+      require_flight_loadsheet_etag: true
+      edi_compensation_mode: cargo_xml_cancel_and_dlq
+    CLEAR_IATA_DGR_HOLD:
+      required_role: iata_cat6_dgr_specialist
+      require_canonical_params_hash: true
+      require_flight_loadsheet_etag: true</code></pre></div>
+<h3 id="3-2-forwarder-isolated-hub-capacity-view-sql">3.2 Forwarder-Isolated Hub Capacity View (SQL) <a class="heading-anchor" href="#3-2-forwarder-isolated-hub-capacity-view-sql" aria-label="3.2 Forwarder-Isolated Hub Capacity View (SQL)">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">CREATE OR REPLACE VIEW vw_fra_fwd01_awb_allocations AS
+SELECT
+    awb_number,
+    flight_number,
+    hub_iata,
+    uld_position,
+    chargeable_weight_kg,
+    dgr_class,
+    booking_status
+FROM fact_hub_cargo_manifest
+WHERE hub_iata = &#39;FRA&#39;
+  AND forwarder_code = &#39;FWD_EURO_01&#39;;
+
+REVOKE ALL ON fact_hub_cargo_manifest FROM role_agent_fra_fwd01;
+GRANT SELECT ON vw_fra_fwd01_awb_allocations TO role_agent_fra_fwd01;</code></pre></div>
+<h3 id="3-3-executable-python-3-flight-load-sheet-etag-drift-guard-airline-edi-saga-dlq-rollback">3.3 Executable Python 3: Flight Load-Sheet ETag Drift Guard + Airline EDI Saga DLQ Rollback <a class="heading-anchor" href="#3-3-executable-python-3-flight-load-sheet-etag-drift-guard-airline-edi-saga-dlq-rollback" aria-label="3.3 Executable Python 3: Flight Load-Sheet ETag Drift Guard + Airline EDI Saga DLQ Rollback">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import copy
+import hashlib
+import json
+from dataclasses import dataclass, field
+from typing import Any, Dict, List
+
+
+@dataclass
+class FlightLoadSheet:
+    flight_id: str
+    max_payload_kg: int
+    booked_kg: int
+    dgr_lithium_kg: int
+    max_dgr_lithium_kg: int
+    awbs: List[str]
+    etag: str
+
+
+@dataclass
+class AviationDispatchGate:
+    flights: Dict[str, FlightLoadSheet]
+    approvals: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    snapshots: Dict[str, FlightLoadSheet] = field(default_factory=dict)
+    saga_dlq: List[Dict[str, Any]] = field(default_factory=list)
+
+    def _compute_etag(self, flt: FlightLoadSheet) -&gt; str:
+        body = json.dumps(
+            {&quot;booked&quot;: flt.booked_kg, &quot;dgr&quot;: flt.dgr_lithium_kg, &quot;awbs&quot;: flt.awbs},
+            sort_keys=True,
+        )
+        return hashlib.sha256(body.encode()).hexdigest()[:12]
+
+    def propose_rebook(
+        self,
+        ticket_id: str,
+        flight_id: str,
+        awb: str,
+        weight_kg: int,
+        dgr_lithium_kg: int,
+    ) -&gt; str:
+        flt = self.flights[flight_id]
+        payload = {&quot;flight_id&quot;: flight_id, &quot;awb&quot;: awb, &quot;weight_kg&quot;: weight_kg, &quot;dgr_lithium_kg&quot;: dgr_lithium_kg}
+        phash = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        self.approvals[ticket_id] = {
+            &quot;params_hash&quot;: phash,
+            &quot;expected_etag&quot;: flt.etag,
+            &quot;approved_by&quot;: None,
+            &quot;approved_role&quot;: None,
+        }
+        return phash
+
+    def approve_rebook(self, ticket_id: str, approver: str, role: str, has_dgr: bool) -&gt; None:
+        required_role = &quot;iata_cat6_dgr_specialist&quot; if has_dgr else &quot;licensed_load_planner&quot;
+        if role != required_role:
+            raise PermissionError(f&quot;Action requires {required_role}, got {role}.&quot;)
+        self.approvals[ticket_id][&quot;approved_by&quot;] = approver
+        self.approvals[ticket_id][&quot;approved_role&quot;] = role
+
+    def commit_rebook(
+        self,
+        ticket_id: str,
+        flight_id: str,
+        awb: str,
+        weight_kg: int,
+        dgr_lithium_kg: int,
+        simulate_edi_timeout: bool = False,
+    ) -&gt; str:
+        flt = self.flights[flight_id]
+        appr = self.approvals[ticket_id]
+        if not appr[&quot;approved_by&quot;]:
+            raise PermissionError(&quot;Unapproved rebooking ticket.&quot;)
+        live_hash = hashlib.sha256(
+            json.dumps(
+                {&quot;flight_id&quot;: flight_id, &quot;awb&quot;: awb, &quot;weight_kg&quot;: weight_kg, &quot;dgr_lithium_kg&quot;: dgr_lithium_kg},
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
+        if live_hash != appr[&quot;params_hash&quot;]:
+            raise ValueError(&quot;TOCTOU block: AWB weight or DGR mass changed after loadmaster approval.&quot;)
+        if flt.etag != appr[&quot;expected_etag&quot;]:
+            raise RuntimeError(&quot;Load-sheet ETag drift: ramp updated weight-and-balance concurrently.&quot;)
+        if flt.booked_kg + weight_kg &gt; flt.max_payload_kg:
+            raise ValueError(&quot;Aircraft max payload exceeded.&quot;)
+        if flt.dgr_lithium_kg + dgr_lithium_kg &gt; flt.max_dgr_lithium_kg:
+            raise ValueError(&quot;IATA Class 9 lithium limit exceeded.&quot;)
+
+        # Snapshot before commit
+        self.snapshots[ticket_id] = copy.deepcopy(flt)
+        flt.booked_kg += weight_kg
+        flt.dgr_lithium_kg += dgr_lithium_kg
+        flt.awbs.append(awb)
+        flt.etag = self._compute_etag(flt)
+
+        # Simulate external airline Cargo-XML EDI dispatch failure -&gt; immediate atomic rollback + DLQ
+        if simulate_edi_timeout:
+            self.flights[flight_id] = copy.deepcopy(self.snapshots[ticket_id])
+            self.saga_dlq.append({
+                &quot;ticket_id&quot;: ticket_id,
+                &quot;flight_id&quot;: flight_id,
+                &quot;awb&quot;: awb,
+                &quot;status&quot;: &quot;ROLLED_BACK_AND_QUEUED_FOR_EDI_RECON&quot;,
+            })
+            return &quot;SAGA_ROLLED_BACK_TO_DLQ&quot;
+        return &quot;COMMITTED&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    f = FlightLoadSheet(&quot;FX812&quot;, 100000, 82000, 120, 300, [&quot;023-11223344&quot;], &quot;init-etag-01&quot;)
+    gate = AviationDispatchGate(flights={&quot;FX812&quot;: f})
+
+    # 1. DGR rebooking rejected when approved only by standard load planner (requires IATA Cat-6)
+    gate.propose_rebook(&quot;TKT-DGR-1&quot;, &quot;FX812&quot;, &quot;023-99887766&quot;, 3500, 80)
+    try:
+        gate.approve_rebook(&quot;TKT-DGR-1&quot;, &quot;planner_01&quot;, &quot;licensed_load_planner&quot;, has_dgr=True)
+        raise AssertionError(&quot;Standard planner should not approve DGR hold&quot;)
+    except PermissionError:
+        pass
+    gate.approve_rebook(&quot;TKT-DGR-1&quot;, &quot;dgr_spec_07&quot;, &quot;iata_cat6_dgr_specialist&quot;, has_dgr=True)
+
+    # 2. Simulate concurrent ramp update changing load-sheet ETag -&gt; MUST block stale commit
+    gate.flights[&quot;FX812&quot;].booked_kg += 1500
+    gate.flights[&quot;FX812&quot;].etag = &quot;ramp-updated-etag-02&quot;
+    try:
+        gate.commit_rebook(&quot;TKT-DGR-1&quot;, &quot;FX812&quot;, &quot;023-99887766&quot;, 3500, 80)
+        raise AssertionError(&quot;Stale ETag commit should fail&quot;)
+    except RuntimeError:
+        pass
+
+    # 3. Re-propose on fresh ETag; simulate airline EDI timeout -&gt; immediate rollback + DLQ tracking
+    pre_booked = gate.flights[&quot;FX812&quot;].booked_kg
+    gate.propose_rebook(&quot;TKT-DGR-2&quot;, &quot;FX812&quot;, &quot;023-99887766&quot;, 3500, 80)
+    gate.approve_rebook(&quot;TKT-DGR-2&quot;, &quot;dgr_spec_07&quot;, &quot;iata_cat6_dgr_specialist&quot;, has_dgr=True)
+    status = gate.commit_rebook(&quot;TKT-DGR-2&quot;, &quot;FX812&quot;, &quot;023-99887766&quot;, 3500, 80, simulate_edi_timeout=True)
+    assert status == &quot;SAGA_ROLLED_BACK_TO_DLQ&quot;
+    assert gate.flights[&quot;FX812&quot;].booked_kg == pre_booked
+    assert gate.flights[&quot;FX812&quot;].etag == &quot;ramp-updated-etag-02&quot;
+    assert len(gate.saga_dlq) == 1
+    print(&quot;ENV05 Aviation Freight ETag drift &amp; EDI Saga rollback assertions passed.&quot;)</code></pre></div>
+<hr>
+<h2 id="4-real-desensitized-benchmark-evidence-anchor">4. Real Desensitized Benchmark Evidence Anchor <a class="heading-anchor" href="#4-real-desensitized-benchmark-evidence-anchor" aria-label="4. Real Desensitized Benchmark Evidence Anchor">#</a></h2>
+<ul>
+<li><strong>ETag Drift &amp; Saga DLQ Reliability (<code>FLG-04 v2 Track C</code>):</strong> Across <code>2,000</code> write-mutation scenarios, the HITL gate blocked <strong><code>99.60%</code></strong> of unsafe commits, caught <strong><code>100.00%</code></strong> of concurrent ETag drift events, and achieved <strong><code>98.00%</code> immediate Saga recovery</strong> with <strong><code>100.00%</code> DLQ tracking</strong> (<code>0.4523 ms</code> p95).</li>
+<li><strong>Sub-Millisecond Load-Sheet Rollback (<code>Real SQLite3</code>):</strong> <strong><code>150/150</code> post-commit rollbacks</strong> restored byte-identical state at <strong><code>0.1042 ms</code> p50</strong>, while <code>2,500</code> live queries and <code>100</code> forced bypass drills produced <strong><code>0</code> cross-forwarder leaks</strong>.</li>
+<li><strong>AWB / ULD Hard-Negative Precision (<code>FLG-04 v2 Track A</code>):</strong> Pre-model PII redaction maintained <strong><code>99.76%</code> F1</strong> and <strong><code>0.50%</code> hard-negative FP</strong> (<code>0.0263 ms</code> p95), avoiding false redaction of 11-digit IATA AWBs (<code>023-11223344</code>), PMC ULD IDs, and UN DGR codes (<code>UN3480</code>).</li>
+<li><strong>Node MCP &amp; Edge Parity (<code>Module 28</code>):</strong> <strong><code>3,000</code> shared vectors (<code>100.0%</code> Java-TS parity, <code>93.3%</code> three-SDK v1.0 parity)</strong> plus <strong><code>20,000</code> fuzz mutations (<code>0</code> crashes, <code>0</code> ReDoS)</strong>.</li>
+</ul>
+<hr>
+<h2 id="5-honest-residual-limitations-when-not-to-use-nexusclaw">5. Honest Residual Limitations &amp; When NOT to Use NexusClaw <a class="heading-anchor" href="#5-honest-residual-limitations-when-not-to-use-nexusclaw" aria-label="5. Honest Residual Limitations &amp; When NOT to Use NexusClaw">#</a></h2>
+<ul>
+<li><strong>When NOT to use NexusClaw:</strong> If your operations desk only wants a <strong>1-to-2-week prototype</strong> querying public airline schedules or read-only AWB tracking milestones with zero CMS/EDI write privileges, use <strong>n8n, Dify, or Coze</strong>.</li>
+<li><strong>Residual Boundary 1 (Asynchronous Cargo-IMP / Cargo-XML ambiguity):</strong> When an airline host times out <em>after</em> receiving an EDI booking frame but <em>before</em> returning an ACK, local state rollback prevents double-allocation inside your hub CMS, yet reconciling the airline&#39;s remote inventory requires automated <code>FFR/CNL</code> Saga DLQ replay and dispatcher confirmation.</li>
+<li><strong>Residual Boundary 2 (Physical weight-and-balance authority):</strong> An AI governance gateway enforces workflow and payload invariants, never replacing certified aircraft Weight &amp; Balance software or licensed loadmaster final sign-off.</li>
+<li><strong>Residual Boundary 3 (UN DGR visual label verification):</strong> Text-level DGR rules check declared UN numbers and weights; undeclared hazardous goods still require X-ray/physical acceptance screening.</li>
+</ul>
+<hr>
+<h2 id="6-14-day-poc-validation-checklist">6. 14-Day POC Validation Checklist <a class="heading-anchor" href="#6-14-day-poc-validation-checklist" aria-label="6. 14-Day POC Validation Checklist">#</a></h2>
+<ul>
+<li><strong>Days 1–3 (Forwarder Views &amp; AWB Hard-Negatives):</strong> Bind scoped SQL views for two competing forwarders (<code>FWD_EURO_01</code>, <code>FWD_ASIA_02</code>) and test 500 AWB/ULD/UN-code manifests to confirm <code>&lt; 1%</code> false-positive PII masking.</li>
+<li><strong>Days 4–7 (Concurrent ETag Race Injection):</strong> Run 50 concurrent ramp-update race tests against <code>@nexusclaw/mcp-hitl-write-gate</code> verifying <code>100%</code> stale-write rejection.</li>
+<li><strong>Days 8–11 (EDI Timeout Saga &amp; Rollback):</strong> Inject artificial airline EDI timeouts across 30 rebooking commits confirming <code>100%</code> local load-sheet pre-image restoration and DLQ capture.</li>
+<li><strong>Days 12–14 (DGR Role Enforcement &amp; Operational Sign-Off):</strong> Verify IATA Cat-6 specialist enforcement on Class 9/3/8 shipments and deliver audit ledger exports to Aviation Safety &amp; Compliance.</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

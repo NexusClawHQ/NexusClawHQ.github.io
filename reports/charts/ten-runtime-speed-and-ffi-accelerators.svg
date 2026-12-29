@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" width="1280" height="880" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bgGrad10a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="880" fill="url(#bgGrad10a)" rx="12"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f8fafc" font-size="21" font-weight="700">NexusClaw v1.1: 10-Runtime Governance Speed, Objective-C ARC &amp; In-Process C11 FFI Accelerators</text>
+  <text x="32" y="62" fill="#94a3b8" font-size="12.5">Identical Stratified PII + 5-Layer SQL AST + HITL SHA-256 Workload | Measured live on darwin/arm64 (C++20/C11/Obj-C: 100k ops; 7 SDKs + FFI: 9,000 ops)</text>
+
+  <!-- Left Panel -->
+  <rect x="32" y="82" width="638" height="628" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="48" y="109" fill="#f8fafc" font-size="14.5" font-weight="700">Single-Thread Throughput Across All 10 Runtimes (ops/sec, higher is better)</text>
+  <text x="48" y="127" fill="#64748b" font-size="11">Objective-C ARC ranks #3 at 533,447 ops/s (2.54x vs Swift 6.2, 11.51x vs Java 17) with 0 external libs</text>
+  
+      <text x="48" y="159" fill="#f1f5f9" font-size="12.2" font-weight="600">#1 C++20 (-std=c++20 -O2)</text>
+      
+      <text x="48" y="175" fill="#94a3b8" font-size="10.2">100,000 ops | 1.31x of C11</text>
+      <rect x="260" y="149" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="149" width="286" height="24" rx="5" fill="#06b6d4"/>
+      <text x="554" y="165" fill="#f8fafc" font-size="11.2" font-weight="700">910,100 ops/s</text>
+    
+      <text x="48" y="213" fill="#f1f5f9" font-size="12.2" font-weight="600">#2 C11 (clang -O2)</text>
+      
+      <text x="48" y="229" fill="#94a3b8" font-size="10.2">100,000 ops | 1.00x (C11 ref)</text>
+      <rect x="260" y="203" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="203" width="218" height="24" rx="5" fill="#10b981"/>
+      <text x="486" y="219" fill="#f8fafc" font-size="11.2" font-weight="700">692,720 ops/s</text>
+    
+      <text x="48" y="267" fill="#f1f5f9" font-size="12.2" font-weight="600">#3 Obj-C ARC (Foundation)</text>
+      <rect x="218" y="256" width="32" height="14" rx="4" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="0.9"/><text x="234" y="266" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="700">NEW</text>
+      <text x="48" y="283" fill="#94a3b8" font-size="10.2">100,000 ops | 1.30x slower vs C11</text>
+      <rect x="260" y="257" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="257" width="168" height="24" rx="5" fill="#38bdf8"/>
+      <text x="436" y="273" fill="#f8fafc" font-size="11.2" font-weight="700">533,447 ops/s</text>
+    
+      <text x="48" y="321" fill="#f1f5f9" font-size="12.2" font-weight="600">#4 Swift 6.2 (-O)</text>
+      
+      <text x="48" y="337" fill="#94a3b8" font-size="10.2">9,000 ops | 3.30x slower vs C11</text>
+      <rect x="260" y="311" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="311" width="66" height="24" rx="5" fill="#f97316"/>
+      <text x="334" y="327" fill="#f8fafc" font-size="11.2" font-weight="700">209,968 ops/s</text>
+    
+      <text x="48" y="375" fill="#f1f5f9" font-size="12.2" font-weight="600">#5 PHP 8.2 (CLI)</text>
+      
+      <text x="48" y="391" fill="#94a3b8" font-size="10.2">9,000 ops | 9.18x slower vs C11</text>
+      <rect x="260" y="365" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="365" width="24" height="24" rx="5" fill="#3b82f6"/>
+      <text x="292" y="381" fill="#f8fafc" font-size="11.2" font-weight="700">75,440 ops/s</text>
+    
+      <text x="48" y="429" fill="#f1f5f9" font-size="12.2" font-weight="600">#6 Java 17 (JDK)</text>
+      
+      <text x="48" y="445" fill="#94a3b8" font-size="10.2">9,000 ops | 14.94x slower vs C11</text>
+      <rect x="260" y="419" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="419" width="15" height="24" rx="5" fill="#eab308"/>
+      <text x="283" y="435" fill="#f8fafc" font-size="11.2" font-weight="700">46,357 ops/s</text>
+    
+      <text x="48" y="483" fill="#f1f5f9" font-size="12.2" font-weight="600">#7 Edge TS (Node 24)</text>
+      
+      <text x="48" y="499" fill="#94a3b8" font-size="10.2">9,000 ops | 21.40x slower vs C11</text>
+      <rect x="260" y="473" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="473" width="12" height="24" rx="5" fill="#8b5cf6"/>
+      <text x="280" y="489" fill="#f8fafc" font-size="11.2" font-weight="700">32,366 ops/s</text>
+    
+      <text x="48" y="537" fill="#f1f5f9" font-size="12.2" font-weight="600">#8 Ruby 2.6 (Pure)</text>
+      
+      <text x="48" y="553" fill="#94a3b8" font-size="10.2">9,000 ops | 31.47x slower vs C11</text>
+      <rect x="260" y="527" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="527" width="12" height="24" rx="5" fill="#ec4899"/>
+      <text x="280" y="543" fill="#f8fafc" font-size="11.2" font-weight="700">22,014 ops/s</text>
+    
+      <text x="48" y="591" fill="#f1f5f9" font-size="12.2" font-weight="600">#9 Python 3.14</text>
+      
+      <text x="48" y="607" fill="#94a3b8" font-size="10.2">9,000 ops | 33.87x slower vs C11</text>
+      <rect x="260" y="581" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="581" width="12" height="24" rx="5" fill="#ef4444"/>
+      <text x="280" y="597" fill="#f8fafc" font-size="11.2" font-weight="700">20,454 ops/s</text>
+    
+      <text x="48" y="645" fill="#f1f5f9" font-size="12.2" font-weight="600">#10 Perl 5 (Core)</text>
+      
+      <text x="48" y="661" fill="#94a3b8" font-size="10.2">9,000 ops | 36.58x slower vs C11</text>
+      <rect x="260" y="635" width="286" height="24" rx="5" fill="#1e293b"/>
+      <rect x="260" y="635" width="12" height="24" rx="5" fill="#14b8a6"/>
+      <text x="280" y="651" fill="#f8fafc" font-size="11.2" font-weight="700">18,938 ops/s</text>
+    
+
+  <!-- Right Panel -->
+  <rect x="686" y="82" width="562" height="628" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="706" y="109" fill="#f8fafc" font-size="14.5" font-weight="700">Per-Op Tail Latency (us, log10 scale, lower is better)</text>
+  <rect x="706" y="119" width="10" height="8" rx="2" fill="#38bdf8"/>
+  <text x="720" y="127" fill="#cbd5e1" font-size="10">p50</text>
+  <rect x="752" y="119" width="10" height="8" rx="2" fill="#fbbf24"/>
+  <text x="766" y="127" fill="#cbd5e1" font-size="10">p95</text>
+  <rect x="798" y="119" width="10" height="8" rx="2" fill="#f43f5e"/>
+  <text x="812" y="127" fill="#cbd5e1" font-size="10">p99 (sub-4 us p99 in C++20, C11 &amp; Objective-C ARC; zero GC pauses)</text>
+  
+      <line x1="816" y1="140" x2="816" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="816" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">1 us</text>
+    
+      <line x1="874" y1="140" x2="874" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="874" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">3 us</text>
+    
+      <line x1="937" y1="140" x2="937" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="937" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">10 us</text>
+    
+      <line x1="995" y1="140" x2="995" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="995" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">30 us</text>
+    
+      <line x1="1058" y1="140" x2="1058" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="1058" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">100 us</text>
+    
+      <line x1="1116" y1="140" x2="1116" y2="678" stroke="#334155" stroke-dasharray="3,4" stroke-width="1"/>
+      <text x="1116" y="696" text-anchor="middle" fill="#94a3b8" font-size="10">300 us</text>
+    
+  
+      <text x="794" y="166" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">C++20</text>
+      <rect x="804" y="147" width="10" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="820" y="155" fill="#bae6fd" font-size="9.4">p50 0.96 us</text>
+      <rect x="804" y="158" width="43" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="853" y="166" fill="#fde68a" font-size="9.4">p95 1.79 us</text>
+      <rect x="804" y="169" width="45" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="855" y="177" fill="#fecdd3" font-size="9.4">p99 1.88 us</text>
+    
+      <text x="794" y="220" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">C11</text>
+      <rect x="804" y="201" width="24" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="834" y="209" fill="#bae6fd" font-size="9.4">p50 1.25 us</text>
+      <rect x="804" y="212" width="58" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="868" y="220" fill="#fde68a" font-size="9.4">p95 2.38 us</text>
+      <rect x="804" y="223" width="68" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="878" y="231" fill="#fecdd3" font-size="9.4">p99 2.92 us</text>
+    
+      <text x="794" y="274" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Obj-C</text>
+      <rect x="804" y="255" width="33" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="843" y="263" fill="#bae6fd" font-size="9.4">p50 1.50 us</text>
+      <rect x="804" y="266" width="68" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="878" y="274" fill="#fde68a" font-size="9.4">p95 2.88 us</text>
+      <rect x="804" y="277" width="78" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="888" y="285" fill="#fecdd3" font-size="9.4">p99 3.50 us</text>
+    
+      <text x="794" y="328" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Swift 6</text>
+      <rect x="804" y="309" width="81" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="891" y="317" fill="#bae6fd" font-size="9.4">p50 3.71 us</text>
+      <rect x="804" y="320" width="129" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="939" y="328" fill="#fde68a" font-size="9.4">p95 9.21 us</text>
+      <rect x="804" y="331" width="140" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="950" y="339" fill="#fecdd3" font-size="9.4">p99 11.42 us</text>
+    
+      <text x="794" y="382" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">PHP 8</text>
+      <rect x="804" y="363" width="133" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="943" y="371" fill="#bae6fd" font-size="9.4">p50 10.04 us</text>
+      <rect x="804" y="374" width="189" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="999" y="382" fill="#fde68a" font-size="9.4">p95 28.83 us</text>
+      <rect x="804" y="385" width="194" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1004" y="393" fill="#fecdd3" font-size="9.4">p99 31.96 us</text>
+    
+      <text x="794" y="436" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Java 17</text>
+      <rect x="804" y="417" width="173" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="983" y="425" fill="#bae6fd" font-size="9.4">p50 21.08 us</text>
+      <rect x="804" y="428" width="206" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="1016" y="436" fill="#fde68a" font-size="9.4">p95 39.79 us</text>
+      <rect x="804" y="439" width="227" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1037" y="447" fill="#fecdd3" font-size="9.4">p99 59.13 us</text>
+    
+      <text x="794" y="490" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Edge TS</text>
+      <rect x="804" y="471" width="91" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="901" y="479" fill="#bae6fd" font-size="9.4">p50 4.46 us</text>
+      <rect x="804" y="482" width="262" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="1072" y="490" fill="#fde68a" font-size="9.4">p95 114.5 us</text>
+      <rect x="804" y="493" width="275" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1085" y="501" fill="#fecdd3" font-size="9.4">p99 148.9 us</text>
+    
+      <text x="794" y="544" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Ruby</text>
+      <rect x="804" y="525" width="211" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="1021" y="533" fill="#bae6fd" font-size="9.4">p50 44.00 us</text>
+      <rect x="804" y="536" width="253" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="1063" y="544" fill="#fde68a" font-size="9.4">p95 97.00 us</text>
+      <rect x="804" y="547" width="266" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1076" y="555" fill="#fecdd3" font-size="9.4">p99 124.0 us</text>
+    
+      <text x="794" y="598" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Py 3</text>
+      <rect x="804" y="579" width="189" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="999" y="587" fill="#bae6fd" font-size="9.4">p50 28.63 us</text>
+      <rect x="804" y="590" width="288" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="1098" y="598" fill="#fde68a" font-size="9.4">p95 188.9 us</text>
+      <rect x="804" y="601" width="293" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1103" y="609" fill="#fecdd3" font-size="9.4">p99 210.1 us</text>
+    
+      <text x="794" y="652" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">Perl 5</text>
+      <rect x="804" y="633" width="219" height="9" rx="2.5" fill="#38bdf8"/>
+      <text x="1029" y="641" fill="#bae6fd" font-size="9.4">p50 51.00 us</text>
+      <rect x="804" y="644" width="249" height="9" rx="2.5" fill="#fbbf24"/>
+      <text x="1059" y="652" fill="#fde68a" font-size="9.4">p95 90.00 us</text>
+      <rect x="804" y="655" width="254" height="9" rx="2.5" fill="#f43f5e"/>
+      <text x="1064" y="663" fill="#fecdd3" font-size="9.4">p99 99.00 us</text>
+    
+
+  <!-- Bottom Card 1: NEW Objective-C ARC SDK -->
+  <rect x="32" y="726" width="396" height="124" rx="10" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="48" y="749" fill="#7dd3fc" font-size="11.2" font-weight="700">NEW: OBJECTIVE-C ARC SDK (APPLE FOUNDATION)</text>
+  <text x="48" y="780" fill="#f8fafc" font-size="22" font-weight="800">533,447 ops/s</text>
+  <text x="234" y="778" fill="#bae6fd" font-size="11.5" font-weight="600">#3 of 10 runtimes</text>
+  <text x="48" y="803" fill="#e0f2fe" font-size="10.8">100k ops in 187.46 ms | p50 1.50 us | p99 3.50 us</text>
+  <text x="48" y="821" fill="#bae6fd" font-size="10.5">PII 590,437 | SQL 399,429 | HITL 700,980 ops/s</text>
+  <text x="48" y="838" fill="#7dd3fc" font-size="10.2">-fobjc-arc -Wall -Wextra -Werror | 28/28 unit tests | 0 ext libs</text>
+
+  <!-- Bottom Card 2: NEW Ruby Fiddle -> C11 (.dylib) -->
+  <rect x="442" y="726" width="396" height="124" rx="10" fill="#3b0764" stroke="#ec4899" stroke-width="1.4"/>
+  <text x="458" y="749" fill="#f9a8d4" font-size="11.2" font-weight="700">NEW: RUBY Fiddle -&gt; C11 (.dylib) FFI (0 GEMS)</text>
+  <text x="458" y="780" fill="#f8fafc" font-size="22" font-weight="800">8.8x faster</text>
+  <text x="588" y="778" fill="#fbcfe8" font-size="11.5" font-weight="600">175,637 vs 19,967 ops/s</text>
+  <text x="458" y="802" fill="#fce7f3" font-size="10.2">Pure Ruby</text>
+  <rect x="524" y="793" width="16" height="9" rx="2.5" fill="#ec4899"/>
+  <text x="546" y="802" fill="#fbcfe8" font-size="9.8">p99 135.0 us</text>
+  <text x="458" y="820" fill="#fce7f3" font-size="10.2">Fiddle C11</text>
+  <rect x="524" y="811" width="145" height="9" rx="2.5" fill="#34d399"/>
+  <text x="675" y="820" fill="#a7f3d0" font-size="9.8">p99 10.00 us</text>
+  <text x="458" y="838" fill="#f9a8d4" font-size="10.2">PII 4.12x | SQL 10.05x | HITL 12.51x | sink 5400 exact</text>
+
+  <!-- Bottom Card 3: Python ctypes & C++20 8-Thread Accelerators -->
+  <rect x="852" y="726" width="396" height="124" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.4"/>
+  <text x="868" y="749" fill="#6ee7b7" font-size="11.2" font-weight="700">PYTHON ctypes FFI &amp; C++20 8-THREAD SCALING</text>
+  <text x="868" y="780" fill="#f8fafc" font-size="22" font-weight="800">13.12x Py FFI</text>
+  <text x="1008" y="778" fill="#a7f3d0" font-size="11.5" font-weight="600">261,491 vs 19,927 ops/s</text>
+  <text x="868" y="803" fill="#d1fae5" font-size="10.8">C++20 8-Thread Peak: 3,384,625 ops/s (3.72x vs 1T)</text>
+  <text x="868" y="821" fill="#a7f3d0" font-size="10.5">Python ctypes p99 5.67 us | C++20 8T wall 29.545 ms</text>
+  <text x="868" y="838" fill="#6ee7b7" font-size="10.2">Same libnexusclaw_guard.dylib powers Ruby Fiddle &amp; Python ctypes</text>
+</svg>

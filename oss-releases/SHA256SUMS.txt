@@ -1,0 +1,6 @@
+c35c91750a051b76ae4e127212b4a246cf43eed79fea39c9b3fceeac77dd264c  nexusclaw-ai-security-ctf-v1.3.0.tar.gz
+577370f0b6c76224b93cc514a47b22c06129435ff14b5397aa67f0494f902694  nexusclaw-cookbooks-v1.1.0.tar.gz
+55814051e32985a763189660041219e7e87f0175a258d25334a2424a6caeff0e  nexusclaw-gateway-proxy-v1.0.0.tar.gz
+bf6f0e2f131872be6c962808e6c1dc6d82fb5d51184c1ca86438dc63d423add0  nexusclaw-guard-sdks-v1.4.0.tar.gz
+c3f6e792a0a1cfcfee83a08ee38026006acebc3b8d13aa86814ddcbaee305a78  nexusclaw-mcp-suite-v1.2.0.tar.gz
+ab8b7891ffa716dfbf49b8b70fac9b2212a9a40054dda0050ee93244c4998977  nexusclaw-security-benchmarks-v1.4.0.tar.gz

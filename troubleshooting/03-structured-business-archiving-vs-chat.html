@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30） | NexusClaw</title>
+  <meta name="description" content="根因：平铺 messages 表的主键是 conversation_id + timestamp，它记录的是谁在几点说了什么，而不是某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立...">
+  <link rel="canonical" href="https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30） | NexusClaw">
+  <meta property="og:description" content="根因：平铺 messages 表的主键是 conversation_id + timestamp，它记录的是谁在几点说了什么，而不是某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立...">
+  <meta property="og:url" content="https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30） | NexusClaw">
+  <meta name="twitter:description" content="根因：平铺 messages 表的主键是 conversation_id + timestamp，它记录的是谁在几点说了什么，而不是某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html#content",
+      "url": "https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html",
+      "headline": "生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30）",
+      "name": "生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30）",
+      "description": "根因：平铺 messages 表的主键是 conversation_id + timestamp，它记录的是谁在几点说了什么，而不是某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "生产故障排查",
+          "item": "https://nexusclaw.cn/troubleshooting/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30）",
+          "item": "https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexusclaw.cn/troubleshooting/03-structured-business-archiving-vs-chat.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q21：我们已经在 MySQL/MongoDB 里完整保存了每条 AI 对话的 messages 表，为什么售后和复盘团队还是说“根本找不到历史资料”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：平铺 messages 表的主键是 conversation_id + timestamp，它记录的是谁在几点说了什么，而不是某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立的聊天流里，全文模糊搜索只会拉出一堆噪声。 修复方案：建立 3D 元数据业务档案索引表（Object × Role × Lifecycle），把每次会话提炼出的结构化事件（话术摘要、户型图 OSS 键、VR 改图版本号、安装五金 BOM、视频初诊结论）强制挂载到统一主业务对象 customer_project_id 下，会话日志退化为底层审计佐证。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q22：导购或销售离职/调店后，原来挂在个人微信号或个人 Bot 账号里的客户沟通记录和户型偏好怎么做到无缝交接且不越权？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：如果归档记录只绑定 creator_user_id（人员维度），离职移交要么把前任的全部私有聊天一键转给新人（泄露前任其他客户隐私），要么直接冻结导致客户跟进断档。 修复方案：在 3D 元数据模型中将所有权（owner_guide_id）与历史贡献者（contributor_ids）分离。离职调岗时，仅将特定 customer_project_id 的 owner_guide_id 变更为接任导购，原导购立即通过 Layer 4 行级谓词失去访问权，而新导购只看到该客户的结构化业务档案（户型图、VR 终版、需求偏好），不暴露原导购其他未移交客户记录："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q23：设计师用 AI 微调出 7 版 VR 效果图后，生产下单和售后团队拿错了第 3 版旧图怎么防止？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：把图片丢进聊天窗口或共享文件夹只靠文件名（客厅最终版_改2_真最终.jpg）管理，极易导致版本漂移。 修复方案：对每类业务产物启用不可变版本链（Immutable Revision Chain）与生命周期状态机（DRAFT → CLIENT_REVIEW → LOCKED_FOR_PRODUCTION → AS_BUILT）： 下游生产下单和售后初诊 Agent 只查询 lifecycle_state IN ('LOCKED_FOR_PRODUCTION', 'AS_BUILT') 的版本，彻底杜绝拿错草稿图。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q24：AI 视频远程售后初诊时，怎么在 3 秒内自动拉出 3 年前安装的那批五金件型号和板材色号？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：如果历史安装单和当年的 VR/图纸分别散落在旧 ERP、本地文件服务器和聊天记录里，视频初诊模型只能“盲猜”故障配件，工程师依然得白跑一趟。 修复方案：在 3D 归档中建立 CustomerProject → InstallAssetBOM 的反向索引（按手机号 Token 索引、小区门牌哈希或设备二维码 SN 检索）。当客户发起视频初诊时，系统先做门外 PII Token 化，再按 customer_project_id 一次性拉出当年的 AS_BUILT 竣工五金 BOM 注入视频多模态诊断上下文，让模型直接比对画面中的阻尼铰链型号并输出带准确 SKU 的上门备件清单。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q25：让大模型实时把每段对话抽取成结构化归档 JSON 时，经常出现字段缺失、类型漂移（金额写成 \"约三万五\"）怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：自由文本提示词要求“返回 JSON”在长对话中极易产生 Schema 漂移或幻觉字段，直接写库会触发异常或污染数仓。 修复方案：采用“Structured Outputs（JSON Schema 强约束）+ 写入前确定性校验器 + 低置信度人工确认队列”三段式归档管线："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q26：导购每天面对几十位客户，如果每次都要手动点“归档表单”肯定没人用，怎么做到无感沉淀又不丢准确度？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：传统 CRM 推行失败的头号原因就是“录单负担过重”；而全自动盲写又会引入脏数据。 修复方案：采用“对话结束自动生成结构化归档草稿 + 飞书/企微 1 秒一键确认卡片”模式。系统在会话静默 10 分钟后自动提炼客户户型偏好、推荐案例 ID 与下一步跟进节点，推送摘要卡片给导购确认；普通沟通标签默认落草稿态可检索，涉及合同价格、图纸定稿的关键字段必须人工点击确认后才升级为正式锁态。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q27：结构化业务归档里既包含脱敏 Token（给模型看），又需要门店主管在后台看到明文电话，底层存储该怎么设计？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：如果直接把明文存进搜索索引（Elasticsearch / 向量库），安全审计会立刻红牌；如果完全不存可还原映射，一线业务无法回拨客户电话。 修复方案：实行索引与隐私冷热分离： 向量库、全文检索库与模型上下文缓存中只存脱敏后的业务文本与不可逆实体 ID（如 customer_uid = cust_9012）； 明文手机号与详细地址只加密存放在主业务库/KMS 加密表，前端展示时通过独立接口校验角色五层 RBAC 权限并记入查看审计日志，动态按需解敏。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q28：客户同时有“导购视角”、“设计师视角”和“售后视角”的档案，如何防止三方互相覆盖彼此的备注？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：把所有角色的备注都塞进同一个 notes 大字段里，并发更新必然产生覆盖丢失（Lost Update），而且权限颗粒度无法细分。 修复方案：在 3D 元数据中采用 Append-Only 角色分区事件流 + 乐观锁版本号（etag / version），导购只写 guide_notes 分区、设计师只写 design_notes 分区、售后只写 aftersales_notes 分区，聚合视图按时间线只读拼装展示。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q29：历史存量有 50 万条旧微信/企微导出聊天记录和几万份历史户型图，冷启动如何清洗迁入 3D 业务归档？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "实操步骤： 1. 离线批量先过门外 PII Token 网关：先在 VPC 内清洗旧聊天中的手机号、身份证与地址，杜绝离线批处理任务把 50 万条历史隐私裸奔送给公有大模型。 2. 按业务主实体聚簇：利用订单号、手机号哈希与创建时间窗，将碎片消息聚簇到 customer_project_id。 3. 抽样数字孪生验收：抽取 500 个历史客户档案由资深导购与售后主管盲测核对抽提准确率 ≥ 95% 后，再分批执行全量异步回填。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q30：向量检索（RAG）和结构化 3D 档案查询同时存在时，怎么防止“向量召回把别家客户的相似户型案例张冠李戴”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：纯向量相似度搜索只看语义距离，不认 customer_project_id 和 store_id 边界，极易把甲客户的定制报价备注混进乙客户的回复里。 修复方案：严格区分两类检索空间—— 公共案例库（如脱敏后的标准户型参考案例、导购优秀话术库）：允许全品牌跨店做混合向量检索； 私有客户 3D 档案：强制先按结构化主键（tenant_id + store_id + customer_project_id）执行精确预过滤（Pre-filter），绝不对跨客户的私有对话做无过滤全局向量召回。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../troubleshooting/index.html">生产故障排查</a></li>
+          <li aria-current="page">生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30）</li>
+      </ol>
+    </nav>
+    
+    <article class="doc-shell">
+      
+      <div class="doc-content">
+        <h1 id="生产故障排查库-03-3d-结构化业务归档-vs-平铺聊天记录-q21-q30">生产故障排查库 03：3D 结构化业务归档 vs 平铺聊天记录（Q21–Q30）</h1>
+<blockquote>
+<p>架构背景：参考某头部定制家居企业（导购大脑话术整理、户型图初期案例推荐、设计师 AI 微调出 VR 图、按客户/导购/设计师维度结构化归档、AI 视频远程售后初诊）与多区域 B2B 销售场景，本节聚焦为什么“把聊天流水存进数据库”无法沉淀为企业资产，以及 3D 元数据归档的常见工程坑。</p>
+</blockquote>
+<hr>
+<h3 id="q21-我们已经在-mysql-mongodb-里完整保存了每条-ai-对话的-messages-表-为什么售后和复盘团队还是说-根本找不到历史资料">Q21：我们已经在 MySQL/MongoDB 里完整保存了每条 AI 对话的 <code>messages</code> 表，为什么售后和复盘团队还是说“根本找不到历史资料”？ <a class="heading-anchor" href="#q21-我们已经在-mysql-mongodb-里完整保存了每条-ai-对话的-messages-表-为什么售后和复盘团队还是说-根本找不到历史资料" aria-label="Q21：我们已经在 MySQL/MongoDB 里完整保存了每条 AI 对话的 messages 表，为什么售后和复盘团队还是说“根本找不到历史资料”？">#</a></h3>
+<p><strong>根因</strong>：平铺 <code>messages</code> 表的主键是 <code>conversation_id + timestamp</code>，它记录的是<strong>谁在几点说了什么</strong>，而不是<strong>某个客户、某套户型、某台设备（SN）在业务生命周期里经历了哪些决策与附件版本</strong>。当一个客户先后接触了 2 名导购、1 名设计师、1 名安装队长和 1 名售后工程师时，上下文分散在 5 条完全独立的聊天流里，全文模糊搜索只会拉出一堆噪声。</p>
+<p><strong>修复方案</strong>：建立 3D 元数据业务档案索引表（<code>Object × Role × Lifecycle</code>），把每次会话提炼出的结构化事件（话术摘要、户型图 OSS 键、VR 改图版本号、安装五金 BOM、视频初诊结论）强制挂载到统一主业务对象 <code>customer_project_id</code> 下，会话日志退化为底层审计佐证。</p>
+<hr>
+<h3 id="q22-导购或销售离职-调店后-原来挂在个人微信号或个人-bot-账号里的客户沟通记录和户型偏好怎么做到无缝交接且不越权">Q22：导购或销售离职/调店后，原来挂在个人微信号或个人 Bot 账号里的客户沟通记录和户型偏好怎么做到无缝交接且不越权？ <a class="heading-anchor" href="#q22-导购或销售离职-调店后-原来挂在个人微信号或个人-bot-账号里的客户沟通记录和户型偏好怎么做到无缝交接且不越权" aria-label="Q22：导购或销售离职/调店后，原来挂在个人微信号或个人 Bot 账号里的客户沟通记录和户型偏好怎么做到无缝交接且不越权？">#</a></h3>
+<p><strong>根因</strong>：如果归档记录只绑定 <code>creator_user_id</code>（人员维度），离职移交要么把前任的全部私有聊天一键转给新人（泄露前任其他客户隐私），要么直接冻结导致客户跟进断档。</p>
+<p><strong>修复方案</strong>：在 3D 元数据模型中将<strong>所有权（<code>owner_guide_id</code>）</strong>与<strong>历史贡献者（<code>contributor_ids</code>）</strong>分离。离职调岗时，仅将特定 <code>customer_project_id</code> 的 <code>owner_guide_id</code> 变更为接任导购，原导购立即通过 Layer 4 行级谓词失去访问权，而新导购只看到该客户的结构化业务档案（户型图、VR 终版、需求偏好），不暴露原导购其他未移交客户记录：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">UPDATE arch_customer_project
+SET owner_guide_id = &#39;emp_new_209&#39;,
+    handover_audit_ref = &#39;hr_transfer_20261229_08&#39;,
+    updated_at = NOW()
+WHERE customer_project_id IN (&#39;proj_8821&#39;, &#39;proj_8834&#39;)
+  AND store_id = &#39;store_hz_03&#39;;</code></pre></div>
+<hr>
+<h3 id="q23-设计师用-ai-微调出-7-版-vr-效果图后-生产下单和售后团队拿错了第-3-版旧图怎么防止">Q23：设计师用 AI 微调出 7 版 VR 效果图后，生产下单和售后团队拿错了第 3 版旧图怎么防止？ <a class="heading-anchor" href="#q23-设计师用-ai-微调出-7-版-vr-效果图后-生产下单和售后团队拿错了第-3-版旧图怎么防止" aria-label="Q23：设计师用 AI 微调出 7 版 VR 效果图后，生产下单和售后团队拿错了第 3 版旧图怎么防止？">#</a></h3>
+<p><strong>根因</strong>：把图片丢进聊天窗口或共享文件夹只靠文件名（<code>客厅最终版_改2_真最终.jpg</code>）管理，极易导致版本漂移。</p>
+<p><strong>修复方案</strong>：对每类业务产物启用不可变版本链（Immutable Revision Chain）与生命周期状态机（<code>DRAFT → CLIENT_REVIEW → LOCKED_FOR_PRODUCTION → AS_BUILT</code>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;artifact_type&quot;: &quot;DESIGNER_VR_RENDER&quot;,
+  &quot;customer_project_id&quot;: &quot;proj_8821&quot;,
+  &quot;revision&quot;: 7,
+  &quot;parent_revision&quot;: 6,
+  &quot;lifecycle_state&quot;: &quot;LOCKED_FOR_PRODUCTION&quot;,
+  &quot;content_sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb924...&quot;,
+  &quot;locked_by_role&quot;: &quot;designer_lead&quot;,
+  &quot;locked_at&quot;: &quot;2026-12-29T09:15:00+08:00&quot;
+}</code></pre></div>
+<p>下游生产下单和售后初诊 Agent 只查询 <code>lifecycle_state IN (&#39;LOCKED_FOR_PRODUCTION&#39;, &#39;AS_BUILT&#39;)</code> 的版本，彻底杜绝拿错草稿图。</p>
+<hr>
+<h3 id="q24-ai-视频远程售后初诊时-怎么在-3-秒内自动拉出-3-年前安装的那批五金件型号和板材色号">Q24：AI 视频远程售后初诊时，怎么在 3 秒内自动拉出 3 年前安装的那批五金件型号和板材色号？ <a class="heading-anchor" href="#q24-ai-视频远程售后初诊时-怎么在-3-秒内自动拉出-3-年前安装的那批五金件型号和板材色号" aria-label="Q24：AI 视频远程售后初诊时，怎么在 3 秒内自动拉出 3 年前安装的那批五金件型号和板材色号？">#</a></h3>
+<p><strong>根因</strong>：如果历史安装单和当年的 VR/图纸分别散落在旧 ERP、本地文件服务器和聊天记录里，视频初诊模型只能“盲猜”故障配件，工程师依然得白跑一趟。</p>
+<p><strong>修复方案</strong>：在 3D 归档中建立 <code>CustomerProject → InstallAssetBOM</code> 的反向索引（按手机号 Token 索引、小区门牌哈希或设备二维码 SN 检索）。当客户发起视频初诊时，系统先做门外 PII Token 化，再按 <code>customer_project_id</code> 一次性拉出当年的 <code>AS_BUILT</code> 竣工五金 BOM 注入视频多模态诊断上下文，让模型直接比对画面中的阻尼铰链型号并输出带准确 SKU 的上门备件清单。</p>
+<hr>
+<h3 id="q25-让大模型实时把每段对话抽取成结构化归档-json-时-经常出现字段缺失-类型漂移-金额写成-约三万五-怎么办">Q25：让大模型实时把每段对话抽取成结构化归档 JSON 时，经常出现字段缺失、类型漂移（金额写成 <code>&quot;约三万五&quot;</code>）怎么办？ <a class="heading-anchor" href="#q25-让大模型实时把每段对话抽取成结构化归档-json-时-经常出现字段缺失-类型漂移-金额写成-约三万五-怎么办" aria-label="Q25：让大模型实时把每段对话抽取成结构化归档 JSON 时，经常出现字段缺失、类型漂移（金额写成 &quot;约三万五&quot;）怎么办？">#</a></h3>
+<p><strong>根因</strong>：自由文本提示词要求“返回 JSON”在长对话中极易产生 Schema 漂移或幻觉字段，直接写库会触发异常或污染数仓。</p>
+<p><strong>修复方案</strong>：采用“Structured Outputs（JSON Schema 强约束）+ 写入前确定性校验器 + 低置信度人工确认队列”三段式归档管线：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">archiving_extractor:
+  schema_version: &quot;custom_home_intake_v2&quot;
+  strict_json_schema: true
+  deterministic_validators:
+    - field: &quot;estimated_budget_cny&quot;
+      rule: &quot;integer_between(5000, 5000000)&quot;
+      on_fail: &quot;route_to_guide_quick_confirm&quot;
+    - field: &quot;floor_area_sqm&quot;
+      rule: &quot;number_between(15, 2000)&quot;
+  never_auto_overwrite_locked_fields: [contract_amount, as_built_hardware_bom]</code></pre></div>
+<hr>
+<h3 id="q26-导购每天面对几十位客户-如果每次都要手动点-归档表单-肯定没人用-怎么做到无感沉淀又不丢准确度">Q26：导购每天面对几十位客户，如果每次都要手动点“归档表单”肯定没人用，怎么做到无感沉淀又不丢准确度？ <a class="heading-anchor" href="#q26-导购每天面对几十位客户-如果每次都要手动点-归档表单-肯定没人用-怎么做到无感沉淀又不丢准确度" aria-label="Q26：导购每天面对几十位客户，如果每次都要手动点“归档表单”肯定没人用，怎么做到无感沉淀又不丢准确度？">#</a></h3>
+<p><strong>根因</strong>：传统 CRM 推行失败的头号原因就是“录单负担过重”；而全自动盲写又会引入脏数据。</p>
+<p><strong>修复方案</strong>：采用<strong>“对话结束自动生成结构化归档草稿 + 飞书/企微 1 秒一键确认卡片”</strong>模式。系统在会话静默 10 分钟后自动提炼客户户型偏好、推荐案例 ID 与下一步跟进节点，推送摘要卡片给导购确认；普通沟通标签默认落草稿态可检索，涉及合同价格、图纸定稿的关键字段必须人工点击确认后才升级为正式锁态。</p>
+<hr>
+<h3 id="q27-结构化业务归档里既包含脱敏-token-给模型看-又需要门店主管在后台看到明文电话-底层存储该怎么设计">Q27：结构化业务归档里既包含脱敏 Token（给模型看），又需要门店主管在后台看到明文电话，底层存储该怎么设计？ <a class="heading-anchor" href="#q27-结构化业务归档里既包含脱敏-token-给模型看-又需要门店主管在后台看到明文电话-底层存储该怎么设计" aria-label="Q27：结构化业务归档里既包含脱敏 Token（给模型看），又需要门店主管在后台看到明文电话，底层存储该怎么设计？">#</a></h3>
+<p><strong>根因</strong>：如果直接把明文存进搜索索引（Elasticsearch / 向量库），安全审计会立刻红牌；如果完全不存可还原映射，一线业务无法回拨客户电话。</p>
+<p><strong>修复方案</strong>：实行<strong>索引与隐私冷热分离</strong>：</p>
+<ul>
+<li>向量库、全文检索库与模型上下文缓存中<strong>只存脱敏后的业务文本与不可逆实体 ID</strong>（如 <code>customer_uid = cust_9012</code>）；</li>
+<li>明文手机号与详细地址只加密存放在主业务库/KMS 加密表，前端展示时通过独立接口校验角色五层 RBAC 权限并记入查看审计日志，动态按需解敏。</li>
+</ul>
+<hr>
+<h3 id="q28-客户同时有-导购视角-设计师视角-和-售后视角-的档案-如何防止三方互相覆盖彼此的备注">Q28：客户同时有“导购视角”、“设计师视角”和“售后视角”的档案，如何防止三方互相覆盖彼此的备注？ <a class="heading-anchor" href="#q28-客户同时有-导购视角-设计师视角-和-售后视角-的档案-如何防止三方互相覆盖彼此的备注" aria-label="Q28：客户同时有“导购视角”、“设计师视角”和“售后视角”的档案，如何防止三方互相覆盖彼此的备注？">#</a></h3>
+<p><strong>根因</strong>：把所有角色的备注都塞进同一个 <code>notes</code> 大字段里，并发更新必然产生覆盖丢失（Lost Update），而且权限颗粒度无法细分。</p>
+<p><strong>修复方案</strong>：在 3D 元数据中采用 <strong>Append-Only 角色分区事件流 + 乐观锁版本号（<code>etag</code> / <code>version</code>）</strong>，导购只写 <code>guide_notes</code> 分区、设计师只写 <code>design_notes</code> 分区、售后只写 <code>aftersales_notes</code> 分区，聚合视图按时间线只读拼装展示。</p>
+<hr>
+<h3 id="q29-历史存量有-50-万条旧微信-企微导出聊天记录和几万份历史户型图-冷启动如何清洗迁入-3d-业务归档">Q29：历史存量有 50 万条旧微信/企微导出聊天记录和几万份历史户型图，冷启动如何清洗迁入 3D 业务归档？ <a class="heading-anchor" href="#q29-历史存量有-50-万条旧微信-企微导出聊天记录和几万份历史户型图-冷启动如何清洗迁入-3d-业务归档" aria-label="Q29：历史存量有 50 万条旧微信/企微导出聊天记录和几万份历史户型图，冷启动如何清洗迁入 3D 业务归档？">#</a></h3>
+<p><strong>实操步骤</strong>：</p>
+<ol>
+<li><strong>离线批量先过门外 PII Token 网关</strong>：先在 VPC 内清洗旧聊天中的手机号、身份证与地址，杜绝离线批处理任务把 50 万条历史隐私裸奔送给公有大模型。</li>
+<li><strong>按业务主实体聚簇</strong>：利用订单号、手机号哈希与创建时间窗，将碎片消息聚簇到 <code>customer_project_id</code>。</li>
+<li><strong>抽样数字孪生验收</strong>：抽取 500 个历史客户档案由资深导购与售后主管盲测核对抽提准确率 ≥ 95% 后，再分批执行全量异步回填。</li>
+</ol>
+<hr>
+<h3 id="q30-向量检索-rag-和结构化-3d-档案查询同时存在时-怎么防止-向量召回把别家客户的相似户型案例张冠李戴">Q30：向量检索（RAG）和结构化 3D 档案查询同时存在时，怎么防止“向量召回把别家客户的相似户型案例张冠李戴”？ <a class="heading-anchor" href="#q30-向量检索-rag-和结构化-3d-档案查询同时存在时-怎么防止-向量召回把别家客户的相似户型案例张冠李戴" aria-label="Q30：向量检索（RAG）和结构化 3D 档案查询同时存在时，怎么防止“向量召回把别家客户的相似户型案例张冠李戴”？">#</a></h3>
+<p><strong>根因</strong>：纯向量相似度搜索只看语义距离，不认 <code>customer_project_id</code> 和 <code>store_id</code> 边界，极易把甲客户的定制报价备注混进乙客户的回复里。</p>
+<p><strong>修复方案</strong>：严格区分两类检索空间——</p>
+<ul>
+<li><strong>公共案例库（如脱敏后的标准户型参考案例、导购优秀话术库）</strong>：允许全品牌跨店做混合向量检索；</li>
+<li><strong>私有客户 3D 档案</strong>：强制先按结构化主键（<code>tenant_id + store_id + customer_project_id</code>）执行精确预过滤（Pre-filter），绝不对跨客户的私有对话做无过滤全局向量召回。</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

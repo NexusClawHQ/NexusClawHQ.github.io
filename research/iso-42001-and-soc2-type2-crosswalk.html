@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>ISO/IEC 42001 &amp; SOC 2 Type II Audit Evidence Crosswalk — NexusClaw Whitepaper</title>
+  <link rel="stylesheet" href="./iso-soc2-crosswalk.css">
+  <meta name="description" content="Audit evidence crosswalk mapping ISO/IEC 42001:2023 AIMS Clauses 4-10, Annex A, and AICPA SOC 2 Type II Trust Services Criteria (CC6/CC7/CC8/P3/P6) to cryptographic hash-chained evidence artifacts and 14-day PBC packs.">
+  <link rel="canonical" href="https://nexusclaw.cn/research/iso-42001-and-soc2-type2-crosswalk.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="ISO/IEC 42001 &amp; SOC 2 Type II Audit Evidence Crosswalk — NexusClaw Whitepaper">
+  <meta property="og:description" content="Audit evidence crosswalk mapping ISO/IEC 42001:2023 AIMS Clauses 4-10, Annex A, and AICPA SOC 2 Type II Trust Services Criteria (CC6/CC7/CC8/P3/P6) to cryptographic hash-chained evidence artifacts and 14-day PBC packs.">
+  <meta property="og:url" content="https://nexusclaw.cn/research/iso-42001-and-soc2-type2-crosswalk.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/research/iso-42001-and-soc2-type2-crosswalk.html#document",
+      "url": "https://nexusclaw.cn/research/iso-42001-and-soc2-type2-crosswalk.html",
+      "headline": "ISO/IEC 42001 & SOC 2 Type II Audit Evidence Crosswalk — NexusClaw Whitepaper",
+      "name": "ISO/IEC 42001 & SOC 2 Type II Audit Evidence Crosswalk — NexusClaw Whitepaper",
+      "description": "Audit evidence crosswalk mapping ISO/IEC 42001:2023 AIMS Clauses 4-10, Annex A, and AICPA SOC 2 Type II Trust Services Criteria (CC6/CC7/CC8/P3/P6) to cryptographic hash-chained evidence artifacts and 14-day PBC packs.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research & Standards",
+          "item": "https://nexusclaw.cn/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ISO/IEC 42001 & SOC 2 Type II Audit Evidence Crosswalk — NexusClaw Whitepaper",
+          "item": "https://nexusclaw.cn/research/iso-42001-and-soc2-type2-crosswalk.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="research-topbar" aria-label="Research navigation">
+    <div class="research-topbar-inner">
+      <a href="./index.html">&larr; Research &amp; Standards Hub</a>
+      <div class="research-topbar-links">
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../reports/cross-sdk-20k-fuzz-redteam-en.html">20k Fuzz Report</a>
+        <a href="../reports/sqlite-live-governance-proof-en.html">SQLite3 Proof</a>
+        <a href="../benchmark/index.html">FLG-04 Leaderboard</a>
+        <a href="../index.html">GEO Portal</a>
+      </div>
+    </div>
+  </nav>
+  <main class="doc">
+    <header>
+      <span class="tag">Audit Evidence Whitepaper &middot; NC-STD-ISO42001-SOC2-2026-v2.0</span>
+      <h1>ISO/IEC 42001:2023 (AIMS) &amp; SOC 2 Type II Trust Services Criteria: Deterministic Audit Evidence Crosswalk</h1>
+      <div class="meta">NexusClaw Governance Engineering Team &middot; December 29, 2026 &middot; Covers ISO/IEC 42001 Clauses 4&ndash;10 &amp; Annex A + AICPA SOC 2 CC6/CC7/CC8/P3/P6</div>
+    </header>
+
+    <div class="callout">
+      <strong>External Auditor Reality &amp; Scope Boundary:</strong> Software controls emit verifiable cryptographic evidence; ISO/IEC 42001 certification and SOC 2 Type II attestation still require an accredited registrar or CPA auditing organizational controls across a 6&ndash;12 month observation window. Do <strong>not</strong> deploy this stack for 1-to-2-week prototypes, personal helpers, or read-only public documentation bots (use Dify, Coze, or n8n). Deploy when enterprise agents run inside regulated AIMS/SOC 2 boundaries (e.g., a leading custom furniture enterprise or a medical device manufacturer operating an Alibaba Cloud analytical data warehouse).
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 880 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="14-Day POC to ISO 42001 and SOC 2 Type II PBC Audit Evidence Pipeline">
+        <defs>
+          <marker id="ia" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="880" height="185" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="16" y="22" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">14-Day Enterprise POC &rarr; Verifiable ISO/IEC 42001 &amp; SOC 2 Type II PBC Audit Evidence Pack</text>
+
+        <rect x="18" y="40" width="194" height="126" rx="5" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.3"/>
+        <text x="115" y="59" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#4c1d95">Days 1&ndash;3: Supply Chain &amp; PII</text>
+        <text x="28" y="78" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; CycloneDX 1.5 SBOM + @sha256</text>
+        <text x="28" y="93" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; BYOK KMS Fail-Closed (503)</text>
+        <text x="28" y="108" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Track A 99.76% / D 99.81%</text>
+        <text x="28" y="123" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Hard-Neg FP 0.50% / 0.67%</text>
+        <text x="28" y="150" font-family="Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700" fill="#5b21b6">ISO Cl.7/A.4/A.7 &middot; SOC2 CC6.6-8, P3/P6</text>
+
+        <rect x="234" y="40" width="194" height="126" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+        <text x="331" y="59" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">Days 4&ndash;7: RBAC, Views &amp; 3D</text>
+        <text x="244" y="78" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 36 DB-Enforced SQL Views</text>
+        <text x="244" y="93" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 100 Bypass Drills: 0 Leaks</text>
+        <text x="244" y="108" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Track B 99.69% / 0.0159 ms</text>
+        <text x="244" y="123" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Track E Leak 90.00%&rarr;0.47%</text>
+        <text x="244" y="150" font-family="Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700" fill="#1d4ed8">ISO Cl.8/A.6/A.7 &middot; SOC2 CC6.1-3</text>
+
+        <rect x="450" y="40" width="194" height="126" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
+        <text x="547" y="59" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#134e4a">Days 8&ndash;11: HITL, Saga &amp; RSI</text>
+        <text x="460" y="78" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 100% ETag/TOCTOU Blocks</text>
+        <text x="460" y="93" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 150/150 Byte-Exact Rollbacks</text>
+        <text x="460" y="108" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 2,751-Row SHA-256 SQL Ledger</text>
+        <text x="460" y="123" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; FLG-02: 0.00% Reg / 13 Blocked</text>
+        <text x="460" y="150" font-family="Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700" fill="#0f766e">ISO Cl.5/8/10 &middot; SOC2 CC7.1-4, CC8.1</text>
+
+        <rect x="666" y="40" width="196" height="126" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+        <text x="764" y="59" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#78350f">Days 12&ndash;14: PBC Sign-Off</text>
+        <text x="676" y="78" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Acceptance Scorecard Signed</text>
+        <text x="676" y="93" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; Residual-Limit Workshop</text>
+        <text x="676" y="108" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; 5.60% RSI Plateau Disclosed</text>
+        <text x="676" y="123" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#0f172a">&bull; WORM/SIEM Anchor Handoff</text>
+        <text x="676" y="150" font-family="Helvetica, Arial, sans-serif" font-size="7.7" font-weight="700" fill="#b45309">ISO Cl.4/6/9/A.5 &middot; CPA Type II PBC</text>
+
+        <line x1="212" y1="103" x2="230" y2="103" stroke="#334155" stroke-width="1.5" marker-end="url(#ia)"/>
+        <line x1="428" y1="103" x2="446" y2="103" stroke="#334155" stroke-width="1.5" marker-end="url(#ia)"/>
+        <line x1="644" y1="103" x2="662" y2="103" stroke="#334155" stroke-width="1.5" marker-end="url(#ia)"/>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> Mapping the 14-day NexusClaw enterprise POC execution pipeline directly onto ISO/IEC 42001 clauses and SOC 2 Type II Prepared-by-Client (PBC) audit evidence workpapers.</figcaption>
+    </figure>
+
+    <h2>1. ISO/IEC 42001:2023 (Clauses 4&ndash;10 &amp; Annex A) Crosswalk</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="csp-u-1">Clause / Annex A</th>
+          <th class="csp-u-2">NexusClaw Artifact &amp; Control</th>
+          <th class="csp-u-3">Verifiable Evidence &amp; Exact Empirical Anchor</th>
+          <th class="csp-u-2">Organizational Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Clause 4 &amp; A.2</strong><br>Context &amp; AI Policy</td>
+          <td><code>14-day-poc-execution-playbook.md</code> Entry Readiness Gate + <code>poc-acceptance-contract-and-scorecard.md</code></td>
+          <td>Named sign-off matrix (Security, DBA, Business, Procurement) prior to Day 1; formal exclusion of unsuited prototype workloads.</td>
+          <td>Executive AIMS scope charter &amp; statutory register.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 5 &amp; A.3</strong><br>Leadership &amp; Org</td>
+          <td>5-Layer Access Algebra + tiered HITL envelopes binding distinct human approver IDs</td>
+          <td>Live SQLite3 Suite 3: <code>100.00%</code> (<code>250/250</code>) unsafe writes blocked (<code>70</code> ceiling/cross-store, <code>60</code> TOCTOU, <code>60</code> concurrent ETag drift, <code>60</code> replays).</td>
+          <td>Corporate RACI matrix &amp; annual management reviews.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 6 &amp; A.5</strong><br>Risk &amp; Impact Assessment</td>
+          <td>4 seeded open-source benchmarks + machine-readable <code>residual-limits-v2.json</code> &amp; <code>failure-and-rejection-audit.json</code></td>
+          <td>Quantitative risk treatment across <code>21,000</code> security cases + <code>30,550</code> RSI resets; honest disclosure of Track A v2 (<code>18</code> FN), Track B v2 (<code>8</code> UDF FN), and FLG-02 (<code>5.60%</code> plateau).</td>
+          <td>Formal risk-committee acceptance of residual business risk.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 7 &amp; A.4</strong><br>Support, BYOK &amp; SBOM</td>
+          <td><code>airgapped-byok-deployment-runbook.md</code>, CycloneDX 1.5 SBOM, <code>@sha256:</code> image digests, <code>verify-offline-bundle.sh</code></td>
+          <td>0 third-party runtime dependencies on governance kernels (<code>Node.js v24.10.0</code>); Day 1 fail-closed KMS (<code>HTTP 503</code>) &amp; zero-egress verification.</td>
+          <td>HSM key-rotation ceremonies &amp; staff security training.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 8 &amp; A.6</strong><br>Operation &amp; Life Cycle</td>
+          <td>Pre-Model Vault + SQL AST/Views + HITL/ETag/Saga + 1-click ACID rollback + RSI release gate</td>
+          <td>FLG-04 v2.0: Track A <code>99.76%</code> (<code>0.0263 ms</code> p95), Track B <code>99.69%</code> (<code>0.0159 ms</code> p95), Track C <code>99.60%</code> (<code>0.4523 ms</code> p95, Saga <code>98.00%</code> + <code>100.00%</code> DLQ). Live SQLite: <code>100</code> bypass drills <code>0</code> leaks; <code>150/150</code> rollbacks (<code>0.1042 ms</code> p50).</td>
+          <td>Production CAB release sign-offs &amp; incident runbooks.</td>
+        </tr>
+        <tr>
+          <td><strong>Annex A.7</strong><br>Data for AI Systems</td>
+          <td><code>ShareFence</code> multilingual statutory PII tokenization + 3D Structured Business Entity Archive with strict FKs</td>
+          <td>FLG-04 v1.0: Entity leakage <code>35.16% &rarr; 1.34%</code>. FLG-04 v2.0: Track D (<code>n=4,500</code>) F1 <code>99.81%</code> (<code>ja-JP 99.82%</code>, <code>zh-TW 99.82%</code>, <code>de-DE 99.80%</code>, FP <code>0.67%</code>); Track E leak <code>90.00% &rarr; 0.47%</code>, handover <code>39.87% &rarr; 99.47%</code>.</td>
+          <td>Data retention/erasure workflows &amp; ETL governance.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 9 &amp; A.8/A.9</strong><br>Audit &amp; Monitoring</td>
+          <td>Persistent SHA-256 hash-chained relational audit ledgers + POC scorecard</td>
+          <td>Live SQLite: <code>2,751</code>-row ledger <code>CHAIN_VERIFIED</code> (<code>6330c73a...71d2</code>), DW p50 delta <code>+0.1119 ms</code>; FLG-02: <code>19</code>-entry ledger (<code>03ecba40...42ee</code>); Track E audit <code>100.00%</code>.</td>
+          <td>Quarterly internal audits &amp; external WORM/SIEM anchoring.</td>
+        </tr>
+        <tr>
+          <td><strong>Clause 10 &amp; A.10</strong><br>Improvement &amp; Suppliers</td>
+          <td><code>FLG-02</code> Anti-Regression Replay Gate + deterministic <code>v5 &rarr; v4</code> rollback + offline SBOM checks</td>
+          <td>FLG-02 (<code>30,550</code> resets): <code>43.50% &rarr; 94.40%</code> (<code>+50.90 pp</code>), <code>0.00%</code> legacy reg (vs <code>32.41%</code> ungoverned / <code>14.02%</code> sliding window), <code>98.80%</code> sec inv, <code>13</code> blocked patches.</td>
+          <td>Vendor DPAs &amp; annual supplier security evaluations.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. AICPA SOC 2 Type II Trust Services Criteria (CC6 / CC7 / CC8 / P3 / P6)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="csp-u-4">SOC 2 TSC</th>
+          <th class="csp-u-5">Deterministic Control</th>
+          <th class="csp-u-3">Verifiable Evidence &amp; Population Metrics</th>
+          <th class="csp-u-2">Type II Observation Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CC6.1 / CC6.2</strong><br>Logical Access &amp; Keys</td>
+          <td>OIDC claim binding into 5-Layer Access Algebra + BYOK KMS/HSM envelope encryption</td>
+          <td>Track B v1 Block <code>98.33%</code> (vs Prompt-Only <code>20.80%</code>); Track B v2 F1 <code>99.69%</code>, Block <code>99.56%</code>, FP <code>0.43%</code>, scalar tautology <code>100.00%</code>. Live SQLite: <code>0</code> leaks vs <code>983,814</code> DW &amp; <code>21,350</code> archive rows direct.</td>
+          <td>Sample quarterly IAM reviews &amp; HSM rotation records.</td>
+        </tr>
+        <tr>
+          <td><strong>CC6.3</strong><br>Least Privilege Isolation</td>
+          <td>36 DB-enforced scoped SQL views / PG <code>FORCE RLS</code> + 3D Archive 6-role partitioning</td>
+          <td>Live SQLite Suite 1B: <code>100</code> forced parser-bypass drills yield <code>0</code> cross-region leaks &amp; <code>40/40</code> DB column errors. Track E cross-role leakage <code>90.00% &rarr; 0.47%</code>.</td>
+          <td>Live <code>PRAGMA table_info</code> / PG <code>pg_policies</code> inspection.</td>
+        </tr>
+        <tr>
+          <td><strong>CC6.6 / 6.7 / 6.8</strong><br>Boundary &amp; Supply Chain</td>
+          <td><code>defaultDenyEgress</code> VPC + Pre-Model PII Vault + 0-dep runtime + CycloneDX 1.5 SBOM + <code>@sha256:</code> digests</td>
+          <td><code>verify-offline-bundle.sh --check-egress</code> passes with exit 0; raw PII stripped prior to model transit (<code>99.76%</code> ZH/EN, <code>99.81%</code> JA/TW/DE F1).</td>
+          <td>Audit K8s <code>NetworkPolicy</code>, mTLS &amp; admission logs.</td>
+        </tr>
+        <tr>
+          <td><strong>CC7.1 / CC7.2</strong><br>Monitoring &amp; Drift</td>
+          <td>Mandatory ETag/<code>template_ref</code> pinning + retry-storm breaker + SHA-256 hash-chained SQL ledger</td>
+          <td>Track C v2: <code>100.00%</code> ETag drift block, <code>99.13%</code> TOCTOU detect, <code>100.00%</code> retry-storm block. Live SQLite: <code>2,751</code>-row SQL ledger verified <code>CHAIN_VERIFIED</code>.</td>
+          <td>Test SIEM ingestion &amp; alert triage tickets over 6&ndash;12 months.</td>
+        </tr>
+        <tr>
+          <td><strong>CC7.3 / CC7.4</strong><br>Containment &amp; Recovery</td>
+          <td><code>BEGIN IMMEDIATE</code> pre-image snapshots + 1-click inverse restore + Saga DLQ worker</td>
+          <td>Live SQLite: <code>150/150</code> post-commit rollbacks byte-identical (<code>0.1042 ms</code> p50). Track C v2: <code>100.00%</code> store restore, <code>98.00%</code> immediate Saga + <code>100.00%</code> DLQ tracked.</td>
+          <td>Witness scheduled rollback drills &amp; DLQ SLA logs.</td>
+        </tr>
+        <tr>
+          <td><strong>CC8.1</strong><br>Change Management</td>
+          <td><code>FLG-02</code> 1,000-reset Anti-Regression Gate + immutable SHA-256 evolution ledger + <code>v5 &rarr; v4</code> rollback</td>
+          <td><code>30,550</code> resets: <code>13</code> blocked candidate patches, <code>0.00%</code> legacy reg (<code>43.50% &rarr; 94.40%</code>), <code>98.80%</code> sec inv, <code>19</code>-entry ledger (<code>03ecba40...42ee</code>).</td>
+          <td>Match production policy releases to signed CI replay receipts.</td>
+        </tr>
+        <tr>
+          <td><strong>P3 &amp; P6</strong><br>Privacy Collection &amp; Disclosure</td>
+          <td><code>ShareFence</code> statutory PII tokenization + BYOK vault + separation of <code>pii_vault_ref</code> from <code>sanitized_summary</code></td>
+          <td>Track A v1 leakage <code>35.16% &rarr; 1.34%</code>, Hard-Neg FP <code>100.00% &rarr; 0.80%</code>; Track A v2 ASR <code>96.15%</code>, split <code>96.67%</code>, FP <code>0.50%</code>; Track D F1 <code>99.81%</code>; Live SQLite <code>0</code> vault-ref leaks vs <code>4,000</code> direct.</td>
+          <td>Audit privacy notices, DSR workflows &amp; residual-limit logs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <span>NexusClaw Governance Engineering Team &middot; NC-STD-ISO42001-SOC2-2026-v2.0</span>
+      <span>Strict CSP A4 Printable Edition &middot; Companion: crosswalks-master.json</span>
+    </footer>
+  </main>
+</body>
+</html>

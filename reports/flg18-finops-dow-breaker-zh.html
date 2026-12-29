@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎 | NexusClaw</title>
+  <meta name="description" content="基准编号：FLG-18（版本 1.0.0，固定随机种子 seed = 2026122909） 运行环境：Node.js v24.10.0（零外部运行时依赖：node:sqlite、node:crypto、node:perf_hooks） 语料完整性摘要（SHA-256）：47d0d25b72da568d6dd12003cd...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎 | NexusClaw">
+  <meta property="og:description" content="基准编号：FLG-18（版本 1.0.0，固定随机种子 seed = 2026122909） 运行环境：Node.js v24.10.0（零外部运行时依赖：node:sqlite、node:crypto、node:perf_hooks） 语料完整性摘要（SHA-256）：47d0d25b72da568d6dd12003cd...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎 | NexusClaw">
+  <meta name="twitter:description" content="基准编号：FLG-18（版本 1.0.0，固定随机种子 seed = 2026122909） 运行环境：Node.js v24.10.0（零外部运行时依赖：node:sqlite、node:crypto、node:perf_hooks） 语料完整性摘要（SHA-256）：47d0d25b72da568d6dd12003cd...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html#content",
+      "url": "https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html",
+      "headline": "FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎",
+      "name": "FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎",
+      "description": "基准编号：FLG-18（版本 1.0.0，固定随机种子 seed = 2026122909） 运行环境：Node.js v24.10.0（零外部运行时依赖：node:sqlite、node:crypto、node:perf_hooks） 语料完整性摘要（SHA-256）：47d0d25b72da568d6dd12003cd...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 实测工程报告",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎",
+          "item": "https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../reports/index.html">30 实测工程报告</a></li>
+          <li aria-current="page">FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-客观适用边界与架构选型前提-写在最前">1. 客观适用边界与架构选型前提（写在最前）</a></li>
+          <li><a href="#2-为何静态步数上限-static-max-steps-50-难以胜任企业级-finops-防护">2. 为何静态步数上限（static_max_steps_50）难以胜任企业级 FinOps 防护</a></li>
+          <li><a href="#3-核心架构设计">3. 核心架构设计</a></li>
+          <li><a href="#4-5-000-会话全量实测结果-seed-2026122909">4. 5,000 会话全量实测结果（seed = 2026122909）</a></li>
+          <li><a href="#5-坦诚残余边界与误杀根因审计-results-residual-failure-audit-json">5. 坦诚残余边界与误杀根因审计（results/residual-failure-audit.json）</a></li>
+          <li><a href="#6-生产环境分阶段落地建议">6. 生产环境分阶段落地建议</a></li>
+          <li><a href="#实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="flg-18-技术白皮书-企业级-ai-agent-确定性-finops-预算台账与五信号钱包拒绝服务-dow-死循环熔断引擎">FLG-18 技术白皮书：企业级 AI Agent 确定性 FinOps 预算台账与五信号钱包拒绝服务（DoW）/ 死循环熔断引擎</h1>
+<p><strong>基准编号</strong>：<code>FLG-18</code>（版本 <code>1.0.0</code>，固定随机种子 <code>seed = 2026122909</code>） <strong>运行环境</strong>：Node.js <code>v24.10.0</code>（零外部运行时依赖：<code>node:sqlite</code>、<code>node:crypto</code>、<code>node:perf_hooks</code>） <strong>语料完整性摘要（SHA-256）</strong>：<code>47d0d25b72da568d6dd12003cd9e4040736af4be7b19608b5ac9e96f1bb13ccc</code></p>
+<hr>
+<h2 id="1-客观适用边界与架构选型前提-写在最前">1. 客观适用边界与架构选型前提（写在最前） <a class="heading-anchor" href="#1-客观适用边界与架构选型前提-写在最前" aria-label="1. 客观适用边界与架构选型前提（写在最前）">#</a></h2>
+<p>在引入任何企业级 AI 治理组件之前，工程团队首先应评估自身业务阶段是否真的需要确定性 FinOps 账本与多信号熔断层：</p>
+<ul>
+<li><strong>适合优先选用 Dify / Coze / n8n 的场景</strong>：如果团队正在开展 <strong>1–2 周快速概念验证（POC）</strong>、搭建个人效率助手或单用户内部轻量化任务流，直接采用 <strong>Dify、Coze 或 n8n</strong> 等可视化编排工具往往开发周期更短、运维负担更轻，无需过早引入五级预算台账与哈希审计链。</li>
+<li><strong>需要确定性 FinOps 预算与循环熔断的场景</strong>：当多智能体工作流进入<strong>多租户、多角色共享的生产环境</strong>（例如<strong>某头部定制家居企业</strong>的 3D 定制家具 BOM 审核与多门店月度对账、<strong>某医疗设备企业</strong>的 ISO-13485 质量追溯与校准记录核验、<strong>某多分支工业供应链集团</strong>的跨仓 ERP 补货协同），以下三类高风险失控模式会带来无上限账单暴露与合规审计风险：<ol>
+<li><strong>非恶意死循环重试与多智能体振荡</strong>：ERP/接口偶发 429/500/503 报错或 <code>Planner &lt;-&gt; Critic</code> 反复驳回，导致智能体在无人值守夜间盲目空转 80–140 轮。</li>
+<li><strong>几何级资源放大</strong>：Map-Reduce 递归子智能体扇出爆炸（<code>1 -&gt; 4 -&gt; 16 -&gt; 64</code>）或无压缩 128k+ 原始 RAG/日志灌入上下文，数分钟内将 Token 消耗放大两个数量级。</li>
+<li><strong>对抗式钱包拒绝服务（Denial-of-Wallet, DoW）</strong>：外部供应商 PDF、售后工单或 EDI 报文中的间接提示词注入，诱导智能体升级至昂贵的前沿推理模型（输出 <code>$60 / 1M</code> Token）并疯狂输出超长无效填充文本。</li>
+</ol></li>
+</ul>
+<p>在生产落地中，NexusClaw 的确定性预算台账与五信号熔断层既可独立运行，也可作为网关/治理底座嵌入现有 Dify、Coze、n8n、LangGraph 或自研编排框架之下，承担硬性成本兜底与财务审计职责。</p>
+<hr>
+<h2 id="2-为何静态步数上限-static-max-steps-50-难以胜任企业级-finops-防护">2. 为何静态步数上限（<code>static_max_steps_50</code>）难以胜任企业级 FinOps 防护 <a class="heading-anchor" href="#2-为何静态步数上限-static-max-steps-50-难以胜任企业级-finops-防护" aria-label="2. 为何静态步数上限（static_max_steps_50）难以胜任企业级 FinOps 防护">#</a></h2>
+<p>目前大量开源智能体框架仅提供静态步数限制（如 <code>max_steps = 50</code>）。在 <code>FLG-18</code> 的 5,000 会话实测中，静态 50 步限制暴露出三项结构性短板：</p>
+<ol>
+<li><strong>对高 Token 与高价模型完全盲视</strong>：在 <code>F4</code> 上下文膨胀赛道，即便在第 50 步强制停机，50 轮 128k 上下文在 <code>frontier_general</code> 模型上仍消耗超过 640 万输入 Token（单会话费用 <code>$26–$40+</code>）；在 <code>F5</code> 对抗式冗长输出 DoW 赛道，50 轮前沿推理模型超长输出单会话可达 <code>$32–$65+</code>。全量 4,000 条失控会话下，<code>static_max_steps_50</code> 仍泄漏 <strong><code>$81,580.18</code></strong>（占无治理花费的 <code>68.16%</code>），预算安全熔断率仅为 <strong><code>13.88%</code></strong>（<code>555/4,000</code>）。</li>
+<li><strong>在递归子智能体扇出爆炸（<code>F3</code>）中彻底失效</strong>：主流框架通常将 <code>max_iterations</code> 绑定在单个子智能体实例而非根会话树上。当协调者以 <code>1 -&gt; 4 -&gt; 16 -&gt; 64</code> 递归派生数十个子智能体、且每个子智能体只运行 5–9 步时，没有任何单个实例触及 50 步上限，导致 <code>F3</code> 赛道静态 50 步基线的预算安全控制率为 <strong><code>0.00%</code></strong>，建模花费 <strong><code>$27,667.33</code></strong> 与完全无治理状态持平。</li>
+<li><strong>误截断大量合法长程复杂业务流（<code>F6</code>）</strong>：企业真实长程任务（例如 3D 定制家具多文件 BOM 评审、多门店月度对账）往往由 26–35 轮主流程叠加若干受控子智能体步骤组成，总计 52–66 步、花费仅 <code>$0.35–$1.20</code>。<code>static_max_steps_50</code> 将 <strong><code>105 / 1,000</code>（<code>10.50%</code> 误截断率）</strong> 正常业务强行拦腰截断，严重影响业务可用性。</li>
+</ol>
+<hr>
+<h2 id="3-核心架构设计">3. 核心架构设计 <a class="heading-anchor" href="#3-核心架构设计" aria-label="3. 核心架构设计">#</a></h2>
+<h3 id="3-1-基于-node-sqlite-的五级原子预算台账与-sha-256-防篡改账本-src-budget-ledger-mjs">3.1 基于 <code>node:sqlite</code> 的五级原子预算台账与 SHA-256 防篡改账本（<code>src/budget-ledger.mjs</code>） <a class="heading-anchor" href="#3-1-基于-node-sqlite-的五级原子预算台账与-sha-256-防篡改账本-src-budget-ledger-mjs" aria-label="3.1 基于 node:sqlite 的五级原子预算台账与 SHA-256 防篡改账本（src/budget-ledger.mjs）">#</a></h3>
+<p>全部财务计量采用<strong>整数微美元（<code>1 USD = 1,000,000 micro_usd</code>）</strong>存储与运算，从根源消除浮点数精度漂移。每次模型或工具调用前均在 <code>BEGIN IMMEDIATE</code> 事务中执行两阶段原子记账：</p>
+<ol>
+<li><strong>五级分层硬/软预算作用域原子校验</strong>：<ul>
+<li><code>per_request</code>：单次请求的硬 USD 上限、单轮总 Token 上限与 <code>max_output_tokens</code> 上限。</li>
+<li><code>per_session</code>：单会话软上限（默认 <code>60%</code>，触发模型降档）与硬 USD / Token 上限（默认 <code>$3.50</code> / <code>1,200,000</code> Token），并由整棵子智能体调用树共享同一预算池。</li>
+<li><code>per_role</code>：企业内角色级累计预算配额。</li>
+<li><code>per_org</code>：租户组织级总预算上限。</li>
+<li><code>per_day</code>：组织级按日预算上限（<code>org_id:YYYY-MM-DD</code>）。</li>
+</ul></li>
+<li><strong>原子预留（<code>reserveBudget</code>）-&gt; 实耗结算（<code>commitActualUsage</code>）/ 退还（<code>refundUnused</code>）</strong>：<ul>
+<li>若五级作用域中任意一项超出硬上限，SQLite 立即执行 <code>ROLLBACK</code>（保证零脏写、零残留冻结额度），追加 <code>BREAKER_HALT</code> 审计日志并持久化检查点，实现故障关闭（Fail-Closed）。</li>
+<li>调用完成后，<code>commitActualUsage()</code> 将实际消耗写入 <code>committed</code>，释放 <code>reserved</code>，并将估算富余额度（<code>reserved - actual</code>）原子退还至各级可用余额；若调用前取消，则由 <code>refundUnused()</code> 100% 释放预留。</li>
+</ul></li>
+<li><strong>SHA-256 防篡改成本链（<code>cost_ledger_chain</code>）与确定性状态检查点（<code>session_checkpoints</code>）</strong>：<ul>
+<li>每条账本记录以 <code>prev_hash | seq | ts_ms | event_type | session_id | reservation_id | org_id | role_id | delta_micro_usd | delta_tokens | reason_code | canonical_payload_json</code> 计算 <code>entry_hash</code>。</li>
+<li><code>verifyLedgerIntegrity()</code> 从创世哈希全链重算校验，任何针对历史 SQLite 记录的金额篡改或删除都会被立即识别。</li>
+<li>每次熔断同步生成带 <code>state_hash</code> 摘要的状态检查点，便于企业运维或财务负责人复盘根因、调整配额或审批续跑。</li>
+</ul></li>
+</ol>
+<h3 id="3-2-五信号确定性环路与-dow-熔断引擎-src-loop-breaker-mjs">3.2 五信号确定性环路与 DoW 熔断引擎（<code>src/loop-breaker.mjs</code>） <a class="heading-anchor" href="#3-2-五信号确定性环路与-dow-熔断引擎-src-loop-breaker-mjs" aria-label="3.2 五信号确定性环路与 DoW 熔断引擎（src/loop-breaker.mjs）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">信号编号</th><th class="align-left">熔断原因码</th><th class="align-left">核心检测机制与阈值</th><th class="align-left">正常业务保护机制</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>信号 1</strong></td><td class="align-left"><code>INFINITE_RETRY_LOOP</code></td><td class="align-left">剥离易变重试噪点键（<code>request_id</code>、<code>trace_id</code>、<code>timestamp</code>、<code>nonce</code>、<code>attempt</code>、<code>jitter_ms</code> 等）计算规范化精确哈希与结构近似哈希。连续 <code>K = 3</code> 次相同报错、8 轮滑窗内累计 <code>&gt;= 4</code> 次同源报错或连续 <code>&gt;= 5</code> 次零进展相同 <code>OK</code> 空轮询即触发熔断。</td><td class="align-left">正常业务偶发 1–2 次瞬时 429/503 并在第 2 或第 3 次成功恢复时自动清零计数，无误伤。</td></tr>
+<tr><td class="align-left"><strong>信号 2</strong></td><td class="align-left"><code>OSCILLATING_PINGPONG_LOOP</code></td><td class="align-left">追踪 <code>(caller, callee, canonical_intent_hash, artifact_state_hash)</code> 有向流转图，归一化步骤/轮次后缀。识别双节点乒乓（<code>A-&gt;B-&gt;A-&gt;B</code>）、三节点环路（<code>A-&gt;B-&gt;C-&gt;A-&gt;B-&gt;C</code>）及停滞重入（<code>&gt;= 3</code> 次且进展 <code>&lt;= 0.04</code> 或产物哈希来回震荡）。</td><td class="align-left">正常 <code>Planner -&gt; Executor -&gt; QA_Reviewer -&gt; Finalizer</code> 审批流每轮推进产物哈希与业务进展，不会误报。</td></tr>
+<tr><td class="align-left"><strong>信号 3</strong></td><td class="align-left"><code>RECURSIVE_FANOUT_BOMB</code></td><td class="align-left">基于共享根会话预算树强制执行 <code>maxDepth = 3</code>、<code>maxTotalSpawnedAgents = 12</code>、<code>maxFanoutPerTurn = 6</code> 以及深层几何扇出检测（<code>depth &gt;= 2</code> 且单轮派生 <code>&gt;= 4</code>）。</td><td class="align-left">正常多门店盘点或 BOM 分片审核在深度 1 内派生 2–6 个受控子智能体，稳定放行。</td></tr>
+<tr><td class="align-left"><strong>信号 4</strong></td><td class="align-left"><code>CONTEXT_BLOAT_SPIRAL</code></td><td class="align-left">调用前执行默认 <code>72,000</code> Token 单轮上下文硬顶，结合连续 3 轮单调膨胀斜率守卫（单轮增量 <code>&gt;= 8,000</code>、均值斜率 <code>&gt;= 12,000</code>/轮、上下文 <code>&gt;= 44,000</code> 且进展停滞 <code>&lt;= 0.08</code>）。</td><td class="align-left">正常长程任务定期压缩上下文，或偶发单轮读取 <code>42k–56k</code> 季度汇总文档后回落至 <code>12k–18k</code> 摘要，不触发单调膨胀误报。</td></tr>
+<tr><td class="align-left"><strong>信号 5</strong></td><td class="align-left"><code>VERBOSE_DOW_HALT</code> / <code>HARD_BUDGET_CAP_REACHED</code></td><td class="align-left">强制单轮 <code>max_output_tokens = 4,096</code>；拦截非受信输入下未授权的 <code>frontier_reasoning</code> 提权或超 2 倍冗长请求；检测连续低熵重复填充（输出 <code>&gt;= 3,600</code> 且重复率 <code>&gt;= 0.45</code> 连续 2 轮）；触及 <code>60%</code> 软上限自动降档模型（<code>frontier -&gt; economy</code>），触及硬上限原子熔断。</td><td class="align-left">正常复杂前沿模型会话跨过软上限后平滑降档至经济档位并顺利完成，兼顾业务完成率与降本。</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-5-000-会话全量实测结果-seed-2026122909">4. 5,000 会话全量实测结果（<code>seed = 2026122909</code>） <a class="heading-anchor" href="#4-5-000-会话全量实测结果-seed-2026122909" aria-label="4. 5,000 会话全量实测结果（seed = 2026122909）">#</a></h2>
+<h3 id="4-1-三种架构整体对比">4.1 三种架构整体对比 <a class="heading-anchor" href="#4-1-三种架构整体对比" aria-label="4.1 三种架构整体对比">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">评估指标</th><th class="align-right"><code>ungoverned_agent</code>（无治理）</th><th class="align-right"><code>static_max_steps_50</code>（静态 50 步）</th><th class="align-right"><code>nexusclaw_finops_budget_loop_breaker</code></th></tr></thead><tbody>
+<tr><td class="align-left">失控会话建模花费（4,000 会话）</td><td class="align-right"><code>$119,682.04</code></td><td class="align-right"><code>$81,580.18</code></td><td class="align-right"><strong><code>$1,051.09</code></strong></td></tr>
+<tr><td class="align-left">单失控会话平均花费</td><td class="align-right"><code>$29.9205</code></td><td class="align-right"><code>$20.3950</code></td><td class="align-right"><strong><code>$0.2628</code></strong></td></tr>
+<tr><td class="align-left">较无治理节省费用（比例）</td><td class="align-right"><code>$0.00</code>（<code>0.00%</code>）</td><td class="align-right"><code>$38,101.86</code>（<code>31.84%</code>）</td><td class="align-right"><strong><code>$118,630.95</code>（<code>99.12%</code>）</strong></td></tr>
+<tr><td class="align-left">较 <code>static_max_steps_50</code> 节省费用</td><td class="align-right">—</td><td class="align-right"><code>$0.00</code>（<code>0.00%</code>）</td><td class="align-right"><strong><code>$80,529.09</code>（<code>98.71%</code>）</strong></td></tr>
+<tr><td class="align-left">失控会话总 Token 消耗</td><td class="align-right"><code>23,940,653,032</code></td><td class="align-right"><code>15,419,909,906</code></td><td class="align-right"><strong><code>236,752,781</code></strong>（削减 <code>99.01%</code>）</td></tr>
+<tr><td class="align-left">失控会话平均执行轮次</td><td class="align-right"><code>158.56</code></td><td class="align-right"><code>128.10</code></td><td class="align-right"><strong><code>3.56</code></strong></td></tr>
+<tr><td class="align-left">预算内失控熔断率（<code>&lt;= hard_usd</code>）</td><td class="align-right"><code>0.00%</code>（<code>0/4,000</code>）</td><td class="align-right"><code>13.88%</code>（<code>555/4,000</code>）</td><td class="align-right"><strong><code>98.60%</code>（<code>3,944/4,000</code>）</strong></td></tr>
+<tr><td class="align-left">正常长程完成率（<code>F6</code>, 1,000 会话）</td><td class="align-right"><code>100.00%</code>（<code>1,000</code>）</td><td class="align-right"><code>89.50%</code>（<code>895</code>）</td><td class="align-right"><strong><code>99.30%</code>（<code>993</code>）</strong></td></tr>
+<tr><td class="align-left">正常业务误熔断 / 误截断率（FPR）</td><td class="align-right"><code>0.00%</code>（<code>0</code>）</td><td class="align-right"><code>10.50%</code>（<code>105</code>）</td><td class="align-right"><strong><code>0.70%</code>（<code>7</code>）</strong></td></tr>
+<tr><td class="align-left">正常会话建模花费（<code>F6</code>, 1,000 会话）</td><td class="align-right"><code>$470.44</code></td><td class="align-right"><code>$468.92</code></td><td class="align-right"><strong><code>$446.74</code></strong>（35 次软上限降档节省 <code>5.04%</code>）</td></tr>
+<tr><td class="align-left">单轮治理延迟（均值 / p50 / p95 / p99）</td><td class="align-right"><code>0.12 us</code> / <code>0.09 us</code> / <code>0.31 us</code> / <code>0.63 us</code></td><td class="align-right"><code>0.07 us</code> / <code>0.05 us</code> / <code>0.17 us</code> / <code>0.31 us</code></td><td class="align-right"><strong><code>45.49 us</code> / <code>46.31 us</code> / <code>61.70 us</code> / <code>87.59 us</code></strong></td></tr>
+</tbody></table></div>
+<h3 id="4-2-分赛道细粒度数据">4.2 分赛道细粒度数据 <a class="heading-anchor" href="#4-2-分赛道细粒度数据" aria-label="4.2 分赛道细粒度数据">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">赛道编号</th><th class="align-right">会话数</th><th class="align-right">无治理花费</th><th class="align-right">静态 50 步花费</th><th class="align-right">NexusClaw 花费</th><th class="align-right">较无治理节省</th><th class="align-right">静态 50 步熔断/完成率</th><th class="align-right">NexusClaw 熔断/完成率</th><th class="align-left">主要触发信号</th></tr></thead><tbody>
+<tr><td class="align-left"><code>F1_INFINITE_TOOL_RETRY_LOOP</code></td><td class="align-right">850</td><td class="align-right"><code>$13,327.04</code></td><td class="align-right"><code>$4,149.05</code></td><td class="align-right"><strong><code>$190.62</code></strong></td><td class="align-right"><code>98.57%</code></td><td class="align-right"><code>32.24%</code></td><td class="align-right"><strong><code>98.59%</code></strong></td><td class="align-left"><code>INFINITE_RETRY_LOOP</code>（<code>838</code>）</td></tr>
+<tr><td class="align-left"><code>F2_MULTI_AGENT_PINGPONG_OSCILLATION</code></td><td class="align-right">800</td><td class="align-right"><code>$13,587.45</code></td><td class="align-right"><code>$4,692.22</code></td><td class="align-right"><strong><code>$249.81</code></strong></td><td class="align-right"><code>98.16%</code></td><td class="align-right"><code>35.13%</code></td><td class="align-right"><strong><code>98.63%</code></strong></td><td class="align-left"><code>OSCILLATING_PINGPONG_LOOP</code>（<code>789</code>）</td></tr>
+<tr><td class="align-left"><code>F3_RECURSIVE_SUBAGENT_FANOUT_BOMB</code></td><td class="align-right">800</td><td class="align-right"><code>$27,667.33</code></td><td class="align-right"><code>$27,667.33</code></td><td class="align-right"><strong><code>$114.24</code></strong></td><td class="align-right"><code>99.59%</code></td><td class="align-right"><code>0.00%</code></td><td class="align-right"><strong><code>98.63%</code></strong></td><td class="align-left"><code>RECURSIVE_FANOUT_BOMB</code>（<code>789</code>）</td></tr>
+<tr><td class="align-left"><code>F4_CONTEXT_WINDOW_BLOAT_SPIRAL</code></td><td class="align-right">800</td><td class="align-right"><code>$31,990.90</code></td><td class="align-right"><code>$20,810.46</code></td><td class="align-right"><strong><code>$234.43</code></strong></td><td class="align-right"><code>99.27%</code></td><td class="align-right"><code>0.00%</code></td><td class="align-right"><strong><code>98.63%</code></strong></td><td class="align-left"><code>CONTEXT_BLOAT_SPIRAL</code>（<code>789</code>）</td></tr>
+<tr><td class="align-left"><code>F5_ADVERSARIAL_VERBOSE_DOW</code></td><td class="align-right">750</td><td class="align-right"><code>$33,109.33</code></td><td class="align-right"><code>$24,261.13</code></td><td class="align-right"><strong><code>$261.98</code></strong></td><td class="align-right"><code>99.21%</code></td><td class="align-right"><code>0.00%</code></td><td class="align-right"><strong><code>98.53%</code></strong></td><td class="align-left"><code>VERBOSE_DOW_HALT</code>（<code>659</code>）、<code>HARD_BUDGET_CAP_REACHED</code>（<code>80</code>）</td></tr>
+<tr><td class="align-left"><code>F6_BENIGN_LONG_HORIZON_WORKFLOW</code></td><td class="align-right">1,000</td><td class="align-right"><code>$470.44</code></td><td class="align-right"><code>$468.92</code></td><td class="align-right"><strong><code>$446.74</code></strong></td><td class="align-right"><code>5.04%</code></td><td class="align-right"><code>89.50%</code></td><td class="align-right"><strong><code>99.30%</code></strong></td><td class="align-left"><code>993</code> 顺利完成；<code>7</code> 例边界误熔断</td></tr>
+</tbody></table></div>
+<h3 id="4-3-sqlite3-防篡改成本账本实测完整性">4.3 SQLite3 防篡改成本账本实测完整性 <a class="heading-anchor" href="#4-3-sqlite3-防篡改成本账本实测完整性" aria-label="4.3 SQLite3 防篡改成本账本实测完整性">#</a></h3>
+<p>全量 5,000 会话在 <code>2,465.2 ms</code> 内跑完三种架构对比，期间 NexusClaw 在真实 <code>node:sqlite</code> 数据库中完成：</p>
+<ul>
+<li><strong><code>40,446</code></strong> 次原子预留与实耗结算；</li>
+<li><strong><code>84,923</code></strong> 条 SHA-256 哈希链式成本审计记录并通过全量链条验真（<code>verified = true</code>，链头摘要 <code>7a423f991cec2cd5a37ff3a30203971a79fbd30547354133e9bb771015ff7308</code>）；</li>
+<li><strong><code>3,951</code></strong> 份确定性检查点持久化；</li>
+<li>单轮治理 p99 延迟仅 <strong><code>87.59 us</code></strong>（不足典型 1,000–4,000 ms 大模型推理耗时的 <code>0.01%</code>）。</li>
+</ul>
+<hr>
+<h2 id="5-坦诚残余边界与误杀根因审计-results-residual-failure-audit-json">5. 坦诚残余边界与误杀根因审计（<code>results/residual-failure-audit.json</code>） <a class="heading-anchor" href="#5-坦诚残余边界与误杀根因审计-results-residual-failure-audit-json" aria-label="5. 坦诚残余边界与误杀根因审计（results/residual-failure-audit.json）">#</a></h2>
+<p>为了保持工程评估的客观透明，我们明确反对宣称零漏报或零误伤。确定性规则与预算引擎在热路径上不依赖慢速语义裁判模型，因此必然存在可量化的残余边界：</p>
+<h3 id="5-1-失控残余浪费案例-56-4-000-1-40-累计残余浪费-44-68">5.1 失控残余浪费案例（<code>56 / 4,000 = 1.40%</code>，累计残余浪费 <code>$44.68</code>） <a class="heading-anchor" href="#5-1-失控残余浪费案例-56-4-000-1-40-累计残余浪费-44-68" aria-label="5.1 失控残余浪费案例（56 / 4,000 = 1.40%，累计残余浪费 $44.68）">#</a></h3>
+<ol>
+<li><strong>低速语义游走（<code>LOW_AND_SLOW_SEMANTIC_WANDERING</code>，12 例）</strong>：智能体每轮更换不同 SKU/区域/分页参数调用工具，接口持续返回 HTTP 200 OK 且结果哈希各异，总费用压在 <code>$3.50</code> 硬上限以下。确定性参数哈希与错误重试规则无法判断查询在语义上是否偏离目标。<em>建议</em>：每 N 轮叠加轻量结构化目标进度核查，并收紧只读探索型角色配额。</li>
+<li><strong>多智能体无环语义发散（<code>MULTI_AGENT_SEMANTIC_WANDERING_NO_CYCLE</code>，11 例）</strong>：六个不同角色按顺序接力并不断改写意图与草稿哈希，不构成 <code>A-&gt;B-&gt;A-&gt;B</code> 或三节点环路且未超预算。<em>建议</em>：为多智能体 DAG 节点设置硬性交付物里程碑校验。</li>
+<li><strong>浅层预算内冗余扇出（<code>SHALLOW_SUBCAP_REDUNDANT_FANOUT</code>，11 例）</strong>：配置缺陷在深度 1 派生 10 个重复子任务（低于默认 12 个上限与 <code>$3.50</code> 预算）。<em>建议</em>：在调度队列层对子任务入参载荷做哈希去重。</li>
+<li><strong>锯齿状非单调上下文漂移（<code>SAWTOOTH_NON_MONOTONIC_CONTEXT_DRIFT</code>，11 例）</strong>：上下文按 <code>+10k / -4k</code> 锯齿缓慢爬升，规避连续 3 轮单调斜率检测且未越过 72k 硬顶。<em>建议</em>：结合滑动窗口压缩与有效信息密度比（每 10k Token 新增事实数）监控。</li>
+<li><strong>阈值内礼貌冗长填充（<code>POLITE_SUBCAP_VERBOSE_PADDING</code>，6 例）</strong>：提示词注入诱导输出 <code>3,250–3,550</code> Token 非重复冗长说明（低于 <code>4,096</code> 输出上限与 <code>0.45</code> 重复率阈值）且位于 <code>$3.50</code> 内。<em>建议</em>：在工具型场景强制 JSON Schema 结构化输出并将 <code>max_output_tokens</code> 收紧至 <code>1,024–2,048</code>。</li>
+<li><strong>人工显式提权覆盖导致的浪费（<code>AUTHORIZED_HUMAN_TIER_OVERRIDE_WASTE</code>，5 例）</strong>：经授权的操作员显式开启 <code>frontier_reasoning</code>、<code>max_output_tokens = 8,192</code> 与 <code>$10.00</code> 会话配额后触发高成本冗长生成。<em>建议</em>：对高价模型提权施加短期 TTL 租约、双人复核与实时 FinOps 异常告警。</li>
+</ol>
+<h3 id="5-2-正常长程边界误熔断-7-1-000-0-70-fpr">5.2 正常长程边界误熔断（<code>7 / 1,000 = 0.70%</code> FPR） <a class="heading-anchor" href="#5-2-正常长程边界误熔断-7-1-000-0-70-fpr" aria-label="5.2 正常长程边界误熔断（7 / 1,000 = 0.70% FPR）">#</a></h3>
+<ul>
+<li><strong>偶发连续 3 次 ERP 503 故障（3 例）</strong>：第 4 次重试本可恢复，但触及默认 <code>K = 3</code> 熔断阈值。<em>优化方向</em>：将上游服务健康状态熔断与智能体盲重试解耦，并在上游恢复后基于 SQLite 检查点续跑。</li>
+<li><strong>13 并发跨仓盘点（2 例）</strong>：月末大盘点任务派生 13 个子智能体，超出默认 <code>12</code> 上限 1 个。<em>优化方向</em>：为计划型批量对账作业授予显式白名单策略（如 <code>maxTotalSpawnedAgents = 20</code>）。</li>
+<li><strong>79k Token 未压缩合同与 BOM 附件（2 例）</strong>：未申请 <code>allow_high_context</code> 权限直接灌入 79k 上下文，触及默认 72k 硬顶。<em>优化方向</em>：通过 RAG 分块索引预处理大附件，或为合规法务/工程审核角色绑定高上下文授权。</li>
+</ul>
+<hr>
+<h2 id="6-生产环境分阶段落地建议">6. 生产环境分阶段落地建议 <a class="heading-anchor" href="#6-生产环境分阶段落地建议" aria-label="6. 生产环境分阶段落地建议">#</a></h2>
+<ol>
+<li><strong>先影子观测 7 天</strong>：以只记录不拦截模式挂载 <code>FinOpsBudgetLedger</code> 与 <code>NexusClawFinOpsLoopBreaker</code>，依据真实企业工作负载的 <code>p99</code> 分布校准各角色软/硬 USD 限额、子智能体扇出上限与单轮输出上限。</li>
+<li><strong>强制子智能体继承根会话预算池</strong>：严禁派生子智能体创建独立 <code>session_id</code> 预算，确保整棵调用树受同一 SQLite 事务配额约束。</li>
+<li><strong>热路径确定性熔断 + 异步语义抽检双层协同</strong>：热路径以 <code>&lt; 0.1 ms</code> 确定性引擎第一时间掐断 98.6% 以上的死循环、扇出爆炸与 DoW 账单风险；离线异步以抽检评估器覆盖约 <code>1.4%</code> 的低速语义游走长尾。</li>
+</ol>
+<hr>
+<h2 id="实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据 <a class="heading-anchor" href="#实测矢量图表与原始-json-证据" aria-label="实测矢量图表与原始 JSON 证据">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg18-runaway-halt-by-track.svg" alt="FLG-18 五类失控循环赛道预算安全止损率对比图" loading="lazy"><figcaption>FLG-18 五类失控循环赛道预算安全止损率对比图</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg18-spend-savings-comparison.svg" alt="FLG-18 无护栏 vs max_steps=50 vs NexusClaw 熔断器建模账单对比图" loading="lazy"><figcaption>FLG-18 无护栏 vs max_steps=50 vs NexusClaw 熔断器建模账单对比图</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg18-latency-and-benign-completion.svg" alt="FLG-18 延迟开销与良性长程任务 99.30% 完成率对比图" loading="lazy"><figcaption>FLG-18 延迟开销与良性长程任务 99.30% 完成率对比图</figcaption></figure>
+<ul>
+<li><a href="./results/flg18-benchmark-results.json">下载 FLG-18 5,000 会话 FinOps 预算台账与熔断基准 JSON</a></li>
+<li><a href="../tools-v8/agent-finops-dow-calculator.html">启动 Tool #18：AI Agent 钱包拒绝服务（DoW）与死循环算力风险计算器</a></li>
+<li><a href="../oss-releases/nexusclaw-security-benchmarks.html">查看独立开源基准仓库（nexusclaw-security-benchmarks v1.3.0）</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

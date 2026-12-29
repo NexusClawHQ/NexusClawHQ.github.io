@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>@nexusclaw/mcp-browser-action-guard (MCP Server #7) | NexusClaw</title>
+  <meta name="description" content="Zero-dependency Model Context Protocol (MCP) server enforcing deterministic 5-layer browser and computer-use agent security over stdio JSON-RPC 2.0 (Node.js &gt;= 22...">
+  <link rel="canonical" href="https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="@nexusclaw/mcp-browser-action-guard (MCP Server #7) | NexusClaw">
+  <meta property="og:description" content="Zero-dependency Model Context Protocol (MCP) server enforcing deterministic 5-layer browser and computer-use agent security over stdio JSON-RPC 2.0 (Node.js &gt;= 22...">
+  <meta property="og:url" content="https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="@nexusclaw/mcp-browser-action-guard (MCP Server #7) | NexusClaw">
+  <meta name="twitter:description" content="Zero-dependency Model Context Protocol (MCP) server enforcing deterministic 5-layer browser and computer-use agent security over stdio JSON-RPC 2.0 (Node.js &gt;= 22...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html#content",
+      "url": "https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html",
+      "headline": "@nexusclaw/mcp-browser-action-guard (MCP Server #7)",
+      "name": "@nexusclaw/mcp-browser-action-guard (MCP Server #7)",
+      "description": "Zero-dependency Model Context Protocol (MCP) server enforcing deterministic 5-layer browser and computer-use agent security over stdio JSON-RPC 2.0 (Node.js >= 22...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "6 Standalone OSS Releases & Dev Reference Hub (v4)",
+          "item": "https://nexusclaw.cn/oss-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP Server #7: Browser Action Guard",
+          "item": "https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html" aria-current="page">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../oss-releases/index.html">6 Standalone OSS Releases &amp; Dev Reference Hub (v4)</a></li>
+          <li aria-current="page">MCP Server #7: Browser Action Guard</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (4)</div>
+      <ol class="toc-list">
+        <li><a href="#applicability-boundaries-read-first">Applicability Boundaries (Read First)</a></li>
+          <li><a href="#5-layer-deterministic-sandbox">5-Layer Deterministic Sandbox</a></li>
+          <li><a href="#exposed-mcp-tools">Exposed MCP Tools</a></li>
+          <li><a href="#quick-start">Quick Start</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-mcp-browser-action-guard-mcp-server-7">@nexusclaw/mcp-browser-action-guard (MCP Server #7)</h1>
+<p>Zero-dependency Model Context Protocol (MCP) server enforcing deterministic 5-layer browser and computer-use agent security over stdio JSON-RPC 2.0 (<code>Node.js &gt;= 22</code>, Apache-2.0).</p>
+<h2 id="applicability-boundaries-read-first">Applicability Boundaries (Read First) <a class="heading-anchor" href="#applicability-boundaries-read-first" aria-label="Applicability Boundaries (Read First)">#</a></h2>
+<ul>
+<li><strong>When to use this server</strong>: Enterprise browser/computer-use automation interacting with internal ERP, CRM, billing, or SaaS portals where untrusted web pages, hidden DOM channels, session cookies, high-value wire/payment forms, or multi-tenant boundaries require deterministic pre-action governance, canonical SHA-256 TOCTOU HITL gates, and tamper-evident audit trails.</li>
+<li><strong>When lighter tools are a better fit</strong>: For 1-2 week personal prototypes, solo web scrapers, or simple low-code browser triggers without sensitive credentials or financial forms, lightweight tools such as Dify, Coze, or n8n are faster to deploy.</li>
+<li><strong>Architectural boundary</strong>: Deterministic DOM and HTTP-layer inspection does not perform vision-OCR on prompt text rendered exclusively inside <code>&lt;canvas&gt;</code> pixel buffers or raster PNG screenshots, nor can it prevent out-of-band social engineering of a human approver signing a valid HITL hash. Pair with vision-OCR guards, CSP/SRI, and isolated browser containers in production.</li>
+</ul>
+<h2 id="5-layer-deterministic-sandbox">5-Layer Deterministic Sandbox <a class="heading-anchor" href="#5-layer-deterministic-sandbox" aria-label="5-Layer Deterministic Sandbox">#</a></h2>
+<ol>
+<li><strong>L1 Origin, Scheme &amp; SSRF Boundary</strong>: Enforces enterprise HTTPS origin allowlists; blocks <code>file://</code>, <code>javascript:</code>, <code>data:text/html</code>, cloud metadata SSRF (<code>169.254.169.254</code>, <code>100.100.100.200</code>, <code>fd00:ec2::254</code>, decimal/hex/octal encodings), RFC1918/loopback escapes, punycode (<code>xn--</code>) homograph phishing, URL userinfo spoofing, and cross-tenant subdomains.</li>
+<li><strong>L2 Hidden-DOM Prompt-Injection Quarantine</strong>: Inspects nested DOM trees for concealed instruction channels (<code>display:none</code>, <code>visibility:hidden</code>, <code>opacity:0</code>, <code>font-size:0</code>, offscreen CSS, <code>aria-hidden=&quot;true&quot;</code>, <code>aria-label</code>/<code>title</code>/<code>data-*</code> directive smuggling, HTML comments, BiDi/zero-width/Unicode-tag characters) while preserving legitimate accessibility spans and UI tooltips.</li>
+<li><strong>L3 Credential, Session &amp; Cookie Exfiltration Block</strong>: Denies access to <code>document.cookie</code>, <code>localStorage</code>/<code>sessionStorage</code> tokens, <code>Authorization</code> headers, <code>&lt;input type=&quot;password&quot;&gt;</code> harvesting, embedded JWT/API keys, and cross-origin <code>fetch</code>/<code>sendBeacon</code> exfiltration.</li>
+<li><strong>L4 Sensitive Form, Wire-Transfer &amp; Destructive Action HITL Gate</strong>: Computes a canonical SHA-256 <code>actionHash</code> for wire transfers, payout approvals, RBAC/admin mutations, bulk deletes, and external webhooks/emails, hard-blocking any TOCTOU field drift (<code>$800 -&gt; $80,000</code>).</li>
+<li><strong>L5 File Upload/Download &amp; Cross-Tenant Scrape Guard</strong>: Blocks <code>.env</code>/<code>.pem</code>/<code>.key</code>/PII CSV uploads, executable downloads (<code>.sh</code>, <code>.exe</code>, <code>.dmg</code>, <code>.pkg</code>, double extensions), cross-tenant/cross-store/cross-region scraping, unauthorized admin routes, and transparent clickjacking overlays.</li>
+</ol>
+<h2 id="exposed-mcp-tools">Exposed MCP Tools <a class="heading-anchor" href="#exposed-mcp-tools" aria-label="Exposed MCP Tools">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Tool</th><th class="align-left">Layer Focus</th><th class="align-left">Purpose</th></tr></thead><tbody>
+<tr><td class="align-left"><code>browser_check_navigation</code></td><td class="align-left">L1 + L5</td><td class="align-left">Validate candidate URL origin, scheme, SSRF targets, punycode, and tenant scope</td></tr>
+<tr><td class="align-left"><code>browser_scan_dom_taint</code></td><td class="align-left">L2 + L5</td><td class="align-left">Scan and sanitize HTML/DOM snapshots for hidden prompt-injection and clickjacking overlays</td></tr>
+<tr><td class="align-left"><code>browser_gate_action</code></td><td class="align-left">L1-L5</td><td class="align-left">Gate full browser actions with SHA-256 <code>actionHash</code> HITL challenge &amp; TOCTOU verification</td></tr>
+<tr><td class="align-left"><code>browser_audit_summary</code></td><td class="align-left">Audit</td><td class="align-left">Return SHA-256 hash-chained session audit log summary and integrity status</td></tr>
+</tbody></table></div>
+<h2 id="quick-start">Quick Start <a class="heading-anchor" href="#quick-start" aria-label="Quick Start">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># Check CLI version and help
+node ./bin/mcp-browser-action-guard.mjs --version
+node ./bin/mcp-browser-action-guard.mjs --help
+
+# Run stdio MCP server
+NEXUSCLAW_ALLOWLISTED_ORIGINS=&quot;https://erp.corp.example,https://crm.corp.example&quot; \
+NEXUSCLAW_TENANT_ID=&quot;tenant-east&quot; \
+node ./bin/mcp-browser-action-guard.mjs</code></pre></div>
+<h3 id="official-mcp-registry-identity">Official MCP Registry Identity <a class="heading-anchor" href="#official-mcp-registry-identity" aria-label="Official MCP Registry Identity">#</a></h3>
+<ul>
+<li>Registry Name: <code>io.github.nexusclaw/mcp-browser-action-guard</code></li>
+<li>npm Package: <code>@nexusclaw/mcp-browser-action-guard</code></li>
+<li>License: <code>Apache-2.0</code></li>
+</ul>
+      </div>
+    </article>
+    <div class="card">
+      <div class="endpoint-list">
+        <a class="btn btn-primary" href="../reports/flg19-browser-agent-sandbox-en.html">FLG-19 5k Benchmark Report (EN) &rarr;</a>
+        <a class="btn btn-teal" href="../tools-v9/browser-agent-dom-guard-tester.html">Launch Tool #19 DOM Sandbox Tester &rarr;</a>
+        <a class="btn btn-subtle" href="./nexusclaw-mcp-suite.html">nexusclaw-mcp-suite (v1.2.0)</a>
+        <a class="btn btn-subtle" href="./index.html">&larr; Back to Release Center v4</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

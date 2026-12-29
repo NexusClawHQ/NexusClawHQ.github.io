@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes) | NexusClaw</title>
+  <meta name="description" content="Applicability Boundary (Read First): Standalone n8n is an excellent automation engine for personal productivity, webhook glue, and non-sensitive team workflows —...">
+  <link rel="canonical" href="https://nexusclaw.cn/integrations/08-n8n-http-guard-node.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes) | NexusClaw">
+  <meta property="og:description" content="Applicability Boundary (Read First): Standalone n8n is an excellent automation engine for personal productivity, webhook glue, and non-sensitive team workflows —...">
+  <meta property="og:url" content="https://nexusclaw.cn/integrations/08-n8n-http-guard-node.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes) | NexusClaw">
+  <meta name="twitter:description" content="Applicability Boundary (Read First): Standalone n8n is an excellent automation engine for personal productivity, webhook glue, and non-sensitive team workflows —...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/integrations/08-n8n-http-guard-node.html#content",
+      "url": "https://nexusclaw.cn/integrations/08-n8n-http-guard-node.html",
+      "headline": "Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes)",
+      "name": "Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes)",
+      "description": "Applicability Boundary (Read First): Standalone n8n is an excellent automation engine for personal productivity, webhook glue, and non-sensitive team workflows —...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 Framework Integrations",
+          "item": "https://nexusclaw.cn/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes)",
+          "item": "https://nexusclaw.cn/integrations/08-n8n-http-guard-node.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html" aria-current="page">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../integrations/index.html">12 Framework Integrations</a></li>
+          <li aria-current="page">Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes)</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (3)</div>
+      <ol class="toc-list">
+        <li><a href="#what-this-kit-provides">What This Kit Provides</a></li>
+          <li><a href="#environment-variables-in-n8n">Environment Variables in n8n</a></li>
+          <li><a href="#live-verification">Live Verification</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="kit-08-n8n-zero-invasion-governance-workflow-json-http-guard-nodes">Kit 08 — n8n Zero-Invasion Governance Workflow JSON (HTTP Guard Nodes)</h1>
+<blockquote>
+<p><strong>Applicability Boundary (Read First)</strong>: Standalone n8n is an excellent automation engine for personal productivity, webhook glue, and non-sensitive team workflows — if your flow does not process regulated customer PII or high-impact enterprise write actions, you do not need an external governance sidecar. Add these NexusClaw HTTP Guard nodes into n8n as a complementary security layer when enterprise workflows handle regulated personal data (IDs, bank accounts, phone numbers) or trigger audited ERP/CRM mutations requiring human approval.</p>
+</blockquote>
+<h2 id="what-this-kit-provides">What This Kit Provides <a class="heading-anchor" href="#what-this-kit-provides" aria-label="What This Kit Provides">#</a></h2>
+<ol>
+<li><strong><code>n8n-nexusclaw-guard-workflow.json</code></strong>: Real, directly importable n8n workflow JSON (<code>Workflows -&gt; Import from File</code>) wiring a complete governed pipeline:<ul>
+<li><strong><code>Webhook Trigger</code></strong> (<code>POST /nexusclaw-governed-agent</code>)</li>
+<li><strong><code>NexusClaw Pre-Model PII Guard</code></strong> (<code>POST {{$env.NEXUSCLAW_GUARD_URL}}/pii/redact</code>) — redacts statutory PII before any external LLM sees the payload, preserving BOM/SKU technical codes.</li>
+<li><strong><code>OpenAI / DeepSeek Chat Completion</code></strong> (<code>POST {{$env.LLM_BASE_URL}}/v1/chat/completions</code>) — strictly sends <code>$json.redacted_text</code>, never raw webhook text.</li>
+<li><strong><code>Has Write Action?</code></strong> (<code>n8n-nodes-base.if</code>) — routes read-only turns directly to role-scoped output restoration, and write proposals to the HITL gate.</li>
+<li><strong><code>NexusClaw HITL Write Propose</code></strong> (<code>POST {{$env.NEXUSCLAW_GUARD_URL}}/hitl/propose</code>) — evaluates 4-tier risk policy and issues a canonical SHA-256 TOCTOU ticket.</li>
+<li><strong><code>HITL Risk Gate Switch</code></strong> (<code>n8n-nodes-base.switch</code>) — routes <code>L1_AUTO_ALLOW</code>/<code>L2_SOFT_AUDIT</code> to proceed, <code>L3_HITL_REQUIRED</code> to the <strong><code>Human Approval Wait</code></strong> webhook pause node, and <code>L4_HARD_DENY</code> to <strong><code>Respond Blocked (403)</code></strong>.</li>
+<li><strong><code>NexusClaw Role-Scoped Restore</code></strong> (<code>POST {{$env.NEXUSCLAW_GUARD_URL}}/pii/restore</code>) — restores or masks tokens strictly by caller role before returning via <strong><code>Respond Governed (200)</code></strong>.</li>
+</ul></li>
+<li><strong><code>validate-workflow.mjs</code></strong>: Zero-dependency automated validator checking n8n schema integrity, acyclic DAG connectivity, security invariants (zero raw prompt leakage to LLM node, mandatory Wait gate for L3 writes, mandatory 403 block for L4 writes), and executing a live end-to-end graph simulation against <code>@nexusclaw/guard-edge</code> v1.1.</li>
+</ol>
+<h2 id="environment-variables-in-n8n">Environment Variables in n8n <a class="heading-anchor" href="#environment-variables-in-n8n" aria-label="Environment Variables in n8n">#</a></h2>
+<ul>
+<li><code>NEXUSCLAW_GUARD_URL</code> (e.g., <code>http://nexusclaw-guard:8787</code>)</li>
+<li><code>NEXUSCLAW_API_KEY</code> (private bearer/API key header <code>X-NexusClaw-Api-Key</code>)</li>
+<li><code>LLM_BASE_URL</code> (e.g., <code>https://api.openai.com</code> or <code>https://api.deepseek.com</code>)</li>
+<li><code>LLM_API_KEY</code> (upstream LLM API key)</li>
+</ul>
+<h2 id="live-verification">Live Verification <a class="heading-anchor" href="#live-verification" aria-label="Live Verification">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">node deliverables/geo-expansion-20261229/45-twelve-framework-integration-guides-and-starters/08-n8n-http-guard-node/validate-workflow.mjs</code></pre></div>
+      </div>
+    </article>
+    <div class="card">
+      <div class="endpoint-list">
+        <a class="btn btn-subtle" href="./index.html">&larr; All 12 Framework Integration Kits (EN)</a>
+        <a class="btn btn-subtle" href="../oss-releases/nexusclaw-guard-sdks.html">nexusclaw-guard-sdks (v1.1.0)</a>
+        <a class="btn btn-subtle" href="../tools-v6/policy-compiler-studio.html">Tool 14: 6-Target Policy Compiler</a>
+        <a class="btn btn-subtle" href="../faq/en-50.html">50 Canonical EN FAQs</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

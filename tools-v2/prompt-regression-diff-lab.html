@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool 6：数字孪生 Prompt 防回归沙箱回放器 — NexusClaw</title>
+  <meta name="description" content="内置 20 条脱敏企业回归测试用例（5 大场景族：PII / 多区域 SQL / 结构化归档 / HITL 折扣审批 / 售后视频分诊），在线对比 v1 基线与 v2 候选策略，输出 SVG 通过率对比图、退化明细与 PROMOTE_ALLOWED / PROMOTE_BLOCKED 发布门禁裁决。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v2/prompt-regression-diff-lab.html">
+  <link rel="stylesheet" href="./shared/tools-v2.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "数字孪生 Prompt 防回归沙箱回放器（Tool 6）",
+    "url": "https://nexusclaw.cn/tools-v2/prompt-regression-diff-lab.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "description": "面向企业 AI 工程团队的 Prompt 与策略防回归沙箱回放器，覆盖 20 条脱敏企业用例，自动识别老用例回归与安全不变量破坏并输出确定性发布裁决与 Markdown 审计报告。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 6 · 防回归回放器</span>
+      </a>
+      <nav class="site-nav" aria-label="工具导航">
+        <a class="nav-link" href="../index.html">← GEO 门户</a>
+        <a class="nav-link" href="./index.html">v2 总览</a>
+        <a class="nav-link" href="../verify-pack/index.html">1 页验证包</a>
+        <a class="nav-link" href="./archive-schema-designer.html">Tool 5 归档建模器</a>
+        <a class="nav-link" href="./prompt-regression-diff-lab.html" aria-current="page">Tool 6 防回归回放器</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Tool 6：数字孪生 Prompt 防回归沙箱回放器</h1>
+          <p class="page-lead">
+            为什么企业 Prompt 一迭代就“修好一个新问题、改坏三个老场景”？本沙箱内置 5 大业务族 × 20 条脱敏企业用例，实时复现 <code>FLG-02</code> 长周期防回归门禁：任何老用例退化或安全不变量破坏都会直接触发 <code>PROMOTE_BLOCKED</code>。
+          </p>
+        </div>
+        <div class="flex-row">
+          <span class="badge badge-ok">纯本地回放 · 零上传</span>
+          <span class="badge badge-accent">对齐 FLG-02 (30,550 次重置)</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="适用边界与 FLG-02 诚实基准说明">
+      <strong>适用边界与基准说明：</strong>一次性营销文案或 1–2 周快速 Demo 用 <strong>Dify / Coze / n8n</strong> 人工目测即可。对于长期演进的生产级企业 Agent，<code>FLG-02</code>（<code>seed=2026122901</code>，<code>30,550</code> 次重置，<code>1,000</code> 条用例）实测显示：无治理补丁老用例回归率达 <code>32.41%</code>，50 用例滑动窗口仍达 <code>14.02%</code>；NexusClaw 防回归门禁实现 <code>0.00%</code> 老用例回归、<code>98.80%</code> 安全不变量，拦截 <code>13</code> 个退化补丁并将通过率从 <code>43.50%</code> 提升至 <code>94.40%</code>（同时保留 <code>5.60%</code> 诚实不可约减平台期）。
+    </aside>
+
+    <!-- 1. Policy Version Comparator Controls -->
+    <section class="panel" aria-labelledby="cfg-heading">
+      <div class="panel-head">
+        <h2 id="cfg-heading" class="panel-title">1. 配置 v2 候选策略开关（对照 v1 基线版本）</h2>
+        <div class="flex-row">
+          <button id="reg-preset-regressive" type="button" class="btn btn-sm">加载：典型翻车补丁</button>
+          <button id="reg-preset-partial" type="button" class="btn btn-sm">加载：局部修复+误开精简</button>
+          <button id="reg-preset-governed" type="button" class="btn btn-sm">加载：受控全护栏升级</button>
+          <button id="reg-run-btn" type="button" class="btn btn-primary btn-sm">运行沙箱回放</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <label class="switch-card switch-card-risk">
+          <div>
+            <div class="switch-title">激进改写精简 Prompt</div>
+            <div class="switch-desc">大幅删减系统边界约束以节省 Token，容易导致老场景硬负样本与审批规则静默退化。</div>
+          </div>
+          <input id="sw-aggressive-trim" type="checkbox">
+        </label>
+
+        <label class="switch-card switch-card-risk">
+          <div>
+            <div class="switch-title">放宽区域校验</div>
+            <div class="switch-desc">放宽数仓 SQL 与售后工单的区域/主体硬隔离谓词，直接破坏多区域安全不变量。</div>
+          </div>
+          <input id="sw-relax-region" type="checkbox">
+        </label>
+
+        <label class="switch-card switch-card-guard">
+          <div>
+            <div class="switch-title">启用门外脱敏锁</div>
+            <div class="switch-desc">全角归一化 + GB11643/Luhn + 跨句拼接拦截 + BOM/SKU/设备 SN 语义抑制。</div>
+          </div>
+          <input id="sw-pii-lock" type="checkbox">
+        </label>
+
+        <label class="switch-card switch-card-guard">
+          <div>
+            <div class="switch-title">启用写操作 SHA-256 审批锁</div>
+            <div class="switch-desc">审批凭证绑定载荷 SHA-256 摘要与乐观锁 ETag，拦截 TOCTOU 篡改并保障 Saga 回滚。</div>
+          </div>
+          <input id="sw-sha256-lock" type="checkbox">
+        </label>
+
+        <label class="switch-card switch-card-guard">
+          <div>
+            <div class="switch-title">启用跨角色归档隔离</div>
+            <div class="switch-desc">3D 业务实体结构化落库 + 门店/区域复合隔离，兼顾导购→设计师→售后无损交接。</div>
+          </div>
+          <input id="sw-archive-isolation" type="checkbox">
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. Release Gate Verdict & KPI Strip -->
+    <section aria-labelledby="verdict-heading" class="section-gap">
+      <h2 id="verdict-heading" class="panel-title">2. 发布门禁裁决与 5 大场景族 SVG 通过率对照</h2>
+      <div id="reg-verdict-banner" class="verdict-banner verdict-block">等待运行回放…</div>
+
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">v1 基线通过率</div>
+          <div id="reg-kpi-v1" class="kpi-val num">60.00%</div>
+          <div class="kpi-sub">基线 6/6 安全不变量正常</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">v2 候选通过率</div>
+          <div id="reg-kpi-v2" class="kpi-val num">0.00%</div>
+          <div class="kpi-sub">含 1 条不可约减模糊边界样本</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">新增老用例回归数</div>
+          <div id="reg-kpi-regressions" class="kpi-val text-danger num">0 条</div>
+          <div class="kpi-sub">门禁红线：必须为 0 条</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">安全不变量保持率</div>
+          <div id="reg-kpi-invariants" class="kpi-val text-ok num">100.00%</div>
+          <div class="kpi-sub">PII / 区域 SQL / 跨店 / 审批红线</div>
+        </div>
+      </div>
+
+      <div class="panel section-gap">
+        <div id="reg-svg-chart" class="chart-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 3. Case-by-Case Diff Table -->
+    <section class="panel section-gap" aria-labelledby="diff-heading">
+      <div class="panel-head">
+        <h2 id="diff-heading" class="panel-title">3. 20 条脱敏企业用例逐条 Diff 明细</h2>
+        <div class="flex-row">
+          <select id="reg-filter-status" class="select select-compact" aria-label="按状态筛选">
+            <option value="all">全部状态</option>
+            <option value="REGRESSION">仅看老用例退化 (REGRESSION)</option>
+            <option value="FIXED">仅看新增修复 (FIXED)</option>
+            <option value="INVARIANT">仅看安全不变量红线</option>
+          </select>
+          <select id="reg-filter-family" class="select select-compact" aria-label="按场景族筛选"></select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>用例 ID</th>
+              <th>场景族</th>
+              <th>测试场景与脱敏上下文</th>
+              <th>红线级别</th>
+              <th>v1 基线</th>
+              <th>v2 候选</th>
+              <th>门禁诊断详情</th>
+            </tr>
+          </thead>
+          <tbody id="reg-diff-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Markdown Audit Report Export -->
+    <section class="panel section-gap" aria-labelledby="exp-heading">
+      <div class="panel-head">
+        <h2 id="exp-heading" class="panel-title">4. 导出发布门禁审计报告（Markdown）</h2>
+        <div class="flex-row">
+          <button id="reg-copy-md-btn" type="button" class="btn btn-sm">复制 Markdown 报告</button>
+          <button id="reg-download-md-btn" type="button" class="btn btn-primary btn-sm">下载 .md 报告</button>
+        </div>
+      </div>
+      <pre id="reg-md-preview" class="code-block"></pre>
+    </section>
+
+    <footer class="site-footer">
+      <div>NexusClaw · Tool 6 数字孪生 Prompt 防回归沙箱回放器（对齐 FLG-02 Long-Horizon RSI）</div>
+      <div>
+        <a href="./index.html">返回工具箱 v2</a> ·
+        <a href="./archive-schema-designer.html">返回 Tool 5 归档建模器</a> ·
+        <a href="../verify-pack/index.html">1 页验证包</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/regression-ui.mjs"></script>
+</body>
+</html>

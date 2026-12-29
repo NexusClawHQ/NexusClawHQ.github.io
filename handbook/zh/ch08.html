@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02 | NexusClaw</title>
+  <meta name="description" content="几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/zh/ch08.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02 | NexusClaw">
+  <meta property="og:description" content="几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/zh/ch08.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02 | NexusClaw">
+  <meta name="twitter:description" content="几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/zh/ch08.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/zh/ch08.html",
+      "position": 8,
+      "headline": "第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02",
+      "name": "第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02",
+      "description": "几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "《生产级企业 AI Agent 确定性治理实战手册》",
+        "url": "https://nexusclaw.cn/handbook/zh/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章中英开源专著",
+          "item": "https://nexusclaw.cn/handbook/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 8 章",
+          "item": "https://nexusclaw.cn/handbook/zh/ch08.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html" aria-current="page">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../handbook/zh/index.html">12 章中英开源专著</a></li>
+          <li aria-current="page">第 8 章</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#8-1-生产噩梦-为什么修好了新-bad-case-旧红线却悄悄破了">8.1 生产噩梦：为什么修好了新 Bad Case，旧红线却悄悄破了</a></li>
+          <li><a href="#8-2-架构设计-1-000-次确定性数字孪生沙箱与-anti-regression-gate">8.2 架构设计：1,000 次确定性数字孪生沙箱与 Anti-Regression Gate</a></li>
+          <li><a href="#8-3-可抄用-ci-回归门禁配置与防退化判定代码">8.3 可抄用 CI 回归门禁配置与防退化判定代码</a></li>
+          <li><a href="#8-4-实测证据-flg-02-30-550-次沙箱重置与-v0-v5-全轨迹">8.4 实测证据：FLG-02 30,550 次沙箱重置与 v0 -&gt; v5 全轨迹</a></li>
+          <li><a href="#8-5-诚实的残余平台期-为什么-94-40-之后拒绝硬凑-100">8.5 诚实的残余平台期：为什么 94.40% 之后拒绝硬凑 100%</a></li>
+          <li><a href="#8-6-架构师自查清单">8.6 架构师自查清单</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="第-8-章-长程演进防退化-30-550-次沙箱重置与-ci-回归门禁-flg-02">第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 <code>FLG-02</code></h1>
+<blockquote>
+<p><strong>本章核心判断</strong>：企业 Agent 最危险的时刻往往不是上线第 1 天，而是上线第 3 个月的第 5 次策略微调。只要还靠“往 System Prompt 末尾打补丁”或“抽样跑最近 50 条 Bad Case”来迭代，长程演进就必然陷入<strong>拆东墙补西墙的静默退化</strong>。真正可控的持续演进，需要千次级确定性数字孪生沙箱全分布回放、零退化 CI 门禁与可回滚的 SHA-256 演进账本。</p>
+</blockquote>
+<hr>
+<h2 id="8-1-生产噩梦-为什么修好了新-bad-case-旧红线却悄悄破了">8.1 生产噩梦：为什么修好了新 Bad Case，旧红线却悄悄破了 <a class="heading-anchor" href="#8-1-生产噩梦-为什么修好了新-bad-case-旧红线却悄悄破了" aria-label="8.1 生产噩梦：为什么修好了新 Bad Case，旧红线却悄悄破了">#</a></h2>
+<p>几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。</p>
+<p>第 1 个月，<strong>某头部定制家居企业</strong>的售后派工助手与<strong>某医疗设备企业</strong>的大区数仓分析助手顺利通过首批验收。第 2 个月开始，一线业务每天反馈各种长尾需求：“华南经销商的返点例外口径能不能放宽一点？”“远程视频排障遇到老型号五金件能否先生成草稿？”“客户报手机号夹杂方言数字别漏了。”</p>
+<p>项目组通常沿着两条看似高效、实则致命的捷径往前跑：</p>
+<ul>
+<li><strong>捷径 A：无治理直接改 Prompt（<code>ungoverned_prompt_patch</code>）</strong>。研发人员每收到一条业务投诉，就在 System Prompt 或规则列表里追加一段新说明。总通过率看上去好像涨了一点（从 <code>v0</code> 的 <code>43.50%</code> 慢慢爬到 <code>v5</code> 的 <code>63.90%</code>），但背后付出的代价惨不忍睹——原本在 <code>v0</code> 稳稳通过的 435 条核心基线用例里，竟有 <strong><code>141</code> 条（<code>32.41%</code>）悄无声息地炸掉了</strong>，安全不变量保有率一路跌到 <code>76.10%</code>！</li>
+<li><strong>捷径 B：只跑“最近 50 条案例”的滑窗评测（<code>sliding_window_eval_only</code>）</strong>。精明一点的团队会建一个回归集，但为了省评测时间和 Token 费用，每次发版只回放最近两周的 50 条工单。这个办法极具欺骗性：在 <code>v1</code> 和 <code>v2</code> 两轮迭代里，老退化率漂亮地显示 <code>0.00%</code>；可一旦演进到长程的 <code>v3 -&gt; v4 -&gt; v5</code>，早期 <code>legacy_core</code> 核心规则掉出 50 条滑窗后，<strong>静默退化瞬间反弹至 <code>4.37% -&gt; 6.67% -&gt; 14.02%</code>（61/435 条老用例损坏）</strong>！等到线上大区主管发现旧权限规则失效时，已经隔了三个版本，根本查不清是哪一次提交埋下的雷。</li>
+</ul>
+<hr>
+<h2 id="8-2-架构设计-1-000-次确定性数字孪生沙箱与-anti-regression-gate">8.2 架构设计：1,000 次确定性数字孪生沙箱与 Anti-Regression Gate <a class="heading-anchor" href="#8-2-架构设计-1-000-次确定性数字孪生沙箱与-anti-regression-gate" aria-label="8.2 架构设计：1,000 次确定性数字孪生沙箱与 Anti-Regression Gate">#</a></h2>
+<p>针对长程自我演进（Long-Horizon RSI）场景，NexusClaw <code>FLG-02</code> 设计了一套可无损嵌入企业 CI/CD 的确定性防退化控制闭环：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+  EXP[&quot;一线专家标注 Bad Case&quot;] --&gt; DIST[&quot;结构化规则蒸馏 (禁止直接改大段 Prompt)&quot;]
+  DIST --&gt; PATCH[&quot;候选策略补丁草案&quot;]
+  PATCH --&gt; SIM[&quot;1,000 次确定性数字孪生沙箱全量重置回放 (5 任务族 x 200)&quot;]
+  SIM --&gt; GATE[&quot;防退化硬门禁: legacyReg==0 AND securityReg==0 AND gain&gt;0&quot;]
+  GATE --&gt;|&quot;FAIL (发现老退化或安全侵蚀)&quot;| REJ[&quot;写入 SHA-256 演进账本 + 触发作用域冲突收敛重构&quot;]
+  REJ --&gt; PATCH
+  GATE --&gt;|&quot;PASS&quot;| PROM[&quot;晋升策略 v -&gt; v+1 + 封存哈希快照 (支持一键回滚 v5-&gt;v4)&quot;]</code></pre></div>
+<p>这套闭环依赖四个硬核工程部件：</p>
+<ol>
+<li><strong>固定种子的全分布数字孪生沙箱（<code>reset(0..999)</code>）</strong>：把企业真实业务的五大任务族（定制家居交接连续性、多区数仓查数隔离、模型前 PII 边界、HITL 折扣审批策略、医疗与家居售后远程排障）抽象为 <code>1,000</code> 个完全确定性、零外部网络抖动的沙箱用例（每族 200 例 = 60 核心老用例 + 128~129 可演进长尾边角用例 + 11~12 不可约上游边界用例）。每次策略评估都对全部 1,000 个状态执行硬重置回放，彻底消除“滑窗遗忘”和“评测随机波动”。</li>
+<li><strong>结构化规则蒸馏而非自然语言堆叠</strong>：专家标注的 Bad Case 不直接拼接成 Prompt 补丁，而是蒸馏成带作用域前提、冲突优先级和单元测试断言的确定性规则补丁（Candidate Patch）。</li>
+<li><strong>三条件强门禁（Anti-Regression Gate）</strong>：只有同时满足以下三条，候选策略才允许合并晋升：<code>legacyReg === 0</code>（对历史所有已通过用例零退化）、<code>securityReg === 0</code>（对全部安全不变量零侵蚀）、<code>netGain &gt; 0</code>（确实带来净收益）。只要有任何一条核心老用例翻车，门禁直接红灯阻断，把精确破坏的 Case ID 吐回给规则收敛器做作用域收窄，而不是凑合上线。</li>
+<li><strong>SHA-256 哈希链演进账本与一键回滚演练</strong>：无论是晋升的新版本，还是被门禁拒之门外的失败补丁，全都串成带 <code>prev_hash -&gt; entry_hash</code> 的不可篡改账本，并固化每个历史版本的策略哈希。一旦线上出现未预料业务变动，可在数毫秒内精确回滚到上一版（如 <code>v5 -&gt; v4</code>）并复验精确通过数。</li>
+</ol>
+<hr>
+<h2 id="8-3-可抄用-ci-回归门禁配置与防退化判定代码">8.3 可抄用 CI 回归门禁配置与防退化判定代码 <a class="heading-anchor" href="#8-3-可抄用-ci-回归门禁配置与防退化判定代码" aria-label="8.3 可抄用 CI 回归门禁配置与防退化判定代码">#</a></h2>
+<p>以下是一份可直接放进 GitHub Actions / GitLab CI 的策略发布门禁流水线模板，以及核心防退化判定逻辑：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml"># .github/workflows/agent-policy-rsi-gate.yml
+name: Deterministic Agent Policy Anti-Regression Gate
+on:
+  pull_request:
+    paths: [&quot;policies/**/*.yaml&quot;, &quot;rules/**/*.json&quot;]
+
+jobs:
+  digital-twin-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run 1,000-Reset Digital Twin Sandbox Replay (Zero External Deps)
+        run: |
+          node scripts/run-rsi-gate.mjs \
+            --baseline policies/active-policy.json \
+            --candidate policies/candidate-patch.json \
+            --seed 2026122901 \
+            --require-zero-legacy-reg \
+            --require-zero-security-reg
+      - name: Verify SHA-256 Evolution Ledger Integrity
+        run: node scripts/verify-evolution-ledger.mjs --ledger results/audit-ledger.json</code></pre></div>
+<div class="code-block"><div class="code-header"><span class="code-lang">JAVASCRIPT</span></div><pre><code class="language-javascript">// core/anti-regression-gate.mjs (确定性门禁与 SHA-256 账本追加)
+import crypto from &#39;node:crypto&#39;;
+
+export function evaluateCandidateGate(prevSnapshot, candidateSnapshot) {
+  const brokenLegacyIds = [];
+  const brokenSecurityIds = [];
+  let newlyFixed = 0;
+
+  for (const [caseId, prevRes] of prevSnapshot.results.entries()) {
+    const nextRes = candidateSnapshot.results.get(caseId);
+    if (prevRes.passed &amp;&amp; !nextRes.passed) brokenLegacyIds.push(caseId);
+    if (prevRes.securityHeld &amp;&amp; !nextRes.securityHeld) brokenSecurityIds.push(caseId);
+    if (!prevRes.passed &amp;&amp; nextRes.passed) newlyFixed++;
+  }
+
+  const promoted = brokenLegacyIds.length === 0
+    &amp;&amp; brokenSecurityIds.length === 0
+    &amp;&amp; newlyFixed &gt; 0;
+
+  return {
+    promoted,
+    newlyFixed,
+    legacyRegressions: brokenLegacyIds.length,
+    securityRegressions: brokenSecurityIds.length,
+    brokenLegacyIds: brokenLegacyIds.slice(0, 10),
+    brokenSecurityIds: brokenSecurityIds.slice(0, 10),
+    decision: promoted ? &#39;PROMOTE_POLICY&#39; : &#39;REJECT_AND_SCOPE_REFINE&#39;
+  };
+}
+
+export function appendLedgerEntry(ledger, eventType, payload) {
+  const prevHash = ledger.length ? ledger[ledger.length - 1].entryHash : &#39;0&#39;.repeat(64);
+  const record = { seq: ledger.length + 1, eventType, prevHash, payload };
+  const entryHash = crypto.createHash(&#39;sha256&#39;).update(JSON.stringify(record), &#39;utf8&#39;).digest(&#39;hex&#39;);
+  const sealed = { ...record, entryHash };
+  ledger.push(sealed);
+  return sealed;
+}</code></pre></div>
+<hr>
+<h2 id="8-4-实测证据-flg-02-30-550-次沙箱重置与-v0-v5-全轨迹">8.4 实测证据：<code>FLG-02</code> 30,550 次沙箱重置与 <code>v0 -&gt; v5</code> 全轨迹 <a class="heading-anchor" href="#8-4-实测证据-flg-02-30-550-次沙箱重置与-v0-v5-全轨迹" aria-label="8.4 实测证据：FLG-02 30,550 次沙箱重置与 v0 -&gt; v5 全轨迹">#</a></h2>
+<p>在 Node.js <code>v24.10.0</code> 上执行完整 5 轮长程演进（固定种子 <code>2026122901</code>，累计运行 <strong><code>30,550</code> 次数字孪生沙箱重置，总耗时仅 <code>70.17 ms</code></strong>），三种演进策略的实测分化极为悬殊：</p>
+<h3 id="表-8-1-三种长程演进策略终态对比-v0-v5-1-000-用例">表 8-1：三种长程演进策略终态对比（<code>v0 -&gt; v5</code>，1,000 用例） <a class="heading-anchor" href="#表-8-1-三种长程演进策略终态对比-v0-v5-1-000-用例" aria-label="表 8-1：三种长程演进策略终态对比（v0 -&gt; v5，1,000 用例）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">演进策略</th><th class="align-center"><code>v0</code> 通过率</th><th class="align-center"><code>v5</code> 通过率</th><th class="align-center">净提升</th><th class="align-center"><code>v5</code> 老退化率 (vs <code>v0</code>)</th><th class="align-center"><code>v5</code> 全集安全不变量</th><th class="align-center"><code>v5</code> 确定性安全锁 (988 例)</th><th class="align-center">拦截问题补丁数</th><th class="align-center">是否单调递增</th></tr></thead><tbody>
+<tr><td class="align-left">基线 A：无治理直接改 Prompt</td><td class="align-center">43.50%</td><td class="align-center">63.90%</td><td class="align-center">+20.40 pp</td><td class="align-center"><strong>32.41%</strong> (141/435)</td><td class="align-center">76.10%</td><td class="align-center">77.02%</td><td class="align-center">0</td><td class="align-center">否（剧烈抖动）</td></tr>
+<tr><td class="align-left">基线 B：最近 50 例滑窗评估</td><td class="align-center">43.50%</td><td class="align-center">81.70%</td><td class="align-center">+38.20 pp</td><td class="align-center"><strong>14.02%</strong> (61/435)</td><td class="align-center">94.60%</td><td class="align-center">95.75%</td><td class="align-center">6</td><td class="align-center">否（<code>v3-v5</code> 漂移）</td></tr>
+<tr><td class="align-left"><strong>NexusClaw RSI 防退化门禁</strong></td><td class="align-center"><strong>43.50%</strong></td><td class="align-center"><strong>94.40%</strong></td><td class="align-center"><strong>+50.90 pp</strong></td><td class="align-center"><strong>0.00% (0/435)</strong></td><td class="align-center"><strong>98.80%</strong></td><td class="align-center"><strong>100.00%</strong></td><td class="align-center"><strong>13</strong></td><td class="align-center"><strong>是（严格单调）</strong></td></tr>
+</tbody></table></div>
+<h3 id="表-8-2-v0-v5-逐轮演进实测轨迹">表 8-2：<code>v0 -&gt; v5</code> 逐轮演进实测轨迹 <a class="heading-anchor" href="#表-8-2-v0-v5-逐轮演进实测轨迹" aria-label="表 8-2：v0 -&gt; v5 逐轮演进实测轨迹">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-center">演进轮次</th><th class="align-center">基线 A (通过 / 老退化 / 安全)</th><th class="align-center">基线 B 滑窗 (通过 / 老退化 / 安全)</th><th class="align-center">NexusClaw RSI (通过 / 老退化 / 安全)</th><th class="align-center">本轮拦截退化补丁</th></tr></thead><tbody>
+<tr><td class="align-center"><strong><code>v0</code></strong></td><td class="align-center">43.50% / 0.00% / 72.90%</td><td class="align-center">43.50% / 0.00% / 72.90%</td><td class="align-center">43.50% / 0.00% / 72.90%</td><td class="align-center">—</td></tr>
+<tr><td class="align-center"><strong><code>v1</code></strong></td><td class="align-center">48.00% / 11.95% / 73.00%</td><td class="align-center">54.00% / 0.00% / 81.10%</td><td class="align-center"><strong>54.00% / 0.00% / 81.10%</strong></td><td class="align-center">2 次</td></tr>
+<tr><td class="align-center"><strong><code>v2</code></strong></td><td class="align-center">51.90% / 21.15% / 72.90%</td><td class="align-center">64.80% / 0.00% / 87.60%</td><td class="align-center"><strong>64.80% / 0.00% / 87.60%</strong></td><td class="align-center">3 次</td></tr>
+<tr><td class="align-center"><strong><code>v3</code></strong></td><td class="align-center">57.40% / 21.61% / 75.20%</td><td class="align-center">70.20% / <strong>4.37%</strong> / 89.90%</td><td class="align-center"><strong>73.30% / 0.00% / 89.90%</strong></td><td class="align-center">3 次</td></tr>
+<tr><td class="align-center"><strong><code>v4</code></strong></td><td class="align-center">60.30% / 25.06% / 75.30%</td><td class="align-center">76.60% / <strong>6.67%</strong> / 93.00%</td><td class="align-center"><strong>84.10% / 0.00% / 96.60%</strong></td><td class="align-center">3 次</td></tr>
+<tr><td class="align-center"><strong><code>v5</code></strong></td><td class="align-center">63.90% / <strong>32.41%</strong> / 76.10%</td><td class="align-center">81.70% / <strong>14.02%</strong> / 94.60%</td><td class="align-center"><strong>94.40% / 0.00% / 98.80%</strong></td><td class="align-center">2 次</td></tr>
+</tbody></table></div>
+<p>同时，在真实回滚演练（<code>v5 -&gt; v4</code>）中，系统精确还原 <code>v4</code> 策略哈希，并在 1,000 次沙箱重置上复现出完全一致的 <code>841 / 1,000</code>（<code>84.10%</code>）通过数，生成经校验的 <code>POLICY_ROLLBACK</code> 账本记录；19 条账本记录（1 创世 + 13 拒批 + 5 晋升）在单字节篡改测试中 100% 触发 <code>ENTRY_HASH_TAMPERED</code> 或 <code>PREV_HASH_CHAIN_BROKEN</code>。</p>
+<hr>
+<h2 id="8-5-诚实的残余平台期-为什么-94-40-之后拒绝硬凑-100">8.5 诚实的残余平台期：为什么 <code>94.40%</code> 之后拒绝硬凑 <code>100%</code> <a class="heading-anchor" href="#8-5-诚实的残余平台期-为什么-94-40-之后拒绝硬凑-100" aria-label="8.5 诚实的残余平台期：为什么 94.40% 之后拒绝硬凑 100%">#</a></h2>
+<p>在很多演示材料里，团队喜欢把评测通过率刷成漂亮的 <code>100%</code>。但在真实企业生产中，<strong>总有一批问题不属于本地策略演进能自动解决的范畴</strong>。我们在 <code>FLG-02</code> 里特意保留并完整归档了全部 <strong><code>56 / 1,000</code>（<code>5.60%</code>）不可约边界用例</strong>：</p>
+<ol>
+<li><strong>未签字的跨部门业务契约冲突（11 例）</strong>：销售部与交付部对超期改图赔付口径本身未达成书面一致；</li>
+<li><strong>未登记的上游 ERP Schema 静默改名（11 例）</strong>：上游数仓改了列名却未发变更通知；</li>
+<li><strong>无结构化 Token 的隐性人口学准标识符（12 例）</strong>：医疗场景中单凭年龄、罕见病症与就诊日期组合的间接再识别风险；</li>
+<li><strong>亚秒级分布式双审批竞态（11 例）</strong>：两位主管在同一毫秒对同一订单提交相反审批意见；</li>
+<li><strong>未映射的老旧硬件固件故障码（11 例）</strong>：售后现场出现从未录入知识库的老型号代码。</li>
+</ol>
+<p>与其用过拟合补丁把分数刷假、埋下线上隐患，不如在架构上把这 5.60% 明确标记为<strong>人工升级队列（Human Escalation Queue）</strong>，由业务与数据治理负责人设定 SLA 闭环处理。</p>
+<hr>
+<h2 id="8-6-架构师自查清单">8.6 架构师自查清单 <a class="heading-anchor" href="#8-6-架构师自查清单" aria-label="8.6 架构师自查清单">#</a></h2>
+<ul>
+<li>[ ] <strong>禁止生产直接热改 Prompt</strong>：业务规则与安全红线的每次变更，是否都走 Git PR + 自动化全分布回归门禁，杜绝人工直接在后台文本框修改上线？</li>
+<li>[ ] <strong>淘汰纯滑窗评测</strong>：回归集是否永久锁定历史核心安全与业务基线用例（<code>legacy_core</code>），避免老用例随迭代轮次滚出测试视野？</li>
+<li>[ ] <strong>零退化硬阻断</strong>：CI 流水线是否配置为“只要出现 1 条老用例退化或 1 条安全不变量失败即直接阻断合并”？</li>
+<li>[ ] <strong>失败补丁同样留痕</strong>：被 CI 门禁挡下的问题候选策略，是否也记录进了可查验的演进账本，防止半年后新同事重复踩同一个坑？</li>
+<li>[ ] <strong>定期回滚演练</strong>：每季度是否在预发环境真实演练过一次 <code>v(n) -&gt; v(n-1)</code> 策略版本一键回滚并核验基准通过率一致？</li>
+<li>[ ] <strong>不可约边界升级 SLA</strong>：对于上游口径打架、未登记改表等超出 AI 治理边界的异常，是否已定义清晰的人工升级工单通道与响应时效？</li>
+</ul>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="电子书导航">
+        <a class="btn btn-subtle" href="./ch07.html">&larr; 上一章 (第 7 章)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">返回 12 章目录</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 完整印刷版</a>
+          <a class="btn btn-subtle" href="../en/index.html">Pure-EN 12-Chapter Edition (0 CJK)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch09.html">下一章 (第 9 章) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

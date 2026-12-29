@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好</title>
+  <meta name="description" content="真实业务里，员工很少把纯文本贴进对话框，更多是直接拖一份经销商 .xlsx 报价表、订单 .csv、工单 .ndjson、客户 .eml 往来邮件、Markdown 交接表或 OCR 发票扫描文本。">
+  <link rel="canonical" href="https://nexusclaw.cn/newsletters/zh/issue-08.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好">
+  <meta property="og:description" content="真实业务里，员工很少把纯文本贴进对话框，更多是直接拖一份经销商 .xlsx 报价表、订单 .csv、工单 .ndjson、客户 .eml 往来邮件、Markdown 交接表或 OCR 发票扫描文本。">
+  <meta property="og:url" content="https://nexusclaw.cn/newsletters/zh/issue-08.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好">
+  <meta name="twitter:description" content="真实业务里，员工很少把纯文本贴进对话框，更多是直接拖一份经销商 .xlsx 报价表、订单 .csv、工单 .ndjson、客户 .eml 往来邮件、Markdown 交接表或 OCR 发票扫描文本。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://nexusclaw.cn/newsletters/zh/issue-08.html#article",
+      "url": "https://nexusclaw.cn/newsletters/zh/issue-08.html",
+      "headline": "NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好",
+      "name": "NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好",
+      "description": "真实业务里，员工很少把纯文本贴进对话框，更多是直接拖一份经销商 .xlsx 报价表、订单 .csv、工单 .ndjson、客户 .eml 往来邮件、Markdown 交接表或 OCR 发票扫描文本。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "24 期双周技术简报（中文）",
+          "item": "https://nexusclaw.cn/newsletters/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 08 期",
+          "item": "https://nexusclaw.cn/newsletters/zh/issue-08.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html" aria-current="page">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../newsletters/zh/index.html">24 期双周技术简报（中文）</a></li>
+          <li aria-current="page">第 08 期</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (3)</div>
+      <ol class="toc-list">
+        <li><a href="#flg-15-5-000-份真实格式文档实测">FLG-15 5,000 份真实格式文档实测</a></li>
+          <li><a href="#零依赖真-xlsx-怎么洗才不破坏文件">零依赖真 .xlsx 怎么洗才不破坏文件？</a></li>
+          <li><a href="#坦诚交代-20-个漏检-0-07-fn-与适用边界">坦诚交代 20 个漏检（0.07% FN）与适用边界</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-技术双周报-08-flg-15-真-openxml-xlsx-保结构预脱敏实测-100-00-完好">NexusClaw 技术双周报 #08：FLG-15 真 OpenXML .xlsx 保结构预脱敏实测 100.00% 完好</h1>
+<ul>
+<li><strong>期号与日期</strong>：2027-07-27 · 面向研发技术群 / 掘金 / 公众号双周技术简报</li>
+<li><strong>实证基线</strong>：<code>FLG-15</code> 多模态文档与表格预脱敏基准（<code>5,000</code> 份文档 / <code>30,257</code> PII / <code>31,886</code> 工业 BOM 料号，<code>seed=2026122908</code>）</li>
+</ul>
+<p>真实业务里，员工很少把纯文本贴进对话框，更多是直接拖一份经销商 <code>.xlsx</code> 报价表、订单 <code>.csv</code>、工单 <code>.ndjson</code>、客户 <code>.eml</code> 往来邮件、Markdown 交接表或 OCR 发票扫描文本。</p>
+<p>如果把这些文件当成纯字符串直接正则替换，立刻会发生两重灾难：<code>.xlsx</code> 压缩包损坏导致 Excel 打不开，CSV 引号转义错位导致列全崩，同时把表格里几万个工厂 BOM/SKU 料号顺手抹掉。</p>
+<h2 id="flg-15-5-000-份真实格式文档实测">FLG-15 5,000 份真实格式文档实测 <a class="heading-anchor" href="#flg-15-5-000-份真实格式文档实测" aria-label="FLG-15 5,000 份真实格式文档实测">#</a></h2>
+<p>我们在 6 种真实格式（<code>4,200</code> 份含 PII + <code>800</code> 份工业硬负例）上执行脱敏，并用 <strong>独立 Python 标准库解析器</strong>（<code>zipfile.ZipFile.testzip()</code>、<code>xml.etree.ElementTree</code>、<code>csv</code>、<code>json</code>、<code>email.parser</code>）做客观结构验真：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">方案</th><th class="align-right">全格式结构完好率 (<code>5,000</code> 份)</th><th class="align-right">实体精确 / 召回 / F1</th><th class="align-right">硬负例误杀 (<code>800</code> 份)</th><th class="align-right">BOM 完好率 (<code>31,886</code> 个)</th><th class="align-right">吞吐 / 中位耗时</th></tr></thead><tbody>
+<tr><td class="align-left">原生正则全文替换</td><td class="align-right"><code>41.70%</code> (<code>2,085/5,000</code>)</td><td class="align-right"><code>41.31%</code> / <code>71.55%</code> / <code>52.38%</code></td><td class="align-right"><code>99.63%</code></td><td class="align-right"><code>10.52%</code> (<code>3,353</code>)</td><td class="align-right"><code>26,901 docs/s</code> / <code>0.0173 ms</code></td></tr>
+<tr><td class="align-left"><strong>NexusClaw 保结构脱敏网关</strong></td><td class="align-right"><strong><code>100.00%</code> (<code>5,000/5,000</code>)</strong></td><td class="align-right"><strong><code>100.00%</code> / <code>99.93%</code> / <code>99.97%</code></strong></td><td class="align-right"><strong><code>0.00%</code></strong></td><td class="align-right"><strong><code>100.00%</code> (<code>31,886</code>)</strong></td><td class="align-right"><strong><code>6,657.1 docs/s</code> / <code>0.0637 ms</code></strong></td></tr>
+</tbody></table></div>
+<p>原生正则打坏了 <strong><code>58.30%</code></strong> 的文档、毁掉 <strong><code>89.48%</code></strong> 的 BOM 料号；NexusClaw 在 6 种格式上全部达成 <strong><code>100.00%</code> 结构完好</strong>、<strong><code>99.97%</code> F1</strong>（<code>30,237/30,257</code> 检出、<code>0</code> 误杀）、<strong><code>31,886/31,886</code> BOM 零损</strong>，吞吐达 <strong><code>6,657.1 docs/s</code></strong>（<code>p50 0.0637 ms</code>）。</p>
+<h2 id="零依赖真-xlsx-怎么洗才不破坏文件">零依赖真 <code>.xlsx</code> 怎么洗才不破坏文件？ <a class="heading-anchor" href="#零依赖真-xlsx-怎么洗才不破坏文件" aria-label="零依赖真 .xlsx 怎么洗才不破坏文件？">#</a></h2>
+<p><code>.xlsx</code> 本质是 PKZIP 封装的 OpenXML，单元格文本主要集中在 <code>xl/sharedStrings.xml</code>。<code>src/xlsx-codec.mjs</code> 用 Node 原生 <code>node:zlib</code> 在内存解压该条目，只清洗 <code>&lt;si&gt;&lt;t&gt;</code> 文本节点并做 XML 字符转义，再重算 ZIP CRC32 与中央目录偏移后回封：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JS</span></div><pre><code class="language-js">// benchmarks/flg15-multimodal-redaction/src/xlsx-codec.mjs 核心思路
+if (entry.name === &#39;xl/sharedStrings.xml&#39;) {
+  const xml = inflateEntry(entry).toString(&#39;utf8&#39;);
+  const cleanXml = scrubSharedStringNodes(xml, (txt) =&gt; escapeXml(redactPreservingBom(txt)));
+  entry.replaceDeflatePayloadAndCrc32(Buffer.from(cleanXml, &#39;utf8&#39;));
+}</code></pre></div>
+<h2 id="坦诚交代-20-个漏检-0-07-fn-与适用边界">坦诚交代 20 个漏检（0.07% FN）与适用边界 <a class="heading-anchor" href="#坦诚交代-20-个漏检-0-07-fn-与适用边界" aria-label="坦诚交代 20 个漏检（0.07% FN）与适用边界">#</a></h2>
+<p>我们没有藏掉漏检样本，全部写在 <code>residual-failure-audit.json</code> 里：</p>
+<ul>
+<li><strong>6 例 <code>.eml</code> 里的 Base64 二进制附件</strong>：压缩在邮件正文里的图片或 PDF 附件需要先做 MIME 拆包与 OCR，纯文本段解析碰不到。</li>
+<li><strong>14 例重度缺字 OCR</strong>：数字残缺触发校验和拒判，避免误杀合法工业编码。</li>
+<li><strong>选型边界</strong>：如果团队用 <strong>Dify、Coze、n8n</strong> 只处理纯文本公开问答，不需要引入 OpenXML 编解码器；一旦业务开始上传真实 Excel 报价单与工厂 BOM 表，保结构脱敏就是底线。</li>
+</ul>
+<p>复现：<code>cd benchmarks/flg15-multimodal-redaction &amp;&amp; npm run gen &amp;&amp; npm test</code>；进阶贡献可认领 <strong><code>GFI-15</code></strong>（5 小时），补齐 <code>t=&quot;inlineStr&quot;</code> 内联单元格清洗。</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="双周报导航">
+        <a class="btn btn-subtle" href="./issue-07.html">&larr; 上一期 (#07)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">全部 12 期中文</a>
+          <a class="btn btn-subtle" href="../en/issue-08.html">Pure-EN Edition (Issue #08)</a>
+          <a class="btn btn-subtle" href="../../oss-releases/workshops.html">12 期实战工作坊</a>
+        </div>
+        <a class="btn btn-primary" href="./issue-09.html">下一期 (#09) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

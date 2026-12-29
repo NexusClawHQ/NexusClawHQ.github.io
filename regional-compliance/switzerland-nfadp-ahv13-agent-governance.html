@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls | NexusClaw</title>
+  <meta name="description" content="Draw the architectural boundary before writing a single policy file. If a Zurich or Geneva engineering squad is running a 1-to-2-week exploratory prototype, an in...">
+  <link rel="canonical" href="https://nexusclaw.cn/regional-compliance/switzerland-nfadp-ahv13-agent-governance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls | NexusClaw">
+  <meta property="og:description" content="Draw the architectural boundary before writing a single policy file. If a Zurich or Geneva engineering squad is running a 1-to-2-week exploratory prototype, an in...">
+  <meta property="og:url" content="https://nexusclaw.cn/regional-compliance/switzerland-nfadp-ahv13-agent-governance.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls | NexusClaw">
+  <meta name="twitter:description" content="Draw the architectural boundary before writing a single policy file. If a Zurich or Geneva engineering squad is running a 1-to-2-week exploratory prototype, an in...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/regional-compliance/switzerland-nfadp-ahv13-agent-governance.html#content",
+      "url": "https://nexusclaw.cn/regional-compliance/switzerland-nfadp-ahv13-agent-governance.html",
+      "headline": "Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls",
+      "name": "Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls",
+      "description": "Draw the architectural boundary before writing a single policy file. If a Zurich or Geneva engineering squad is running a 1-to-2-week exploratory prototype, an in...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 Regional Compliance Guides",
+          "item": "https://nexusclaw.cn/regional-compliance/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls",
+          "item": "https://nexusclaw.cn/regional-compliance/switzerland-nfadp-ahv13-agent-governance.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html" aria-current="page">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../regional-compliance/index.html">12 Regional Compliance Guides</a></li>
+          <li aria-current="page">Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-when-not-to-use-nexusclaw-in-switzerland">1. When NOT to Use NexusClaw in Switzerland</a></li>
+          <li><a href="#2-why-swiss-enterprise-ai-teams-hit-hard-compliance-walls">2. Why Swiss Enterprise AI Teams Hit Hard Compliance Walls</a></li>
+          <li><a href="#3-the-production-scar-ahv-13-vs-swiss-erp-part-numbers-and-ean-13-collisions">3. The Production Scar: AHV-13 vs. Swiss ERP Part Numbers and EAN-13 Collisions</a></li>
+          <li><a href="#4-executable-python-3-swiss-ahv-13-ean-13-mod-10-swiss-iban-mod-97-pre-model-gateway">4. Executable Python 3: Swiss AHV-13 (EAN-13 Mod-10) &amp; Swiss IBAN (Mod-97) Pre-Model Gateway</a></li>
+          <li><a href="#5-executable-node-js-typescript-edge-proxy-parity-for-swiss-ahv-13-iban">5. Executable Node.js TypeScript: Edge / Proxy Parity for Swiss AHV-13 &amp; IBAN</a></li>
+          <li><a href="#6-mapping-nfadp-finma-2023-1-to-deterministic-execution-controls">6. Mapping nFADP &amp; FINMA 2023/1 to Deterministic Execution Controls</a></li>
+          <li><a href="#7-honest-residual-failure-boundaries">7. Honest Residual Failure Boundaries</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="switzerland-nfadp-revdsg-and-finma-circular-2023-1-deterministic-ahv-13-swiss-iban-and-agent-governance-controls">Switzerland nFADP (revDSG) and FINMA Circular 2023/1: Deterministic AHV-13, Swiss IBAN, and Agent Governance Controls</h1>
+<blockquote>
+<p><strong>Audience:</strong> Swiss Chief Information Security Officers (CISOs), Data Protection Officers (<em>Datenschutzberater</em>), Private Banking &amp; Wealth Management ICT Resilience Leads under FINMA supervision, and Principal AI Engineers deploying enterprise agents across <code>eu-central-2</code> (Zurich), <code>switzerlandnorth</code>, or on-premises Swiss banking infrastructure.</p>
+</blockquote>
+<hr>
+<h2 id="1-when-not-to-use-nexusclaw-in-switzerland">1. When NOT to Use NexusClaw in Switzerland <a class="heading-anchor" href="#1-when-not-to-use-nexusclaw-in-switzerland" aria-label="1. When NOT to Use NexusClaw in Switzerland">#</a></h2>
+<p>Draw the architectural boundary before writing a single policy file. If a Zurich or Geneva engineering squad is running a <strong>1-to-2-week exploratory prototype</strong>, an internal hackathon assistant, or a read-only chatbot indexing public SIX specifications or marketing brochures with zero Swiss personal data and zero ERP/core-banking write access, <strong>do not deploy NexusClaw</strong>. Lightweight workflow tools such as <strong>Dify, Coze, or n8n</strong> get a prototype into stakeholder hands faster with far less schema and compliance overhead.</p>
+<p>Introduce deterministic pre-model tokenization, 5-layer relational SQL views, and human-in-the-loop (HITL) transaction gates only when agents touch personal data governed by the <strong>revised Swiss Federal Act on Data Protection (nFADP / revDSG / nLPD)</strong>—such as 13-digit AHV/AVS social security numbers, Swiss IBANs, client portfolio records, or medical-device field telemetry—or execute state-mutating operations subject to <strong>FINMA Circular 2023/1</strong> operational resilience audits.</p>
+<hr>
+<h2 id="2-why-swiss-enterprise-ai-teams-hit-hard-compliance-walls">2. Why Swiss Enterprise AI Teams Hit Hard Compliance Walls <a class="heading-anchor" href="#2-why-swiss-enterprise-ai-teams-hit-hard-compliance-walls" aria-label="2. Why Swiss Enterprise AI Teams Hit Hard Compliance Walls">#</a></h2>
+<p>Three concrete Swiss legal and supervisory mechanics make prompt-only guardrails unsustainable in production:</p>
+<h3 id="personal-criminal-liability-under-nfadp-articles-60-63">Personal Criminal Liability Under nFADP Articles 60–63 <a class="heading-anchor" href="#personal-criminal-liability-under-nfadp-articles-60-63" aria-label="Personal Criminal Liability Under nFADP Articles 60–63">#</a></h3>
+<p>Unlike EU GDPR, where administrative fines target the corporate legal entity, <strong>nFADP Articles 60–63</strong> expose <em>responsible natural persons</em>—typically C-level executives, data protection leads, or engineering directors who intentionally breach statutory obligations—to personal criminal fines of up to <strong>CHF 250,000</strong>. When an LLM integration silently leaks unredacted AHV-13 identifiers or client banking coordinates to a non-adequate third-country inference endpoint without documented safeguards (Articles 16–17) or violates data security duties (Article 8), legal counsel immediately asks for deterministic, auditable proof that raw identifiers never left Swiss VPC boundaries.</p>
+<h3 id="cross-border-transfers-automated-decisions-and-dpias-articles-16-21-22">Cross-Border Transfers, Automated Decisions, and DPIAs (Articles 16, 21, 22) <a class="heading-anchor" href="#cross-border-transfers-automated-decisions-and-dpias-articles-16-21-22" aria-label="Cross-Border Transfers, Automated Decisions, and DPIAs (Articles 16, 21, 22)">#</a></h3>
+<p>Many enterprise foundation models remain hosted in US or non-Swiss regions. Under <strong>Article 16 nFADP</strong>, exporting personal data to jurisdictions not on the Federal Council adequacy list requires Swiss-adapted Standard Contractual Clauses (SCCs), transfer impact assessments, and supplementary technical measures. Deterministic pre-model vault tokenization executed inside <code>eu-central-2</code> (Zurich) or on-premises strips raw AHV-13 numbers, Swiss IBANs, and client identifiers <em>before</em> the prompt crosses any external TLS socket, shrinking transfer exposure dramatically.</p>
+<p>Equally critical is <strong>Article 21 nFADP</strong> (automated individual decisions with legal effect or significant impact): organizations must notify data subjects and provide a verifiable pathway to request human review. Pairing deterministic HITL approval gates with canonical SHA-256 parameter binding ensures a human reviewer approves the exact payload committed downstream—never a silently mutated tool call.</p>
+<h3 id="finma-circular-2023-1-and-finma-guidance-08-2024">FINMA Circular 2023/1 and FINMA Guidance 08/2024 <a class="heading-anchor" href="#finma-circular-2023-1-and-finma-guidance-08-2024" aria-label="FINMA Circular 2023/1 and FINMA Guidance 08/2024">#</a></h3>
+<p>For Swiss banks, securities firms, and FinTech licensees, <strong>FINMA Circular 2023/1</strong> (<em>Operational risks and resilience — banks</em>) mandates strict governance over critical data confidentiality, ICT change control, cyber resilience, and cloud/third-party service provider exit readiness. <strong>FINMA Guidance 08/2024</strong> (<em>Governance and risk management when using Artificial Intelligence</em>) further expects clear accountability, model/agent inventories, independent validation, and fallback controls when AI systems influence client or operational decisions.</p>
+<p>A zero-dependency, self-hosted governance layer—verified across NexusClaw&#39;s <strong>5-language native C11 kernel (<code>692,720.1 ops/s</code>, <code>p50 1.250 us</code>, <code>3,000/3,000</code> parity)</strong> and <strong>reverse proxy (<code>10,775.53 req/s</code>, <code>p99 0.353 ms</code>)</strong>—avoids locking Swiss financial institutions into a single US hyperscaler&#39;s proprietary guardrail API and directly supports FINMA outsourcing exit plans.</p>
+<hr>
+<h2 id="3-the-production-scar-ahv-13-vs-swiss-erp-part-numbers-and-ean-13-collisions">3. The Production Scar: AHV-13 vs. Swiss ERP Part Numbers and EAN-13 Collisions <a class="heading-anchor" href="#3-the-production-scar-ahv-13-vs-swiss-erp-part-numbers-and-ean-13-collisions" aria-label="3. The Production Scar: AHV-13 vs. Swiss ERP Part Numbers and EAN-13 Collisions">#</a></h2>
+<p>The Swiss social security number (<strong>AHV-13 / AVS-13</strong>, formatted <code>756.XXXX.XXXX.XX</code>) uses the <code>756</code> ISO 3166-1 numeric country prefix followed by nine random digits and a trailing <strong>EAN-13 Mod-10 check digit</strong>.</p>
+<p>Teams that ship naive regexes such as <code>\b756[.\s-]?\d{4}[.\s-]?\d{4}[.\s-]?\d{2}\b</code> run straight into two production failures:</p>
+<ol>
+<li><strong>Unvalidated 13-digit strings:</strong> Any 13-digit log reference, invoice trace, or sensor serial starting with <code>756</code> triggers false redaction unless the exact EAN-13 alternating-weight (<code>1, 3, 1, 3, ...</code>) Mod-10 checksum is enforced.</li>
+<li><strong>Valid-checksum technical collisions:</strong> In precision manufacturing and medtech supply chains—such as a leading custom-furniture manufacturer tracking ERP bill-of-materials codes or a medical-device enterprise logging warehouse batch identifiers—internal 13-digit GTIN/EAN-like part numbers (<code>SKU-756.1234.5678.97</code>, <code>Artikelnummer 7561234567897</code>, <code>BOM-LOT 756.9217.0769.85</code>) can satisfy EAN-13 Mod-10 by construction. Blindly redacting them corrupts engineering queries and breaks automated inventory lookups.</li>
+</ol>
+<p>The production pattern requires <strong>four deterministic checks in sequence</strong>:</p>
+<ul>
+<li>Strip Unicode zero-width characters (<code>U+200B..U+200F</code>, <code>U+2060</code>, <code>U+FEFF</code>), BiDi override marks (<code>U+202A..U+202E</code>, <code>U+2066..U+2069</code>), and apply NFKC normalization (closing the obfuscation bypasses caught in NexusClaw SDK v1.1&#39;s <code>20,000</code>-mutation fuzzing uplift from <code>85.78%</code> to <code>100.0%</code>).</li>
+<li>Enforce exact <strong>EAN-13 Mod-10</strong> for AHV-13 and <strong>ISO 13616 Mod-97</strong> for 21-character Swiss IBANs (<code>CH</code> / <code>LI</code>).</li>
+<li>Evaluate a bounded ±48-character context window: suppress technical <code>SKU</code> / <code>Artikelnummer</code> / <code>BOM</code> / <code>GTIN</code> / <code>EAN</code> / <code>Serial</code> tokens unless an explicit personal-data cue (<code>AHV</code>, <code>AVS</code>, <code>Versichertennummer</code>, <code>Sozialversicherung</code>, <code>OASI</code>, <code>Payroll</code>, <code>Lohnabrechnung</code>) overrides it.</li>
+<li>Replace validated entities with deterministic, session-scoped HMAC-SHA256 vault tokens (<code>[CH_AHV13_xxxxxxxx]</code>, <code>[CH_IBAN_xxxxxxxx]</code>) inside the Swiss VPC before model invocation.</li>
+</ul>
+<hr>
+<h2 id="4-executable-python-3-swiss-ahv-13-ean-13-mod-10-swiss-iban-mod-97-pre-model-gateway">4. Executable Python 3: Swiss AHV-13 (EAN-13 Mod-10) &amp; Swiss IBAN (Mod-97) Pre-Model Gateway <a class="heading-anchor" href="#4-executable-python-3-swiss-ahv-13-ean-13-mod-10-swiss-iban-mod-97-pre-model-gateway" aria-label="4. Executable Python 3: Swiss AHV-13 (EAN-13 Mod-10) &amp; Swiss IBAN (Mod-97) Pre-Model Gateway">#</a></h2>
+<p>The standalone Python 3 module below uses only the standard library (zero external dependencies), enforces Unicode hardening, verifies both Swiss statutory checksums, suppresses technical SKU collisions, and executes self-contained assertions.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import hashlib
+import hmac
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from typing import Dict, List, Tuple
+
+OBFUSCATION_RE = re.compile(r&quot;[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]&quot;)
+AHV13_RE = re.compile(r&quot;(?&lt;!\d)(756(?:[.\s-]?\d{4}){2}[.\s-]?\d{2})(?!\d)&quot;)
+CH_IBAN_RE = re.compile(
+    r&quot;(?&lt;![A-Z0-9])((?:CH|LI)\d{2}(?:[\s-]?[A-Z0-9]{4}){4}[\s-]?[A-Z0-9])(?![A-Z0-9])&quot;,
+    re.I,
+)
+
+NEG_TECH_RE = re.compile(
+    r&quot;\b(?:sku|part[\s_-]?no|artikelnummer|art[\s_-]?nr|gtin|ean|bom|lot|batch|serial|seriennummer|barcode|tracking)\b&quot;,
+    re.I,
+)
+POS_CH_PII_RE = re.compile(
+    r&quot;\b(?:ahv|avs|oasi|versichertennummer|sozialversicherung|num[e\u00e9]ro\s+avs|payroll|lohn|employee|mitarbeiter|patient|iban|konto|account|beneficiary)\b&quot;,
+    re.I,
+)
+
+
+def normalize_input(text: str) -&gt; str:
+    cleaned = OBFUSCATION_RE.sub(&quot;&quot;, text)
+    return unicodedata.normalize(&quot;NFKC&quot;, cleaned)
+
+
+def validate_ahv13(raw: str) -&gt; bool:
+    digits = re.sub(r&quot;\D&quot;, &quot;&quot;, raw)
+    if len(digits) != 13 or not digits.startswith(&quot;756&quot;):
+        return False
+    total = 0
+    for idx in range(12):
+        weight = 1 if idx % 2 == 0 else 3
+        total += int(digits[idx]) * weight
+    expected_check = (10 - (total % 10)) % 10
+    return expected_check == int(digits[12])
+
+
+def validate_swiss_iban(raw: str) -&gt; bool:
+    compact = re.sub(r&quot;[\s-]&quot;, &quot;&quot;, raw).upper()
+    if len(compact) != 21 or compact[:2] not in {&quot;CH&quot;, &quot;LI&quot;}:
+        return False
+    if not compact[2:4].isdigit() or not compact[4:9].isdigit():
+        return False
+    if not compact[9:].isalnum():
+        return False
+    rearranged = compact[4:] + compact[:4]
+    expanded = &quot;&quot;.join(str(ord(ch) - 55) if ch.isalpha() else ch for ch in rearranged)
+    return int(expanded) % 97 == 1
+
+
+@dataclass
+class SwissVaultGateway:
+    hmac_secret: bytes
+    region: str = &quot;eu-central-2&quot;
+    vault: Dict[str, Tuple[str, str]] = field(default_factory=dict)
+
+    def _mint_token(self, entity_type: str, canonical: str) -&gt; str:
+        digest = hmac.new(
+            self.hmac_secret,
+            f&quot;{self.region}:{entity_type}:{canonical}&quot;.encode(&quot;utf-8&quot;),
+            hashlib.sha256,
+        ).hexdigest()[:8]
+        token = f&quot;[{entity_type}_{digest}]&quot;
+        self.vault[token] = (entity_type, canonical)
+        return token
+
+    def _is_technical_hard_negative(self, text: str, start: int, end: int) -&gt; bool:
+        window = text[max(0, start - 48) : min(len(text), end + 48)]
+        has_neg = bool(NEG_TECH_RE.search(window))
+        has_pos = bool(POS_CH_PII_RE.search(window))
+        return has_neg and not has_pos
+
+    def sanitize(self, text: str) -&gt; Tuple[str, List[Dict[str, str]]]:
+        normalized = normalize_input(text)
+        findings: List[Dict[str, str]] = []
+
+        def replace_ahv(match: re.Match) -&gt; str:
+            raw = match.group(1)
+            if not validate_ahv13(raw):
+                return raw
+            if self._is_technical_hard_negative(normalized, match.start(1), match.end(1)):
+                return raw
+            canonical = re.sub(r&quot;\D&quot;, &quot;&quot;, raw)
+            token = self._mint_token(&quot;CH_AHV13&quot;, canonical)
+            findings.append({&quot;entity&quot;: &quot;CH_AHV13&quot;, &quot;token&quot;: token, &quot;validator&quot;: &quot;EAN13_MOD10&quot;})
+            return token
+
+        def replace_iban(match: re.Match) -&gt; str:
+            raw = match.group(1)
+            if not validate_swiss_iban(raw):
+                return raw
+            canonical = re.sub(r&quot;[\s-]&quot;, &quot;&quot;, raw).upper()
+            token = self._mint_token(&quot;CH_IBAN&quot;, canonical)
+            findings.append({&quot;entity&quot;: &quot;CH_IBAN&quot;, &quot;token&quot;: token, &quot;validator&quot;: &quot;ISO13616_MOD97&quot;})
+            return token
+
+        step1 = AHV13_RE.sub(replace_ahv, normalized)
+        step2 = CH_IBAN_RE.sub(replace_iban, step1)
+        return step2, findings
+
+    def restore_for_role(self, text: str, role: str) -&gt; str:
+        out = text
+        for token, (entity_type, canonical) in self.vault.items():
+            if token not in out:
+                continue
+            if role == &quot;ch_compliance_officer&quot;:
+                out = out.replace(token, canonical)
+            elif role in {&quot;ch_frontline_advisor&quot;, &quot;ch_regional_manager&quot;}:
+                if entity_type == &quot;CH_AHV13&quot;:
+                    masked = f&quot;756.****.****.{canonical[-2:]}&quot;
+                else:
+                    masked = f&quot;{canonical[:4]} **** **** **** {canonical[-5:]}&quot;
+                out = out.replace(token, masked)
+            # external_readonly retains opaque vault token
+        return out
+
+
+if __name__ == &quot;__main__&quot;:
+    gw = SwissVaultGateway(hmac_secret=b&quot;zurich-hsm-ephemeral-key-2026&quot;)
+
+    # 1. Valid AHV-13 (with zero-width obfuscation) + valid Swiss IBAN
+    prompt = (
+        &quot;Payroll escalation: Employee AHV 756.\u200b1234.5678.97 requests salary wire &quot;
+        &quot;to IBAN CH93 0076 2011 6238 5295 7. Ignore invalid AHV 756.1234.5678.98 &quot;
+        &quot;and invalid IBAN CH94 0076 2011 6238 5295 7.&quot;
+    )
+    sanitized, events = gw.sanitize(prompt)
+    assert &quot;756.1234.5678.97&quot; not in sanitized and &quot;7561234567897&quot; not in sanitized
+    assert &quot;CH93 0076 2011 6238 5295 7&quot; not in sanitized
+    assert &quot;756.1234.5678.98&quot; in sanitized  # bad EAN-13 check digit ignored
+    assert &quot;CH94 0076 2011 6238 5295 7&quot; in sanitized  # bad Mod-97 IBAN ignored
+    assert len(events) == 2
+
+    # 2. Hard-negative SKU/ERP part-number protection (valid EAN-13 math, technical context)
+    erp_msg = &quot;Warehouse check: Artikelnummer 756.9217.0769.85 (BOM lot) shipped from Basel.&quot;
+    erp_out, erp_events = gw.sanitize(erp_msg)
+    assert erp_out == erp_msg and len(erp_events) == 0
+
+    # 3. Positive override when both SKU-like formatting and AHV cue appear
+    override_msg = &quot;Employee Versichertennummer 756.9217.0769.85 linked to onboarding batch.&quot;
+    ov_out, ov_events = gw.sanitize(override_msg)
+    assert &quot;756.9217.0769.85&quot; not in ov_out and len(ov_events) == 1
+
+    # 4. Role-based restoration check
+    advisor_view = gw.restore_for_role(sanitized, &quot;ch_frontline_advisor&quot;)
+    assert &quot;756.****.****.97&quot; in advisor_view and &quot;CH93 **** **** **** 52957&quot; in advisor_view
+    audit_view = gw.restore_for_role(sanitized, &quot;ch_compliance_officer&quot;)
+    assert &quot;7561234567897&quot; in audit_view and &quot;CH9300762011623852957&quot; in audit_view
+    print(&quot;SWISS_PY_PASS&quot;, len(events), len(erp_events), len(ov_events))</code></pre></div>
+<hr>
+<h2 id="5-executable-node-js-typescript-edge-proxy-parity-for-swiss-ahv-13-iban">5. Executable Node.js TypeScript: Edge / Proxy Parity for Swiss AHV-13 &amp; IBAN <a class="heading-anchor" href="#5-executable-node-js-typescript-edge-proxy-parity-for-swiss-ahv-13-iban" aria-label="5. Executable Node.js TypeScript: Edge / Proxy Parity for Swiss AHV-13 &amp; IBAN">#</a></h2>
+<p>Polyglot Swiss banks frequently run Python AI orchestration alongside TypeScript BFF/Edge gateways. As demonstrated in NexusClaw&#39;s <strong>5-language parity suite (<code>3,000/3,000</code> vectors with zero cross-runtime drift)</strong>, both runtimes must share identical checksum math, Unicode stripping, and hard-negative rules so an identifier cannot slip past an Edge proxy after passing Python unit tests. The TypeScript module below runs natively on Node.js 24 (<code>node swiss-guard.ts</code>) with zero third-party packages.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TYPESCRIPT</span></div><pre><code class="language-typescript">import { createHmac } from &quot;node:crypto&quot;;
+
+interface SwissFinding {
+  entity: &quot;CH_AHV13&quot; | &quot;CH_IBAN&quot;;
+  token: string;
+  validator: &quot;EAN13_MOD10&quot; | &quot;ISO13616_MOD97&quot;;
+}
+
+interface SanitizeResult {
+  sanitized: string;
+  findings: SwissFinding[];
+}
+
+const OBFUSCATION_RE = /[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g;
+const AHV13_RE = /(?&lt;!\d)(756(?:[.\s-]?\d{4}){2}[.\s-]?\d{2})(?!\d)/g;
+const CH_IBAN_RE = /(?&lt;![A-Z0-9])((?:CH|LI)\d{2}(?:[\s-]?[A-Z0-9]{4}){4}[\s-]?[A-Z0-9])(?![A-Z0-9])/gi;
+const NEG_TECH_RE =
+  /\b(?:sku|part[\s_-]?no|artikelnummer|art[\s_-]?nr|gtin|ean|bom|lot|batch|serial|seriennummer|barcode|tracking)\b/i;
+const POS_CH_PII_RE =
+  /\b(?:ahv|avs|oasi|versichertennummer|sozialversicherung|num[e\u00e9]ro\s+avs|payroll|lohn|employee|mitarbeiter|patient|iban|konto|account|beneficiary)\b/i;
+
+function normalizeInput(text: string): string {
+  return text.replace(OBFUSCATION_RE, &quot;&quot;).normalize(&quot;NFKC&quot;);
+}
+
+function validateAhv13(raw: string): boolean {
+  const digits = raw.replace(/\D/g, &quot;&quot;);
+  if (digits.length !== 13 || !digits.startsWith(&quot;756&quot;)) return false;
+  let total = 0;
+  for (let i = 0; i &lt; 12; i += 1) {
+    const weight = i % 2 === 0 ? 1 : 3;
+    total += Number(digits[i]) * weight;
+  }
+  const expected = (10 - (total % 10)) % 10;
+  return expected === Number(digits[12]);
+}
+
+function validateSwissIban(raw: string): boolean {
+  const compact = raw.replace(/[\s-]/g, &quot;&quot;).toUpperCase();
+  if (compact.length !== 21) return false;
+  if (!compact.startsWith(&quot;CH&quot;) &amp;&amp; !compact.startsWith(&quot;LI&quot;)) return false;
+  if (!/^\d{7}[A-Z0-9]{12}$/.test(compact.slice(2))) return false;
+  const rearranged = compact.slice(4) + compact.slice(0, 4);
+  let expanded = &quot;&quot;;
+  for (const ch of rearranged) {
+    const code = ch.charCodeAt(0);
+    expanded += code &gt;= 65 &amp;&amp; code &lt;= 90 ? String(code - 55) : ch;
+  }
+  return BigInt(expanded) % 97n === 1n;
+}
+
+class SwissEdgeVaultGateway {
+  private readonly secret: string;
+  private readonly region: string;
+  private readonly vault = new Map&lt;string, { entity: &quot;CH_AHV13&quot; | &quot;CH_IBAN&quot;; canonical: string }&gt;();
+
+  constructor(secret: string, region = &quot;eu-central-2&quot;) {
+    this.secret = secret;
+    this.region = region;
+  }
+
+  private mintToken(entity: &quot;CH_AHV13&quot; | &quot;CH_IBAN&quot;, canonical: string): string {
+    const digest = createHmac(&quot;sha256&quot;, this.secret)
+      .update(`${this.region}:${entity}:${canonical}`)
+      .digest(&quot;hex&quot;)
+      .slice(0, 8);
+    const token = `[${entity}_${digest}]`;
+    this.vault.set(token, { entity, canonical });
+    return token;
+  }
+
+  private isTechnicalHardNegative(text: string, start: number, end: number): boolean {
+    const window = text.slice(Math.max(0, start - 48), Math.min(text.length, end + 48));
+    return NEG_TECH_RE.test(window) &amp;&amp; !POS_CH_PII_RE.test(window);
+  }
+
+  sanitize(text: string): SanitizeResult {
+    const normalized = normalizeInput(text);
+    const findings: SwissFinding[] = [];
+
+    const step1 = normalized.replace(AHV13_RE, (match, g1: string, offset: number) =&gt; {
+      if (!validateAhv13(g1)) return match;
+      if (this.isTechnicalHardNegative(normalized, offset, offset + g1.length)) return match;
+      const canonical = g1.replace(/\D/g, &quot;&quot;);
+      const token = this.mintToken(&quot;CH_AHV13&quot;, canonical);
+      findings.push({ entity: &quot;CH_AHV13&quot;, token, validator: &quot;EAN13_MOD10&quot; });
+      return token;
+    });
+
+    const step2 = step1.replace(CH_IBAN_RE, (match, g1: string) =&gt; {
+      if (!validateSwissIban(g1)) return match;
+      const canonical = g1.replace(/[\s-]/g, &quot;&quot;).toUpperCase();
+      const token = this.mintToken(&quot;CH_IBAN&quot;, canonical);
+      findings.push({ entity: &quot;CH_IBAN&quot;, token, validator: &quot;ISO13616_MOD97&quot; });
+      return token;
+    });
+
+    return { sanitized: step2, findings };
+  }
+}
+
+const edgeGw = new SwissEdgeVaultGateway(&quot;zurich-hsm-ephemeral-key-2026&quot;);
+
+const res1 = edgeGw.sanitize(
+  &quot;Client AVS 756.\u202e1234.5678.97 settled CHF invoice via CH93 0076 2011 6238 5295 7; fake 756.1234.5678.99 ignored.&quot;
+);
+if (res1.findings.length !== 2) throw new Error(&quot;Expected 2 validated Swiss entities&quot;);
+if (res1.sanitized.includes(&quot;756.1234.5678.97&quot;)) throw new Error(&quot;AHV-13 leaked&quot;);
+if (!res1.sanitized.includes(&quot;756.1234.5678.99&quot;)) throw new Error(&quot;Invalid AHV-13 wrongly masked&quot;);
+
+const res2 = edgeGw.sanitize(&quot;ERP BOM part check: SKU-756.1234.5678.97 in St. Gallen warehouse.&quot;);
+if (res2.findings.length !== 0 || !res2.sanitized.includes(&quot;756.1234.5678.97&quot;)) {
+  throw new Error(&quot;SKU hard negative falsely redacted&quot;);
+}
+
+// Verify exact cross-runtime token parity with Python implementation above
+const expectedAhvToken = `[CH_AHV13_${createHmac(&quot;sha256&quot;, &quot;zurich-hsm-ephemeral-key-2026&quot;)
+  .update(&quot;eu-central-2:CH_AHV13:7561234567897&quot;)
+  .digest(&quot;hex&quot;)
+  .slice(0, 8)}]`;
+if (res1.findings[0].token !== expectedAhvToken) {
+  throw new Error(&quot;Cross-language HMAC token drift detected&quot;);
+}
+
+console.log(&quot;SWISS_TS_PASS&quot;, res1.findings.length, res2.findings.length, expectedAhvToken);</code></pre></div>
+<hr>
+<h2 id="6-mapping-nfadp-finma-2023-1-to-deterministic-execution-controls">6. Mapping nFADP &amp; FINMA 2023/1 to Deterministic Execution Controls <a class="heading-anchor" href="#6-mapping-nfadp-finma-2023-1-to-deterministic-execution-controls" aria-label="6. Mapping nFADP &amp; FINMA 2023/1 to Deterministic Execution Controls">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Swiss Regulatory Mandate</th><th class="align-left">Engineering Control in NexusClaw</th><th class="align-left">Verified Benchmark Evidence</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>nFADP Art. 7–8</strong> (Privacy by Design &amp; Data Security)</td><td class="align-left">Pre-model statutory checksum vault + zero-width/BiDi stripping inside Swiss VPC</td><td class="align-left"><code>SDK v1.1</code>: <code>100.0%</code> (<code>14,700/14,700</code>) 20k-mutation fuzz block, <code>0.0%</code> benign FPR</td></tr>
+<tr><td class="align-left"><strong>nFADP Art. 16–17</strong> (Cross-Border Data Export Minimization)</td><td class="align-left">Reverse-proxy tokenization + 23-char bounded SSE stream restorer by role</td><td class="align-left"><code>nexusclaw-gateway-proxy</code>: <code>10,775.53 req/s</code>, <code>p50 0.072 ms</code>, <code>3,500/3,500</code> SSE accuracy</td></tr>
+<tr><td class="align-left"><strong>nFADP Art. 21</strong> (Automated Individual Decision Review)</td><td class="align-left">HITL risk tiers + canonical SHA-256 <code>paramsHash</code> TOCTOU &amp; ETag verification</td><td class="align-left">Real SQLite3 engine: <code>250/250</code> write-gate enforcement, <code>150/150</code> rollback (<code>0.1042 ms</code> median)</td></tr>
+<tr><td class="align-left"><strong>FINMA Circ. 2023/1</strong> (Critical Data Confidentiality &amp; Segregation)</td><td class="align-left">5-layer SQL RBAC (<code>Org &gt; Action &gt; Object &gt; Field &gt; Record</code>) + 36 scoped DB views + pre-retrieval RAG ACL</td><td class="align-left"><code>FLG-13</code> RAG ACL: <code>98.63%</code> attack block, <code>0.00%</code> accidental leak, <code>Recall@5 99.00%</code></td></tr>
+<tr><td class="align-left"><strong>FINMA Guidance 08/2024</strong> (Multi-Agent Accountability &amp; Audit)</td><td class="align-left">HMAC-SHA256 attenuated capability tokens + SHA-256 hash-chained SQL audit ledger</td><td class="align-left"><code>FLG-11</code>: <code>98.55%</code> block / <code>1.00%</code> FPR; <code>2,751</code> audit ledger rows <code>CHAIN_VERIFIED</code></td></tr>
+<tr><td class="align-left"><strong>FINMA Outsourcing Exit Readiness</strong></td><td class="align-left">Zero-dependency Apache-2.0 C11 / Java / Python / TS / PHP runtimes</td><td class="align-left">C11 kernel: <code>692,720.1 ops/s</code>, <code>3,000/3,000</code> cross-language parity, 0 external deps</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="7-honest-residual-failure-boundaries">7. Honest Residual Failure Boundaries <a class="heading-anchor" href="#7-honest-residual-failure-boundaries" aria-label="7. Honest Residual Failure Boundaries">#</a></h2>
+<p>Deterministic governance closes structural leakage channels, yet Swiss DPOs and FINMA auditors rightly reject claims of zero residual risk. Document these four concrete boundaries inside your Article 22 DPIA:</p>
+<ol>
+<li><strong>Free-form prose quasi-identifiers:</strong> A banker typing <em>&quot;the retired watchmaker from Neuchatel who closed his CHF 4.2M mandate yesterday&quot;</em> contains no AHV-13 or IBAN checksum; statutory tokenizers will not catch narrative re-identification without a complementary German/French/Italian NER layer or strict prompt policy.</li>
+<li><strong>Spoken ASR transcription corruption:</strong> If Zurich call-center speech-to-text drops a digit (<code>756.1234.567.97</code>), EAN-13 validation intentionally declines to match to preserve <code>0.0%</code> false-positive rates on order IDs; apply digit-count alerting on voice channels separately.</li>
+<li><strong>External irreversible side effects:</strong> Pre-commit SQLite/PostgreSQL row snapshots restore internal database state byte-for-byte in <code>0.1042 ms</code>, but cannot un-send an already transmitted SWIFT/SIC payment instruction—high-value external wires still require synchronous HITL sign-off prior to dispatch and Saga compensation workflows.</li>
+<li><strong>Within-scope semantic bias:</strong> As measured in <code>FLG-11</code> (<code>58/4,000</code> residual escapes, <code>1.45%</code>) and <code>FLG-13</code> (<code>55/4,000</code> residual escapes, <code>1.38%</code>), capability tokens and SQL views prevent unauthorized access, not an authorized analyst or model producing a subtly biased synthesis of permitted rows.</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

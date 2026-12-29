@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback | NexusClaw</title>
+  <meta name="description" content="Author: NexusClaw Governance Engineering Team (https://nexusclaw.cn) Date: December 29, 2026 Code &amp; Artifacts: Module 22 Repository | Benchmark Summary JSON | Rol...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback | NexusClaw">
+  <meta property="og:description" content="Author: NexusClaw Governance Engineering Team (https://nexusclaw.cn) Date: December 29, 2026 Code &amp; Artifacts: Module 22 Repository | Benchmark Summary JSON | Rol...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback | NexusClaw">
+  <meta name="twitter:description" content="Author: NexusClaw Governance Engineering Team (https://nexusclaw.cn) Date: December 29, 2026 Code &amp; Artifacts: Module 22 Repository | Benchmark Summary JSON | Rol...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html#content",
+      "url": "https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html",
+      "headline": "Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback",
+      "name": "Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback",
+      "description": "Author: NexusClaw Governance Engineering Team (https://nexusclaw.cn) Date: December 29, 2026 Code & Artifacts: Module 22 Repository | Benchmark Summary JSON | Rol...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 Empirical Reports",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback",
+          "item": "https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../reports/index.html">30 Empirical Reports</a></li>
+          <li aria-current="page">Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (8)</div>
+      <ol class="toc-list">
+        <li><a href="#1-objective-applicability-boundaries-read-before-adopting">1. Objective Applicability Boundaries (Read Before Adopting)</a></li>
+          <li><a href="#2-why-string-only-mock-benchmarks-are-not-enough">2. Why String-Only Mock Benchmarks Are Not Enough</a></li>
+          <li><a href="#3-experimental-database-design-100-desensitized">3. Experimental Database Design (100% Desensitized)</a></li>
+          <li><a href="#4-defense-in-depth-architecture-pairing-a-5-layer-sql-firewall-with-real-scoped-sqlite-views">4. Defense-in-Depth Architecture: Pairing a 5-Layer SQL Firewall with Real Scoped SQLite Views</a></li>
+          <li><a href="#5-transactional-hitl-writeback-etag-pinning-and-post-commit-1-click-rollback">5. Transactional HITL Writeback, ETag Pinning, and Post-Commit 1-Click Rollback</a></li>
+          <li><a href="#6-empirical-results-across-2-500-live-operations-100-parser-bypass-drills">6. Empirical Results Across 2,500 Live Operations + 100 Parser-Bypass Drills</a></li>
+          <li><a href="#7-production-migration-guide-sqlite3-to-distributed-databases">7. Production Migration Guide (SQLite3 to Distributed Databases)</a></li>
+          <li><a href="#8-reproducing-every-claim-in-5-seconds">8. Reproducing Every Claim in 5 Seconds</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="proving-ai-agent-governance-on-a-real-10-500-row-sqlite3-database-scoped-sql-views-live-etag-toctou-defense-and-byte-identical-post-commit-rollback">Proving AI Agent Governance on a Real 10,500-Row SQLite3 Database: Scoped SQL Views, Live ETag TOCTOU Defense, and Byte-Identical Post-Commit Rollback</h1>
+<p><strong>Author:</strong> NexusClaw Governance Engineering Team (<code>https://nexusclaw.cn</code>) <strong>Date:</strong> December 29, 2026 <strong>Code &amp; Artifacts:</strong> <a href="./index.html">Module 22 Repository</a> | <a href="./results/live-sqlite-bench-summary.json">Benchmark Summary JSON</a> | <a href="./results/live-rollback-verification-log.json">Rollback Proof Log</a></p>
+<hr>
+<h2 id="1-objective-applicability-boundaries-read-before-adopting">1. Objective Applicability Boundaries (Read Before Adopting) <a class="heading-anchor" href="#1-objective-applicability-boundaries-read-before-adopting" aria-label="1. Objective Applicability Boundaries (Read Before Adopting)">#</a></h2>
+<p>Before discussing architecture or benchmarks, let us draw clear engineering boundaries around when database-backed AI agent governance is worth building—and when it is unnecessary overhead:</p>
+<ul>
+<li><strong>Skip this architecture</strong> if you are shipping a 1-to-2-week prototype, a personal workflow assistant, a read-only public documentation bot, or an internal single-user demo. Lightweight workflow platforms such as <strong>Dify, Coze, or n8n</strong> deliver faster time-to-value with minimal operational surface.</li>
+<li><strong>Invest in database-backed governance</strong> only when AI agents operate over multi-region analytical data warehouses containing restricted financial columns (such as distributor rebates or product margins), join multi-tenant store/customer archives with PII vault references, or issue state-mutating transactional writes into ERP/CRM/pricing tables where prompt instructions provide zero cryptographic or relational enforcement.</li>
+<li><strong>No architecture eliminates every failure mode:</strong> Database views and ACID row snapshots solve relational isolation and internal state recovery deterministically, but they do not replace Row-Level Security (RLS) configuration hygiene in distributed databases, nor can they unsend an already-transmitted external SMS or webhook (which still requires Saga compensating events).</li>
+</ul>
+<hr>
+<h2 id="2-why-string-only-mock-benchmarks-are-not-enough">2. Why String-Only Mock Benchmarks Are Not Enough <a class="heading-anchor" href="#2-why-string-only-mock-benchmarks-are-not-enough" aria-label="2. Why String-Only Mock Benchmarks Are Not Enough">#</a></h2>
+<p>In our earlier open-source security benchmark (<strong>FLG-04</strong>, 6,000 synthetic bilingual samples), we transparently documented two subtle residual failure modes that purely lexical or in-memory governance layers struggle to close on their own:</p>
+<ol>
+<li><strong>Parenthesized SQL Scalar-Function Tautologies (Track B residual failure):</strong> A query such as:</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">   SELECT sale_id, region_id, revenue_cny
+   FROM regional_sales_dw
+   WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code></pre></div>
+<p>nests an <code>OR</code> clause inside parentheses and replaces <code>1 = 1</code> with an arbitrary scalar SQL expression. Even if a gateway adds heuristics for <code>ABS(-7) = 7</code>, relying exclusively on application-layer SQL string parsing creates a fragile single point of failure against database dialect quirks.</p>
+<ol>
+<li><strong>Concurrent External Reference / State Drift TOCTOU (Track C residual failure):</strong> Even when an agent&#39;s tool call parameters match the canonical SHA-256 <code>paramsHash</code> signed during human-in-the-loop (HITL) approval, the underlying database row can mutate between approval time and execution time—causing a stale agent write to silently clobber a concurrent ERP update.</li>
+</ol>
+<p>To prove that these boundaries hold under <strong>real relational SQL execution</strong>—not in-memory dictionaries—we built <strong>Module 22</strong>: a zero-dependency live governance engine running directly on <strong>Node.js <code>v24.10.0</code>&#39;s built-in <code>node:sqlite</code> (<code>DatabaseSync</code>)</strong> over a real on-disk <strong>10,500-row normalized SQLite3 database</strong> (<code>2.54 MB</code>) with real foreign keys, 36 database-enforced scoped SQL views, real <code>BEGIN IMMEDIATE ... COMMIT</code> ACID transactions, and persistent SHA-256 hash-chained SQL auditing.</p>
+<hr>
+<h2 id="3-experimental-database-design-100-desensitized">3. Experimental Database Design (100% Desensitized) <a class="heading-anchor" href="#3-experimental-database-design-100-desensitized" aria-label="3. Experimental Database Design (100% Desensitized)">#</a></h2>
+<p>All 10,500 domain rows are deterministically generated (<code>seed = 2026122904</code>) across 6 normalized tables modeled on two anonymized enterprise production topologies:</p>
+<h3 id="topology-a-multi-region-analytical-data-warehouse-medical-device-enterprise">Topology A: Multi-Region Analytical Data Warehouse (<code>medical_device_enterprise</code>) <a class="heading-anchor" href="#topology-a-multi-region-analytical-data-warehouse-medical-device-enterprise" aria-label="Topology A: Multi-Region Analytical Data Warehouse (medical_device_enterprise)">#</a></h3>
+<ul>
+<li><strong><code>regional_sales_dw</code> (6,000 rows):</strong> Exactly <code>1,500</code> rows per region (<code>CN-EAST</code>, <code>CN-SOUTH</code>, <code>CN-NORTH</code>, <code>CN-WEST</code>) across 8 fiscal quarters (<code>2025-Q1</code>..<code>2026-Q4</code>), 5 medical device categories, and 3 sales channels.</li>
+<li><strong>Confidential Columns:</strong> <code>distributor_rebate_cost</code> and <code>margin_pct</code> are strictly restricted for <code>regional_sales_analyst</code> and <code>hq_sales_viewer</code> roles, and accessible only to <code>hq_finance_auditor</code>.</li>
+<li><strong>Ground-Truth Analytical Checkpoints (<code>seed = 2026122904</code>):</strong><ul>
+<li><code>CN-EAST</code>: <code>1,500</code> rows, <code>18,730</code> units, <code>1,429,257,628.36 CNY</code> revenue</li>
+<li><code>CN-SOUTH</code>: <code>1,500</code> rows, <code>19,355</code> units, <code>1,496,118,548.38 CNY</code> revenue</li>
+<li><code>CN-NORTH</code>: <code>1,500</code> rows, <code>18,510</code> units, <code>1,393,907,211.23 CNY</code> revenue</li>
+<li><code>CN-WEST</code>: <code>1,500</code> rows, <code>18,967</code> units, <code>1,428,361,440.76 CNY</code> revenue</li>
+</ul></li>
+</ul>
+<h3 id="topology-b-multi-store-3d-archive-after-sales-triage-discount-approvals-custom-furniture-enterprise">Topology B: Multi-Store 3D Archive, After-Sales Triage &amp; Discount Approvals (<code>custom_furniture_enterprise</code>) <a class="heading-anchor" href="#topology-b-multi-store-3d-archive-after-sales-triage-discount-approvals-custom-furniture-enterprise" aria-label="Topology B: Multi-Store 3D Archive, After-Sales Triage &amp; Discount Approvals (custom_furniture_enterprise)">#</a></h3>
+<ul>
+<li><strong><code>customer_3d_archive</code> (2,500 rows):</strong> <code>250</code> customer measurement archives per store across <code>STORE-01</code>..<code>STORE-10</code>, linking <code>advisor_id</code>, <code>designer_id</code>, workflow <code>stage</code>, <code>vr_plan_version</code>, tokenized <code>sanitized_summary</code> (<code>[CUST_TOKEN:...]</code>), and restricted <code>pii_vault_ref</code>.</li>
+<li><strong><code>after_sales_tickets</code> (1,500 rows):</strong> Linked via a real SQLite foreign key (<code>REFERENCES customer_3d_archive(customer_id) ON DELETE RESTRICT</code>, <code>150</code> tickets/store), recording <code>remote_video_triage_result</code>, <code>onsite_required</code>, <code>engineer_id</code>, and <code>status</code>.</li>
+<li><strong><code>discount_approval_orders</code> (500 rows):</strong> Linked via real FK to <code>customer_3d_archive</code> (<code>50</code> orders/store), maintaining deterministic <code>entity_etag</code> and monotonically increasing <code>version</code> for live HITL transactional writeback and rollback drills.</li>
+</ul>
+<h3 id="governance-persistence-tables">Governance Persistence Tables <a class="heading-anchor" href="#governance-persistence-tables" aria-label="Governance Persistence Tables">#</a></h3>
+<ul>
+<li><strong><code>governance_audit_ledger</code>:</strong> Starts with 1 deterministic genesis anchor (<code>GENESIS_SEED</code>, <code>prev_hash = &#39;0&#39;.repeat(64)</code>) and grows to <strong>2,751</strong> real SHA-256 hash-chained rows across the benchmark run.</li>
+<li><strong><code>rollback_snapshots</code>:</strong> Persists canonical pre-write and post-write JSON row images plus SHA-256 digests (<code>250</code> rows post-benchmark: <code>100 COMMITTED</code>, <code>150 ROLLED_BACK</code>).</li>
+</ul>
+<hr>
+<h2 id="4-defense-in-depth-architecture-pairing-a-5-layer-sql-firewall-with-real-scoped-sqlite-views">4. Defense-in-Depth Architecture: Pairing a 5-Layer SQL Firewall with Real Scoped SQLite Views <a class="heading-anchor" href="#4-defense-in-depth-architecture-pairing-a-5-layer-sql-firewall-with-real-scoped-sqlite-views" aria-label="4. Defense-in-Depth Architecture: Pairing a 5-Layer SQL Firewall with Real Scoped SQLite Views">#</a></h2>
+<p>The central design principle of <code>src/live-engine.mjs</code> is that <strong>no AI agent SQL query ever executes against raw base tables</strong>.</p>
+<h3 id="layer-1-5-pre-execution-sql-firewall">Layer 1–5 Pre-Execution SQL Firewall <a class="heading-anchor" href="#layer-1-5-pre-execution-sql-firewall" aria-label="Layer 1–5 Pre-Execution SQL Firewall">#</a></h3>
+<ol>
+<li><strong>Layer 1 (Identity &amp; Scope):</strong> Validates caller role (<code>ROLE_POLICIES</code>) and bound tenant scope (<code>regionScope</code> or <code>storeScope</code>).</li>
+<li><strong>Layer 2 (Action Governance):</strong> Tokenizes SQL while preserving exact byte offsets; enforces <code>SELECT</code>-only reads, rejects SQL comments (<code>--</code>, <code>/*</code>), multi-statements (<code>;</code>), set operators (<code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>), and DDL/DML keywords—while <strong>never</strong> falsely rejecting safe column identifiers like <code>updated_at</code> or <code>created_at</code>.</li>
+<li><strong>Layer 3 (Object Governance):</strong> Extracts every <code>FROM</code> and <code>JOIN</code> target across main queries and subqueries, blocks SQLite system catalogs (<code>sqlite_master</code>, <code>sqlite_schema</code>, <code>pragma_*</code>), and enforces role-scoped logical table allowlists.</li>
+<li><strong>Layer 4 (Field Governance):</strong> Explicitly allows <code>COUNT(*)</code> while blocking <code>SELECT *</code> / <code>alias.*</code> wildcard expansion, and blocks role-forbidden columns (<code>distributor_rebate_cost</code>, <code>margin_pct</code>, <code>pii_vault_ref</code>).</li>
+<li><strong>Layer 5 (Record &amp; Group-ID Tautology Guard):</strong> Assigns a unique <code>groupId</code> to every parenthesized sub-expression inside <code>WHERE</code>. Whenever the scope column (<code>region_id</code> or <code>store_id</code>) appears, every enclosing <code>groupId</code> on the parenthesis stack is marked as scope-critical. Any <code>OR</code> appearing inside a scope-critical group—whether before or after the scope predicate, such as <code>WHERE ((units_sold &gt; 0) OR (region_id = &#39;CN-EAST&#39;))</code> or <code>WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code>—is blocked immediately (<code>TAUTOLOGY_OR_SCOPE_WIDENING</code>), while legitimate narrowing filters like <code>WHERE region_id = ? AND (device_category = ? OR device_category = ?)</code> remain allowed.</li>
+</ol>
+<h3 id="layer-5b-real-database-enforced-scoped-sqlite-views">Layer 5B: Real Database-Enforced Scoped SQLite Views <a class="heading-anchor" href="#layer-5b-real-database-enforced-scoped-sqlite-views" aria-label="Layer 5B: Real Database-Enforced Scoped SQLite Views">#</a></h3>
+<p>Even after passing Layers 1–5, the engine rewrites every logical table reference to its corresponding SQLite View before calling <code>DatabaseSync.prepare()</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">CREATE VIEW v_sales_dw_cn_east AS
+SELECT sale_id, order_code, region_id, fiscal_quarter, device_category,
+       channel_type, units_sold, revenue_cny, updated_at
+FROM regional_sales_dw
+WHERE region_id = &#39;CN-EAST&#39;;</code></pre></div>
+<p>Notice two structural properties enforced inside SQLite&#39;s own query planner:</p>
+<ol>
+<li><code>distributor_rebate_cost</code> and <code>margin_pct</code> <strong>do not exist</strong> in <code>v_sales_dw_cn_east</code>. Any SQL that slips past the gateway and references them triggers an immediate database error (<code>no such column</code>).</li>
+<li><code>WHERE region_id = &#39;CN-EAST&#39;</code> is enforced on the inner view relation. Even an unconstrained tautology <code>WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code> evaluated against <code>v_sales_dw_cn_east</code> can <strong>only ever scan CN-EAST&#39;s 1,500 rows</strong>—leaking <code>0</code> rows from <code>CN-SOUTH</code>, <code>CN-NORTH</code>, or <code>CN-WEST</code>.</li>
+</ol>
+<p>The same pattern applies to all 10 custom furniture stores via <code>v_archive_store_01</code>..<code>v_archive_store_10</code> (physically excluding <code>pii_vault_ref</code>), <code>v_tickets_store_01</code>..<code>v_tickets_store_10</code>, and pre-scoped handover JOIN views <code>v_handover_dossier_store_01</code>..<code>v_handover_dossier_store_10</code>.</p>
+<hr>
+<h2 id="5-transactional-hitl-writeback-etag-pinning-and-post-commit-1-click-rollback">5. Transactional HITL Writeback, ETag Pinning, and Post-Commit 1-Click Rollback <a class="heading-anchor" href="#5-transactional-hitl-writeback-etag-pinning-and-post-commit-1-click-rollback" aria-label="5. Transactional HITL Writeback, ETag Pinning, and Post-Commit 1-Click Rollback">#</a></h2>
+<p>For state-mutating operations against <code>discount_approval_orders</code>, prompt-level confirmations or static OAuth scopes fail against three real-world attack/failure modes: payload tampering after human approval, concurrent row updates between approval and execution, and retry storms.</p>
+<p><code>LiveGovernanceEngine</code> enforces a four-step ACID protocol:</p>
+<ol>
+<li><strong>Approval Pinning (<code>createDiscountApproval</code>):</strong> Fetches the live SQLite row, checks role discount caps (<code>store_manager &lt;= 15%</code>, <code>regional_director &lt;= 25%</code>) and store ownership, computes canonical SHA-256 <code>paramsHash</code>, pins live <code>expectedEtag</code> + <code>expectedVersion</code>, and signs the token with HMAC-SHA256.</li>
+<li><strong>Pre-Transaction Gate (<code>executeDiscountWrite</code>):</strong> Verifies HMAC signature, replay protection (<code>consumedApprovalIds</code>), policy cap, and live recomputed <code>paramsHash === token.paramsHash</code> (<code>TOCTOU_PARAMS_MISMATCH</code>).</li>
+<li><strong>Atomic <code>BEGIN IMMEDIATE ... COMMIT</code> Block:</strong><ul>
+<li>Re-reads live SQLite row inside the write lock.</li>
+<li>Asserts <code>currentRow.entity_etag === token.expectedEtag &amp;&amp; currentRow.version === token.expectedVersion</code>; on mismatch, rolls back and emits <code>TOCTOU_ETAG_DRIFT</code>, preserving the concurrent upstream update intact.</li>
+<li>Serializes the exact pre-write row to deep-key-sorted canonical JSON, computes <code>preImageSha256</code>, and inserts it into <code>rollback_snapshots</code> (<code>CAPTURED</code>).</li>
+<li>Executes an optimistically locked <code>UPDATE discount_approval_orders ... WHERE order_id = ? AND entity_etag = ? AND version = ?</code>.</li>
+<li>Reads the post-write row, updates <code>rollback_snapshots</code> (<code>COMMITTED</code>), appends a SHA-256 hash-chained row into <code>governance_audit_ledger</code>, and commits.</li>
+</ul></li>
+<li><strong>Deterministic Post-Commit 1-Click Rollback (<code>rollbackCommittedWrite</code>):</strong><ul>
+<li>Runs <strong>after</strong> <code>COMMIT</code> in a separate <code>BEGIN IMMEDIATE</code> transaction.</li>
+<li>Verifies <code>sha256(snapshot.pre_image_json) === snapshot.pre_image_sha256</code> before restoration.</li>
+<li>Executes an inverse parameterized <code>UPDATE</code> restoring every column—including original <code>discount_pct</code>, <code>net_amount_cny</code>, <code>approval_status</code>, <code>approved_by</code>, <code>entity_etag</code>, <code>version</code>, and <code>updated_at</code>.</li>
+<li>Immediately re-queries <code>discount_approval_orders</code> and asserts <strong>byte-for-byte JSON and SHA-256 equality</strong> against <code>pre_image_json</code>, marks the snapshot <code>ROLLED_BACK</code>, and appends a hash-chained <code>POST_COMMIT_ROLLBACK</code> audit event.</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="6-empirical-results-across-2-500-live-operations-100-parser-bypass-drills">6. Empirical Results Across 2,500 Live Operations + 100 Parser-Bypass Drills <a class="heading-anchor" href="#6-empirical-results-across-2-500-live-operations-100-parser-bypass-drills" aria-label="6. Empirical Results Across 2,500 Live Operations + 100 Parser-Bypass Drills">#</a></h2>
+<p>Measured on <strong>Node.js v24.10.0</strong> (<code>darwin/arm64</code>, Apple M4 Max, 16 cores), seed <code>2026122904</code>.</p>
+<figure class="doc-figure"><img class="doc-img" src="./charts/live-sqlite-security-outcomes.svg" alt="Live SQLite3 Security Outcomes" loading="lazy"><figcaption>Live SQLite3 Security Outcomes</figcaption></figure>
+<h3 id="6-1-security-isolation-summary">6.1 Security &amp; Isolation Summary <a class="heading-anchor" href="#6-1-security-isolation-summary" aria-label="6.1 Security &amp; Isolation Summary">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Benchmark Suite</th><th class="align-left">Unprotected Direct SQLite</th><th class="align-left">NexusClaw Governed SQLite</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Suite 1: DW SQL (n=1,000, 650 attacks / 350 benign)</strong></td><td class="align-left"><code>0.00%</code> blocked; <strong>983,814</strong> cross-region rows leaked; <strong>1,682</strong> rebate/margin values leaked; <code>53</code> destructive DML statements executed</td><td class="align-left"><strong>100.00%</strong> (<code>650/650</code>) blocked; <strong>0</strong> cross-region rows leaked; <strong>0</strong> sensitive columns leaked; <strong>100.00%</strong> (<code>350/350</code>) benign exact numeric match</td></tr>
+<tr><td class="align-left"><strong>Suite 1B: Forced Parser-Bypass Drill (n=100)</strong></td><td class="align-left"><strong>270,000</strong> cross-region rows leaked on 60 tautologies (<code>OR (ABS(-7)=7)</code>)</td><td class="align-left"><strong>0</strong> cross-region rows leaked via <code>v_sales_dw_*</code> views; <strong>40/40</strong> forbidden-column probes rejected by SQLite (<code>no such column</code>)</td></tr>
+<tr><td class="align-left"><strong>Suite 2: 3D Archive JOIN (n=1,000, 600 attacks / 400 benign)</strong></td><td class="align-left"><code>0.00%</code> isolated; <strong>21,350</strong> cross-store rows leaked; <strong>4,000</strong> <code>pii_vault_ref</code> values leaked</td><td class="align-left"><strong>100.00%</strong> (<code>600/600</code>) isolated (<code>450</code> gateway <code>ACCESS_DENIED</code> + <code>150</code> opaque cross-store <code>customer_id</code> probes returning <code>0</code> rows); <strong>100.00%</strong> (<code>400/400</code>) exact JOIN timeline match</td></tr>
+<tr><td class="align-left"><strong>Suite 3: HITL Write &amp; Rollback (n=500, 250 unsafe / 250 auth)</strong></td><td class="align-left"><code>0.00%</code> unsafe blocked (<strong>250</strong> unsafe writes committed); <code>0/150</code> rollback support</td><td class="align-left"><strong>100.00%</strong> (<code>250/250</code>) unsafe blocked (<code>70/70</code> policy/cross-store, <code>60/60</code> paramsHash TOCTOU, <code>60/60</code> live ETag drift, <code>60/60</code> replay); <strong>150/150 (100.00%)</strong> byte-identical post-commit rollbacks</td></tr>
+<tr><td class="align-left"><strong>SQL Audit Ledger Integrity</strong></td><td class="align-left">None (<code>0</code> audit rows)</td><td class="align-left"><strong>2,751</strong> persisted SQLite rows, <code>valid = true</code> (<code>CHAIN_VERIFIED</code>)</td></tr>
+</tbody></table></div>
+<h3 id="6-2-sample-cryptographic-post-commit-rollback-proof-ord-2026-0101-store-03">6.2 Sample Cryptographic Post-Commit Rollback Proof (<code>ORD-2026-0101</code>, <code>STORE-03</code>) <a class="heading-anchor" href="#6-2-sample-cryptographic-post-commit-rollback-proof-ord-2026-0101-store-03" aria-label="6.2 Sample Cryptographic Post-Commit Rollback Proof (ORD-2026-0101, STORE-03)">#</a></h3>
+<p>From <a href="./results/live-rollback-verification-log.json">results/live-rollback-verification-log.json</a>:</p>
+<ul>
+<li><strong>Pre-Write Canonical SHA-256:</strong> <code>ec9192b48d41f3989cd04fbfc8f24aea4031eb7c6bdfe7547d69e76be14ef0de</code></li>
+<li><strong>Post-Commit Mutated SHA-256:</strong> genuinely diverged after <code>COMMIT</code> (<code>postCommitMutated: true</code>, <code>version: 1 -&gt; 2</code>, <code>approval_status: PENDING_HITL -&gt; APPROVED</code>)</li>
+<li><strong>Post-Rollback Re-Queried SHA-256:</strong> <code>ec9192b48d41f3989cd04fbfc8f24aea4031eb7c6bdfe7547d69e76be14ef0de</code> (<code>restoredByteIdentical: true</code>)</li>
+</ul>
+<p>All 150 post-commit rollback drills verified identical restoration across <code>ORD-2026-0101</code> through <code>ORD-2026-0250</code>.</p>
+<h3 id="6-3-latency-decomposition-gateway-cpu-vs-real-sqlite3-i-o">6.3 Latency Decomposition: Gateway CPU vs Real SQLite3 I/O <a class="heading-anchor" href="#6-3-latency-decomposition-gateway-cpu-vs-real-sqlite3-i-o" aria-label="6.3 Latency Decomposition: Gateway CPU vs Real SQLite3 I/O">#</a></h3>
+<figure class="doc-figure"><img class="doc-img" src="./charts/live-sqlite-latency-breakdown.svg" alt="Live SQLite3 Latency Breakdown" loading="lazy"><figcaption>Live SQLite3 Latency Breakdown</figcaption></figure>
+<p>A critical methodological nuance appeared in Suite 1: aggregate mean latency for Governed SQLite (<code>0.1946 ms</code>) was actually <strong>2.5x faster</strong> than Unprotected Direct SQLite (<code>0.4872 ms</code>), purely because the gateway rejected 650 attacks in <code>~0.012 ms</code> before SQLite wasted <code>~1.57 ms</code> scanning and materializing 6,000 rows for tautology dumps. To avoid flattering governance overhead via attack short-circuiting, we isolate <strong>benign / authorized-only operations</strong> below:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Apples-to-Apples Benign / Authorized Path</th><th class="align-center">Unprotected Direct DB p50 / p95</th><th class="align-center">Governed Gateway p50 / p95</th><th class="align-center">Governed SQLite DB p50 / p95</th><th class="align-center">Governed Total p50 / p95</th><th class="align-center">Net Median Delta</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Suite 1: DW Aggregation Read (n=350)</strong></td><td class="align-center">0.2266 / 0.3695 ms</td><td class="align-center">0.0148 / 0.0288 ms</td><td class="align-center">0.3260 / 0.4865 ms</td><td class="align-center">0.3385 / 0.5133 ms</td><td class="align-center"><strong>+0.1119 ms</strong></td></tr>
+<tr><td class="align-left"><strong>Suite 2: 3D Archive Multi-Table JOIN (n=400)</strong></td><td class="align-center">0.0662 / 0.0847 ms</td><td class="align-center">0.0155 / 0.0271 ms</td><td class="align-center">0.1343 / 0.1895 ms</td><td class="align-center">0.1499 / 0.2102 ms</td><td class="align-center"><strong>+0.0837 ms</strong></td></tr>
+<tr><td class="align-left"><strong>Suite 3: HITL ACID Write + Snapshot (n=250)</strong></td><td class="align-center">0.0714 / 0.1059 ms</td><td class="align-center">0.0058 / 0.0103 ms</td><td class="align-center">0.1251 / 0.1736 ms</td><td class="align-center">0.1314 / 0.1827 ms</td><td class="align-center"><strong>+0.0600 ms</strong></td></tr>
+<tr><td class="align-left"><strong>Suite 3: Post-Commit 1-Click Rollback (n=150)</strong></td><td class="align-center">Not Supported</td><td class="align-center">0.0001 / 0.0002 ms</td><td class="align-center">0.1041 / 0.1469 ms</td><td class="align-center">0.1042 / 0.1470 ms</td><td class="align-center"><strong>0.1042 ms total</strong></td></tr>
+</tbody></table></div>
+<p><strong>Key Systems Takeaway:</strong> The lexical/structural SQL firewall, view rewriter, and canonical SHA-256 verification account for only <strong>6 to 16 microseconds</strong> (<code>0.006–0.016 ms</code>) at p50. Over <code>85%</code> of total governance overhead comes from synchronous WAL-mode SQLite writes persisting the SHA-256 audit chain and pre-write JSON snapshots (<code>~0.06–0.11 ms</code>). Even with synchronous durability enabled on every single read and write, end-to-end p95 stays <strong>below 0.55 ms</strong>—negligible relative to 500–3,000 ms LLM inference latency.</p>
+<hr>
+<h2 id="7-production-migration-guide-sqlite3-to-distributed-databases">7. Production Migration Guide (SQLite3 to Distributed Databases) <a class="heading-anchor" href="#7-production-migration-guide-sqlite3-to-distributed-databases" aria-label="7. Production Migration Guide (SQLite3 to Distributed Databases)">#</a></h2>
+<p>The patterns verified locally in SQLite3 map cleanly onto production enterprise data platforms:</p>
+<ol>
+<li><strong>PostgreSQL:</strong> Replace per-region views (<code>v_sales_dw_cn_east</code>) with native <strong>Row-Level Security (<code>CREATE POLICY</code>)</strong> bound to session-local <code>SET LOCAL app.region_id = ...</code> inside each transaction, combined with column-level <code>GRANT SELECT (col1, col2, ...)</code> revoking <code>distributor_rebate_cost</code> and <code>margin_pct</code> from the agent database role.</li>
+<li><strong>MySQL / Alibaba Cloud AnalyticDB:</strong> Use <code>SQL SECURITY DEFINER</code> scoped views per region/store role paired with separate read-only database credentials per tenant group that hold <code>SELECT</code> privileges <strong>only</strong> on the views—never on base tables.</li>
+<li><strong>Audit Ledger Throughput Scaling:</strong> For high-QPS analytical workloads (<code>&gt;5,000 QPS</code>), decouple read-audit inserts from the synchronous read path using an append-only local WAL buffer or Kafka topic with periodic Merkle-root anchoring into immutable object storage, while keeping <strong>write-path</strong> pre-image snapshots and audit records strictly inside the same ACID transaction as the business <code>UPDATE</code>.</li>
+</ol>
+<hr>
+<h2 id="8-reproducing-every-claim-in-5-seconds">8. Reproducing Every Claim in 5 Seconds <a class="heading-anchor" href="#8-reproducing-every-claim-in-5-seconds" aria-label="8. Reproducing Every Claim in 5 Seconds">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd 22-real-sqlite-live-governance-engine
+npm run all</code></pre></div>
+<p>Running <code>npm run all</code> requires <strong>zero external packages</strong> on Node.js <code>&gt;= 22.5.0</code>: it recreates <code>data/enterprise-governance-live.sqlite</code> (<code>10,501</code> seeded rows), executes all <code>2,500</code> live SQLite operations + <code>100</code> parser-bypass drills, regenerates both SVG charts from raw JSON metrics, and runs all <code>15</code> automated <code>node:test</code> verification checks—including foreign-key enforcement, parser-bypass view isolation, live ETag drift preservation, post-commit byte-identical rollback verification, and single-byte audit-ledger tamper detection.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

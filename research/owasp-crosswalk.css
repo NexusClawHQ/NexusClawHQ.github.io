@@ -1,0 +1,71 @@
+/* Extracted offline strict-CSP stylesheet for owasp-llm-and-agentic-top10-crosswalk.html */
+
+@page { size: A4 portrait; margin: 15mm 13mm 17mm 13mm; }
+    :root { --ink:#0f172a; --muted:#475569; --blue:#1d4ed8; --teal:#0f766e; --amber:#b45309; --border:#cbd5e1; --bg:#f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px 16px; background:#edf2f7; color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:9.6pt; line-height:1.5; }
+    .doc { max-width:980px; margin:0 auto; background:#fff; padding:34px 40px; border:1px solid var(--border); box-shadow:0 4px 18px rgba(15,23,42,.07); }
+    header { border-bottom:2.5px solid var(--ink); padding-bottom:14px; margin-bottom:18px; }
+    .tag { display:inline-block; font-size:7.8pt; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#1e3a8a; background:#dbeafe; border:1px solid #93c5fd; padding:3px 9px; border-radius:3px; }
+    h1 { font-size:18pt; margin:8px 0 6px; line-height:1.25; }
+    .meta { font-size:8.6pt; color:var(--muted); }
+    h2 { font-size:12pt; border-bottom:1px solid var(--border); padding-bottom:4px; margin:20px 0 10px; color:#0f172a; break-after:avoid; }
+    p { margin:0 0 8px; }
+    code { font-family:"SFMono-Regular", Consolas, Menlo, monospace; font-size:8.2pt; background:#f1f5f9; padding:1px 4px; border-radius:3px; }
+    .callout { background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid var(--amber); padding:10px 14px; margin:12px 0; font-size:9pt; break-inside:avoid; }
+    figure { margin:14px 0 18px; padding:12px; border:1px solid var(--border); background:#fff; break-inside:avoid; }
+    figcaption { font-size:8.1pt; color:var(--muted); margin-top:6px; }
+    table { width:100%; border-collapse:collapse; font-size:8pt; margin:10px 0 16px; }
+    th, td { border:1px solid var(--border); padding:6px 7px; vertical-align:top; text-align:left; }
+    thead th { background:#f1f5f9; font-weight:700; border-bottom:2px solid var(--ink); }
+    tr { break-inside:avoid; }
+    .pill { display:inline-block; padding:1px 6px; border-radius:3px; font-size:7.3pt; font-weight:700; white-space:nowrap; }
+    .p-full { background:#dcfce7; color:#166534; }
+    .p-part { background:#fef3c7; color:#92400e; }
+    .p-supp { background:#e0e7ff; color:#3730a3; }
+    footer { margin-top:20px; padding-top:10px; border-top:1px solid var(--border); font-size:7.8pt; color:var(--muted); display:flex; justify-content:space-between; }
+    @media print { body { background:#fff; padding:0; font-size:8.8pt; } .doc { max-width:none; border:none; box-shadow:none; padding:0; } }
+
+/* Extracted inline utility classes */
+.csp-u-1 { width:12%; }
+.csp-u-2 { width:24%; }
+.csp-u-3 { width:28%; }
+.csp-u-4 { width:18%; }
+.csp-u-5 { width:30%; }
+
+/* Subtle navigation strip for static site integration (hidden when printing A4 PDF) */
+.research-topbar {
+  max-width: 980px;
+  margin: 0 auto 14px auto;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 8.8pt;
+}
+.research-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.research-topbar a {
+  color: #1e3a8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+.research-topbar a:hover {
+  text-decoration: underline;
+}
+.research-topbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+@media print {
+  .research-topbar {
+    display: none !important;
+  }
+}

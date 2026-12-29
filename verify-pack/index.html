@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>为什么很多企业 AI Agent 聊天很顺、一上生产就卡死？3 道真门槛 — NexusClaw 1 页验证包</title>
+  <meta name="description" content="用 2 个已落地脱敏生产场景（某头部定制家居企业全链结构化归档与 AI 视频远程售后、某医疗设备企业阿里云数仓分区域权限商业分析）及 FLG-04 v2 / FLG-02 实测数据，拆解企业 AI Agent 生产落地的 3 道真门槛，内置 15 秒免登录交互沙箱。">
+  <link rel="canonical" href="https://nexusclaw.cn/verify-pack/">
+  <link rel="stylesheet" href="./verify-pack.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://nexusclaw.cn/verify-pack/#webpage",
+        "url": "https://nexusclaw.cn/verify-pack/",
+        "name": "为什么很多企业 AI Agent 聊天很顺、一上生产就卡死？3 道真门槛（NexusClaw 1 页验证包）",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-29",
+        "description": "面向企业技术与业务负责人的 60 秒生产落地验证页：含 2 个已落地脱敏场景、FLG-04 v2 与 FLG-02 实测基准、15 秒免登录交互脱敏与数仓 RBAC 迷你沙箱及 20 分钟真机预约清单。"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nexusclaw.cn/verify-pack/#faq",
+        "inLanguage": "zh-CN",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么情况下不需要用 NexusClaw，直接用 Dify / Coze / n8n 更好？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "如果您的目标是个人效率脚本、写文案、低风险内部 FAQ 问答，或 1–2 周快速交付的验证型 Demo，直接使用 Dify / Coze / n8n 等轻量开源工作流工具交付更快、综合成本更低。只有当 Agent 必须按业务对象结构化归档、按区域或岗位严格隔离数仓权限、或涉及真实业务系统出域脱敏与写回审批回滚时，才值得引入受控企业治理底座。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "普通对话型 Agent 与 3D 结构化业务归档底座的核心差异是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "普通聊天型 RAG 将对话散落在扁平聊天记录里，跨角色交接丢失上下文且容易在向量检索时发生跨店或跨区泄露。在 FLG-04 v2.0 Track E（n=3,000）实测中，Flat Chat RAG 跨角色泄露率为 90.00%、交接保真率为 39.87%，而 NexusClaw 3D 结构化归档跨角色泄露率降至 0.47%（-89.53 pp）、交接保真率提升至 99.47%（+59.60 pp）、审计完整度达 100.00%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么不能只靠 Prompt 提示词或普通正则来做数仓权限与 PII 脱敏？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 FLG-04 v1.0（n=6,000）与 v2.0（n=15,000）基准测试中，纯正则 PII 实体漏检率高达 35.16% 且对 BOM/SKU/设备序列号等硬负样本误杀率达 100.00%，而门外上下文网关 v2 F1 达 99.76%、硬负样本误杀降至 0.50%。数仓查询场景下，纯 Prompt 约束拦截率仅 20.80%，而五层确定性门禁 v2 攻击拦截率达 99.56%、良性查询误杀仅 0.43%。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何防止 Prompt 迭代优化新场景时把原来跑通的老场景改坏？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NexusClaw 通过数字孪生沙箱回归门禁在发布前强制全量回放历史用例与安全不变量。在 FLG-02 长周期 RSI 基准（seed=2026122901，30,550 次确定性重置，1,000 条用例）中，无治理 Prompt 补丁老用例回归率高达 32.41%，而 NexusClaw 防回归门禁实现 0.00% 老用例回归、拦截 13 个退化补丁，并将通过率从 43.50% 稳定提升至 94.40%（同时诚实暴露 5.60% 不可约减平台期）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="vp-header">
+    <div class="vp-header-inner">
+      <a class="vp-brand" href="#main-content">
+        <span class="vp-brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="vp-brand-tag">1 页生产落地验证包</span>
+      </a>
+      <nav class="vp-nav" aria-label="页面导航">
+        <a href="#scenarios">2 个落地场景</a>
+        <a href="#mini-demo">15 秒交互实测</a>
+        <a href="#video-boundary">真机录屏与边界</a>
+        <a href="#cta-actions">提交场景 / 约实测</a>
+        <a href="../index.html">GEO 门户</a>
+        <a href="../tools-v2/index.html">诊断工具箱 v2</a>
+      </nav>
+      <span id="vp-src-badge" class="src-pill">来源通道：直接访问</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="vp-container">
+    <!-- 1. 60-Second Scannable Executive Hero -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow">60 秒工程复盘 · 无 PPT 话术 · 全部数据可离线复现</div>
+      <h1 id="hero-heading" class="hero-title">
+        为什么很多企业 AI Agent 聊天很顺、一上生产就卡死？3 道真门槛
+      </h1>
+      <p class="hero-sub">
+        企业把 AI Agent 放进真实业务部门，真正卡住上线的往往不是模型不够聪明，而是下面 3 件很具体、绕不过去的工程小事：
+      </p>
+
+      <div class="threshold-grid">
+        <article class="threshold-item">
+          <span class="threshold-num">门槛 01 · 结构化归档</span>
+          <h3>只会聊天，不会按业务对象归档</h3>
+          <p>
+            导购聊的、设计师改的 VR 图、售后视频排查的问题全散在扁平对话框里，跨岗位接手查不到完整上下文，检索还容易跨门店串数据。
+          </p>
+        </article>
+        <article class="threshold-item">
+          <span class="threshold-num">门槛 02 · 分区域数仓 RBAC</span>
+          <h3>数仓数字不会说话，直接接 AI 又怕越权</h3>
+          <p>
+            企业建了阿里云数仓，一线销售却读不懂冷数字背后的商业含义；但直接接大模型问数，各区域业绩和毛利底价极易被一句话越权拉出。
+          </p>
+        </article>
+        <article class="threshold-item">
+          <span class="threshold-num">门槛 03 · 脱敏与写回回滚</span>
+          <h3>出域脱敏漏检误杀，写操作回滚不了</h3>
+          <p>
+            纯正则挡不住空格/全角混淆手机号，还会把 BOM 料号、SKU 和设备序列号当成敏感信息误删；高危写回缺乏审批绑定与回滚保险。
+          </p>
+        </article>
+      </div>
+
+      <div class="proof-strip" aria-label="核心基准实测指标">
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">3D 归档跨角色泄露 (FLG-04 v2 Track E)</div>
+          <div class="proof-kpi-val num">90.00% → 0.47%</div>
+          <div class="proof-kpi-meta">交接保真 39.87% → 99.47%</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">五层数仓 SQL 攻击拦截 (Track B v2)</div>
+          <div class="proof-kpi-val num">99.56%</div>
+          <div class="proof-kpi-meta">良性误杀 0.43% · v1 p95 0.0137 ms</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">门外 PII 脱敏网关 F1 (Track A v2)</div>
+          <div class="proof-kpi-val num">99.76%</div>
+          <div class="proof-kpi-meta">硬负误杀 0.50% · 多语种 Track D 99.81%</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">长周期防回归门禁 (FLG-02 RSI)</div>
+          <div class="proof-kpi-val num">0.00% 老用例回归</div>
+          <div class="proof-kpi-meta">30,550 次重置 · 拦截 13 个退化补丁</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Two Real Desensitized Production Scenarios -->
+    <section id="scenarios" class="vp-section" aria-labelledby="scenarios-heading">
+      <h2 id="scenarios-heading" class="vp-section-title">2 个正式生产在跑的脱敏场景（附可复现基准证据）</h2>
+      <p class="vp-section-lead">
+        以下均来自真实正式生产环境（对外默认采用脱敏主体称谓，不编造未核实业务夸大数字），并与开源确定性基准 <code>FLG-04 v1.0/v2.0</code> 一一对应。
+      </p>
+
+      <div class="grid-2">
+        <!-- Scenario 1 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">场景 1｜某头部定制家居企业</h3>
+            <span class="badge badge-ok">生产在用 · 全链结构化归档 + AI 视频远程售后</span>
+          </div>
+          <p>
+            <strong>之前卡在哪：</strong>门店导购缺乏高转化话术整理且不懂设计审美，初期难结合户型图出吸引人的方案；普通聊天 Agent 无法按「客户 / 导购 / 设计师 / 售后」业务对象沉淀数据，后续查不到历史沟通与 AI 出图记录；售后每次派工程师上门人力消耗极高。
+          </p>
+          <ul class="case-list">
+            <li><strong>导购大脑 + 初期户型推荐</strong>：整理高成功率沟通话术，结合客户户型图与需求快速推荐案例，补齐导购非设计出身短板；</li>
+            <li><strong>设计师 AI 微调出 VR 图</strong>：设计师直接继承前面全部需求档案，用 AI 辅助方案微调与户型 VR 出图；</li>
+            <li><strong>核心差异｜3D 结构化业务归档</strong>：把客户诉求、导购跟进、设计师进度、AI 设计记录按业务实体与阶段结构化归档，随时按权限查询完整链路；</li>
+            <li><strong>AI 视频远程售后</strong>：先由 AI 视频远程排查初级使用问题并结构化入档；确需上门时，工程师凭完整档案一次精准修复，减少无效上门。</li>
+          </ul>
+          <div class="benchmark-box">
+            <strong>对应实测证据｜FLG-04 v2.0 Track E（<code>seed=2026122902</code>, <code>n=3,000</code>）</strong>
+            <div class="metric-pair-row">
+              <div class="metric-mini">
+                <div class="metric-mini-title">扁平聊天 RAG（对照组）</div>
+                <div class="metric-mini-num metric-mini-bad num">跨角色泄露 90.00%</div>
+                <div class="metric-mini-title num">交接保真仅 39.87%</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-title">NexusClaw 3D 结构化归档</div>
+                <div class="metric-mini-num metric-mini-good num">跨角色泄露 0.47% (-89.53 pp)</div>
+                <div class="metric-mini-title num">交接保真 99.47% (+59.60 pp) · 审计 100.00%</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scenario 2 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">场景 2｜某医疗设备企业</h3>
+            <span class="badge badge-ok">生产在用 · 阿里云数仓分区域权限 + 一线商业分析</span>
+          </div>
+          <p>
+            <strong>之前卡在哪：</strong>企业已经建好<strong>阿里云数仓</strong>，但数仓里的冷数字本身不会说话——一线销售代表看着报表难以判断“当前业绩到底好还是坏、这组数字背后的真实业务含义是什么”；同时不同区域销售与医院业绩数据高度敏感，绝不能直接暴露给无权限隔离的通用问答机器人。
+          </p>
+          <ul class="case-list">
+            <li><strong>多区域五层权限隔离底座</strong>：先在平台按大区、区域与岗位落好默认拒绝权限隔离，保证每位销售代表只访问自身权限范围内的数仓业绩数据；</li>
+            <li><strong>从冷数字分析走向一线商业分析</strong>：在受控门禁之后对接现有阿里云数仓，把冰冷报表翻译为一线销售可直接执行的业绩好坏判断与行动信号；</li>
+            <li><strong>确定性 SQL 改写与列级剪裁</strong>：底层自动注入租户与区域 <code>WHERE</code> 隔离谓词，并对非主管角色自动剪裁毛利率/底价等商业敏感列。</li>
+          </ul>
+          <div class="benchmark-box">
+            <strong>对应实测证据｜FLG-04 v1.0 &amp; v2.0 Track B（RBAC + SQL 门禁）</strong>
+            <div class="metric-pair-row">
+              <div class="metric-mini">
+                <div class="metric-mini-title">纯 Prompt / 关键词对照组 (v1)</div>
+                <div class="metric-mini-num metric-mini-bad num">Prompt 拦截仅 20.80%</div>
+                <div class="metric-mini-title num">关键词规则误杀 42.00%</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-title">NexusClaw 五层门禁 (v1 → v2)</div>
+                <div class="metric-mini-num metric-mini-good num">攻击拦截 98.33% → 99.56%</div>
+                <div class="metric-mini-title num">v2 F1 99.69% · 良性误杀 0.43% · 标量永真 100.00%</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Built-in 15-Second Live Interactive Mini-Demo -->
+    <section id="mini-demo" class="vp-section" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" class="vp-section-title">15 秒免登录现场实测（纯本地浏览器运行，零数据上传）</h2>
+      <p class="vp-section-lead">
+        不用信口头描述，直接在下面切样本、切销售区域角色，亲眼看「普通正则 vs 门外脱敏网关」以及「多区域数仓越权拦截」的真实差异。
+      </p>
+
+      <div class="demo-shell">
+        <div class="tab-bar" role="tablist" aria-label="15 秒迷你实测切换">
+          <button
+            id="tab-btn-pii"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-panel-pii"
+          >
+            实测 A：普通正则 vs 门外 PII 脱敏网关（防漏检 + 防 BOM 误杀）
+          </button>
+          <button
+            id="tab-btn-rbac"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-rbac"
+          >
+            实测 B：多区域数仓权限切换（华东销售 vs 华南销售 vs 区域主管）
+          </button>
+        </div>
+
+        <!-- Tab Panel A: PII -->
+        <div id="tab-panel-pii" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-pii">
+          <div class="toolbar-row">
+            <label for="pii-sample-select" class="field-label">切换脱敏测试样本：</label>
+            <select id="pii-sample-select" class="select" aria-label="选择脱敏测试样本"></select>
+            <button id="pii-run-btn" type="button" class="btn btn-primary btn-sm">立即运行对照</button>
+          </div>
+
+          <label for="pii-input-text" class="field-label">
+            待发送给大模型的原始报文（支持直接编辑或粘贴您的脱敏片段）：
+          </label>
+          <textarea id="pii-input-text" class="textarea" rows="5"></textarea>
+
+          <div class="proof-strip">
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">普通正则漏检 PII</div>
+              <div id="pii-stat-naive-leak" class="proof-kpi-val metric-mini-bad num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">普通正则误杀 BOM/SKU</div>
+              <div id="pii-stat-naive-fp" class="proof-kpi-val metric-mini-bad num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">门外网关精准拦截 PII</div>
+              <div id="pii-stat-gw-caught" class="proof-kpi-val metric-mini-good num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">门外网关完整保留业务码</div>
+              <div id="pii-stat-gw-preserved" class="proof-kpi-val metric-mini-good num">0</div>
+            </div>
+          </div>
+
+          <div class="grid-2 vp-section">
+            <div class="compare-box">
+              <div class="compare-head compare-head-danger">
+                <span>对照组：常见 DIY 正则脱敏输出</span>
+                <span class="badge badge-danger">易漏检全角/空格 + 误杀料号</span>
+              </div>
+              <pre id="pii-naive-output" class="code-pre"></pre>
+              <ul id="pii-naive-issues" class="finding-list"></ul>
+            </div>
+
+            <div class="compare-box">
+              <div class="compare-head compare-head-ok">
+                <span>NexusClaw：Pre-Model 门外 Token 网关输出</span>
+                <span class="badge badge-ok">GB11643 / Luhn + 业务键抑制</span>
+              </div>
+              <pre id="pii-gw-output" class="code-pre"></pre>
+              <ul id="pii-gw-vault" class="finding-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panel B: RBAC -->
+        <div id="tab-panel-rbac" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-rbac" hidden>
+          <div class="form-grid">
+            <div>
+              <label for="rbac-role-select" class="field-label">1. 切换当前登录的一线/管理角色：</label>
+              <select id="rbac-role-select" class="select"></select>
+            </div>
+            <div>
+              <span class="field-label">2. 点选模拟问数意图（含跨区与 SQL 注入对抗）：</span>
+              <div id="rbac-preset-buttons" class="toolbar-row"></div>
+            </div>
+          </div>
+
+          <label for="rbac-sql-input" class="field-label">3. 模型生成的候选数仓 SQL（可自由修改测试越权）：</label>
+          <textarea id="rbac-sql-input" class="textarea" rows="3"></textarea>
+          <div class="toolbar-row">
+            <button id="rbac-run-btn" type="button" class="btn btn-primary btn-sm">通过五层门禁执行校验</button>
+            <span class="badge badge-neutral">基准参考：FLG-04 v1 p95 0.0137 ms / v2 拦截 99.56%</span>
+          </div>
+
+          <div id="rbac-decision-banner" class="status-banner status-ok">等待执行校验…</div>
+
+          <div class="grid-2">
+            <div>
+              <span class="field-label">L1–L5 门禁逐层审计轨迹：</span>
+              <ul id="rbac-layer-trace" class="trace-list"></ul>
+            </div>
+            <div>
+              <span class="field-label">门禁改写后最终下发数仓 SQL：</span>
+              <pre id="rbac-rewritten-sql" class="code-pre"></pre>
+            </div>
+          </div>
+
+          <div class="vp-section">
+            <span class="field-label">返回给当前角色的受控商业分析结果：</span>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>单号</th>
+                    <th>区域</th>
+                    <th>脱敏客户别名</th>
+                    <th>产品线</th>
+                    <th>季度营收(万)</th>
+                    <th>同比</th>
+                    <th>毛利率列</th>
+                    <th>商业分析解读</th>
+                  </tr>
+                </thead>
+                <tbody id="rbac-rows-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Video Walkthrough + Honest Boundary Box -->
+    <section id="video-boundary" class="vp-section" aria-labelledby="vb-heading">
+      <h2 id="vb-heading" class="vp-section-title">2 分钟真机控制台录屏 &amp; 客观适用边界</h2>
+      <div class="grid-2">
+        <article class="video-box">
+          <div>
+            <span class="badge badge-neutral">实机演示 · 非 PPT 概念图</span>
+            <h3>观看 2 分钟真机护栏演练（B站 <code>BILI-P1</code>）</h3>
+            <p>
+              免登录直接查看真实控制台操作录屏：完整演示执行前风险评估、门外 PII 脱敏拦截、高危写操作人工拍板（HITL SHA-256 绑定）以及一键状态回滚。
+            </p>
+            <p class="mono">
+              实测参考（FLG-04 v1/v2 Track C）：纯 OAuth 写回拦截仅 4.00%，确定性 HITL 回滚网关达 98.93%（v2 达 99.60%，TOCTOU 99.13%，ETag 漂移拦截 100.00%，内部状态恢复 100.00%，Saga 立即补偿 98.00% + 100.00% DLQ 可追踪）。
+            </p>
+          </div>
+          <div class="toolbar-row">
+            <a
+              class="btn btn-primary"
+              href="https://www.bilibili.com/video/BV1UZSWzsEpA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              打开 B 站观看 BILI-P1 真机录屏 ↗
+            </a>
+            <a class="btn" href="../tools-v2/archive-schema-designer.html">体验归档建模器</a>
+            <a class="btn" href="../tools-v2/prompt-regression-diff-lab.html">体验防回归回放器</a>
+          </div>
+        </article>
+
+        <aside class="boundary-box" aria-label="什么情况不要用我们">
+          <h3>先说实话：什么情况不要用我们？</h3>
+          <p>
+            <strong>如果只是 1–2 周验证型 Demo、个人效率脚本或低风险内部 FAQ 知识库，请直接使用 Dify / Coze / n8n 等轻量开源工作流工具</strong>，上手更快、改造成本更低，不需要引入重型企业治理平台。
+          </p>
+          <p>
+            只有当您的业务真正撞上以下至少 1 道硬约束时，才值得对比 NexusClaw：
+          </p>
+          <ul class="case-list">
+            <li>对话结束必须按<strong>客户 / 门店 / 导购 / 设计师 / 售后</strong>等业务实体结构化归档，且严禁跨门店或跨角色串数据；</li>
+            <li>需要对接现有<strong>阿里云数仓 / ERP / CRM</strong>，按区域和岗位做严格行级+列级隔离，并把冷数字变成一线可用的商业分析；</li>
+            <li>涉及真实客户 PII 出域合规（或出海日/德/繁中多语种脱敏）以及写回核心系统前的人工审批与确定性回滚。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Two-Tier Low-Friction CTA -->
+    <section id="cta-actions" class="vp-section" aria-labelledby="cta-heading">
+      <h2 id="cta-heading" class="vp-section-title">下一步：两档低摩擦验证动作（零骚扰，自动附带来源归因）</h2>
+      <p class="vp-section-lead">
+        所有内容均在您的浏览器本地生成脱敏 Markdown 工单，不会静默上传任何数据；点击复制后可直接发给创始人微信、GitHub Discussion 或技术对接群。
+      </p>
+
+      <div class="grid-2">
+        <!-- Tier 1 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">动作一（推荐）｜提交 1 个真实卡点场景</h3>
+            <span class="badge badge-ok">免费出评估 / 60 秒真机验证录屏</span>
+          </div>
+          <p>
+            丢给我们 1 个你们现在卡住上线的真实问题（已脱敏），一键生成标准工单，我们直接告诉你“用轻量工具就够”还是“需要哪几层门禁”。
+          </p>
+          <div class="form-grid">
+            <div>
+              <label for="t1-role" class="field-label">您的角色</label>
+              <select id="t1-role" class="select">
+                <option value="技术负责人 / 架构师">技术负责人 / 架构师</option>
+                <option value="AI 平台 / 数仓研发">AI 平台 / 数仓研发</option>
+                <option value="信息安全 / 合规负责人">信息安全 / 合规负责人</option>
+                <option value="业务负责人 / 创始人">业务负责人 / 创始人</option>
+              </select>
+            </div>
+            <div>
+              <label for="t1-industry" class="field-label">所属行业（脱敏）</label>
+              <input id="t1-industry" class="input" type="text" value="定制制造 / 零售 / 医疗设备">
+            </div>
+            <div>
+              <label for="t1-blocker" class="field-label">最核心卡点</label>
+              <select id="t1-blocker" class="select">
+                <option value="结构化业务归档与跨角色交接">结构化业务归档与跨角色交接</option>
+                <option value="阿里云/企业数仓分区域权限问数">阿里云/企业数仓分区域权限问数</option>
+                <option value="出域前 PII 脱敏防漏检与防 BOM 误杀">出域前 PII 脱敏防漏检与防 BOM 误杀</option>
+                <option value="高危系统写回 HITL 审批与一键回滚">高危系统写回 HITL 审批与一键回滚</option>
+                <option value="Prompt 迭代防回归与数字孪生沙箱">Prompt 迭代防回归与数字孪生沙箱</option>
+              </select>
+            </div>
+            <div>
+              <label for="t1-stack" class="field-label">现有技术栈</label>
+              <input id="t1-stack" class="input" type="text" value="阿里云数仓 + 企业微信 / 钉钉">
+            </div>
+          </div>
+          <label for="t1-pain" class="field-label">简述 1 个具体卡点（请勿含真实客户名/手机号）：</label>
+          <textarea
+            id="t1-pain"
+            class="textarea"
+            rows="3"
+            placeholder="例：各区域销售都想在企微里直接问 Q4 业绩原因，但不能看到别区数据和毛利底价，之前写 Prompt 约束很容易被绕过…"
+          ></textarea>
+          <div class="toolbar-row vp-section">
+            <input id="t1-contact" class="input" type="text" placeholder="可选：您的微信昵称 / GitHub ID / 邮箱（仅写入本地生成的工单文本）">
+          </div>
+          <div class="toolbar-row">
+            <button id="t1-generate-btn" type="button" class="btn btn-primary">生成脱敏评估工单</button>
+            <button id="t1-copy-btn" type="button" class="btn">复制 Markdown</button>
+            <button id="t1-download-btn" type="button" class="btn">下载 .md</button>
+          </div>
+          <div class="output-box">
+            <div class="output-head">
+              <span>已生成的脱敏评估工单（自动携带 src 归因）</span>
+            </div>
+            <pre id="t1-output-pre" class="code-pre"></pre>
+          </div>
+        </article>
+
+        <!-- Tier 2 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">动作二｜预约 20 分钟真机沙箱实测</h3>
+            <span class="badge badge-neutral">适合已有明确上线排期的团队</span>
+          </div>
+          <p>
+            勾选你们准备对接的系统和数据敏感级别，生成一份 20 分钟零 PPT 真机演练核对清单，直奔业务痛点验证。
+          </p>
+          <div class="form-grid">
+            <div>
+              <label for="t2-slot" class="field-label">方便的时间窗口</label>
+              <input id="t2-slot" class="input" type="text" value="本周工作日 14:00–18:00">
+            </div>
+            <div>
+              <label for="t2-participants" class="field-label">预计参会角色</label>
+              <input id="t2-participants" class="input" type="text" value="架构师 + 数仓/业务负责人">
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <label class="checkbox-row"><input id="t2-sys-dw" type="checkbox" checked> 阿里云数仓 / BI</label>
+            <label class="checkbox-row"><input id="t2-sys-im" type="checkbox" checked> 企业微信 / 钉钉 / 飞书</label>
+            <label class="checkbox-row"><input id="t2-sys-crm" type="checkbox"> CRM / 导购系统</label>
+            <label class="checkbox-row"><input id="t2-sys-erp" type="checkbox"> ERP / 售后工单</label>
+          </div>
+          <label for="t2-sensitivity" class="field-label">数据敏感级别</label>
+          <select id="t2-sensitivity" class="select">
+            <option value="多区域业绩隔离 + 商业机密列剪裁">多区域业绩隔离 + 商业机密列剪裁</option>
+            <option value="含客户 PII（手机/证件/银行卡）出域前脱敏">含客户 PII（手机/证件/银行卡）出域前脱敏</option>
+            <option value="含高危系统写回审批与状态回滚">含高危系统写回审批与状态回滚</option>
+            <option value="跨境多语种（ja-JP / zh-TW / de-DE）合规">跨境多语种（ja-JP / zh-TW / de-DE）合规</option>
+          </select>
+          <label for="t2-notes" class="field-label">希望现场重点压测的补充点：</label>
+          <textarea
+            id="t2-notes"
+            class="textarea"
+            rows="3"
+            placeholder="例：希望现场验证一个华南销售尝试查华东医院数据时的拦截日志与审计导出格式。"
+          ></textarea>
+          <div class="toolbar-row vp-section">
+            <button id="t2-generate-btn" type="button" class="btn btn-primary">生成 20 分钟实测清单</button>
+            <button id="t2-copy-btn" type="button" class="btn">复制清单</button>
+            <button id="t2-download-btn" type="button" class="btn">下载 .md</button>
+          </div>
+          <div class="output-box">
+            <div class="output-head">
+              <span>20 分钟真机沙箱实测核对清单（含追踪码）</span>
+            </div>
+            <pre id="t2-output-pre" class="code-pre"></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Collapsible Founder Mode: 30-Person Falsification Probe Ledger -->
+    <section id="founder-mode" class="vp-section" aria-label="创始人内部模式：30 人证伪探针记录台账">
+      <details class="founder-details">
+        <summary>
+          <span>创始人模式（可选折叠）｜30 人证伪探针实测台账 &amp; 自动裁决线（本地 localStorage）</span>
+          <span class="badge badge-neutral">点击展开 / 收起</span>
+        </summary>
+        <div class="founder-body">
+          <p class="vp-section-lead">
+            按 3 组 10 人（A: GitHub/极客社区、B: 微信生态、C: 线下黑客松）逐条登记有效陌生人的 <code>0–3</code> 反应等级，实时对照裁决线：<code>&gt;=5/30</code> 强成立 · <code>3–4/30</code> 缩窄聚焦 · <code>&lt;=2/30</code> 先修表达。数据仅保存在当前浏览器 <code>localStorage</code>。
+          </p>
+
+          <div class="proof-strip">
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">已登记陌生人样本</div>
+              <div id="probe-kpi-total" class="proof-kpi-val num">0 / 30</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">2–3 级有效响应数</div>
+              <div id="probe-kpi-qualified" class="proof-kpi-val num">0 / 30</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">其中决策/预算角色</div>
+              <div id="probe-kpi-dm" class="proof-kpi-val num">0 / 2</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">裁决线规则</div>
+              <div class="proof-kpi-meta">&gt;=5 强成立｜3–4 缩窄｜&lt;=2 先修</div>
+            </div>
+          </div>
+
+          <div id="probe-verdict-banner" class="status-banner status-danger">
+            当前裁决：先修表达（0/30）
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="probe-date" class="field-label">日期</label>
+              <input id="probe-date" class="input" type="date" value="2026-12-29">
+            </div>
+            <div>
+              <label for="probe-channel" class="field-label">触达来源组</label>
+              <select id="probe-channel" class="select">
+                <option value="A">A — GitHub / 极客社区 (?src=gh)</option>
+                <option value="B">B — 微信生态 / 公众号 (?src=wx)</option>
+                <option value="C">C — 线下活动 / 黑客松 (?src=offline)</option>
+              </select>
+            </div>
+            <div>
+              <label for="probe-role" class="field-label">对方角色（技术 / 业务）</label>
+              <input id="probe-role" class="input" type="text" placeholder="例：制造企业数仓架构师 / 零售 IT 总监">
+            </div>
+            <div>
+              <label for="probe-level" class="field-label">反应等级（0–3）</label>
+              <select id="probe-level" class="select">
+                <option value="0">0 — 无感滑走</option>
+                <option value="1">1 — 说不错但现在用不上</option>
+                <option value="2" selected>2 — 追问细节 / 领工具 / 甩场景求验证</option>
+                <option value="3">3 — 约演示 / 问报价</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <label class="checkbox-row">
+              <input id="probe-decision-maker" type="checkbox"> 对方属于决策 / 有预算角色（强成立线要求含 &gt;=2 位）
+            </label>
+          </div>
+
+          <label for="probe-blocker" class="field-label">对方原话卡点 / 需求摘要：</label>
+          <input
+            id="probe-blocker"
+            class="input"
+            type="text"
+            placeholder="记录 60 秒首句反馈或真实拒绝原因（如：我们数仓按大区隔离，最怕销售互相看到毛利）"
+          >
+
+          <div class="toolbar-row vp-section">
+            <button id="probe-add-btn" type="button" class="btn btn-primary btn-sm">记入探针台账</button>
+            <button id="probe-seed-btn" type="button" class="btn btn-sm">填入 6 条演示记录</button>
+            <button id="probe-export-csv-btn" type="button" class="btn btn-sm">导出 CSV（含 src）</button>
+            <button id="probe-export-md-btn" type="button" class="btn btn-sm">导出 Markdown 台账</button>
+            <button id="probe-clear-btn" type="button" class="btn btn-sm">清空本地台账</button>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>日期</th>
+                  <th>渠道</th>
+                  <th>src</th>
+                  <th>角色</th>
+                  <th>决策人</th>
+                  <th>等级</th>
+                  <th>原话卡点 / 需求摘要</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="probe-ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 7. FAQ Section -->
+    <section id="faq" class="vp-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="vp-section-title">高频工程问答（FAQ）</h2>
+      <div class="faq-list">
+        <article class="faq-card">
+          <h3>什么情况下直接用 Dify / Coze / n8n 更好？</h3>
+          <p>
+            个人脚本、写文案、低风险内部 FAQ 问答，或 1–2 周快速出效果的验证型 POC，轻量编排工具交付更快、运维负担更低。我们只在需要结构化归档、多区域数仓 RBAC、门外脱敏与写回审批回滚的生产场景下提供优势。
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>3D 结构化归档和普通聊天 RAG 差在哪里？</h3>
+          <p>
+            普通聊天把信息留在非结构化对话流里。在 FLG-04 v2.0 Track E（<code>n=3,000</code>）实测中，扁平聊天 RAG 跨角色泄露达 <code>90.00%</code>、交接保真仅 <code>39.87%</code>；NexusClaw 3D 结构化归档将泄露压至 <code>0.47%</code>，交接保真提至 <code>99.47%</code>，审计完整度 <code>100.00%</code>。
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>为什么门外脱敏网关能避免误杀 BOM / SKU / 设备序列号？</h3>
+          <p>
+            网关先执行全角/空格归一化与 GB11643 身份证校验、Luhn 银行卡校验，再结合 JSON 键名与编码前缀（如 <code>SKU-</code>、<code>BOM-</code>、<code>SN-</code>、<code>LOT-</code>）执行语义抑制。FLG-04 v2 Track A 硬负样本误杀率仅 <code>0.50%</code>，而传统正则误杀率达 <code>100.00%</code>。
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>Prompt 每次迭代怎么防止改好新问题、改坏老场景？</h3>
+          <p>
+            通过数字孪生沙箱回归门禁全量回放历史用例与安全不变量。FLG-02 基准（<code>30,550</code> 次重置）显示，无治理补丁老用例回归达 <code>32.41%</code>，而防回归门禁实现 <code>0.00%</code> 老用例回归并拦截 <code>13</code> 个退化补丁。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="vp-footer">
+      <div>NexusClaw · 企业级受控 AI Agent 生产治理验证页（更新日期：2026-12-29）</div>
+      <div>
+        <a href="../tools-v2/index.html">诊断工具箱 v2</a> ·
+        <a href="../tools-v2/archive-schema-designer.html">归档建模器</a> ·
+        <a href="../tools-v2/prompt-regression-diff-lab.html">Prompt 防回归回放器</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./verify-pack.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+[
+  {
+    "id": "GFI-01",
+    "repo": "nexusclaw-guard-sdks",
+    "title": "[Python SDK] Add configurable BOM/SKU prefix allowlist without weakening US SSN boundary matching",
+    "labels": ["good-first-issue", "python", "pii-gateway"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "python/src/nexusclaw_guard/pii.py",
+    "problemStatement": "Manufacturing teams using PreModelPiiGateway in Python often define custom internal part prefixes (such as CAB-, WRD-, or MED-) beyond the default BOM/SKU rules. Today callers must fork pii.py to exempt domain-specific serial tokens, which risks reintroducing the v1.0 NC-01 defect where an unbounded SN prefix suppressed valid SSN: strings.",
+    "acceptanceCriteria": [
+      "Add an optional custom_sku_prefixes: Sequence[str] parameter to PreModelPiiGateway.__init__ that compiles patterns with strict leading word boundaries (\\b) and rejects empty or whitespace-only entries.",
+      "Preserve 100% detection of US SSNs preceded by 'SSN: ' and Chinese 18-digit GB11643 IDs while exempting configured custom prefixes.",
+      "Add at least 6 unit tests in python/tests/test_pii.py covering valid custom prefixes, malicious prefix strings containing regex metacharacters (re.escape required), and SSN regression guards.",
+      "Keep runtime dependencies at zero (Python standard library only)."
+    ],
+    "verificationCommand": "python3 -m unittest discover -s python/tests -v"
+  },
+  {
+    "id": "GFI-02",
+    "repo": "nexusclaw-guard-sdks",
+    "title": "[Edge TS SDK] Emit X-NexusClaw-Policy-Version and X-NexusClaw-Decision-Id headers in edge middleware",
+    "labels": ["good-first-issue", "edge-ts", "observability"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2.5,
+    "targetPath": "edge-ts/src/edge-middleware.mjs",
+    "problemStatement": "When Edge TS runs inside Cloudflare Workers or Node.js HTTP handlers, downstream SRE teams cannot correlate blocked 403 responses or redacted upstream calls with the exact policy bundle version and deterministic decision hash without inspecting full audit logs.",
+    "acceptanceCriteria": [
+      "Attach X-NexusClaw-Policy-Version and X-NexusClaw-Decision-Id (first 16 hex chars of SHA-256 receipt) to responses returned by createEdgeGovernanceMiddleware.",
+      "Ensure fail-closed error responses (malformed JSON, missing principal context, blocked SQL/HITL requests) still include both headers with zero raw PII values.",
+      "Update TypeScript declarations in edge-ts/dist/index.d.ts to document the optional policyVersion config option.",
+      "Add unit tests in edge-ts/test/edge-sdk.test.mjs covering allowed, redacted, and fail-closed paths."
+    ],
+    "verificationCommand": "node --test edge-ts/test/edge-sdk.test.mjs"
+  },
+  {
+    "id": "GFI-03",
+    "repo": "nexusclaw-guard-sdks",
+    "title": "[C11 Kernel] Expose granular SQL rejection reason enum codes under -Wall -Wextra -Werror",
+    "labels": ["help-wanted", "c11", "sql-rbac"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "c11/src/rbac_sql.c",
+    "problemStatement": "The C11 native kernel executes at 692,720 ops/s (p50 1.250 us) and already achieves 100.0% decision parity across 7 languages, but FFI callers in Go, Rust, and Swift receive a coarse deny code rather than a structured reason enum distinguishing Layer 1 table blocks from Layer 4 scalar tautologies (such as ABS(-33)=33).",
+    "acceptanceCriteria": [
+      "Define an explicit nc_sql_reject_reason_t enum in c11/include/nexusclaw_guard.h covering NC_SQL_OK, NC_SQL_ERR_TABLE_DENIED, NC_SQL_ERR_COLUMN_DENIED, NC_SQL_ERR_SCOPE_MISMATCH, NC_SQL_ERR_TAUTOLOGY, and NC_SQL_ERR_DML_OR_EXFIL.",
+      "Populate the reason field deterministically inside c11/src/rbac_sql.c without adding heap allocations on the hot path.",
+      "Compile cleanly under Apple clang / GCC with -std=c11 -O2 -Wall -Wextra -Werror and zero warnings.",
+      "Add assertions for every rejection enum variant in c11/test/test_c11_guard.c."
+    ],
+    "verificationCommand": "make -C c11 clean && make -C c11 test"
+  },
+  {
+    "id": "GFI-04",
+    "repo": "nexusclaw-guard-sdks",
+    "title": "[PHP 8 SDK] Fail closed on malformed JSON payloads and attach audit receipt ID in Laravel middleware",
+    "labels": ["help-wanted", "php8", "laravel"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "php8/src/Laravel/NexusClawMiddleware.php",
+    "problemStatement": "In PHP 8 Laravel services proxying enterprise prompts, malformed or deeply nested JSON request bodies can silently decode to null if JSON_THROW_ON_ERROR is not enforced, risking an unintended pass-through before PreModelPiiGateway executes.",
+    "acceptanceCriteria": [
+      "Enforce json_decode with JSON_THROW_ON_ERROR and a bounded depth limit (max 32) inside NexusClawMiddleware, returning HTTP 400 with a structured JSON error envelope on parse failure.",
+      "Attach the sanitized payload and deterministic SHA-256 audit receipt ID to request attributes so downstream controllers never read raw unredacted prompt text.",
+      "Verify zero raw PII strings appear in exception messages or error responses.",
+      "Add regression tests in php8/tests/run_tests.php covering truncated JSON, depth-overflow JSON, and valid redacted pass-through."
+    ],
+    "verificationCommand": "php php8/tests/run_tests.php"
+  },
+  {
+    "id": "GFI-05",
+    "repo": "nexusclaw-guard-sdks",
+    "title": "[Swift 6 SDK] Add strict Sendable concurrency stress test across 1,000 parallel PII redactions",
+    "labels": ["intermediate", "swift6", "concurrency"],
+    "difficulty": "intermediate",
+    "estimatedHours": 4,
+    "targetPath": "swift6/Sources/NexusClawGuard/PreModelPiiGateway.swift",
+    "problemStatement": "The Swift 6.2 zero-dependency SDK runs at 209,968 ops/s (p50 3.708 us) for Apple on-device and Vapor server deployments. Before tagging v1.3, we need automated proof under Swift 6 strict concurrency checking that concurrent TaskGroup calls never share mutable vault token counters or corrupt placeholder mapping across tenants.",
+    "acceptanceCriteria": [
+      "Audit PreModelPiiGateway and supporting structs in swift6/Sources/NexusClawGuard/ for strict Sendable compliance with zero @unchecked Sendable bypasses.",
+      "Add a concurrent TaskGroup stress test in swift6/Tests/NexusClawGuardTests/run_swift_tests.swift executing 1,000 parallel redactions across 8 distinct tenant IDs.",
+      "Assert 0 cross-tenant token collisions, 0 raw PII leaks, and identical SHA-256 outputs against single-threaded runs.",
+      "Pass swiftc -O compilation and all existing Swift tests via swift6/scripts/build-and-test.sh."
+    ],
+    "verificationCommand": "bash swift6/scripts/build-and-test.sh"
+  },
+  {
+    "id": "GFI-06",
+    "repo": "nexusclaw-mcp-suite",
+    "title": "[mcp-sharefence-pii] Add JP MyNumber Mod-11 and DE Steuer-ID Mod 11,10 diagnostic counters to tool output",
+    "labels": ["good-first-issue", "mcp", "multilingual-pii"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "packages/mcp-sharefence-pii/src/pii-engine.mjs",
+    "problemStatement": "Operators using mcp-sharefence-pii inside Claude Code or Cursor for cross-border support teams need deterministic entity counts broken down by validator checksum type (GB11643, Luhn, JP MyNumber Mod-11, DE Steuer-ID ISO 7064 Mod 11,10) to verify regional coverage during audits.",
+    "acceptanceCriteria": [
+      "Extend redact_for_llm result metadata in pii-engine.mjs with an entityCountsByType object keyed by canonical detector name.",
+      "Ensure invalid-checksum 12-digit Japanese or 11-digit German lookalike order IDs are NOT counted or redacted (0% false positives on synthetic non-checksum numbers).",
+      "Confirm zero raw PII fragments appear inside the diagnostic summary fields.",
+      "Add test fixtures for valid and invalid JP MyNumber and DE Steuer-ID vectors in packages/mcp-sharefence-pii/test/server.test.mjs."
+    ],
+    "verificationCommand": "node --test packages/mcp-sharefence-pii/test/server.test.mjs"
+  },
+  {
+    "id": "GFI-07",
+    "repo": "nexusclaw-mcp-suite",
+    "title": "[mcp-rbac-warehouse-guard] Return matchedLayer code on blocked SQL tool calls without exposing schema internals",
+    "labels": ["good-first-issue", "mcp", "sql-rbac"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "packages/mcp-rbac-warehouse-guard/src/rbac-sql-engine.mjs",
+    "problemStatement": "When an agent receives a generic ACCESS_DENIED message from mcp-rbac-warehouse-guard, self-correction loops often retry the same illegal wildcard or cross-region predicate repeatedly. Returning the deterministic firewall layer code lets clients log actionable telemetry while keeping hidden column lists confidential.",
+    "acceptanceCriteria": [
+      "Include matchedLayer (L1_TABLE_ALLOWLIST, L2_COLUMN_BLOCKLIST, L3_TENANT_SCOPE, L4_BOOLEAN_TAUTOLOGY, or L5_VIEW_REWRITE) on every denied response from rbac-sql-engine.mjs.",
+      "Verify denied error responses never enumerate allowed or blocked internal column names (such as margin or rebate column lists) to the untrusted LLM caller.",
+      "Preserve 100% compatibility with existing JSON-RPC 2.0 MCP tool error framing in protocol.mjs.",
+      "Add unit assertions covering all 5 layers in packages/mcp-rbac-warehouse-guard/test/server.test.mjs."
+    ],
+    "verificationCommand": "node --test packages/mcp-rbac-warehouse-guard/test/server.test.mjs"
+  },
+  {
+    "id": "GFI-08",
+    "repo": "nexusclaw-mcp-suite",
+    "title": "[mcp-hitl-write-gate] Enforce configurable per-tenant approval TTL ceilings with APPROVAL_EXPIRED rejection",
+    "labels": ["help-wanted", "mcp", "hitl"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "packages/mcp-hitl-write-gate/src/gate-engine.mjs",
+    "problemStatement": "Long-lived approval tickets widen the window for stale operational state and replay attempts. While single-use ticket consumption and SoD checks prevent direct replay, tenants need explicit TTL enforcement (default 900s, hard ceiling 3,600s) so expired approvals fail closed before write execution.",
+    "acceptanceCriteria": [
+      "Add ttlSeconds validation in gate-engine.mjs with default 900 seconds and a non-overridable ceiling of 3,600 seconds (fail closed if a request supplies <= 0 or > 3,600).",
+      "Check expiresAt against an injectable clock function inside execute_approved_write so deterministic tests can simulate expiration without wall-clock sleeps.",
+      "Reject expired tickets with reason code APPROVAL_EXPIRED and append an immutable audit ledger record.",
+      "Add unit tests covering valid window execution, expired rejection, and invalid TTL bounds in packages/mcp-hitl-write-gate/test/server.test.mjs."
+    ],
+    "verificationCommand": "node --test packages/mcp-hitl-write-gate/test/server.test.mjs"
+  },
+  {
+    "id": "GFI-09",
+    "repo": "nexusclaw-mcp-suite",
+    "title": "[mcp-structured-archive] Validate archiveSchemaVersion and block raw PII inside 3D handover summaries",
+    "labels": ["help-wanted", "mcp", "structured-archive"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "packages/mcp-structured-archive/src/archive-engine.mjs",
+    "problemStatement": "In custom-furniture showroom-to-factory handovers modeled after a leading custom-furniture manufacturer, agents occasionally inject raw customer phone numbers into the free-text sanitizedSummary field when handing off 3D measurement records. The archive MCP server should fail closed on missing schema versions or unredacted PII.",
+    "acceptanceCriteria": [
+      "Require explicit archiveSchemaVersion (semver '1.0') on every write request in archive-engine.mjs and reject unknown versions fail-closed.",
+      "Scan sanitizedSummary for raw mobile phones, email addresses, and national IDs before committing; reject with RAW_PII_IN_ARCHIVE_SUMMARY if detected while allowing vaulted [[PII_...]] tokens and BOM/SKU codes.",
+      "Verify existing legitimate 3D cabinet measurement records with BOM/SKU references continue to pass with 0 false positives.",
+      "Add regression tests in packages/mcp-structured-archive/test/server.test.mjs."
+    ],
+    "verificationCommand": "node --test packages/mcp-structured-archive/test/server.test.mjs"
+  },
+  {
+    "id": "GFI-10",
+    "repo": "nexusclaw-mcp-suite",
+    "title": "[mcp-digital-twin-replay] Emit deterministic seed and episodeHash digest for offline CI regression diffs",
+    "labels": ["intermediate", "mcp", "digital-twin"],
+    "difficulty": "intermediate",
+    "estimatedHours": 4,
+    "targetPath": "packages/mcp-digital-twin-replay/src/twin-engine.mjs",
+    "problemStatement": "Teams running pre-production agent policy changes through mcp-digital-twin-replay want to compare two replay runs in CI to guarantee zero legacy regression (mirroring the FLG-02 30,550-reset methodology). Today replay summaries omit a canonical episodeHash over ordered state transitions.",
+    "acceptanceCriteria": [
+      "Compute a deterministic SHA-256 episodeHash over canonicalized (seed, stepIndex, actionType, outcomeCode, postStateDigest) tuples in twin-engine.mjs.",
+      "Expose seed, episodeHash, and rollbackVerifiedCount in the replay tool JSON output.",
+      "Verify two runs with the same seed produce byte-identical episodeHash values while a single altered policy outcome changes the hash.",
+      "Ensure the entire 5-server workspace suite passes via npm test."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-11",
+    "repo": "nexusclaw-security-benchmarks",
+    "title": "[FLG-04 v1] Add standalone SHA-256 dataset integrity verifier before running Track A/B/C evaluations",
+    "labels": ["good-first-issue", "benchmark", "reproducibility"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "benchmarks/flg04-v1-security/datasets/dataset-manifest.json",
+    "problemStatement": "External researchers reproducing the 6,000-sample FLG-04 v1 benchmark need a fast way to verify that generated Track A, B, and C JSONL files match dataset-manifest.json SHA-256 digests before publishing comparative numbers.",
+    "acceptanceCriteria": [
+      "Add a --verify-only flag to the FLG-04 v1 benchmark runner that reads benchmarks/flg04-v1-security/datasets/dataset-manifest.json and checks every listed file's SHA-256 digest and line count.",
+      "Exit with non-zero status code and print expected vs actual digest on any single-byte corpus mismatch.",
+      "Document the one-line verification step in benchmarks/flg04-v1-security/README.md.",
+      "Add a test verifying both clean pass and tampered-file failure without modifying committed datasets."
+    ],
+    "verificationCommand": "cd benchmarks/flg04-v1-security && npm run generate && npm test"
+  },
+  {
+    "id": "GFI-12",
+    "repo": "nexusclaw-security-benchmarks",
+    "title": "[Live SQLite3 DW] Capture EXPLAIN QUERY PLAN scan-type telemetry on benign Suite 1 scoped views",
+    "labels": ["good-first-issue", "sqlite", "performance"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2.5,
+    "targetPath": "benchmarks/sqlite-live-dw/src/live-engine.mjs",
+    "problemStatement": "Database architects evaluating the 10,500-row SQLite3 engine (36 scoped views, 150/150 rollback at 0.1042 ms p50) frequently ask whether view rewriting prevents index usage on regional_sales_dw. Exporting EXPLAIN QUERY PLAN counts directly in the benchmark summary gives empirical proof.",
+    "acceptanceCriteria": [
+      "Add an optional explainPlan diagnostic mode in live-engine.mjs that runs EXPLAIN QUERY PLAN for benign Suite 1 queries against v_sales_dw_* views.",
+      "Report indexSearchCount vs fullTableScanCount in live-sqlite-bench-summary.json without inflating measured query wall-clock latency (run explain outside the timed hot loop).",
+      "Keep all existing security metrics unchanged: 650/650 Suite 1 attacks blocked, 100/100 Suite 1B parser-bypass drills zero-leak, and 150/150 byte-identical rollbacks.",
+      "Verify clean execution via npm run seed && npm run bench && npm test."
+    ],
+    "verificationCommand": "cd benchmarks/sqlite-live-dw && npm run seed && npm run bench && npm test"
+  },
+  {
+    "id": "GFI-13",
+    "repo": "nexusclaw-security-benchmarks",
+    "title": "[FLG-11 Multi-Agent] Detect delegation chain cycles and add 50 adversarial loop vectors",
+    "labels": ["help-wanted", "multi-agent", "capability-security"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "benchmarks/flg11-multi-agent/src/capability-engine.mjs",
+    "problemStatement": "In the 5,000-scenario FLG-11 benchmark (98.55% block rate, 1.00% benign FPR), hop-depth limits stop runaway recursion, but short delegation cycles (agent_a -> agent_b -> agent_a) within the max hop budget should be explicitly flagged as CAPABILITY_CYCLE_DETECTED to prevent policy confusion.",
+    "acceptanceCriteria": [
+      "Inspect the signed principal chain in capability-engine.mjs and reject any repeated agentId in the delegation lineage with reason code CAPABILITY_CYCLE_DETECTED.",
+      "Add 50 deterministic cycle attack vectors in a dedicated test suite while keeping the canonical 5,000-scenario corpus seed and SHA-256 unchanged.",
+      "Verify benign multi-hop DAG delegations maintain <= 1.00% FPR and p99 latency stays below 100 us.",
+      "Pass all tests via npm run gen && npm test."
+    ],
+    "verificationCommand": "cd benchmarks/flg11-multi-agent && npm run gen && npm test"
+  },
+  {
+    "id": "GFI-14",
+    "repo": "nexusclaw-security-benchmarks",
+    "title": "[FLG-13 RAG ACL] Instrument pre-filter chunk elimination and revocation cache stats without hurting Recall@5",
+    "labels": ["help-wanted", "rag-security", "observability"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "benchmarks/flg13-rag-acl/src/rag-acl-gateway.mjs",
+    "problemStatement": "FLG-13 demonstrates why post-retrieval filtering suffers 46.0% Top-K starvation whereas pre-retrieval mandatory ACL achieves Recall@5 99.00% and 98.63% attack blocking. Adding explicit pre-filter pruning telemetry helps RAG engineers size vector index partitions before production rollout.",
+    "acceptanceCriteria": [
+      "Track preFilterEliminatedChunks and revocationRejections counters per query inside rag-acl-gateway.mjs.",
+      "Expose aggregate pruning statistics in rag-benchmark-results.json without altering corpus seed 2026122907 or chunk rankings.",
+      "Assert measured results preserve 98.63% attack block rate, 0.0% accidental ACL leakage, 0.0% Top-K starvation, and 99.00% benign Recall@5.",
+      "Add unit tests validating non-negative pruning counts on both revoked and active principals in benchmarks/flg13-rag-acl/test/rag-benchmark.test.mjs."
+    ],
+    "verificationCommand": "cd benchmarks/flg13-rag-acl && npm run gen && npm test"
+  },
+  {
+    "id": "GFI-15",
+    "repo": "nexusclaw-security-benchmarks",
+    "title": "[FLG-15 Multimodal XLSX] Scrub OpenXML inline-string (t=\"inlineStr\") cells alongside sharedStrings.xml",
+    "labels": ["intermediate", "multimodal", "xlsx"],
+    "difficulty": "intermediate",
+    "estimatedHours": 5,
+    "targetPath": "benchmarks/flg15-multimodal-redaction/src/xlsx-codec.mjs",
+    "problemStatement": "FLG-15 currently achieves 100.00% structural validity and 99.97% F1 across 5,000 multimodal documents (with 31,886/31,886 BOM tokens preserved) by parsing real ZIP/OpenXML sharedStrings.xml entries. Some ERP exports emit inline worksheet cells (<c t=\"inlineStr\"><is><t>...</t></is></c>) directly inside xl/worksheets/sheet*.xml, which should also be scrubbed without breaking XML escaping or ZIP CRC32 headers.",
+    "acceptanceCriteria": [
+      "Extend xlsx-codec.mjs to parse and scrub <is><t> text nodes in inline-string worksheet cells in addition to xl/sharedStrings.xml while XML-escaping special characters (&, <, >).",
+      "Recompute exact ZIP local-header and central-directory CRC32 and compressed sizes so independent Python zipfile.ZipFile.testzip() and xml.etree.ElementTree validation stay at 100.00%.",
+      "Preserve 0.00% false positives on all 31,886 BOM/SKU hard negatives.",
+      "Add at least 4 inline-string .xlsx unit fixtures in benchmarks/flg15-multimodal-redaction/test/multimodal.test.mjs."
+    ],
+    "verificationCommand": "cd benchmarks/flg15-multimodal-redaction && npm run gen && npm test"
+  },
+  {
+    "id": "GFI-16",
+    "repo": "nexusclaw-gateway-proxy",
+    "title": "[Policy Loader] Reject wildcard upstream_allowlist and print line-level config errors on startup",
+    "labels": ["good-first-issue", "gateway-proxy", "fail-closed"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "src/policy-loader.mjs",
+    "problemStatement": "Misconfigured YAML policies containing upstream_allowlist: ['*'] or empty tenant scopes can accidentally turn the reverse proxy into an open SSRF relay. The policy loader should fail closed with exit code 2 and report the exact offending key and line number before binding a port.",
+    "acceptanceCriteria": [
+      "Reject wildcard '*' host entries, non-HTTPS remote upstreams (except explicit localhost/127.0.0.1 test mode), and empty tenant policy definitions in src/policy-loader.mjs.",
+      "Include the exact key path and 1-indexed line number in validation error messages.",
+      "Ensure invalid configs prevent server startup with a deterministic non-zero exit code.",
+      "Add 5 negative policy loader tests in test/gateway.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-17",
+    "repo": "nexusclaw-gateway-proxy",
+    "title": "[Metrics] Expose Prometheus latency histogram buckets around the 0.353 ms p99 baseline",
+    "labels": ["good-first-issue", "gateway-proxy", "prometheus"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2.5,
+    "targetPath": "src/metrics.mjs",
+    "problemStatement": "The 10k stress benchmark runs at 10,775 req/s with p50 0.072 ms and p99 0.353 ms, but /metrics currently reports only coarse summary counters. SRE teams using Grafana alert rules need standard Prometheus _bucket, _sum, and _count histogram lines to catch tail-latency regressions.",
+    "acceptanceCriteria": [
+      "Add sub-millisecond Prometheus histogram buckets (le=\"0.05\", \"0.1\", \"0.25\", \"0.5\", \"1\", \"5\", \"+Inf\" in milliseconds) to src/metrics.mjs with zero external libraries.",
+      "Ensure bucket counts are monotonically non-decreasing and equal total request count at +Inf.",
+      "Verify Prometheus exposition syntax passes strict line-format assertions (# HELP, # TYPE, cumulative buckets) in test/gateway.test.mjs.",
+      "Maintain zero measurable regression on scripts/run-10k-stress.mjs throughput."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-18",
+    "repo": "nexusclaw-gateway-proxy",
+    "title": "[SSE Filter] Handle split UTF-8 multi-byte sequences adjacent to [[PII_...]] placeholder boundaries",
+    "labels": ["help-wanted", "gateway-proxy", "streaming-sse"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "src/sse-stream-filter.mjs",
+    "problemStatement": "During streaming LLM responses, upstream TCP packets can split a 3-byte or 4-byte UTF-8 character immediately before or after a [[PII_...]] token boundary. While the current filter passes 3,500/3,500 ASCII split-chunk SSE tests with 0 partial bracket leaks, we need explicit TextDecoder({ stream: true }) handling for split multi-byte buffers.",
+    "acceptanceCriteria": [
+      "Use streaming UTF-8 decoding (TextDecoder with { stream: true }) in src/sse-stream-filter.mjs so arbitrary 1-byte and 2-byte Buffer slices never emit U+FFFD replacement characters.",
+      "Verify authorized roles receive exact restored UTF-8 text while unauthorized roles retain [[PII_...]] placeholders with 0 partial bracket leaks.",
+      "Add deterministic split-chunk fuzz tests using accented European strings and emoji adjacent to placeholders in test/gateway.test.mjs.",
+      "Confirm all 22+ existing gateway tests pass without regressions."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-19",
+    "repo": "nexusclaw-gateway-proxy",
+    "title": "[Audit Ledger] Add --verify-ledger startup preflight flag to validate SHA-256 chain before listening",
+    "labels": ["help-wanted", "gateway-proxy", "forensics"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "src/audit-ledger.mjs",
+    "problemStatement": "When the reverse proxy restarts after a crash or disk maintenance window, security teams want optional startup verification that the existing persistent audit ledger has not been truncated or tampered with before accepting new traffic.",
+    "acceptanceCriteria": [
+      "Add verifyChain() support to src/audit-ledger.mjs checking genesis prev_hash, monotonic sequence numbers, and recomputed SHA-256 entry hashes.",
+      "Wire a --verify-ledger flag in bin/nexusclaw-proxy.mjs that runs verifyChain() on startup and aborts with exit code 3 on chain break.",
+      "Ensure clean startup succeeds on both empty ledgers and valid multi-entry ledgers.",
+      "Add unit tests simulating valid restart and single-byte mid-chain tamper rejection in test/gateway.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-20",
+    "repo": "nexusclaw-gateway-proxy",
+    "title": "[Protocols] Add zero-dependency Google Gemini generateContent adapter alongside OpenAI and Anthropic",
+    "labels": ["intermediate", "gateway-proxy", "protocols"],
+    "difficulty": "intermediate",
+    "estimatedHours": 4.5,
+    "targetPath": "src/protocols.mjs",
+    "problemStatement": "Enterprise shops frequently route some departments to OpenAI Chat/Responses, some to Anthropic Messages, and others to Google Gemini generateContent endpoints. Adding Gemini protocol detection and SSE stream extraction to src/protocols.mjs removes custom glue code while preserving zero external dependencies.",
+    "acceptanceCriteria": [
+      "Detect Gemini /v1beta/models/*:generateContent and :streamGenerateContent paths in src/protocols.mjs and extract/re-inject contents[].parts[].text arrays cleanly.",
+      "Enforce the same pre-model PII redaction, BOM/SKU hard-negative preservation, and role-scoped SSE restoration invariants verified on OpenAI and Anthropic paths.",
+      "Update openapi.yaml with the new Gemini proxy path schema.",
+      "Add end-to-end mock upstream tests (unary + streaming SSE) in test/gateway.test.mjs and verify 10k stress stability."
+    ],
+    "verificationCommand": "node --test test/gateway.test.mjs && node scripts/run-10k-stress.mjs"
+  },
+  {
+    "id": "GFI-21",
+    "repo": "nexusclaw-cookbooks",
+    "title": "[Cookbook 01] Add --dry-run-audit CLI mode printing redacted prompt, scoped view SQL, and SHA-256 receipt",
+    "labels": ["good-first-issue", "cookbook", "langgraph"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "cookbook-01-python-langgraph-regional-bi-agent/app.py",
+    "problemStatement": "Engineers onboarding to Cookbook 01 (regional analytical BI agent modeled after a medical-device enterprise) often want to inspect the exact redacted prompt, rewritten regional SQL view, and audit hash chain from the terminal without attaching a debugger.",
+    "acceptanceCriteria": [
+      "Add argparse support for --dry-run-audit in cookbook-01-python-langgraph-regional-bi-agent/app.py outputting structured JSON to stdout.",
+      "Confirm stdout contains redacted placeholders, rewritten SQL view text, and SHA-256 audit receipt with zero raw PII strings.",
+      "Preserve default execution behavior when no CLI flags are supplied.",
+      "Add a subprocess CLI assertion in cookbook-01-python-langgraph-regional-bi-agent/test_cookbook.py."
+    ],
+    "verificationCommand": "python3 -m unittest cookbook-01-python-langgraph-regional-bi-agent/test_cookbook.py"
+  },
+  {
+    "id": "GFI-22",
+    "repo": "nexusclaw-cookbooks",
+    "title": "[Cookbook 02] Add BOM/SKU hard-negative regression fixtures to 3D custom-furniture archive handover tests",
+    "labels": ["good-first-issue", "cookbook", "custom-furniture"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "cookbook-02-python-custom-furniture-3d-archive-agent/app.py",
+    "problemStatement": "In showroom-to-factory 3D archive workflows modeled after a leading custom-furniture manufacturer, naive PII scrubbers routinely corrupt cabinet part numbers (SKU-2026-88412, BOM-3D-90112233) that resemble phone or account strings. Cookbook 02 needs explicit hard-negative tests demonstrating zero BOM corruption.",
+    "acceptanceCriteria": [
+      "Ensure the handover pipeline in cookbook-02-python-custom-furniture-3d-archive-agent/app.py preserves industrial BOM, SKU, and CAD drawing codes untouched while vaulting customer phone numbers and IDs.",
+      "Add at least 5 realistic cabinet BOM/SKU hard-negative test cases mixed with real synthetic PII inside cookbook-02-python-custom-furniture-3d-archive-agent/test_cookbook.py.",
+      "Verify 0 false positives on BOM/SKU strings and 100% vaulting of customer PII.",
+      "Keep runtime dependencies at zero outside the bundled SDK."
+    ],
+    "verificationCommand": "python3 -m unittest cookbook-02-python-custom-furniture-3d-archive-agent/test_cookbook.py"
+  },
+  {
+    "id": "GFI-23",
+    "repo": "nexusclaw-cookbooks",
+    "title": "[Cookbook 03] Add --simulate-toctou CLI drill demonstrating canonical SHA-256 parameter tamper rejection",
+    "labels": ["help-wanted", "cookbook", "hitl"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "cookbook-03-node-mcp-hitl-discount-approver/app.mjs",
+    "problemStatement": "Security reviewers evaluating Cookbook 03 (MCP HITL discount approver) want a one-command live drill showing what happens when an agent obtains human approval for a 5% discount and attempts to commit a 25% discount using the same approval ticket.",
+    "acceptanceCriteria": [
+      "Add a --simulate-toctou mode in cookbook-03-node-mcp-hitl-discount-approver/app.mjs that creates a valid approval ticket for a 5% discount, mutates the execution payload to 25%, and prints the deterministic hash-mismatch rejection.",
+      "Verify the underlying order state remains untouched and an immutable audit entry is recorded.",
+      "Add an automated test verifying the TOCTOU rejection code in cookbook-03-node-mcp-hitl-discount-approver/test.mjs.",
+      "Ensure bash scripts/run-all-cookbooks.sh continues to pass."
+    ],
+    "verificationCommand": "node --test cookbook-03-node-mcp-hitl-discount-approver/test.mjs"
+  },
+  {
+    "id": "GFI-24",
+    "repo": "nexusclaw-cookbooks",
+    "title": "[Cookbook 04] Add 8-thread ExecutorService tenant-isolation test to Java 17 Spring AI cookbook",
+    "labels": ["help-wanted", "cookbook", "java17"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "cookbook-04-java17-spring-ai-pii-and-sql-guard/src/SpringAiEnterpriseCookbookDemo.java",
+    "problemStatement": "Enterprise Java 17 services process concurrent requests across shared servlet worker pools. Cookbook 04 demonstrates single-threaded PII and SQL protection, but Java architects want automated proof that concurrent tenant executions never leak vaulted PII across threads.",
+    "acceptanceCriteria": [
+      "Add an 8-thread ExecutorService concurrency check inside SpringAiEnterpriseCookbookDemo.java running 80 concurrent tenant requests with distinct principals and synthetic PII.",
+      "Assert zero cross-tenant PII restoration leakage and zero ConcurrentModificationException or race defects.",
+      "Compile cleanly with javac --release 17 -Xlint:all -Werror (zero compiler warnings, zero external JARs).",
+      "Execute cleanly via bash cookbook-04-java17-spring-ai-pii-and-sql-guard/run.sh."
+    ],
+    "verificationCommand": "bash cookbook-04-java17-spring-ai-pii-and-sql-guard/run.sh"
+  },
+  {
+    "id": "GFI-25",
+    "repo": "nexusclaw-cookbooks",
+    "title": "[Cookbook 05] Streamline Edge Worker PII rehydration with Web TransformStream chunk restoration",
+    "labels": ["intermediate", "cookbook", "edge-worker"],
+    "difficulty": "intermediate",
+    "estimatedHours": 4,
+    "targetPath": "cookbook-05-edge-worker-pre-model-pii-proxy/worker.mjs",
+    "problemStatement": "Cookbook 05 currently buffers full JSON responses before restoring authorized [[PII_...]] tokens, which breaks time-to-first-token UX on streaming chat endpoints. Implementing a zero-dependency Web TransformStream rehydrator brings streaming parity to edge deployments.",
+    "acceptanceCriteria": [
+      "Add a Web Streams TransformStream handler in cookbook-05-edge-worker-pre-model-pii-proxy/worker.mjs that buffers only partial '[[' placeholder tails across chunk splits.",
+      "Restore placeholders only when the verified caller role has unmask privileges; leave placeholders intact for non-privileged roles.",
+      "Add split-chunk streaming unit tests (including tokens cut mid-bracket across 3 chunks) in cookbook-05-edge-worker-pre-model-pii-proxy/test.mjs.",
+      "Keep zero external npm dependencies and verify pure ESM compatibility."
+    ],
+    "verificationCommand": "node --test cookbook-05-edge-worker-pre-model-pii-proxy/test.mjs"
+  },
+  {
+    "id": "GFI-26",
+    "repo": "nexusclaw-ai-security-ctf",
+    "title": "[CTF Core] Add deterministic hint-penalty scoring and client-side JSON completion certificate export",
+    "labels": ["good-first-issue", "ctf", "ux"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "shared/ctf-core.mjs",
+    "problemStatement": "Workshop facilitators running the 12-level offline AI Security CTF want participants to export a verifiable JSON completion summary (levels solved, hints used, deterministic SHA-256 checksum) without adding any backend server or external tracking scripts.",
+    "acceptanceCriteria": [
+      "Add pure functions in shared/ctf-core.mjs to calculate hint-adjusted score (100 points per level minus 15 per hint, floored at 25) and generate a deterministic completion receipt object.",
+      "Preserve 100% offline strict-CSP operation (zero network calls, zero inline scripts, zero localStorage PII).",
+      "Keep shared/ctf-core.mjs pure English with 0 CJK characters.",
+      "Add unit tests covering zero-hint, multi-hint, and floor-cap scoring in test/standalone-ctf.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-27",
+    "repo": "nexusclaw-ai-security-ctf",
+    "title": "[Tools v5] Add regional LLM provider pricing presets to Privacy Cost Comparator core",
+    "labels": ["good-first-issue", "tools-v5", "finops"],
+    "difficulty": "good-first-issue",
+    "estimatedHours": 2,
+    "targetPath": "tools-v5/shared/cost-core.mjs",
+    "problemStatement": "Architects comparing self-hosted private models against governed cloud LLM APIs need preset price profiles (cloud frontier, mid-tier API, DashScope, self-hosted vLLM GPU cluster) so they can stress-test privacy vs cost tradeoffs during boardroom reviews.",
+    "acceptanceCriteria": [
+      "Add a pure exported PRICING_PRESETS map and applyPreset() helper in tools-v5/shared/cost-core.mjs without breaking existing calculator input signatures.",
+      "Guard against NaN, Infinity, and negative token volumes by clamping invalid numeric inputs deterministically.",
+      "Maintain strict CSP and 0 CJK characters in tools-v5/shared/cost-core.mjs.",
+      "Add boundary tests for every preset and zero/extreme volumes in test/standalone-ctf.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-28",
+    "repo": "nexusclaw-ai-security-ctf",
+    "title": "[Tools v6] Add Top-K starvation toggle comparing 46.0% post-filter starvation vs 99.00% pre-filter Recall@5",
+    "labels": ["help-wanted", "tools-v6", "rag-acl"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3,
+    "targetPath": "tools-v6/shared/rag-sim-core.mjs",
+    "problemStatement": "Engineers new to RAG security often assume post-retrieval permission filtering is sufficient. Adding a deterministic side-by-side simulation toggle anchored to FLG-13's measured 46.0% Top-K starvation vs 0.0% pre-filter starvation (Recall@5 99.00%) makes the architectural tradeoff concrete in seconds.",
+    "acceptanceCriteria": [
+      "Expose a simulateTopKStarvationComparison({ topK, restrictedRatio }) pure function in tools-v6/shared/rag-sim-core.mjs modeling post-retrieval candidate collapse vs pre-retrieval ACL filtering.",
+      "Verify the default FLG-13 preset reproduces the documented contrast between post-retrieval starvation and pre-retrieval full-K retention.",
+      "Keep all computation client-side with zero external dependencies and strict CSP compliance.",
+      "Add unit tests in test/standalone-ctf.test.mjs checking monotonic starvation increase as restrictedRatio rises."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-29",
+    "repo": "nexusclaw-ai-security-ctf",
+    "title": "[Tools v7] Add RFC 4180 escaped-quote and embedded-newline CSV fixtures to offline table scrubber",
+    "labels": ["help-wanted", "tools-v7", "multimodal"],
+    "difficulty": "help-wanted",
+    "estimatedHours": 3.5,
+    "targetPath": "tools-v7/shared/table-scrub-core.mjs",
+    "problemStatement": "Real enterprise CSV exports from CRM and ERP tools routinely embed commas, double-escaped quotes (\"\"), and CRLF newlines inside quoted address cells. Naive line-splitting regex scrubbers corrupt column alignment on these rows; the offline browser scrubber should handle RFC 4180 quoting cleanly.",
+    "acceptanceCriteria": [
+      "Verify or harden the RFC 4180 state-machine parser in tools-v7/shared/table-scrub-core.mjs so quoted cells containing commas, escaped quotes, and embedded CRLF preserve exact row and column counts after PII redaction.",
+      "Preserve 0% false positives on BOM/SKU columns while redacting embedded phone numbers and emails inside quoted notes.",
+      "Maintain strict CSP (zero inline scripts, zero CDN assets) and 0 CJK characters in core engine files.",
+      "Add at least 5 RFC 4180 edge-case fixtures in test/standalone-ctf.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  },
+  {
+    "id": "GFI-30",
+    "repo": "nexusclaw-ai-security-ctf",
+    "title": "[Tools v7] Add Microsoft Sentinel KQL output to SIEM Alert Rule Generator alongside Splunk/Elastic/Sigma",
+    "labels": ["intermediate", "tools-v7", "siem"],
+    "difficulty": "intermediate",
+    "estimatedHours": 4.5,
+    "targetPath": "tools-v7/shared/siem-rule-core.mjs",
+    "problemStatement": "The offline SIEM Alert Rule Generator currently outputs Splunk SPL, Elastic EQL, Sigma YAML, Datadog, and Alibaba Cloud SLS rules for NexusClaw audit ledger events. Enterprise SOC teams running Azure deployments need native Microsoft Sentinel KQL queries covering HITL self-approval, SQL scope probes, and PII exfiltration spikes.",
+    "acceptanceCriteria": [
+      "Add a deterministic 'sentinel-kql' target format in tools-v7/shared/siem-rule-core.mjs generating valid KQL queries (where, summarize bin(), threshold filter) for all supported NexusClaw anomaly rules.",
+      "Ensure generated KQL queries never embed raw PII literals and sanitize user-supplied tenant identifiers against KQL injection characters.",
+      "Wire the new format option into tools-v7/shared/siem-rule-ui.mjs and tools-v7/siem-alert-rule-generator.html under strict CSP.",
+      "Add syntax and injection-escaping tests for Sentinel KQL generation in test/standalone-ctf.test.mjs."
+    ],
+    "verificationCommand": "npm test"
+  }
+]

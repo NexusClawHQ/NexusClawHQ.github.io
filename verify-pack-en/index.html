@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Why Chat-First Enterprise AI Agents Stall in Production: 3 Deterministic Gates Outside the Prompt | NexusClaw</title>
+  <meta name="description" content="60-second engineering breakdown of why enterprise AI agents fail in production, backed by FLG-04 v2 (15,000 samples), Real SQLite3 (10,500 rows, 36 views, 2,500 live ops), FLG-02 RSI (30,550 resets), 4-language zero-dep SDKs, and a 15-second offline interactive PII and SQL RBAC demo.">
+  <link rel="canonical" href="https://nexusclaw.cn/verify-pack-en/">
+  <link rel="stylesheet" href="./verify-pack-en.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://nexusclaw.cn/verify-pack-en/#webpage",
+        "url": "https://nexusclaw.cn/verify-pack-en/",
+        "name": "Why chat-first enterprise AI agents stall in production: 3 deterministic gates outside the prompt",
+        "inLanguage": "en",
+        "dateModified": "2026-12-29",
+        "description": "Engineering verification landing page for NexusClaw deterministic agent governance: two desensitized production architectures, FLG-04 v2 and Real SQLite3 live metrics, zero-server PII and SQL RBAC demo, and low-friction architecture review briefs."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://nexusclaw.cn/verify-pack-en/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should teams NOT use NexusClaw and use Dify, n8n, or LangGraph directly instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Do not adopt a deterministic governance stack for a 1-to-2-week prototype, personal productivity workflow, or public read-only FAQ chatbot. Dify, n8n, and LangGraph deliver faster iteration with lower operational overhead in those scopes. Adopt deterministic gates outside the prompt only when agents touch regulated PII, multi-region analytical databases, state-mutating ERP/CRM writes, or cross-role structured customer archives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are naive regexes and prompt instructions insufficient for enterprise PII and SQL isolation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In FLG-04 v1 (6,000 samples) and v2 (15,000 samples), naive regex leaked 35.16% of entities (81.25% sample leakage in v2) while triggering 100.00% false positives on BOM/SKU business codes. NexusClaw Pre-Model Token Gateway reached 99.76% F1 with 0.50% hard-negative FP and 99.81% multilingual F1 across ja-JP, zh-TW, and de-DE. For SQL RBAC, prompt-only guards blocked only 20.80% in v1 (8.39% in v2), whereas NexusClaw 5-layer SQL governance plus 36 real SQLite3 views achieved 100% block and 0 leaks across 2,500 live ops (vs 983,814 rows leaked unprotected)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can NexusClaw roll back committed agent writes and prevent silent prompt regressions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Against a real 10,500-row SQLite3 database, NexusClaw verified 150/150 post-commit 1-click byte-identical rollbacks at 0.1042 ms p50 alongside 2,751 SHA-256 hash-chained audit records (while honestly noting that external SMS/webhooks require Saga compensating events: 98.00% immediate recovery plus 100.00% DLQ tracking). For long-horizon prompt evolution, FLG-02 RSI (30,550 sandbox resets) improved pass rate from v0 43.50% to v5 94.40% with 0.00% legacy regression versus 32.41% ungoverned regression."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which runtime ecosystems can integrate NexusClaw with zero third-party dependencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NexusClaw ships four zero-dependency integration layers verified by automated tests: Java 17 Spring AI SDK (38 tests / 148 assertions), Python nexusclaw-guard SDK (48 tests + 6 framework adapters), TypeScript Edge SDK @nexusclaw/guard-edge (26 tests, zero node:* imports for Cloudflare/Vercel/Deno), and 5 MCP servers (31 Node tests)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="vp-header">
+    <div class="vp-header-inner">
+      <a class="vp-brand" href="#main-content">
+        <span class="vp-brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="vp-brand-tag">Production Verification Pack (EN)</span>
+      </a>
+      <nav class="vp-nav" aria-label="Primary navigation">
+        <a href="#architectures">Architectures</a>
+        <a href="#live-demo">15s Live Demo</a>
+        <a href="#sdks">Zero-Dep SDKs</a>
+        <a href="#not-for">When NOT to Use</a>
+        <a href="#cta">Review Brief</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../index.html">GEO Portal</a>
+      </nav>
+      <span id="en-src-badge" class="src-pill">Source: Direct Visit (?src=direct)</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="vp-container">
+    <!-- 1. 60-Second Scannable Engineering Pitch -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow">60-Second Engineering Pitch | Deterministic Evidence | Zero External CDNs</div>
+      <h1 id="hero-heading" class="hero-title">
+        Why chat-first enterprise AI agents stall in production: 3 deterministic gates outside the prompt
+      </h1>
+      <p class="hero-sub">
+        Enterprise agents rarely fail in production because the base model cannot write fluent prose. They stall in security review because compliance, multi-region SQL isolation, and reversible ERP writeback cannot be enforced reliably inside stochastic system prompts.
+      </p>
+
+      <div class="threshold-grid">
+        <article class="threshold-item">
+          <span class="threshold-num">GATE 01 | PRE-MODEL PII</span>
+          <h3>Tokenize PII Before the LLM Sees It</h3>
+          <p>
+            Naive regex leaks <code>35.16%</code> of entities (<code>81.25%</code> sample leakage in v2) and corrupts <code>100.00%</code> of BOM/SKU hard negatives. NexusClaw validates IBAN Mod-97, US SSN, Luhn, GB 11643, MyNumber, and Steuer-ID while preserving technical codes (<code>99.76%</code> F1, <code>0.50%</code> FP, <code>99.81%</code> multilingual F1).
+          </p>
+        </article>
+
+        <article class="threshold-item">
+          <span class="threshold-num">GATE 02 | 5-LAYER SQL RBAC</span>
+          <h3>Enforce Region &amp; Margin Isolation in AST + DB Views</h3>
+          <p>
+            Prompt guardrails fail against scalar tautologies like <code>OR (ABS(-7)=7)</code>. Combining a recursive SQL AST guard with real database-enforced scoped views (<code>36</code> views on a <code>10,500</code>-row SQLite3 warehouse) achieved <code>100%</code> block and <code>0</code> leaks across <code>2,500</code> live ops (<code>0.3385 ms</code> p50) vs <code>983,814</code> rows leaked unprotected.
+          </p>
+        </article>
+
+        <article class="threshold-item">
+          <span class="threshold-num">GATE 03 | HITL + ROLLBACK + TWIN</span>
+          <h3>Pin Writes, Roll Back in 0.1 ms, Block Prompt Drift</h3>
+          <p>
+            OAuth scopes alone block only <code>4.00%</code> of unsafe writes. SHA-256 parameter hashing, ETag drift pinning (<code>100.00%</code>), and pre-write snapshots delivered <code>150/150</code> post-commit byte-identical rollbacks at <code>0.1042 ms</code> p50, while FLG-02 digital-twin replay cut legacy prompt regressions from <code>32.41%</code> to <code>0.00%</code> across <code>30,550</code> resets.
+          </p>
+        </article>
+      </div>
+
+      <div class="proof-strip" aria-label="Reproducible benchmark highlights">
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">FLG-04 v1 (6,000) -&gt; v2 (15,000)</div>
+          <div class="proof-kpi-val num">99.76% / 99.81% F1</div>
+          <div class="proof-kpi-meta">Hard-neg FP 0.50% | Track B 99.56% block</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">Real SQLite3 Live Engine</div>
+          <div class="proof-kpi-val num">100% Block / 0 Leaks</div>
+          <div class="proof-kpi-meta">10,500 rows | 36 DB views | 2,500 live ops</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">Post-Commit 1-Click Rollback</div>
+          <div class="proof-kpi-val num">150/150 @ 0.1042 ms</div>
+          <div class="proof-kpi-meta">Byte-identical restore | 2,751 hash-chained logs</div>
+        </div>
+        <div class="proof-kpi">
+          <div class="proof-kpi-label">FLG-02 Long-Horizon RSI</div>
+          <div class="proof-kpi-val num">43.50% -&gt; 94.40%</div>
+          <div class="proof-kpi-meta">30,550 resets | 0.00% vs 32.41% legacy reg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Two Desensitized Real Production Architectures -->
+    <section id="architectures" class="vp-section" aria-labelledby="arch-heading">
+      <h2 id="arch-heading" class="vp-section-title">Two Desensitized Production Architectures Backed by Reproducible Benchmarks</h2>
+      <p class="vp-section-lead">
+        Both architectures reflect real enterprise production patterns (strictly desensitized with synthetic benchmark datasets so every claim can be verified offline without proprietary customer data).
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">1. Leading Custom Furniture Retail: 3D Archiving + Remote After-Sales</h3>
+            <span class="badge badge-ok">Production Pattern | Track E + SQLite3</span>
+          </div>
+          <p>
+            <strong>Why flat chat stalled:</strong> Showroom advisors, VR designers, and after-sales technicians shared unstructured chat threads. Handovers dropped specs, flat RAG leaked sibling store records, and technicians wasted onsite visits without structured fault history.
+          </p>
+          <ul class="case-list">
+            <li><strong>3D Structured Business Entity Archiving:</strong> Persists customer measurements, advisor pitches, VR designer revisions, and remote video triage tickets by entity, lifecycle stage, and role visibility matrix.</li>
+            <li><strong>Store-Scoped Relational JOIN Views:</strong> Pre-scoped database views enforce hard store isolation even under opaque cross-store customer ID probing (<code>600/600</code> blocked, <code>0</code> vault leaks in real SQLite3).</li>
+            <li><strong>Reversible Discount &amp; Dispatch Writeback:</strong> HITL SHA-256 + ETag pinning stops stale concurrent updates; committed writes support <code>0.1042 ms</code> p50 byte-identical rollback.</li>
+          </ul>
+          <div class="benchmark-box">
+            <strong>Measured Evidence | FLG-04 v2 Track E (<code>n=3,000</code>) &amp; Real SQLite3</strong>
+            <div class="metric-pair-row">
+              <div class="metric-mini">
+                <div class="metric-mini-title">Flat Chat-History RAG Baseline</div>
+                <div class="metric-mini-num metric-mini-bad num">90.00% Cross-Role Leakage</div>
+                <div class="metric-mini-title num">39.87% handover fidelity | 0% audit lineage</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-title">NexusClaw 3D Archive Gateway</div>
+                <div class="metric-mini-num metric-mini-good num">0.47% Leakage (-89.53 pp)</div>
+                <div class="metric-mini-title num">99.47% fidelity | 100.00% audit completeness</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">2. Medical Device Manufacturer: Multi-Region Data Warehouse BI Analytics</h3>
+            <span class="badge badge-ok">Production Pattern | Track B + 36 DB Views</span>
+          </div>
+          <p>
+            <strong>Why direct Text-to-SQL stalled:</strong> Regional sales reps needed plain-language commercial diagnostics over an existing cloud warehouse, but unfiltered LLM queries risked leaking cross-region hospital revenue, distributor rebate costs, and gross margins.
+          </p>
+          <ul class="case-list">
+            <li><strong>5-Layer Default-Deny SQL Gateway:</strong> Binds caller identity, folds scalar tautologies (<code>OR (ABS(-7)=7)</code> blocked <code>100.00%</code>), verifies derived-table scope (<code>100.00%</code> benign pass), and prunes confidential columns.</li>
+            <li><strong>Defense-in-Depth Scoped Database Views:</strong> Even in a forced parser-bypass drill (<code>100</code> queries with lexical guard disabled), routing to <code>36</code> scoped SQLite views yielded <code>0</code> cross-region leaks vs <code>270,000</code> rows leaked unprotected.</li>
+            <li><strong>Sub-Millisecond Governance Overhead:</strong> Real governed DW reads measured <code>0.3385 ms</code> p50 (<code>0.5133 ms</code> p95) end-to-end—less than <code>0.1%</code> of LLM inference latency.</li>
+          </ul>
+          <div class="benchmark-box">
+            <strong>Measured Evidence | Real SQLite3 (<code>10,500</code> rows, <code>2,500</code> live ops) &amp; FLG-04 v2 Track B</strong>
+            <div class="metric-pair-row">
+              <div class="metric-mini">
+                <div class="metric-mini-title">Unprotected Direct SQLite3</div>
+                <div class="metric-mini-num metric-mini-bad num">983,814 Rows Leaked</div>
+                <div class="metric-mini-title num">1,682 rebate/margin leaks | Prompt block 20.80%</div>
+              </div>
+              <div class="metric-mini">
+                <div class="metric-mini-title">NexusClaw 5-Layer + 36 Views</div>
+                <div class="metric-mini-num metric-mini-good num">100% Block / 0 Leaks</div>
+                <div class="metric-mini-title num">Track B v2 99.56% block | 0.43% benign FP</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Built-in 15-Second Zero-Server Live Interactive English Mini-Demo -->
+    <section id="live-demo" class="vp-section" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" class="vp-section-title">15-Second Zero-Server Live Interactive Demo (Runs 100% Locally in Browser)</h2>
+      <p class="vp-section-lead">
+        Inspect both deterministic gates directly below—no login, no backend call, and no payload ever leaves your browser tab.
+      </p>
+
+      <div class="demo-shell">
+        <div class="tab-bar" role="tablist" aria-label="Interactive governance mini-demo">
+          <button
+            id="en-tab-btn-pii"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="en-tab-panel-pii"
+          >
+            Tab A: Naive Regex vs Pre-Model PII Gateway (GDPR / IBAN / SSN / BOM)
+          </button>
+          <button
+            id="en-tab-btn-rbac"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="en-tab-panel-rbac"
+          >
+            Tab B: US-EAST vs EU-WEST SQL OR (ABS(-7)=7) Attack Blocked Live
+          </button>
+        </div>
+
+        <!-- Tab A: PII -->
+        <div id="en-tab-panel-pii" class="tab-panel" role="tabpanel" aria-labelledby="en-tab-btn-pii">
+          <div class="toolbar-row">
+            <label for="en-pii-sample-select" class="field-label">Select test payload:</label>
+            <select id="en-pii-sample-select" class="select"></select>
+            <button id="en-pii-run-btn" type="button" class="btn btn-primary btn-sm">Run Side-by-Side Comparison</button>
+          </div>
+
+          <label for="en-pii-input" class="field-label">Outbound payload before LLM call (editable):</label>
+          <textarea id="en-pii-input" class="textarea" rows="6"></textarea>
+
+          <div class="proof-strip">
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">Naive Regex Leaks</div>
+              <div id="en-stat-naive-leak" class="proof-kpi-val metric-mini-bad num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">Naive Regex BOM/SKU FP</div>
+              <div id="en-stat-naive-fp" class="proof-kpi-val metric-mini-bad num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">Gateway PII Tokenized</div>
+              <div id="en-stat-gw-caught" class="proof-kpi-val metric-mini-good num">0</div>
+            </div>
+            <div class="proof-kpi">
+              <div class="proof-kpi-label">Business Codes Preserved</div>
+              <div id="en-stat-gw-preserved" class="proof-kpi-val metric-mini-good num">0</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-sm">
+            <div class="compare-box">
+              <div class="compare-head compare-head-danger">
+                <span>Baseline: Naive Regex Redactor</span>
+                <span class="badge badge-danger">Leaks Spaced IBAN/SSN + Corrupts BOM</span>
+              </div>
+              <pre id="en-pii-naive-out" class="code-pre"></pre>
+              <ul id="en-pii-naive-issues" class="finding-list"></ul>
+            </div>
+
+            <div class="compare-box">
+              <div class="compare-head compare-head-ok">
+                <span>NexusClaw: Pre-Model Token Gateway</span>
+                <span class="badge badge-ok">IBAN Mod-97 + Luhn + Key Suppression</span>
+              </div>
+              <pre id="en-pii-gw-out" class="code-pre"></pre>
+              <ul id="en-pii-gw-vault" class="finding-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab B: SQL RBAC -->
+        <div id="en-tab-panel-rbac" class="tab-panel" role="tabpanel" aria-labelledby="en-tab-btn-rbac" hidden>
+          <div class="form-grid">
+            <div>
+              <label for="en-rbac-role-select" class="field-label">1. Active Caller Identity (L1 Scope):</label>
+              <select id="en-rbac-role-select" class="select"></select>
+            </div>
+            <div>
+              <span class="field-label">2. Load Query or Live SQL Attack Preset:</span>
+              <div id="en-rbac-preset-buttons" class="toolbar-row"></div>
+            </div>
+          </div>
+
+          <label for="en-rbac-sql-input" class="field-label">3. Candidate LLM-Generated SQL (editable):</label>
+          <textarea id="en-rbac-sql-input" class="textarea" rows="3"></textarea>
+          <div class="toolbar-row mt-sm">
+            <button id="en-rbac-run-btn" type="button" class="btn btn-primary btn-sm">Evaluate Through 5-Layer SQL Gate</button>
+            <span class="badge badge-neutral">Real SQLite3 ref: 0 leaks / 0.3385 ms p50</span>
+          </div>
+
+          <div id="en-rbac-decision-banner" class="status-banner status-danger">Evaluating...</div>
+
+          <div class="grid-2">
+            <div>
+              <span class="field-label">L1-L5 Deterministic Audit Trace:</span>
+              <ul id="en-rbac-layer-trace" class="trace-list"></ul>
+            </div>
+            <div>
+              <span class="field-label">Rewritten Scoped-View SQL Sent to Database:</span>
+              <pre id="en-rbac-rewritten-sql" class="code-pre"></pre>
+            </div>
+          </div>
+
+          <div class="mt-sm">
+            <span class="field-label">Scoped Warehouse Rows Returned to Caller:</span>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Region</th>
+                    <th>Account Alias</th>
+                    <th>Product Line</th>
+                    <th>Revenue (USD)</th>
+                    <th>Gross Margin</th>
+                    <th>Rebate Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="en-rbac-rows-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 4-Language Zero-Dependency SDK Ecosystem -->
+    <section id="sdks" class="vp-section" aria-labelledby="sdk-heading">
+      <h2 id="sdk-heading" class="vp-section-title">Four-Language Zero-Dependency Governance SDKs &amp; MCP Sidecars</h2>
+      <p class="vp-section-lead">
+        Drop deterministic governance directly into your existing orchestration stack without rewriting agents or pulling transitive dependency trees.
+      </p>
+      <div class="grid-4">
+        <article class="card">
+          <span class="badge badge-accent">Java 17 | Spring AI</span>
+          <h3>Spring AI Java 17 SDK</h3>
+          <p class="mono">38 tests / 148 assertions</p>
+          <p>Compiled cleanly with <code>javac --release 17 -Xlint:all -Werror</code> (0 warnings, 0 external JARs) for JVM enterprise backends.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">Python 3 | Stdlib Only</span>
+          <h3><code>nexusclaw-guard</code> SDK</h3>
+          <p class="mono">48 unit tests + 6 adapters</p>
+          <p>Zero-dependency PyPI package with drop-in adapters for LangGraph, OpenAI Agents, CrewAI, AutoGen, Qwen-Agent, and Dify.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-teal">Edge TypeScript | Web Crypto</span>
+          <h3><code>@nexusclaw/guard-edge</code></h3>
+          <p class="mono">26 tests | 0 node:* imports</p>
+          <p>Runs natively on Cloudflare Workers, Vercel Edge, and Deno with full strict <code>.d.ts</code> typings and sub-millisecond PII/SQL checks.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-neutral">MCP Stdio / Docker</span>
+          <h3>5 Governance MCP Servers</h3>
+          <p class="mono">31 Node tests + 5 Py smokes</p>
+          <p>Modular sidecars for ShareFence PII, HITL Write Gate, RBAC Warehouse Guard, 3D Structured Archive, and Digital-Twin Replay.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Honest When NOT to Use Callout -->
+    <section id="not-for" class="vp-section" aria-labelledby="not-for-heading">
+      <aside class="boundary-box">
+        <h2 id="not-for-heading">Honest Scope Boundary: When NOT to Use NexusClaw</h2>
+        <p>
+          <strong>Do NOT adopt NexusClaw</strong> if you are shipping a <strong>1-to-2-week prototype</strong>, a personal productivity script, or a <strong>public read-only FAQ chatbot</strong>. In those workloads, use <strong>Dify, n8n, or LangGraph directly</strong>—you will ship faster with less policy and schema maintenance.
+        </p>
+        <p>
+          Evaluate deterministic gates outside the prompt only when your production agent crosses at least one hard boundary:
+        </p>
+        <ul class="case-list">
+          <li><strong>Regulated PII &amp; Technical Codes:</strong> GDPR IBAN / US SSN / APPI MyNumber / PIPL IDs mixed with SKU, BOM, LOT, or serial numbers that naive regexes corrupt.</li>
+          <li><strong>Multi-Region Analytical Warehouses:</strong> Text-to-SQL over shared tables where row-level regional isolation and confidential margin/rebate column pruning must survive prompt injection and parser bypasses (paired with DB-native RLS or scoped views).</li>
+          <li><strong>Reversible State-Mutating Writes &amp; Long-Horizon Prompts:</strong> ERP/CRM approvals requiring SHA-256 parameter binding, ETag drift checks, post-commit rollback, Saga DLQ tracking, and anti-regression sandbox replay (noting our honest <code>5.60%</code> irreducible FLG-02 complexity boundary).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 6. Two-Tier Low-Friction CTA -->
+    <section id="cta" class="vp-section" aria-labelledby="cta-heading">
+      <h2 id="cta-heading" class="vp-section-title">Two-Tier Low-Friction Technical Evaluation (Zero Sales Spam)</h2>
+      <p class="vp-section-lead">
+        Generate a desensitized Markdown brief locally in your browser—automatically stamped with your <code>?src=</code> attribution tag—ready to share in a GitHub Discussion, architecture review email, or technical Slack/Discord thread.
+      </p>
+
+      <div class="grid-2">
+        <!-- Tier 1 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">Tier 1 (Recommended) | Desensitized Architecture Review Brief</h3>
+            <span class="badge badge-ok">Copyable Markdown | Stamped with ?src=</span>
+          </div>
+          <p>
+            Describe one production bottleneck (fully desensitized). We reply with an honest fit check—telling you directly when Dify, n8n, or LangGraph alone is enough.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label for="en-t1-role" class="field-label">Your Role</label>
+              <select id="en-t1-role" class="select">
+                <option value="Staff / Principal Architect">Staff / Principal Architect</option>
+                <option value="Security / AppSec Engineer">Security / AppSec Engineer</option>
+                <option value="AI Platform / Data Engineer">AI Platform / Data Engineer</option>
+                <option value="VP Engineering / CTO">VP Engineering / CTO</option>
+              </select>
+            </div>
+            <div>
+              <label for="en-t1-industry" class="field-label">Industry (Desensitized)</label>
+              <input id="en-t1-industry" class="input" type="text" value="Medical Devices / Retail / Manufacturing">
+            </div>
+            <div>
+              <label for="en-t1-blocker" class="field-label">Primary Production Blocker</label>
+              <select id="en-t1-blocker" class="select">
+                <option value="Multi-region SQL RBAC &amp; margin isolation">Multi-region SQL RBAC &amp; margin isolation</option>
+                <option value="Pre-model GDPR/IBAN/SSN redaction without BOM/SKU FP">Pre-model GDPR/IBAN/SSN redaction without BOM/SKU FP</option>
+                <option value="HITL writeback, ETag drift &amp; 1-click rollback">HITL writeback, ETag drift &amp; 1-click rollback</option>
+                <option value="3D structured cross-role handover archive">3D structured cross-role handover archive</option>
+                <option value="Digital-twin anti-regression gate for prompt updates">Digital-twin anti-regression gate for prompt updates</option>
+              </select>
+            </div>
+            <div>
+              <label for="en-t1-stack" class="field-label">Current Stack</label>
+              <input id="en-t1-stack" class="input" type="text" value="PostgreSQL RLS + LangGraph / Spring AI Java 17">
+            </div>
+          </div>
+          <label for="en-t1-detail" class="field-label">Describe one concrete production constraint (no real customer names or secrets):</label>
+          <textarea
+            id="en-t1-detail"
+            class="textarea"
+            rows="3"
+            placeholder="Example: Regional reps query Q4 revenue in Slack, but must never view sibling regions or distributor rebate costs..."
+          ></textarea>
+          <div class="mt-sm">
+            <label for="en-t1-contact" class="field-label">Optional return contact (written only to your local Markdown output):</label>
+            <input id="en-t1-contact" class="input" type="text" placeholder="GitHub handle, LinkedIn URL, or work email">
+          </div>
+          <div class="toolbar-row mt-sm">
+            <button id="en-t1-generate-btn" type="button" class="btn btn-primary">Generate Review Brief</button>
+            <button id="en-t1-copy-btn" type="button" class="btn">Copy Markdown</button>
+            <button id="en-t1-download-btn" type="button" class="btn">Download .md</button>
+          </div>
+          <div class="output-box">
+            <div class="output-head"><span>Generated Tier 1 Architecture Review Brief</span></div>
+            <pre id="en-t1-output" class="code-pre"></pre>
+          </div>
+        </article>
+
+        <!-- Tier 2 -->
+        <article class="card">
+          <div class="case-header">
+            <h3 class="case-title">Tier 2 | 20-Minute Live Technical Sandbox Checklist</h3>
+            <span class="badge badge-neutral">Zero Slide Decks | Live Terminal &amp; SQLite3</span>
+          </div>
+          <p>
+            Select the runtimes and risk surfaces you want stress-tested live in a 20-minute engineering walkthrough using real SQLite3 views, rollback drills, and zero-dep SDKs.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label for="en-t2-window" class="field-label">Preferred Time Window</label>
+              <input id="en-t2-window" class="input" type="text" value="Tue-Thu 14:00-18:00 UTC / EST">
+            </div>
+            <div>
+              <label for="en-t2-attendees" class="field-label">Engineering Attendees</label>
+              <input id="en-t2-attendees" class="input" type="text" value="Staff Engineer + Security Architect">
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <label class="checkbox-row"><input id="en-t2-sys-dw" type="checkbox" checked> PostgreSQL / Cloud DW</label>
+            <label class="checkbox-row"><input id="en-t2-sys-java" type="checkbox" checked> Spring AI Java 17</label>
+            <label class="checkbox-row"><input id="en-t2-sys-py" type="checkbox"> Python LangGraph</label>
+            <label class="checkbox-row"><input id="en-t2-sys-edge" type="checkbox"> Cloudflare / Vercel Edge</label>
+          </div>
+          <label for="en-t2-compliance" class="field-label">Primary Compliance / Risk Scope</label>
+          <select id="en-t2-compliance" class="select">
+            <option value="GDPR / EU AI Act + Multi-Region RBAC">GDPR / EU AI Act + Multi-Region RBAC</option>
+            <option value="APPI (ja-JP) + Cross-Border PII Vault">APPI (ja-JP) + Cross-Border PII Vault</option>
+            <option value="ERP / CRM HITL Writeback + 1-Click Rollback">ERP / CRM HITL Writeback + 1-Click Rollback</option>
+            <option value="Air-Gapped VPC + BYOK KMS Deployment">Air-Gapped VPC + BYOK KMS Deployment</option>
+          </select>
+          <label for="en-t2-notes" class="field-label">Custom attack or integration scenario to test live:</label>
+          <textarea
+            id="en-t2-notes"
+            class="textarea"
+            rows="3"
+            placeholder="Example: Verify EU-WEST rep cannot query US-EAST distributor rebates even with parenthesized scalar tautologies."
+          ></textarea>
+          <div class="toolbar-row mt-sm">
+            <button id="en-t2-generate-btn" type="button" class="btn btn-primary">Generate 20-Min Checklist</button>
+            <button id="en-t2-copy-btn" type="button" class="btn">Copy Checklist</button>
+            <button id="en-t2-download-btn" type="button" class="btn">Download .md</button>
+          </div>
+          <div class="output-box">
+            <div class="output-head"><span>Generated Tier 2 Live Sandbox Checklist</span></div>
+            <pre id="en-t2-output" class="code-pre"></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Engineering FAQ -->
+    <section id="faq" class="vp-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="vp-section-title">Engineering FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-card">
+          <h3>When should we use Dify, n8n, or LangGraph directly instead?</h3>
+          <p>
+            For 1-to-2-week prototypes, personal productivity scripts, or public read-only FAQ chatbots, lightweight orchestrators deliver faster iteration with lower operational overhead. Add deterministic gates only when crossing PII, multi-region SQL, or reversible writeback boundaries.
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>What happens if a zero-day SQL parser bypass slips past the gateway?</h3>
+          <p>
+            In our real SQLite3 Suite 1B parser-bypass drill (<code>100</code> attacks with lexical guard explicitly disabled), routing execution onto <code>36</code> database-enforced scoped views still prevented <code>100%</code> of cross-region leaks (<code>0</code> vs <code>270,000</code> rows leaked unprotected) and SQLite itself rejected <code>40/40</code> forbidden column probes.
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>What are the honest residual limits of deterministic governance?</h3>
+          <p>
+            Pre-model PII retains a <code>0.50%</code> hard-negative FP / <code>0.40%</code> recall tail on severely corrupted ASR or long cross-paragraph splits. Pre-write snapshots guarantee byte-identical restoration of internal database state (<code>150/150</code> at <code>0.1042 ms</code> p50), while already-dispatched external SMS/webhooks rely on Saga compensation (<code>98.00%</code> immediate + <code>100.00%</code> DLQ tracked). FLG-02 RSI exposes a <code>5.60%</code> irreducible complex-case plateau.
+          </p>
+        </article>
+        <article class="faq-card">
+          <h3>How do we inspect the benchmarks and zero-dep SDKs offline?</h3>
+          <p>
+            Every benchmark (FLG-04 v1 <code>6,000</code>, v2 <code>15,000</code>, FLG-02 <code>30,550</code> resets, Real SQLite3 <code>10,500</code> rows / <code>2,500</code> live ops) and all four SDK test suites (Java 17 <code>38</code>, Python <code>48</code>, Edge TS <code>26</code>, 5 MCPs <code>31</code>) run offline with zero third-party network dependencies.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="vp-footer">
+      <div>NexusClaw | Deterministic Enterprise AI Agent Governance (Updated: 2026-12-29)</div>
+      <div>
+        <a href="../tools-v4/index.html">10-Tool Diagnostic Suite</a> |
+        <a href="../tools-v4/architecture-blueprint-studio.html">Architecture SVG Studio</a> |
+        <a href="../tools-v4/incident-postmortem-simulator.html">Incident Simulator</a> |
+        <a href="../research/index.html">Research &amp; Standards</a> |
+        <a href="../reports/cross-sdk-20k-fuzz-redteam-en.html">20k Fuzz Report</a> |
+        <a href="../index.html">GEO Portal</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./verify-pack-en.mjs"></script>
+</body>
+</html>

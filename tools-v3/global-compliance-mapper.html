@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool 8：全球 AI 法规条款 → 技术防线映射器 — NexusClaw</title>
+  <meta name="description" content="多法域（中国 PIPL / 日本 APPI & MyNumber / 台湾 PDPA / 欧盟 GDPR Art. 5/25/32 & EU AI Act Art. 12/14）× 4 大企业业务场景交互映射器，动态生成条款→确定性技术防线→FLG-04 v2 实测基线→诚实残余边界与 DB/组织联防矩阵，支持一键导出 Markdown 与 A4 打印 PDF。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v3/global-compliance-mapper.html">
+  <link rel="stylesheet" href="./shared/tools-v3.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool 8：全球 AI 法规条款 → 技术防线映射器",
+    "url": "https://nexusclaw.cn/tools-v3/global-compliance-mapper.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "面向跨境与国内合规及安全架构团队的交互式法规映射工具，支持将中国 PIPL、日本 APPI & MyNumber、台湾 PDPA、欧盟 GDPR & EU AI Act 映射至可验证的确定性技术防线、FLG-04 v2 实测基准与诚实残余边界。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 8 · 全球 AI 法规映射器</span>
+      </a>
+      <nav class="site-nav" aria-label="工具导航">
+        <a class="nav-link" href="../index.html">← GEO 门户</a>
+        <a class="nav-link" href="./index.html">8 工具统一总览</a>
+        <a class="nav-link" href="./mcp-config-builder.html">Tool 7 MCP 配置器</a>
+        <a class="nav-link" href="./global-compliance-mapper.html" aria-current="page">Tool 8 法规映射器</a>
+        <a class="nav-link" href="../verify-pack/index.html">1 页验证包 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="print-only">
+      <strong>NexusClaw 全球 AI 法规条款 → 确定性技术防线映射报告（A4 打印版）</strong>
+      <div id="print-meta-summary"></div>
+    </div>
+
+    <section class="page-head">
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">Tool 8：全球 AI 法规条款 → 技术防线映射器</h1>
+          <p class="page-lead">
+            自由组合 <strong>4 大法域</strong>（中国 PIPL、日本 APPI &amp; マイナンバー、台湾 PDPA、欧盟 GDPR Art. 5/25/32 &amp; EU AI Act Art. 12/14）× <strong>4 大生产场景</strong>，动态渲染每项法定要求对应的确定性防线、<code>FLG-04 v2</code>（<code>n=15,000</code>）与 <code>FLG-02</code>（<code>30,550</code> 次重置）实测基线，以及不掩盖的诚实残余边界与 DB/组织侧联防清单。
+          </p>
+        </div>
+        <div class="flex-row no-print">
+          <button id="comp-copy-md-btn" type="button" class="btn btn-sm btn-primary">复制 Markdown</button>
+          <button id="comp-download-md-btn" type="button" class="btn btn-sm">下载 .md 报告</button>
+          <button id="comp-print-btn" type="button" class="btn btn-sm">A4 打印 / 导出 PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界说明">
+      <strong>客观适用边界：</strong>若团队当前仅做 <strong>1–2 周验证型 Demo、个人办公脚本或公开非敏问答</strong>，优先采用 <strong>Dify / Coze / n8n</strong> 更高效，不必引入跨法域技术防线。本工具面向准备上线生产、触碰真实个人数据/多区域数仓/高危写回的工程与合规团队，输出为工程对照清单而非正式法律意见。
+    </aside>
+
+    <!-- Step 1: Multi-Jurisdiction & Scenario Selectors -->
+    <section class="panel no-print" aria-labelledby="step1-heading">
+      <div class="panel-head">
+        <h2 id="step1-heading" class="panel-title">1. 选择目标法域与企业业务场景</h2>
+        <div class="flex-row">
+          <button id="comp-select-all-btn" type="button" class="btn btn-sm btn-primary">全选 4 × 4</button>
+          <button id="comp-preset-cn-btn" type="button" class="btn btn-sm">国内多门店/数仓</button>
+          <button id="comp-preset-crossborder-btn" type="button" class="btn btn-sm">日/台/欧跨境出海</button>
+        </div>
+      </div>
+
+      <span class="field-label">目标合规法域（多选）：</span>
+      <div id="comp-jurisdictions-grid" class="grid-2"></div>
+
+      <span class="field-label section-gap">业务落地场景（多选）：</span>
+      <div id="comp-scenarios-grid" class="grid-2"></div>
+
+      <div class="section-gap">
+        <span class="field-label">纵深联防共担控制项（叠加到综合就绪度评估）：</span>
+        <div id="comp-cocontrols-box" class="chip-list"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Coverage Readiness Dashboard -->
+    <section class="panel section-gap" aria-labelledby="step2-heading">
+      <div class="panel-head">
+        <h2 id="step2-heading" class="panel-title">2. 法规技术防线就绪度评估（拒绝虚标 100%）</h2>
+        <span class="badge badge-teal">确定性层 + DB/组织共担层分离测算</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">命中法条 × 场景映射</div>
+          <div id="kpi-clause-count" class="kpi-val num">16</div>
+          <div class="kpi-sub">逐条绑定可验证指标</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">确定性技术层就绪度</div>
+          <div id="kpi-det-coverage" class="kpi-val num">91.6%</div>
+          <div class="meter-track"><div id="meter-det-fill" class="meter-fill"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">叠加纵深联防综合就绪度</div>
+          <div id="kpi-did-coverage" class="kpi-val num text-ok">96.2%</div>
+          <div class="meter-track"><div id="meter-did-fill" class="meter-fill meter-fill-ok"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">建议启用 MCP 治理套件</div>
+          <div id="kpi-mcp-count" class="kpi-val num">5 套</div>
+          <div class="kpi-sub"><a href="./mcp-config-builder.html">去 Tool 7 一键生成配置 →</a></div>
+        </div>
+      </div>
+
+      <div id="readiness-banner" class="posture-banner posture-warn section-gap">
+        <div>
+          <strong id="readiness-title">部分纵深联防已启用</strong>
+          <div id="readiness-servers" class="cell-sub mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Dynamic Clause -> Control -> Measured Baseline -> Residual Limit Matrix -->
+    <section class="panel section-gap" aria-labelledby="step3-heading">
+      <div class="panel-head">
+        <h2 id="step3-heading" class="panel-title">3. 条款 → 确定性防线 → FLG-04 v2 实测基线 → 诚实残余边界与联防表</h2>
+        <span class="badge badge-accent">对齐 FLG-04 v2 (n=15,000) &amp; FLG-02 (30,550 resets)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>法域 / 场景</th>
+              <th>法规条款与合规义务</th>
+              <th>NexusClaw 确定性技术防线</th>
+              <th>FLG-04 v2 / FLG-02 实测基线</th>
+              <th>诚实残余边界 &amp; DB/组织联防</th>
+            </tr>
+          </thead>
+          <tbody id="compliance-matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <aside class="disclaimer-note">
+        <strong>工程与法务边界声明：</strong>确定性治理网关显著收敛模型门外泄露、越权 SQL、TOCTOU 写回与跨角色串数风险，但无法替代企业法务的跨境传输评估、合同 DPA/SCC 签署、数据库原生 RLS 配置与 KMS 密钥托管制度。
+      </aside>
+    </section>
+
+    <!-- Step 4: Live Markdown Preview -->
+    <section class="panel section-gap no-print" aria-labelledby="step4-heading">
+      <div class="panel-head">
+        <h2 id="step4-heading" class="panel-title">4. 实时 Markdown 导出预览（可直接贴入合规评审工单 / Confluence / Notion）</h2>
+        <span class="badge badge-neutral mono">nexusclaw-global-ai-compliance-map.md</span>
+      </div>
+      <pre class="code-block"><code id="md-preview-code"></code></pre>
+    </section>
+
+    <footer class="site-footer">
+      <div>NexusClaw · Tool 8 全球 AI 法规条款 → 技术防线映射器（更新日期：2026-12-29）</div>
+      <div>
+        <a href="./index.html">8 工具统一总览</a> ·
+        <a href="./mcp-config-builder.html">Tool 7 MCP 配置生成器</a> ·
+        <a href="../glossary/index.html">80 词条治理百科</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/compliance-ui.mjs"></script>
+</body>
+</html>

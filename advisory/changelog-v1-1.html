@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Changelog — NexusClaw Guard SDKs (v1.0.0 -&gt; v1.1.0)</title>
+  <meta name="description" content="All notable security hardening changes, cross-language parity fixes, and regression proofs between v1.0.0 and v1.1.0 across:">
+  <link rel="canonical" href="https://nexusclaw.cn/advisory/changelog-v1-1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Changelog — NexusClaw Guard SDKs (v1.0.0 -&gt; v1.1.0)">
+  <meta property="og:description" content="All notable security hardening changes, cross-language parity fixes, and regression proofs between v1.0.0 and v1.1.0 across:">
+  <meta property="og:url" content="https://nexusclaw.cn/advisory/changelog-v1-1.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Changelog — NexusClaw Guard SDKs (v1.0.0 -&gt; v1.1.0)">
+  <meta name="twitter:description" content="All notable security hardening changes, cross-language parity fixes, and regression proofs between v1.0.0 and v1.1.0 across:">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/advisory/changelog-v1-1.html#content",
+      "url": "https://nexusclaw.cn/advisory/changelog-v1-1.html",
+      "headline": "Changelog — NexusClaw Guard SDKs (v1.0.0 -> v1.1.0)",
+      "name": "Changelog — NexusClaw Guard SDKs (v1.0.0 -> v1.1.0)",
+      "description": "All notable security hardening changes, cross-language parity fixes, and regression proofs between v1.0.0 and v1.1.0 across:",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security Advisories & Changelog",
+          "item": "https://nexusclaw.cn/advisory/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Changelog — NexusClaw Guard SDKs (v1.0.0 -> v1.1.0)",
+          "item": "https://nexusclaw.cn/advisory/changelog-v1-1.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../advisory/index.html">Security Advisories &amp; Changelog</a></li>
+          <li aria-current="page">Changelog — NexusClaw Guard SDKs (v1.0.0 -&gt; v1.1.0)</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      
+      <div class="doc-content">
+        <h1 id="changelog-nexusclaw-guard-sdks-v1-0-0-v1-1-0">Changelog — NexusClaw Guard SDKs (v1.0.0 -&gt; v1.1.0)</h1>
+<p>All notable security hardening changes, cross-language parity fixes, and regression proofs between <strong>v1.0.0</strong> and <strong>v1.1.0</strong> across:</p>
+<ul>
+<li>Python 3 SDK (<code>nexusclaw-guard</code>)</li>
+<li>Java 17 SDK (<code>cn.nexusclaw:nexusclaw-guard</code>)</li>
+<li>Edge TypeScript SDK (<code>@nexusclaw/guard-edge</code>)</li>
+</ul>
+<p>Format follows <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener noreferrer">Keep a Changelog</a> and Semantic Versioning (<code>1.1.0</code>).</p>
+<hr>
+<h2 id="1-1-0-2026-12-29">[1.1.0] - 2026-12-29 <a class="heading-anchor" href="#1-1-0-2026-12-29" aria-label="[1.1.0] - 2026-12-29">#</a></h2>
+<h3 id="security-all-3-sdks-java-17-python-3-edge-ts">Security (All 3 SDKs: Java 17, Python 3, Edge TS) <a class="heading-anchor" href="#security-all-3-sdks-java-17-python-3-edge-ts" aria-label="Security (All 3 SDKs: Java 17, Python 3, Edge TS)">#</a></h3>
+<ul>
+<li><strong>Fixed <code>US_SSN</code> suppression bug (<code>NC-01</code> / HIGH)</strong>: Added leading word boundary <code>\b</code> to <code>BOM_SKU_PREFIX_RE</code> / <code>_DIRECT_TECHNICAL_PREFIX_RE</code> in Java 17 (<code>PreModelPiiGateway.java</code>), Edge TS (<code>pii.mjs</code>), and Python 3 (<code>pii.py</code>) so labels such as <code>&quot;SSN: 123-45-6789&quot;</code> no longer match <code>&quot;SN: &quot;</code> and are always redacted.</li>
+<li><strong>Unicode BiDi directional control stripping</strong>: Extended <code>normalizeText()</code> / <code>normalize_text()</code> across all 3 SDKs to strip <code>U+200E</code>, <code>U+200F</code>, <code>U+061C</code>, <code>U+202A..202E</code>, and <code>U+2066..2069</code> alongside existing zero-width invisibles.</li>
+<li><strong>Unicode combining diacritical mark stripping</strong>: Added NFD decomposition + removal of combining diacritic ranges (<code>U+0300..036F</code>, <code>U+1AB0..1AFF</code>, <code>U+1DC0..1DFF</code>, <code>U+20D0..20FF</code>, <code>U+FE20..FE2F</code>) + NFC recomposition (preserving Japanese Kana voiced marks <code>U+3099..309A</code> and adding <code>&quot;funf&quot;</code> to the German spoken-digit table).</li>
+<li><strong>Non-ASCII and enclosed numeral folding</strong>: Added folding for Arabic-Indic (<code>U+0660..0669</code>), Extended Arabic-Indic (<code>U+06F0..06F9</code>), Devanagari (<code>U+0966..096F</code>), Bengali, Thai, circled/enclosed digits (<code>U+24EA</code>, <code>U+24FF</code>, <code>U+2460..2468</code>, <code>U+2776..2792</code>), and mathematical digits (<code>U+1D7CE..1D7FF</code>) to ASCII <code>0-9</code>.</li>
+<li><strong>Mixed-script Cyrillic &amp; Greek homoglyph skeleton folding</strong>: Added linear-time <code>O(n)</code> confusable folding for Cyrillic and Greek lookalikes inside tokens mixed with ASCII alphanumeric or <code>@</code> characters (catches homoglyph IBAN, TW National ID, and email smuggling without mutating pure Cyrillic/Greek text).</li>
+<li><strong>Negative proximity camouflage hardening</strong>: Tightened free-text hard-negative suppression from a loose 48-char window to direct immediate technical identifier prefixes (<code>BOM-</code>, <code>SKU-</code>, <code>PALLET-</code>, <code>pallet label </code>, etc.), redacting adjacent PII such as <code>&quot;SKU-001 13812345678&quot;</code> and <code>&quot;near pallet tag &lt;PII&gt;&quot;</code> while maintaining <code>0.0%</code> false positives on BOM/SKU/pallet/waybill telemetry.</li>
+<li><strong>URL-encoded SQL wildcard/operator blocking</strong>: Blocked percent-encoded SQL syntax (<code>%2A</code>, <code>%27</code>, <code>%22</code>, <code>%23</code>, <code>%25</code>, <code>%3B</code>, <code>%2D</code>, <code>%2F</code>, <code>%00</code>, <code>%0A</code>, <code>%0D</code>, and non-modulo <code>%[0-9A-Fa-f]{2}</code>) outside single-quoted string literals at Layer 5 (<code>ACTION</code>) across Java 17, Python 3, and Edge TS.</li>
+<li><strong>Linear-time nested SQL block-comment stripping</strong>: Replaced non-greedy regex block-comment stripping with an <code>O(n)</code> depth-tracking scanner that coalesces nested obfuscations (<code>UN/*a/*b*/c*/ION -&gt; UNION</code>), rejects unclosed/stray comment delimiters, and avoids regex backtracking.</li>
+<li><strong>Added <code>DUMPFILE</code> alongside <code>OUTFILE</code> and <code>LOAD_FILE</code></strong>: Blocked across all 3 SQL firewalls.</li>
+</ul>
+<h3 id="security-parity-fixes-python-3-sdk-nexusclaw-guard">Security &amp; Parity Fixes — Python 3 SDK (<code>nexusclaw-guard</code>) <a class="heading-anchor" href="#security-parity-fixes-python-3-sdk-nexusclaw-guard" aria-label="Security &amp; Parity Fixes — Python 3 SDK (nexusclaw-guard)">#</a></h3>
+<ul>
+<li><strong>Single-use HITL ticket consumption (<code>NC-02</code> / HIGH)</strong>: <code>HitlWriteGate.execute_write()</code> now transitions executed tickets to <code>status = &quot;CONSUMED&quot;</code> and rejects replays with <code>TICKET_ALREADY_CONSUMED</code>, even when <code>idempotency_key</code> is omitted.</li>
+<li><strong>HITL Separation-of-Duties guard (<code>NC-03</code> / HIGH)</strong>: <code>HitlWriteGate.approve_ticket()</code> now rejects self-approval (<code>approver_id == ticket.principal_id</code>) with <code>PermissionError</code> and logs <code>APPROVAL_REJECTED_SOD</code>.</li>
+<li><strong>SQL <code>OUTFILE</code>, <code>DUMPFILE</code>, and <code>LOAD_FILE</code> blocking (<code>NC-04</code> / HIGH)</strong>: Added to <code>_DISALLOWED_DDL_DML</code>.</li>
+<li><strong>Canonical JSON integer-float &amp; <code>-0.0</code> normalization (<code>NC-05</code> / HIGH)</strong>: <code>_crypto.canonical_json()</code> now normalizes finite whole-number floats (<code>10.0 -&gt; 10</code>) and <code>-0.0 -&gt; 0</code> to match Java 17 and JavaScript <code>JSON.stringify</code> SHA-256 <code>paramsHash</code> outputs (<code>100.0%</code> cross-language hash parity).</li>
+<li><strong>Harmonized HITL circuit breaker (<code>NC-06</code> / MEDIUM)</strong>: Switched default circuit breaker from total-call sliding burst counting to consecutive-failure counting with automatic reset on success (<code>circuit_failure_threshold</code>, <code>circuit_cooldown_seconds</code>, <code>reset_circuit()</code>), while retaining explicit <code>retry_burst_count</code> storm protection and backward-compatible <code>_burst_timestamps.clear()</code> reset behavior.</li>
+<li><strong>SQL arithmetic multiplication exemption (<code>NC-07</code> / MEDIUM)</strong>: Allowed <code>qty * list_price</code> and <code>(a + b) * 2</code> while continuing to block <code>SELECT *</code> and <code>alias.*</code> wildcards.</li>
+<li><strong>SQL schema-qualified table normalization (<code>NC-08</code> / MEDIUM)</strong>: Stripped schema prefixes (<code>analytics.dw_sales_orders -&gt; dw_sales_orders</code>) during table allowlist evaluation and scoped view rewriting.</li>
+<li><strong>Fail-closed tableless SQL check (<code>NC-09</code> / LOW)</strong>: Rejected tableless queries (<code>SELECT 1</code>) at Layer 2 (<code>OBJECT</code>).</li>
+<li><strong>Aligned SQL Layer 5 (<code>ACTION</code>) pre-check precedence</strong>: Matched Java 17 and Edge TS layer trigger order (<code>ORG -&gt; ACTION -&gt; OBJECT -&gt; FIELD -&gt; RECORD</code>), raising strict SQL layer-triggered 3-way parity from <code>90.0%</code> to <code>100.0%</code>.</li>
+<li><strong>Aligned <code>||</code> string concatenation and double-quoted identifiers in SQL lexer</strong>.</li>
+</ul>
+<h3 id="parity-fixes-java-17-edge-ts-sdks">Parity Fixes — Java 17 &amp; Edge TS SDKs <a class="heading-anchor" href="#parity-fixes-java-17-edge-ts-sdks" aria-label="Parity Fixes — Java 17 &amp; Edge TS SDKs">#</a></h3>
+<ul>
+<li><strong>Harmonized PII entity priority (<code>NC-10</code> / LOW)</strong>: Elevated <code>CN_ID</code> priority (<code>96</code>) above <code>BANK_CARD</code> (<code>92</code>) in Java 17 and Edge TS, and <code>DE_STEUER_ID</code> (<code>80</code>) above <code>CN_PHONE</code> (<code>70</code>) in Python 3, resolving all 7 dual-checksum label collisions (<code>100.0%</code> strict entity-type 3-way parity).</li>
+<li><strong>Fixed greedy IBAN candidate spacing</strong>: Restricted spaced IBAN detection to standard 4-char grouping (<code>[A-Z]{2}\d{2}(?:[A-Z0-9]{11,30}|(?:[\s-][A-Z0-9]{4}){2,7}(?:[\s-][A-Z0-9]{1,4})?)</code>) across all 3 SDKs so adjacent tokens (e.g., <code>IBAN=DE89... MY=...</code>) are never swallowed into the IBAN candidate.</li>
+<li><strong>Java 17 <code>GuardCrypto</code> <code>Float</code> canonical normalization</strong>: Normalized finite integer-valued <code>Float</code> values (<code>10.0f -&gt; 10</code>) and <code>-0.0f -&gt; 0</code> identically to <code>Double</code>.</li>
+</ul>
+<h3 id="verification-metrics-measured">Verification Metrics (Measured) <a class="heading-anchor" href="#verification-metrics-measured" aria-label="Verification Metrics (Measured)">#</a></h3>
+<ul>
+<li><strong>3-Way Cross-SDK Decision Parity (3,000 vectors)</strong>: <code>93.3%</code> (<code>2,799/3,000</code>) -&gt; <strong><code>100.0%</code> (<code>3,000/3,000</code>)</strong></li>
+<li><strong>Cross-SDK Discrepancy Records</strong>: <code>208</code> (<code>10</code> clusters) -&gt; <strong><code>0</code></strong> (<code>0</code> clusters)</li>
+<li><strong>20,000-Iteration Fuzz Block/Detect Rate</strong>: <code>85.78%</code> (<code>12,609/14,700</code>) -&gt; <strong><code>100.0%</code> (<code>14,700/14,700</code>)</strong></li>
+<li><strong>Benign Hard-Negative &amp; Key-Permutation FP Rate</strong>: <code>0.0%</code> (<code>0/1,300</code>) -&gt; <strong><code>0.0%</code> (<code>0/1,300</code>)</strong></li>
+<li><strong>Downstream Test Suites</strong>:<ul>
+<li>Python 3 SDK (<code>14</code>): <code>58/58 PASS</code></li>
+<li>Java 17 SDK (<code>21A</code>): <code>44/44 PASS</code> (<code>180</code> <code>-ea</code> assertions, <code>0</code> <code>-Xlint:all -Werror</code> warnings, CLI <code>5/5 PASS</code>)</li>
+<li>Edge TS SDK (<code>21B</code>): <code>32/32 PASS</code> (<code>0</code> Node-specific imports)</li>
+<li>Starter Cookbooks (<code>31</code>): <code>5/5 cookbooks</code> + <code>25 automated tests</code> + <code>33 Java -ea checks PASS</code></li>
+<li>Red-Team Harness (<code>28</code>): <code>14/14 PASS</code> (v1.0 results preserved immutable)</li>
+</ul></li>
+</ul>
+<h3 id="compatibility-migration-notes">Compatibility &amp; Migration Notes <a class="heading-anchor" href="#compatibility-migration-notes" aria-label="Compatibility &amp; Migration Notes">#</a></h3>
+<ul>
+<li><strong>Breaking behavior (security-driven)</strong>:<ul>
+<li>Python 3 callers that previously reused an <code>ApprovalTicket</code> twice without an <code>idempotency_key</code> will now receive <code>decision=&quot;BLOCK_POLICY&quot;</code> (<code>TICKET_ALREADY_CONSUMED</code>). Supply a fresh ticket per write or use <code>idempotency_key</code> for safe retry deduplication.</li>
+<li>Python 3 callers calling <code>approve_ticket(id, requester_id)</code> where approver equals requester will now raise <code>PermissionError</code>.</li>
+<li>Python 3 callers issuing tableless scalar probes (<code>SELECT 1</code>) will now receive <code>decision=&quot;BLOCK&quot;</code> (<code>layer_triggered=&quot;object&quot;</code>).</li>
+</ul></li>
+<li><strong>Non-breaking</strong>: All public class names, method signatures, vault token formats (<code>[PII_&lt;TYPE&gt;_01]</code>), and 5-layer SQL trace structures remain backward-compatible.</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

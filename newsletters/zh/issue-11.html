@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁</title>
+  <meta name="description" content="合规审计表往往是研发效率的黑洞：信息安全部丢来一份 ISO/IEC 42001 或 EU AI Act 附件 III 自查表，研发在三十几行里挨个填“已在系统提示词约束”，然后祈祷外审专家别要可复现的自动化证据。">
+  <link rel="canonical" href="https://nexusclaw.cn/newsletters/zh/issue-11.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁">
+  <meta property="og:description" content="合规审计表往往是研发效率的黑洞：信息安全部丢来一份 ISO/IEC 42001 或 EU AI Act 附件 III 自查表，研发在三十几行里挨个填“已在系统提示词约束”，然后祈祷外审专家别要可复现的自动化证据。">
+  <meta property="og:url" content="https://nexusclaw.cn/newsletters/zh/issue-11.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁">
+  <meta name="twitter:description" content="合规审计表往往是研发效率的黑洞：信息安全部丢来一份 ISO/IEC 42001 或 EU AI Act 附件 III 自查表，研发在三十几行里挨个填“已在系统提示词约束”，然后祈祷外审专家别要可复现的自动化证据。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://nexusclaw.cn/newsletters/zh/issue-11.html#article",
+      "url": "https://nexusclaw.cn/newsletters/zh/issue-11.html",
+      "headline": "NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁",
+      "name": "NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁",
+      "description": "合规审计表往往是研发效率的黑洞：信息安全部丢来一份 ISO/IEC 42001 或 EU AI Act 附件 III 自查表，研发在三十几行里挨个填“已在系统提示词约束”，然后祈祷外审专家别要可复现的自动化证据。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "24 期双周技术简报（中文）",
+          "item": "https://nexusclaw.cn/newsletters/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 11 期",
+          "item": "https://nexusclaw.cn/newsletters/zh/issue-11.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html" aria-current="page">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../newsletters/zh/index.html">24 期双周技术简报（中文）</a></li>
+          <li aria-current="page">第 11 期</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (3)</div>
+      <ol class="toc-list">
+        <li><a href="#43-条控制项怎么落到实测证据">43 条控制项怎么落到实测证据</a></li>
+          <li><a href="#把审计证据直接写进-ci-流水线">把审计证据直接写进 CI 流水线</a></li>
+          <li><a href="#诚实的法务与架构边界">诚实的法务与架构边界</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-技术双周报-11-把-owasp-nist-iso-42001-与-eu-ai-act-变成可执行-ci-门禁">NexusClaw 技术双周报 #11：把 OWASP、NIST、ISO 42001 与 EU AI Act 变成可执行 CI 门禁</h1>
+<ul>
+<li><strong>期号与日期</strong>：2027-10-19 · 面向研发技术群 / 掘金 / 公众号双周技术简报</li>
+<li><strong>实证基线</strong>：<code>43</code> 条国际标准控制项映射（<code>16</code> OWASP + <code>12</code> NIST + <code>15</code> ISO/SOC 2）· <code>19</code> 法域校验器 · <code>8</code> 大云/开源护栏迁移横评</li>
+</ul>
+<p>合规审计表往往是研发效率的黑洞：信息安全部丢来一份 ISO/IEC 42001 或 EU AI Act 附件 III 自查表，研发在三十几行里挨个填“已在系统提示词约束”，然后祈祷外审专家别要可复现的自动化证据。</p>
+<p>我们反过来做：先跑通确定性运行时防线和离线单测，再把 <strong><code>43</code> 条标准控制项</strong> 一一绑定到可重复执行的命令行与不可篡改审计回执上。</p>
+<h2 id="43-条控制项怎么落到实测证据">43 条控制项怎么落到实测证据 <a class="heading-anchor" href="#43-条控制项怎么落到实测证据" aria-label="43 条控制项怎么落到实测证据">#</a></h2>
+<p>机器可读的 <code>crosswalks-master.json</code> 覆盖 <strong><code>16</code> 条 OWASP LLM &amp; Agentic Top 10 (2025)</strong>、<strong><code>12</code> 条 NIST AI RMF 1.0</strong> 与 <strong><code>15</code> 条 ISO/IEC 42001 &amp; SOC 2 Type II</strong>，每条均指向真实测试集：</p>
+<ul>
+<li><strong>敏感信息防泄漏（OWASP LLM02 / GDPR / 瑞士 nFADP / 加拿大 Law 25 / 墨西哥 LFPDPPP）</strong>：由 <code>19</code> 个法域数学校验器、<code>FLG-04 v2</code>（多语种 <code>99.81%</code> F1）与 <code>FLG-15</code>（<code>.xlsx</code>/CSV/JSON/EML <code>100.00%</code> 结构完好）提供可复现产物。</li>
+<li><strong>身份与权限越界（OWASP ASI03）</strong>：由 <code>FLG-11</code>（多 Agent 单调衰减 <code>98.55%</code> 拦截）与真 SQLite3 受限视图（<code>100/100</code> 解析器绕过零泄漏）提供证据。</li>
+<li><strong>全链路可追溯（NIST MEASURE / ISO 42001 / EU AI Act 第 12 条）</strong>：由 <code>nexusclaw-audit-cli</code>（5 万事件 <code>220,776 events/s</code> 哈希链核验、<code>5/5</code> 篡改捕获、零明文 SIEM 导出）沉淀取证包。</li>
+</ul>
+<h2 id="把审计证据直接写进-ci-流水线">把审计证据直接写进 CI 流水线 <a class="heading-anchor" href="#把审计证据直接写进-ci-流水线" aria-label="把审计证据直接写进 CI 流水线">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">name: governance-evidence-gate
+on: [pull_request, release]
+jobs:
+  verify-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test-all-sdks.sh
+      - run: cd benchmarks/sqlite-live-dw &amp;&amp; npm run seed &amp;&amp; npm run bench &amp;&amp; npm test
+      - run: node bin/nexusclaw-audit.mjs verify --input ./artifacts/audit.sqlite --strict</code></pre></div>
+<p>同期我们整理了 <strong>8 大主流云与开源护栏</strong>（AWS Bedrock Guardrails、Azure AI Content Safety、Google Model Armor、LiteLLM、Portkey、Microsoft Presidio、NVIDIA NeMo、Meta LlamaFirewall）的客观对比与迁移指南，方便跨国业务团队做混合架构选型。</p>
+<h2 id="诚实的法务与架构边界">诚实的法务与架构边界 <a class="heading-anchor" href="#诚实的法务与架构边界" aria-label="诚实的法务与架构边界">#</a></h2>
+<ul>
+<li><strong>代码控制不能替代法务与 DPO 签字</strong>：跑通 43 条工程控制只代表技术证据完备，涉及跨境传输协议、风险定级与人工监督制度，仍须由持证法务和合规团队审定。</li>
+<li><strong>语义内容审核与确定性边界互补</strong>：NexusClaw 管数学/关系/密码学硬边界（校验和、SQL 视图、HITL 哈希、RAG ACL）；涉及仇恨言论或违规内容语义审校，请继续保留云端内容安全服务并联运行。</li>
+<li><strong>轻量原型勿过度合规</strong>：用 <strong>Dify、Coze、n8n</strong> 跑脱敏玩具数据的早期验证项目，上线第一天不必强挂 ISO 42001 CI 门禁。</li>
+</ul>
+<p>欢迎查阅 12 章双语开源专著第 11 章，或认领 <strong><code>GFI-26</code></strong>（<code>nexusclaw-ai-security-ctf/shared/ctf-core.mjs</code>，2 小时）完善离线演练结业 JSON 凭据。</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="双周报导航">
+        <a class="btn btn-subtle" href="./issue-10.html">&larr; 上一期 (#10)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">全部 12 期中文</a>
+          <a class="btn btn-subtle" href="../en/issue-11.html">Pure-EN Edition (Issue #11)</a>
+          <a class="btn btn-subtle" href="../../oss-releases/workshops.html">12 期实战工作坊</a>
+        </div>
+        <a class="btn btn-primary" href="./issue-12.html">下一期 (#12) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

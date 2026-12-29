@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10） | NexusClaw</title>
+  <meta name="description" content="医疗设备、IVD、医药及连锁医疗机构的共同红线非常清晰：存量数仓与业务系统重、大区/省区/经销商商业数据严格隔离、医疗与个人健康隐私（PHI/PII）零容忍出域，以及监管与不良事件留痕必须具备可验证的防篡改审计链。">
+  <link rel="canonical" href="https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10） | NexusClaw">
+  <meta property="og:description" content="医疗设备、IVD、医药及连锁医疗机构的共同红线非常清晰：存量数仓与业务系统重、大区/省区/经销商商业数据严格隔离、医疗与个人健康隐私（PHI/PII）零容忍出域，以及监管与不良事件留痕必须具备可验证的防篡改审计链。">
+  <meta property="og:url" content="https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10） | NexusClaw">
+  <meta name="twitter:description" content="医疗设备、IVD、医药及连锁医疗机构的共同红线非常清晰：存量数仓与业务系统重、大区/省区/经销商商业数据严格隔离、医疗与个人健康隐私（PHI/PII）零容忍出域，以及监管与不良事件留痕必须具备可验证的防篡改审计链。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html#content",
+      "url": "https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html",
+      "headline": "行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）",
+      "name": "行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）",
+      "description": "医疗设备、IVD、医药及连锁医疗机构的共同红线非常清晰：存量数仓与业务系统重、大区/省区/经销商商业数据严格隔离、医疗与个人健康隐私（PHI/PII）零容忍出域，以及监管与不良事件留痕必须具备可验证的防篡改审计链。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 行业安全蓝图",
+          "item": "https://nexusclaw.cn/blueprints/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）",
+          "item": "https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../blueprints/index.html">30 行业安全蓝图</a></li>
+          <li aria-current="page">行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (5)</div>
+      <ol class="toc-list">
+        <li><a href="#06-医疗设备阿里云数仓分区域商业分析">06 医疗设备阿里云数仓分区域商业分析</a></li>
+          <li><a href="#07-体外诊断-ivd-经销商学术拜访与归档">07 体外诊断（IVD）经销商学术拜访与归档</a></li>
+          <li><a href="#08-医药合规学术推广与不良事件上报">08 医药合规学术推广与不良事件上报</a></li>
+          <li><a href="#09-私立连锁医疗客服预问诊-pii-脱敏">09 私立连锁医疗客服预问诊 PII 脱敏</a></li>
+          <li><a href="#10-医疗器械售后维保与备件调拨">10 医疗器械售后维保与备件调拨</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="行业安全验收与数据建模蓝图-集群-02-医疗健康与生命科学-06-10">行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）</h1>
+<p>医疗设备、IVD、医药及连锁医疗机构的共同红线非常清晰：<strong>存量数仓与业务系统重、大区/省区/经销商商业数据严格隔离、医疗与个人健康隐私（PHI/PII）零容忍出域，以及监管与不良事件留痕必须具备可验证的防篡改审计链</strong>。</p>
+<hr>
+<h2 id="06-医疗设备阿里云数仓分区域商业分析">06 医疗设备阿里云数仓分区域商业分析 <a class="heading-anchor" href="#06-医疗设备阿里云数仓分区域商业分析" aria-label="06 医疗设备阿里云数仓分区域商业分析">#</a></h2>
+<blockquote>
+<p><strong>生产参考范式（某医疗设备企业脱敏实践）</strong>：零数据迁移直连企业现有<strong>阿里云数仓</strong>，通过五层 RBAC + SQL AST 网关构建多区域权限隔离底座，把数仓里冰冷的财务、动销与渠道明细表，实时转化为每位一线销售看得懂的商业分析结论与行动建议。</p>
+</blockquote>
+<h3 id="1-真实痛点与典型失效模式">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>数仓冷数据一线看不懂，传统 BI 改表太慢</strong>：一线销售在拜访医院前需要快速知道“本省区本季度哪 5 家重点医院某型号设备装机后耗材拉动偏低”，传统固定报表维度僵化。</li>
+<li><strong>NL2SQL 跨区串数与成本泄露</strong>：在 FLG-04 Track B 实测中，仅靠 System Prompt 约束大区范围的攻击绕过率高达 <strong>79.20%</strong>；若模型生成跨大区 <code>UNION</code>、CTE 子查询或 <code>SELECT *</code>，华北销售就能看到华东大区营收、经销商阶梯返利与出厂成本价。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>Territory (National → Region → Province) × HospitalAccount × ProductLine × SalesRep</code>，在不搬迁阿里云数仓底表的前提下，以只读语义视图暴露商业指标，并将每次销售复盘结论按医院与销售维度结构化留存。</li>
+</ul>
+<h3 id="3-五层-rbac-与数仓隔离策略-yaml">3. 五层 RBAC 与数仓隔离策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-与数仓隔离策略-yaml" aria-label="3. 五层 RBAC 与数仓隔离策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp06-med-device-aliyun-dw
+warehouse_connector: aliyun_analyticdb_or_hologres_ro
+layers:
+  l1_tenant: &quot;corp_entity_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;region_code = :jwt.region_code AND province_code IN (:jwt.provinces)&quot;
+  l3_role_matrix:
+    frontline_sales: [v_territory_sales_brief:R, v_hospital_consumable_pull:R]
+    regional_director: [v_territory_sales_brief:R, v_distributor_inventory_health:R]
+  l4_mandatory_row_predicate:
+    frontline_sales: &quot;owner_rep_id = :jwt.employee_id&quot;
+    regional_director: &quot;region_code = :jwt.region_code&quot;
+  l5_column_policy:
+    allowed_columns_only: true
+    blocked_columns: [factory_cogs, distributor_rebate_rate, bid_floor_price, national_total_margin]
+    deny_select_star: true
+    deny_unscoped_cte_and_union: true
+defense_in_depth:
+  require_db_native_rls: true   # 必配：封堵 FLG-04 Track B 25 例括号标量函数永真式（1.67% 残余）
+  rewrite_inner_derived_filters_to_outer: true  # 消除 10 例合法嵌套派生表误杀（2.00%）</code></pre></div>
+<h3 id="4-门外-pii-脱敏清单与残余边界">4. 门外 PII 脱敏清单与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏清单与残余边界" aria-label="4. 门外 PII 脱敏清单与残余边界">#</a></h3>
+<ul>
+<li><strong>强制脱敏字段</strong>：医院设备科/临床科室联系人手机号、个人邮箱、招标代理联系人信息、财务打款个人账户。</li>
+<li><strong>防误杀配置</strong>：医院 18 位统一社会信用代码、医疗器械注册证编号与设备型号编码加入上下文负样本白名单。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li>该场景默认 <strong>95% 为只读商业分析</strong>；若扩展到“异常区域库存调拨申请”或“重点医院拜访备忘写回 CRM”，必须经过大区负责人 HITL 审批摘要锁定（防 TOCTOU），且写操作与数仓只读账号严格物理分离。</li>
+</ul>
+<h3 id="6-客观适用边界-何时不要用-nexusclaw">6. 客观适用边界（何时不要用 NexusClaw） <a class="heading-anchor" href="#6-客观适用边界-何时不要用-nexusclaw" aria-label="6. 客观适用边界（何时不要用 NexusClaw）">#</a></h3>
+<ul>
+<li>如果企业只需按月由数据分析师手工导出 3 张静态集团汇总 PPT，不面向一线分区域销售开放自助分析，维持现有 BI 报表即可。</li>
+</ul>
+<hr>
+<h2 id="07-体外诊断-ivd-经销商学术拜访与归档">07 体外诊断（IVD）经销商学术拜访与归档 <a class="heading-anchor" href="#07-体外诊断-ivd-经销商学术拜访与归档" aria-label="07 体外诊断（IVD）经销商学术拜访与归档">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-2">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-2" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>试剂装机与学术拜访断层</strong>：不同经销商负责同一城市不同等级医院，若把学术拜访纪要存在通用文档群，既存在经销商间串单泄露风险，又无法按“医院检验科 × 仪器型号 × 试剂品类”回溯学术问题。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-2">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-2" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>DistributorEntity × HospitalLab × AnalyzerModel × ClinicalSpecialist</code>，结构化归档试剂性能对比问询、质控异常反馈与学术资料投放记录。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp07-ivd-distributor-visit
+layers:
+  l1_tenant: &quot;ivd_company_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;region_id = :jwt.region_id AND distributor_id = :jwt.distributor_id&quot;
+  l3_role_matrix:
+    distributor_rep: [LabVisitArchive:RW_OWN, ReagentCatalog:R]
+    clinical_app_specialist: [LabVisitArchive:R_REGION, QCIncidentNote:RW]
+  l4_mandatory_row_predicate:
+    distributor_rep: &quot;distributor_id = :jwt.distributor_id AND creator_id = :jwt.employee_id&quot;
+  l5_column_policy:
+    blocked_columns: [direct_supply_transfer_price, competitor_dealer_list]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>脱敏字段</strong>：检验科主任手机号、个人微信号、质控样本中偶发夹带的门诊病历号与患者姓名。</li>
+<li><strong>语音拜访处理</strong>：外勤拜访后语音口述纪要必须开启 ASR 同音数字规整与跨句滑窗。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-2">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-2" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：免费试用试剂领用申请、超额度冷链加急发货单；锁定 <code>reagent_lot_no + cold_chain_window + quantity</code> 摘要，防止审批后私自替换高值批次。</li>
+</ul>
+<h3 id="6-客观适用边界">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>仅分发公开的产品说明书和冷链保存温度表，用静态文档库即可。</li>
+</ul>
+<hr>
+<h2 id="08-医药合规学术推广与不良事件上报">08 医药合规学术推广与不良事件上报 <a class="heading-anchor" href="#08-医药合规学术推广与不良事件上报" aria-label="08 医药合规学术推广与不良事件上报">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-3">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-3" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>不良事件（AE）漏报与合规越界</strong>：医药代表在对话中提到“某患者用药后出现皮疹”，普通问答机器人可能当作闲聊略过或擅自给出超说明书用药建议；同时患者真实姓名、身份证和病历号若直发公有大模型将引发严重隐私违规。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-3">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-3" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>TherapeuticArea × HCP_Profile × Product × PV_Case</code>，将医学合规问询与疑似不良事件自动分流至药物警戒（PV）结构化归档通道。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-2">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-2" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp08-pharma-pv-compliance
+layers:
+  l1_tenant: &quot;pharma_tenant_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;therapeutic_area = :jwt.ta_code AND region_id = :jwt.region_id&quot;
+  l3_role_matrix:
+    medical_rep: [ApprovedMedInfo:R, PVCaseDraft:CREATE_ONLY]
+    pv_officer: [PVCaseDraft:RW_ALL_TA, RegulatorySubmission:APPROVE]
+  l4_mandatory_row_predicate:
+    medical_rep: &quot;submitter_id = :jwt.employee_id&quot;   # 代表提交 PV 后不可再窥探患者隐私明细
+  l5_column_policy:
+    masked_for_non_pv: [patient_full_name, patient_id_number, hospital_mrn]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-2">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-2" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>强制脱敏字段</strong>：患者全名、身份证号、病历号、手机号、医生私人电话与家庭地址；保留加密 Vault 仅允许持 <code>pv_officer</code> 权限的角色在合规审计下还原。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-3">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-3" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：PV 不良事件正式建单入库、正式医学回复函外发；全链路启用防篡改哈希审计链（FLG-04 Track C 1,500/1,500 校验通过），已发出的外发医学函件若发现勘误走正式版本更正（Saga 补偿）。</li>
+</ul>
+<h3 id="6-客观适用边界-2">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-2" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>早期药企仅有公开文献检索助手（不触及临床数据、HCP 互动与不良事件），无需上全套 HITL 治理。</li>
+</ul>
+<hr>
+<h2 id="09-私立连锁医疗客服预问诊-pii-脱敏">09 私立连锁医疗客服预问诊 PII 脱敏 <a class="heading-anchor" href="#09-私立连锁医疗客服预问诊-pii-脱敏" aria-label="09 私立连锁医疗客服预问诊 PII 脱敏">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-4">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-4" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>高密度健康隐私进入公有模型</strong>：患者在企微/小程序预问诊时，常在连续三四句话里拆分发送姓名、身份证、医保卡号与既往病史，普通单句正则（FLG-04 Track A 样本泄露率 <strong>61.25%</strong>）必然漏网。</li>
+<li><strong>跨院区越权访问</strong>：连锁口腔/眼科/体检机构各院区独立核算，A 院区咨询师不得查看 B 院区患者就诊与储值记录。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-4">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-4" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>ClinicBranch × Department × PatientArchive × Consultant/Physician</code>，将预问诊症状摘要与检查预约结构化沉淀至 HIS/CRM 前置档案。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-3">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-3" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp09-private-clinic-triage
+layers:
+  l1_tenant: &quot;medical_group_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;clinic_branch_id = :jwt.branch_id AND dept_code IN (:jwt.depts)&quot;
+  l3_role_matrix:
+    triage_consultant: [PreTriageNote:RW_OWN, AppointmentSlot:R]
+    attending_doctor: [PreTriageNote:R_DEPT, PatientVaultUnmask:AUDIT_REQUIRED]
+  l4_mandatory_row_predicate:
+    triage_consultant: &quot;assigned_consultant_id = :jwt.employee_id&quot;
+  l5_column_policy:
+    masked_pre_model: [id_card, mobile, insurance_no, home_address, lab_report_pii]
+    blocked_columns: [clinic_gross_margin, doctor_commission_formula]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-3">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-3" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>强制脱敏字段</strong>：患者身份证、医保/商保卡号、手机号、住址、检验报告 OCR 文本。</li>
+<li><strong>跨句拆分专项加固</strong>：针对 FLG-04 Track A <strong>25 例跨句拆分漏检</strong>，在预问诊会话缓冲区启用最近 5 轮患者消息滑窗聚合后再进入门外 Token 网关。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-4">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-4" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：预交金/套餐退费、手术排期锁定与改期；拒绝模型自主承诺医疗疗效或修改医嘱。</li>
+</ul>
+<h3 id="6-客观适用边界-3">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-3" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>仅提供院区地址、营业时间与公开科室介绍的静态问答机器人，无需引入加密 PII Vault。</li>
+</ul>
+<hr>
+<h2 id="10-医疗器械售后维保与备件调拨">10 医疗器械售后维保与备件调拨 <a class="heading-anchor" href="#10-医疗器械售后维保与备件调拨" aria-label="10 医疗器械售后维保与备件调拨">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-5">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-5" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>高值核心备件误调与重试风暴</strong>：CT/MRI/超声核心板卡单件价值数万至数十万元，现场工程师（FSE）借助 Agent 查询故障历史并申请紧急调拨时，若工具调用超时引发重复提交，或审批后备件编号被篡改（TOCTOU），将造成重大备件呆滞与合规审计失败。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-5">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-5" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>HospitalAccount × EquipmentSN × ServiceContract × FSE_Engineer</code>，绑定历次校准参数、报错日志与更换备件序列号。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-4">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-4" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp10-med-equipment-field-service
+layers:
+  l1_tenant: &quot;oem_tenant_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;service_zone = :jwt.service_zone&quot;
+  l3_role_matrix:
+    field_engineer: [EquipmentHistory:R_ASSIGNED, SparePartRequest:CREATE]
+    parts_controller: [SparePartInventory:R_ZONE, SparePartRequest:APPROVE]
+  l4_mandatory_row_predicate:
+    field_engineer: &quot;hospital_id IN (:jwt.assigned_hospitals)&quot;
+  l5_column_policy:
+    blocked_columns: [part_import_landed_cost, hospital_contract_discount_floor]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-4">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-4" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>脱敏字段</strong>：医院设备科联系人手机、签名人姓名电话、测试图像元数据中可能残留的患者 DICOM 头信息。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-5">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-5" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：单价 &gt; 10,000 元核心备件跨仓调拨、备用机借出审批、合同外免费延保。</li>
+<li><strong>TOCTOU 与幂等防护</strong>：绑定 <code>work_order_id + equipment_sn + part_sku + warehouse_bin + unit_value_snapshot</code> 的 SHA-256 摘要，并强制 15 分钟幂等窗（FLG-04 Track C 重试风暴拦截 <strong>100.00%</strong>）；物流发运通知已发出的场景配置异步 Saga 拦截单。</li>
+</ul>
+<h3 id="6-客观适用边界-4">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-4" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>仅查询公开操作手册与标准报错码说明（不关联医院维保合同与备件库存），无需 HITL 写门禁。</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

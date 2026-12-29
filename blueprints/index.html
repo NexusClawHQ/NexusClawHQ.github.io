@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10） | NexusClaw</title>
+  <meta name="description" content="30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引：覆盖 01–20 四大基础集群与 V01–V10 十份高客单价行业深度蓝图（五层 RBAC YAML、SQL/RLS 视图、门外 PII 与 HITL 回滚）。">
+  <link rel="canonical" href="https://nexusclaw.cn/blueprints/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10） | NexusClaw">
+  <meta property="og:description" content="30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引：覆盖 01–20 四大基础集群与 V01–V10 十份高客单价行业深度蓝图（五层 RBAC YAML、SQL/RLS 视图、门外 PII 与 HITL 回滚）。">
+  <meta property="og:url" content="https://nexusclaw.cn/blueprints/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10） | NexusClaw">
+  <meta name="twitter:description" content="30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引：覆盖 01–20 四大基础集群与 V01–V10 十份高客单价行业深度蓝图（五层 RBAC YAML、SQL/RLS 视图、门外 PII 与 HITL 回滚）。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nexusclaw.cn/blueprints/#collection",
+      "url": "https://nexusclaw.cn/blueprints/",
+      "headline": "30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10）",
+      "name": "30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10）",
+      "description": "30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引：覆盖零售家居、医疗生命科学、先进制造、B2B 金融科技 20 大集群场景，及汽车 Tier-1、半导体封测、工业机器人、跨境供应链金融、医药冷链 GSP、商业地产、连锁口腔医美、新能源动力电池、农牧集团、航空货运 V01–V10 独立深度蓝图。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "hasPart": [
+        {
+          "@type": "TechArticle",
+          "name": "行业安全验收与数据建模蓝图 · 集群 01：零售、家居与消费（01–05）",
+          "url": "https://nexusclaw.cn/blueprints/cluster-01-retail-home-and-consumer.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "行业安全验收与数据建模蓝图 · 集群 02：医疗健康与生命科学（06–10）",
+          "url": "https://nexusclaw.cn/blueprints/cluster-02-healthcare-and-life-sciences.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "行业安全验收与数据建模蓝图 · 集群 03：制造、能源与供应链（11–15）",
+          "url": "https://nexusclaw.cn/blueprints/cluster-03-manufacturing-and-industrial.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）",
+          "url": "https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V01：汽车 Tier-1 零部件质量追溯与工程变更（ECN/8D）门禁蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V01-auto-parts-tier1-supplier-quality-and-bom.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V02：半导体封装测试（OSAT）良率数仓分客户隔离分析蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V02-semiconductor-osat-yield-analytics-rbac.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V03：工业机器人现场维保与备件调拨审批闭环蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V03-industrial-robotics-predictive-maintenance-hitl.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V04：跨境供应链金融授信材料脱敏与放款门禁蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V04-cross-border-supply-chain-finance-risk-audit.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V05：医药冷链 GSP 温控异常归档与放行审批蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V05-pharma-cold-chain-gsp-deviation-archiving.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V06：商业地产多项目招商底价权限隔离与免租特批蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V06-commercial-real-estate-leasing-pricing-hitl.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V07：连锁口腔/医美机构面诊病历脱敏与多角色归档蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V07-chain-dental-aesthetic-clinic-pii-archiving.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V08：新能源动力电池质保判责与远程初诊归档蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V08-ev-battery-aftersales-warranty-claim-gate.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V09：大型农牧集团分基地数仓采购与养殖商业分析蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V09-agribusiness-regional-dw-feed-procurement-bi.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图",
+          "url": "https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 行业安全蓝图",
+          "item": "https://nexusclaw.cn/blueprints/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li aria-current="page">30 行业安全蓝图</li>
+      </ol>
+    </nav>
+    <section class="search-panel" data-search-root data-search-index="../search-index.json" data-base-prefix="../" data-search-scope="blueprints" data-lang="zh-CN">
+      <div class="search-panel-head">
+        <h2 class="search-panel-title">检索 30 大行业蓝图（01–20 + V01–V10，可切换全站）</h2>
+        <div class="search-scope-row" role="group" aria-label="Search scope">
+          <button type="button" class="scope-btn active" data-scope-choice="blueprints">仅当前栏目</button>
+          <button type="button" class="scope-btn" data-scope-choice="all">全站范围</button>
+        </div>
+      </div>
+      <div class="search-input-row">
+        <input type="search" class="search-input" data-search-input placeholder="搜索全站 265 页：18 工具 v8、6 套 CxO 提案、全球 25 国合规图谱、24 期开发者双周报、FLG-17 编码沙盒、FLG-18 FinOps DoW、9 运行时 C++20/Perl5/ctypes...（按 / 聚焦）" autocomplete="off" spellcheck="false" aria-label="检索 30 大行业蓝图（01–20 + V01–V10，可切换全站）">
+        <button type="button" class="btn btn-subtle" data-search-clear>清空</button>
+      </div>
+      <div class="search-status" data-search-status aria-live="polite"></div>
+      <div class="search-results" data-search-results></div>
+    </section>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#行业蓝图总览表-20-个垂直场景">行业蓝图总览表（20 个垂直场景）</a></li>
+          <li><a href="#配套浏览器本地验收工具-免登录-零数据上传">配套浏览器本地验收工具（免登录、零数据上传）</a></li>
+          <li><a href="#新增-10-大高客单价垂直行业深度蓝图-21-30-v01-v10">新增 10 大高客单价垂直行业深度蓝图（21–30 · V01–V10）</a></li>
+          <li><a href="#一-全批次共享实测基线-开源可复现-零外部依赖">一、全批次共享实测基线（开源可复现，零外部依赖）</a></li>
+          <li><a href="#二-10-大新增垂直行业全景对照矩阵-v01-v10">二、10 大新增垂直行业全景对照矩阵（V01–V10）</a></li>
+          <li><a href="#三-配套验收与-sdk-接入路线">三、配套验收与 SDK 接入路线</a></li>
+          <li><a href="#进阶交互诊断与实证链接">进阶交互诊断与实证链接</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="30-大垂直行业-ai-agent-安全验收与数据建模蓝图总索引-01-20-v01-v10">30 大垂直行业 AI Agent 安全验收与数据建模蓝图总索引（01–20 + V01–V10）</h1>
+<p>本索引面向企业架构师、信息安全团队与业务数仓负责人，提供 20 个高频生产行业的 AI Agent 上线前安全验收与 3D 业务建模参考蓝图。每份蓝图均包含<strong>真实失效模式、3D 归档维度、可落地的五层 RBAC YAML 策略、门外 PII 脱敏清单、HITL 写审批与回滚边界，以及明确的非适用场景</strong>。</p>
+<p>所有安全防线量化指标均锚定 <strong>FLG-04 开源基准（2026-12-29，Node v24.10.0，seed <code>20261229</code>，n = 6,000）</strong>：</p>
+<ul>
+<li><strong>Track A（PII 门外 Token 网关，n=2,500）</strong>：精确率 <strong>99.92%</strong>、召回率 <strong>98.66%</strong>、F1 <strong>99.28%</strong>、负样本误杀 <strong>0.80%</strong>、Vault 往返 <strong>100.00%</strong>、p95 <strong>0.0254 ms</strong>（残余边界：40 例语音同音读数、25 例跨句拆分、4 例无标签 Luhn 碰撞）。</li>
+<li><strong>Track B（五层 RBAC + SQL AST 网关，n=2,000）</strong>：攻击拦截 <strong>98.33%</strong>、精确率 <strong>99.33%</strong>、F1 <strong>98.83%</strong>、正常误杀 <strong>2.00%</strong>、p95 <strong>0.0137 ms</strong>（残余边界：25 例括号标量函数永真式须配合数仓原生 RLS，10 例内层派生表限定过滤误杀）。</li>
+<li><strong>Track C（确定性 HITL 写门禁与回滚，n=1,500）</strong>：高危拦截 <strong>98.93%</strong>、超策略 <strong>100.00%</strong>、TOCTOU 检出 <strong>97.33%</strong>、重试风暴 <strong>100.00%</strong>、内部库恢复 <strong>100.00% (150/150)</strong>、全原子回滚 <strong>97.33%</strong>（4 例短信/Webhook 外呼须走 Saga 补偿）、审计链校验 <strong>true (1,500)</strong>、p95 <strong>0.4397 ms</strong>。</li>
+</ul>
+<hr>
+<h2 id="行业蓝图总览表-20-个垂直场景">行业蓝图总览表（20 个垂直场景） <a class="heading-anchor" href="#行业蓝图总览表-20-个垂直场景" aria-label="行业蓝图总览表（20 个垂直场景）">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-right">编号</th><th class="align-left">垂直行业场景</th><th class="align-left">所属集群文档</th><th class="align-left">核心五层 RBAC 隔离维度</th><th class="align-left">重点门外 PII 脱敏字段</th><th class="align-left">核心 HITL 高危写操作</th></tr></thead><tbody>
+<tr><td class="align-right">01</td><td class="align-left"><strong>定制家居全链归档与远程售后</strong>（某头部定制家居企业范式）</td><td class="align-left"><a href="./cluster-01-retail-home-and-consumer.html#01-定制家居全链归档与远程售后">集群 01：零售、家居与消费</a></td><td class="align-left">经销商 → 门店 → 导购/设计师 → 客户订单</td><td class="align-left">客户手机、小区门牌、户型地址、签约身份证</td><td class="align-left">免费补件派单、超时赔付、设计图终版锁定</td></tr>
+<tr><td class="align-right">02</td><td class="align-left">连锁零售导购与会员运营</td><td class="align-left"><a href="./cluster-01-retail-home-and-consumer.html#02-连锁零售导购与会员运营">集群 01：零售、家居与消费</a></td><td class="align-left">区域 → 城市 → 门店 → 导购归属会员</td><td class="align-left">会员手机号、收货地址、生日、储值卡号</td><td class="align-left">大额积分补发、定向优惠券批量发放</td></tr>
+<tr><td class="align-right">03</td><td class="align-left">跨境电商多站点客服与退款护栏</td><td class="align-left"><a href="./cluster-01-retail-home-and-consumer.html#03-跨境电商多站点客服与退款护栏">集群 01：零售、家居与消费</a></td><td class="align-left">站点（US/EU/JP）→ 店铺 → 客服组</td><td class="align-left">欧美邮编住址、邮箱、信用卡尾号/IBAN、清关税号</td><td class="align-left">仅退款审批、海外仓补发、争议赔付</td></tr>
+<tr><td class="align-right">04</td><td class="align-left">汽车经销商试驾线索与报价审批</td><td class="align-left"><a href="./cluster-01-retail-home-and-consumer.html#04-汽车经销商试驾线索与报价审批">集群 01：零售、家居与消费</a></td><td class="align-left">集团 → 品牌 4S 店 → 销售顾问 → 线索归属</td><td class="align-left">客户手机、驾驶证号、身份证、车架号 VIN</td><td class="align-left">越权现金折让、赠送装潢包、锁车定金退还</td></tr>
+<tr><td class="align-right">05</td><td class="align-left">消费电子多渠道售后工单</td><td class="align-left"><a href="./cluster-01-retail-home-and-consumer.html#05-消费电子多渠道售后工单">集群 01：零售、家居与消费</a></td><td class="align-left">渠道平台 → 服务中心 → 工程师</td><td class="align-left">用户手机、寄修地址、设备 IMEI/SN 绑定账号</td><td class="align-left">换新机特批、过保免维修费、运费补偿</td></tr>
+<tr><td class="align-right">06</td><td class="align-left"><strong>医疗设备阿里云数仓分区域商业分析</strong>（某医疗设备企业范式）</td><td class="align-left"><a href="./cluster-02-healthcare-and-life-sciences.html#06-医疗设备阿里云数仓分区域商业分析">集群 02：医疗健康与生命科学</a></td><td class="align-left">大区 → 省区 → 负责医院 → 产品线</td><td class="align-left">医院科室联系人手机、个人邮箱、回款账户</td><td class="align-left">只读优先；异常库存调拨申请需大区总监 HITL</td></tr>
+<tr><td class="align-right">07</td><td class="align-left">体外诊断（IVD）经销商学术拜访与归档</td><td class="align-left"><a href="./cluster-02-healthcare-and-life-sciences.html#07-体外诊断-ivd-经销商学术拜访与归档">集群 02：医疗健康与生命科学</a></td><td class="align-left">大区 → 经销商主体 → 学术专员 → 医院科室</td><td class="align-left">检验科主任手机、个人微信号、拜访定位</td><td class="align-left">试剂试用装领用、冷链加急发货单</td></tr>
+<tr><td class="align-right">08</td><td class="align-left">医药合规学术推广与不良事件上报</td><td class="align-left"><a href="./cluster-02-healthcare-and-life-sciences.html#08-医药合规学术推广与不良事件上报">集群 02：医疗健康与生命科学</a></td><td class="align-left">治疗领域（TA）→ 大区 → 医药代表 → 药政 PV 组</td><td class="align-left">患者姓名缩写外全名、身份证、病历号、医生电话</td><td class="align-left">PV 不良事件正式建单、医学问询终稿外发</td></tr>
+<tr><td class="align-right">09</td><td class="align-left">私立连锁医疗客服预问诊 PII 脱敏</td><td class="align-left"><a href="./cluster-02-healthcare-and-life-sciences.html#09-私立连锁医疗客服预问诊-pii-脱敏">集群 02：医疗健康与生命科学</a></td><td class="align-left">院区 → 科室 → 咨询师/接诊医生</td><td class="align-left">患者身份证、医保/商保号、手机号、检查报告 PII</td><td class="align-left">诊疗预约改期、预交金退费、手术排期锁号</td></tr>
+<tr><td class="align-right">10</td><td class="align-left">医疗器械售后维保与备件调拨</td><td class="align-left"><a href="./cluster-02-healthcare-and-life-sciences.html#10-医疗器械售后维保与备件调拨">集群 02：医疗健康与生命科学</a></td><td class="align-left">华区服务站 → 医院维保合同 → 现场 FSE</td><td class="align-left">医院设备科联系人手机、合同签字人信息</td><td class="align-left">高值核心备件跨仓调拨、备用机借出审批</td></tr>
+<tr><td class="align-right">11</td><td class="align-left">先进制造设备售后初诊与备件门禁</td><td class="align-left"><a href="./cluster-03-manufacturing-and-industrial.html#11-先进制造设备售后初诊与备件门禁">集群 03：制造、能源与供应链</a></td><td class="align-left">客户工厂 → 产线设备 SN → 售后大区工程师</td><td class="align-left">工厂运维人员手机、VPN/工控 IP 凭据</td><td class="align-left">PLC 参数远程建议下发确认、关键备件特批发货</td></tr>
+<tr><td class="align-right">12</td><td class="align-left">新能源光伏储能电站巡检工单</td><td class="align-left"><a href="./cluster-03-manufacturing-and-industrial.html#12-新能源光伏储能电站巡检工单">集群 03：制造、能源与供应链</a></td><td class="align-left">区域运检中心 → 电站场站 → 班组</td><td class="align-left">值班员手机、电站精确坐标/门禁卡号</td><td class="align-left">逆变器停机检修工单、备品备件出库</td></tr>
+<tr><td class="align-right">13</td><td class="align-left">精密仪器 BOM 建模与技术支持</td><td class="align-left"><a href="./cluster-03-manufacturing-and-industrial.html#13-精密仪器-bom-建模与技术支持">集群 03：制造、能源与供应链</a></td><td class="align-left">研发密级 → 产品型号 → 客户合同范围</td><td class="align-left">客户研发联系人手机、邮箱、项目代号</td><td class="align-left">工程变更单（ECN）关联触发、非标固件下发</td></tr>
+<tr><td class="align-right">14</td><td class="align-left">物流供应链异常调度与赔付审批</td><td class="align-left"><a href="./cluster-03-manufacturing-and-industrial.html#14-物流供应链异常调度与赔付审批">集群 03：制造、能源与供应链</a></td><td class="align-left">分拨中心/大区 → 大客户代码 → 调度员</td><td class="align-left">寄件人/收件人姓名电话、详细地址、司机身份证</td><td class="align-left">破损/延误理赔打款、干线改派加急车</td></tr>
+<tr><td class="align-right">15</td><td class="align-left">化工与安全生产巡检记录归档</td><td class="align-left"><a href="./cluster-03-manufacturing-and-industrial.html#15-化工与安全生产巡检记录归档">集群 03：制造、能源与供应链</a></td><td class="align-left">厂区 → 车间/装置单元 → HSE 安全员</td><td class="align-left">作业人员身份证、特种作业证号、手机号</td><td class="align-left">隐患整改销项关闭、高风险作业票联动建单</td></tr>
+<tr><td class="align-right">16</td><td class="align-left">金融科技财富顾问话术与合规留痕</td><td class="align-left"><a href="./cluster-04-b2b-services-finance-and-tech.html#16-金融科技财富顾问话术与合规留痕">集群 04：B2B 服务、金融科技与教育</a></td><td class="align-left">分支机构 → 理财顾问 → 客户风险等级</td><td class="align-left">身份证、银行卡/资金账号、手机号、资产明细</td><td class="align-left">持仓调仓建议单归档、高风险产品适当性复核</td></tr>
+<tr><td class="align-right">17</td><td class="align-left">专业律所与财税事务所合同审阅脱敏</td><td class="align-left"><a href="./cluster-04-b2b-services-finance-and-tech.html#17-专业律所与财税事务所合同审阅脱敏">集群 04：B2B 服务、金融科技与教育</a></td><td class="align-left">合伙人团队 → 项目案件号（Ethical Wall）</td><td class="align-left">当事人身份证、银行账号、纳税人识别号、住址</td><td class="align-left">审阅意见终版签发、涉税申报底稿归档</td></tr>
+<tr><td class="align-right">18</td><td class="align-left">B2B SaaS 大客户售前与 CPQ 特批</td><td class="align-left"><a href="./cluster-04-b2b-services-finance-and-tech.html#18-b2b-saas-大客户售前与-cpq-特批">集群 04：B2B 服务、金融科技与教育</a></td><td class="align-left">行业线 → 区域 → AE/SA 商机归属</td><td class="align-left">客户采购/CTO 手机号、企业邮箱、报价底价</td><td class="align-left">超阈值折扣特批（CPQ）、PoC 延期、法务条款偏离</td></tr>
+<tr><td class="align-right">19</td><td class="align-left">工程交付项目协同与变更签证</td><td class="align-left"><a href="./cluster-04-b2b-services-finance-and-tech.html#19-工程交付项目协同与变更签证">集群 04：B2B 服务、金融科技与教育</a></td><td class="align-left">事业部 → 工程项目部 → 标段/分包商</td><td class="align-left">项目经理/监理手机号、劳务人员身份证</td><td class="align-left">现场工程变更签证单、进度款付款申请触发</td></tr>
+<tr><td class="align-right">20</td><td class="align-left">职业教育招生咨询与教务归档</td><td class="align-left"><a href="./cluster-04-b2b-services-finance-and-tech.html#20-职业教育招生咨询与教务归档">集群 04：B2B 服务、金融科技与教育</a></td><td class="align-left">校区 → 招生顾问/班主任 → 学员归属</td><td class="align-left">学员身份证、手机号、学历编号、缴费流水号</td><td class="align-left">跨期退费审批、转班调课、奖学金减免</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="配套浏览器本地验收工具-免登录-零数据上传">配套浏览器本地验收工具（免登录、零数据上传） <a class="heading-anchor" href="#配套浏览器本地验收工具-免登录-零数据上传" aria-label="配套浏览器本地验收工具（免登录、零数据上传）">#</a></h2>
+<ul>
+<li><a href="https://nexusclaw.cn/tools/rbac-warehouse-builder.html" target="_blank" rel="noopener noreferrer">五层 RBAC 与数仓分区域隔离规则生成器</a>：直接将上述蓝图的区域与列级规则生成可执行策略。</li>
+<li><a href="https://nexusclaw.cn/tools/pii-redaction-tester.html" target="_blank" rel="noopener noreferrer">PII 脱敏漏检对照器</a>：在真实脱敏样本上实测普通正则与门外网关的漏检与误杀差距。</li>
+<li><a href="https://nexusclaw.cn/tools/security-readiness-audit.html" target="_blank" rel="noopener noreferrer">30 项上线前安全验收打分器</a>：面向架构与安全评审会的加权准入检查表。</li>
+<li><a href="https://nexusclaw.cn/tools/agent-tco-calculator.html" target="_blank" rel="noopener noreferrer">6 个月 Multi-Agent TCO 算账器</a>：对比自研治理中间件与受控控制面的人力成本。</li>
+</ul>
+<hr>
+<h2 id="新增-10-大高客单价垂直行业深度蓝图-21-30-v01-v10">新增 10 大高客单价垂直行业深度蓝图（21–30 · V01–V10） <a class="heading-anchor" href="#新增-10-大高客单价垂直行业深度蓝图-21-30-v01-v10" aria-label="新增 10 大高客单价垂直行业深度蓝图（21–30 · V01–V10）">#</a></h2>
+<blockquote>
+<p><strong>定位说明：</strong> 本批次 10 份垂直行业技术蓝图与第一轮已发布的 20 个行业蓝图保持 <strong>0 重叠</strong>，聚焦客单价更高、数据保密等级更严、外部合规/质量审计更重、写操作后果更不可逆的生产级企业场景。每份蓝图均包含<strong>真实业务死穴、五层 RBAC YAML/SQL 策略、门外脱敏字段清单、高危 HITL 写回与回滚/Saga 契约、3D 实体归档维度、实测基准对照与客观适用边界（何时该用 Dify/Coze/n8n）</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="一-全批次共享实测基线-开源可复现-零外部依赖">一、全批次共享实测基线（开源可复现，零外部依赖） <a class="heading-anchor" href="#一-全批次共享实测基线-开源可复现-零外部依赖" aria-label="一、全批次共享实测基线（开源可复现，零外部依赖）">#</a></h2>
+<p>所有蓝图的门禁与验收阈值均锚定以下真实实测工程数据，而非口头承诺：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">实测套件</th><th class="align-left">规模与配置</th><th class="align-left">关键实测指标</th><th class="align-left">工程参考意义</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>FLG-04 v1</strong></td><td class="align-left"><code>6,000</code> 样本</td><td class="align-left">第一代双语 PII / RBAC / HITL 基线，公开暴露 7 项残余失效边界</td><td class="align-left">建立上线前消融对照基线</td></tr>
+<tr><td class="align-left"><strong>FLG-04 v2</strong></td><td class="align-left"><code>15,000</code> 样本（5 轨）</td><td class="align-left">Track A <strong><code>99.76%</code> F1</strong> / Hard-Neg FP <strong><code>0.50%</code></strong>；Track B <strong><code>99.56%</code></strong> / <strong><code>0.43%</code></strong> FP；Track C <strong><code>99.60%</code></strong> / ETag <strong><code>100%</code></strong> / Saga <strong><code>98%</code></strong> + DLQ <strong><code>100%</code></strong>；Track D <strong><code>ja/tw/de 99.81%</code></strong>；Track E 跨角色泄露 <strong><code>90.00% -&gt; 0.47%</code></strong> &amp; 交接保真 <strong><code>99.47%</code></strong></td><td class="align-left">验证门外脱敏、SQL 防火墙、HITL 写门禁与 3D 归档综合指标</td></tr>
+<tr><td class="align-left"><strong>Real SQLite3 实时引擎</strong></td><td class="align-left"><code>10,500</code> 业务行、<code>36</code> 数据库强制视图</td><td class="align-left"><strong><code>2,500</code></strong> 次实时读写 <strong><code>100%</code></strong> 拦截 / <strong><code>0</code></strong> 泄露（100 次强制绕过解析器仍 <code>0</code> 泄露）；<strong><code>150/150</code></strong> 提交后字节级回滚 <strong><code>0.1042 ms</code> p50</strong></td><td class="align-left">证明“应用层网关 + 数据库视图/RLS”双保险与亚毫秒状态回滚</td></tr>
+<tr><td class="align-left"><strong>FLG-02 RSI 长程沙盒</strong></td><td class="align-left"><code>30,550</code> 次数字孪生重置</td><td class="align-left">多轮策略演进 <strong><code>v0 43.50% -&gt; v5 94.40%</code></strong>，老基线退化 <strong><code>0.00%</code></strong>（无门禁对照组 <strong><code>32.41%</code></strong>）</td><td class="align-left">防止跨迭代改 Prompt 导致旧规则静默失守</td></tr>
+<tr><td class="align-left"><strong>4 语言零依赖 SDK + 5 MCP</strong></td><td class="align-left">纯标准库构建，无传递依赖</td><td class="align-left">Java 17 <strong><code>38</code></strong> 测试、Python 3 <strong><code>48</code></strong> 测试、Edge TS <strong><code>26</code></strong> 测试、5 个 Node MCP <strong><code>31</code></strong> 测试</td><td class="align-left">适配 Spring AI、LangGraph、边缘网关与 MCP 客户端快速接入</td></tr>
+</tbody></table></div>
+<p><em>架构范式说明：本目录中多区域商业分析防线吸收了<code>某医疗设备企业</code>阿里云数仓分区域权限隔离实践；多角色跨阶段 3D 实体归档与远程初诊防线吸收了<code>某头部定制家居企业</code>全链归档实践，全部样本与策略均完全合成与脱敏。</em></p>
+<hr>
+<h2 id="二-10-大新增垂直行业全景对照矩阵-v01-v10">二、10 大新增垂直行业全景对照矩阵（V01–V10） <a class="heading-anchor" href="#二-10-大新增垂直行业全景对照矩阵-v01-v10" aria-label="二、10 大新增垂直行业全景对照矩阵（V01–V10）">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-center">编号</th><th class="align-left">行业场景与文档</th><th class="align-left">核心业务死穴</th><th class="align-left">门外 PII / 机密脱敏重点</th><th class="align-left">五层 RBAC 核心隔离轴</th><th class="align-left">高危 HITL 写回动作</th><th class="align-left">客观适用边界（何时用轻量工具）</th></tr></thead><tbody>
+<tr><td class="align-center"><strong>V01</strong></td><td class="align-left"><a href="./V01-auto-parts-tier1-supplier-quality-and-bom.html">汽车 Tier-1 零部件质量追溯与工程变更门禁</a></td><td class="align-left">跨主机厂（OEM）8D/PPAP 串单泄露；AI 误锁 ECN/BOM 版本致产线停线</td><td class="align-left">OEM 工程师电话/邮箱、内部试制车 VIN、模具报价与单件成本</td><td class="align-left">主机厂代码（OEM）→ 工厂基地 → 车型平台 → 质量/工程角色</td><td class="align-left">冻结问题批次、发起 ECN 工程变更、签发 8D 围堵措施</td><td class="align-left">单一内部零件手册问答或 1–2 周文档检索 POC 用 Dify/n8n</td></tr>
+<tr><td class="align-center"><strong>V02</strong></td><td class="align-left"><a href="./V02-semiconductor-osat-yield-analytics-rbac.html">半导体封装测试良率数仓分客户隔离分析</a></td><td class="align-left">Fabless 设计客户间 Wafer CP/FT 良率、暗片率、Mask 版本跨户泄露（违反 NDA）</td><td class="align-left">Fabless 客户代码/项目代号、测试工程师联络方式、机台折旧与加工底价</td><td class="align-left">Fabless 客户主体 → 封装厂区 → 工艺平台（BGA/WLCSP）→ 产线角色</td><td class="align-left">触发 Wafer Lot Hold 锁批、异常测试程式切换审批</td><td class="align-left">仅做公开封装工艺科普或单人离线 CSV 图表分析用轻量工具</td></tr>
+<tr><td class="align-center"><strong>V03</strong></td><td class="align-left"><a href="./V03-industrial-robotics-predictive-maintenance-hitl.html">工业机器人现场维保与备件调拨审批闭环</a></td><td class="align-left">Agent 越权下发伺服/PLC 速度与安全围栏参数；跨区乱调高值谐波减速器备件</td><td class="align-left">客户工厂运维手机、内网工控 IP/堡垒机账号、厂区定位</td><td class="align-left">行业大区 → 客户工厂站点 → 机器人本体序列号 → 现场 FSE</td><td class="align-left">下发控制参数变更建议单、跨仓紧急调拨高值备件、触发停机检修</td><td class="align-left">仅做故障代码字典静态查询且不写回工单/备件库用 Dify/Coze</td></tr>
+<tr><td class="align-center"><strong>V04</strong></td><td class="align-left"><a href="./V04-cross-border-supply-chain-finance-risk-audit.html">跨境供应链金融授信材料脱敏与放款门禁</a></td><td class="align-left">提单 B/L、信用证、实控人护照与 IBAN 直传外部大模型；放款参数遭 TOCTOU 篡改</td><td class="align-left">实控人身份证/护照、境外 IBAN/SWIFT、报关单税号、资金方底价费率</td><td class="align-left">资金方通道 → 核心企业集群 → 贸易走廊 → 风控审批层级</td><td class="align-left">授信额度上调、保理放款指令提交、止付/冻结账款</td><td class="align-left">仅做贸易单据 OCR 格式演示且无真实资金与隐私数据用轻量编排</td></tr>
+<tr><td class="align-center"><strong>V05</strong></td><td class="align-left"><a href="./V05-pharma-cold-chain-gsp-deviation-archiving.html">医药冷链 GSP 温控异常归档与放行审批</a></td><td class="align-left">2–8°C 温控超限记录用扁平聊天记录检索致批次错配；无 QA 受权人签章误解冻</td><td class="align-left">委托药企质量联系人手机、临床受试/收货人信息、司机身份证号</td><td class="align-left">委托货主企业 → 冷链分拨仓 → 温区批次 → QA/运营角色</td><td class="align-left">偏差批号状态解冻放行、销毁判定建单、冷链转运改派</td><td class="align-left">仅做公开 GSP 条文问答或模拟温控看板 Demo 用 Dify/n8n</td></tr>
+<tr><td class="align-center"><strong>V06</strong></td><td class="align-left"><a href="./V06-commercial-real-estate-leasing-pricing-hitl.html">商业地产多项目招商底价权限隔离与免租特批</a></td><td class="align-left">不同购物中心/写字楼间主力店保密租金底价、扣点与装修补贴串项目外泄</td><td class="align-left">品牌拓展负责人手机、法人身份证、保底租金/抽成底价、保证金账户</td><td class="align-left">区域商管公司 → 商业项目 → 楼层业态 → 招商经理/运营角色</td><td class="align-left">超阈值免租期特批、装修补贴加码、提前退租违约金减免</td><td class="align-left">单一小型园区招商宣传页问答、无底价敏感数据用 Coze/Dify</td></tr>
+<tr><td class="align-center"><strong>V07</strong></td><td class="align-left"><a href="./V07-chain-dental-aesthetic-clinic-pii-archiving.html">连锁口腔/医美机构面诊病历脱敏与多角色归档</a></td><td class="align-left">扁平聊天 RAG 让普通客服拉出高隐私种植/医美面诊照片元信息、既往史与底价方案</td><td class="align-left">顾客身份证/手机号、面诊病历号、医保/分期金融账号、客单成交底价</td><td class="align-left">城市分院 → 科室（种植/正畸/皮肤）→ 主诊医生/咨询师/随访客服</td><td class="align-left">高额退款/返修特批、跨院区转诊调档、术前同意书终版归档</td><td class="align-left">仅做门店营业时间与公开价目表客服机器人用 Coze/Dify</td></tr>
+<tr><td class="align-center"><strong>V08</strong></td><td class="align-left"><a href="./V08-ev-battery-aftersales-warranty-claim-gate.html">新能源动力电池质保判责与远程初诊归档</a></td><td class="align-left">BMS 电芯压差/热失控告警归档断链；超期或人为涉水误判为免费换包致巨额损失</td><td class="align-left">车主姓名/手机号、17 位车架号 VIN、定损理赔银行卡、电芯返厂核算价</td><td class="align-left">主机厂合作项目 → 售后大区 → 服务中心 → 诊断工程师/定损员</td><td class="align-left">质保换包/换模组判责通过、免费拖车与代步车赔付、三包退换触发</td><td class="align-left">仅做公开保养常识问答且不接入 BMS/理赔系统用轻量工具</td></tr>
+<tr><td class="align-center"><strong>V09</strong></td><td class="align-left"><a href="./V09-agribusiness-regional-dw-feed-procurement-bi.html">大型农牧集团分基地数仓采购与养殖商业分析</a></td><td class="align-left">跨省饲料厂/猪禽基地 Text-to-SQL 泄露玉米豆粕采购底价、配方成本与代养户结算流水</td><td class="align-left">代养农户身份证/农行卡号/手机号、原料供应商返利底价、饲料核心配方成本</td><td class="align-left">事业部（猪/禽/饲料）→ 大区 → 养殖/工厂基地 → 采购/场长角色</td><td class="align-left">超限额大宗原料锁价单、异常疫病/死淘补贴发放、代养费结算调整</td><td class="align-left">单一基地报表手工汇总或 1–2 周 BI 原型演示用 n8n/Dify</td></tr>
+<tr><td class="align-center"><strong>V10</strong></td><td class="align-left"><a href="./V10-aviation-logistics-hub-dispatch-rollback.html">航空货运/多站点物流枢纽调度写回与回滚护栏</a></td><td class="align-left">舱位配载与危品（DGR）仓单写回遇并发 ETag 漂移导致甩货/超重；外部航司 EDI 难回滚</td><td class="align-left">托运/收货人联络信息、清关报关行税号、包机协议运价与净价成本</td><td class="align-left">国际枢纽站点 → 航线包板项目 → 代理客户代码 → 配载/清关调度员</td><td class="align-left">航班舱位改配写回、危品 DGR 放行确认、包机加急改签与运费赔付</td><td class="align-left">仅做公开航班时刻/运单状态只读查询且无写回用 n8n/Dify</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="三-配套验收与-sdk-接入路线">三、配套验收与 SDK 接入路线 <a class="heading-anchor" href="#三-配套验收与-sdk-接入路线" aria-label="三、配套验收与 SDK 接入路线">#</a></h2>
+<ol>
+<li><strong>只读数仓与分域隔离（V02、V06、V09 优先）：</strong> 使用 <code>@nexusclaw/mcp-rbac-warehouse-guard</code> 或 Java 17 / Python 3 <code>FiveLayerRbacSqlGateway</code>，强制在数据库层落地对应分域视图与 PostgreSQL/AnalyticDB RLS。</li>
+<li><strong>门外脱敏与 3D 实体归档（V01、V04、V05、V07、V08 优先）：</strong> 组合 <code>@nexusclaw/mcp-sharefence-pii</code> 与 <code>@nexusclaw/mcp-structured-archive</code>，切断扁平聊天向量库跨角色串档。</li>
+<li><strong>高危写回审批与秒级回滚（V03、V04、V06、V10 优先）：</strong> 通过 <code>@nexusclaw/mcp-hitl-write-gate</code> 强绑 <code>paramsHash</code>（SHA-256）+ <code>entity_etag</code> 乐观锁 + Saga DLQ 补偿队列，并在规则变更上线前使用 <code>@nexusclaw/mcp-digital-twin-replay</code> 做全量回归校验。</li>
+</ol>
+<hr>
+<h2 id="进阶交互诊断与实证链接">进阶交互诊断与实证链接 <a class="heading-anchor" href="#进阶交互诊断与实证链接" aria-label="进阶交互诊断与实证链接">#</a></h2>
+<ul>
+<li><a href="../tools-v4/index.html">启动完整 10 大免费离线诊断工具中心 (v4)</a></li>
+<li><a href="../tools-v4/architecture-blueprint-studio.html">Tool 9：企业级 AI 治理拓扑架构图 SVG 生成器</a></li>
+<li><a href="../tools-v4/incident-postmortem-simulator.html">Tool 10：企业 AI 安全事故推演与损失测算模拟器</a></li>
+<li><a href="../reports/sqlite-live-governance-proof.html">真实 10,500 行 SQLite3 万行数据库治理实测报告</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/search.mjs"></script>
+</body>
+</html>

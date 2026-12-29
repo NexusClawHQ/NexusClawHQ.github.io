@@ -1,0 +1,553 @@
+/* 《生产级企业 AI Agent 确定性治理实战手册》 A4 印刷级样式表
+ * 严格离线零外链：零外部导入规则、零外部字体 CDN、支持屏幕阅读与 A4 打印排版
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+
+@page :first {
+  margin: 20mm 18mm;
+  @bottom-center {
+    content: none;
+  }
+}
+
+:root {
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --brand: #1e3a5f;
+  --brand-accent: #0f766e;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --surface-code: #0f172a;
+  --code-ink: #e2e8f0;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --paper-bg: #edf2f7;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 28px 16px 48px;
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.book-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  padding: 48px 56px 64px;
+}
+
+/* 封面区 */
+.book-cover {
+  border-top: 6px solid var(--brand);
+  border-bottom: 2px solid var(--ink);
+  padding: 32px 0 28px;
+  margin-bottom: 32px;
+}
+
+.cover-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  background-color: #e0ecff;
+  border: 1px solid #93c5fd;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.28;
+  color: var(--ink);
+  margin: 0 0 10px;
+  letter-spacing: 0.01em;
+}
+
+.book-subtitle {
+  font-size: 16px;
+  color: var(--ink-secondary);
+  margin: 0 0 18px;
+  font-weight: 400;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  padding: 14px 18px;
+  border-radius: 4px;
+}
+
+.cover-meta-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 适用边界声明 */
+.boundary-box {
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 4px solid var(--warn);
+  padding: 16px 20px;
+  margin: 22px 0 28px;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+  break-inside: avoid;
+}
+
+.boundary-box h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #92400e;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.boundary-box p {
+  margin: 0 0 8px;
+}
+
+.boundary-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* 全书目录 */
+.toc-section {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  margin: 24px 0 36px;
+  border-radius: 4px;
+}
+
+.toc-heading {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 0 0 16px;
+  color: var(--brand);
+  border-bottom: 2px solid var(--brand);
+  padding-bottom: 6px;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.toc-item {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+}
+
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.toc-link:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.toc-num {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  background-color: #e0ecff;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* 内联架构矢量图 */
+.arch-figure {
+  margin: 26px 0 34px;
+  padding: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  break-inside: avoid;
+}
+
+.arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arch-caption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 章节主体 */
+.chapter {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+
+.chapter-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chapter-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--brand-accent);
+  background-color: #ccfbf1;
+  border: 1px solid #99f6e4;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.back-toc {
+  color: var(--brand);
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.back-toc:hover {
+  text-decoration: underline;
+}
+
+.chapter h1 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.32;
+  color: var(--ink);
+  margin: 6px 0 16px;
+  break-after: avoid;
+}
+
+.chapter h2 {
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--brand);
+  margin: 26px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-light);
+  break-after: avoid;
+}
+
+.chapter h3 {
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 20px 0 8px;
+  break-after: avoid;
+}
+
+.chapter p {
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.chapter ul,
+.chapter ol {
+  margin: 0 0 14px;
+  padding-left: 24px;
+}
+
+.chapter li {
+  margin-bottom: 6px;
+}
+
+.checklist {
+  list-style: none;
+  padding-left: 6px;
+}
+
+.checklist-item {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+}
+
+.check-box {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: var(--font-mono);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 16px;
+  background-color: #f1f5f9;
+  border-left: 4px solid var(--brand);
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  break-inside: avoid;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* 代码块与 Mermaid 源码图框 */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+pre.code-block {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  background-color: var(--surface-code);
+  color: var(--code-ink);
+  border-radius: 5px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  break-inside: avoid;
+}
+
+pre.code-block code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.mermaid-figure {
+  margin: 16px 0 20px;
+  padding: 12px 14px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand-accent);
+  border-radius: 0 4px 4px 0;
+  break-inside: avoid;
+}
+
+.mermaid-caption {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-accent);
+  margin-bottom: 8px;
+}
+
+.mermaid-figure pre.code-block {
+  margin: 0;
+  background-color: #1e293b;
+}
+
+/* 表格 */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0 20px;
+  break-inside: avoid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+thead th {
+  background-color: #f1f5f9;
+  color: var(--ink);
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--brand);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+tbody td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fafcff;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 22px 0;
+}
+
+/* 书尾版权与校验摘要 */
+.book-colophon {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* 响应式窄屏 */
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    background-color: var(--surface);
+  }
+  .book-shell {
+    border: none;
+    box-shadow: none;
+    padding: 24px 18px 40px;
+  }
+  .cover-meta-grid,
+  .toc-list {
+    grid-template-columns: 1fr;
+  }
+  .book-title {
+    font-size: 25px;
+  }
+}
+
+/* A4 打印样式 */
+@media print {
+  body {
+    background-color: #ffffff;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.58;
+  }
+  .book-shell {
+    max-width: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .book-cover {
+    break-after: page;
+  }
+  .toc-section {
+    break-after: page;
+  }
+  .chapter {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    break-before: page;
+  }
+  .back-toc {
+    display: none;
+  }
+  pre.code-block {
+    white-space: pre-wrap;
+    word-break: break-word;
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    font-size: 8.2pt;
+  }
+  .mermaid-figure pre.code-block {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  table {
+    font-size: 8.3pt;
+  }
+  tr,
+  blockquote,
+  .arch-figure,
+  .boundary-box {
+    break-inside: avoid;
+  }
+}
+
+
+/* Web navigation bar for standalone printable handbook (hidden in @media print) */
+.handbook-web-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.9rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+.handbook-web-nav a {
+  color: #3730a3;
+  text-decoration: none;
+  font-weight: 600;
+}
+.handbook-web-nav a:hover {
+  text-decoration: underline;
+}
+@media print {
+  .handbook-web-nav {
+    display: none !important;
+  }
+}

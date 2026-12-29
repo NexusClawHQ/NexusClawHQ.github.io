@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains | NexusClaw</title>
+  <meta name="description" content="Embedding an SDK inside every microservice is clean when you own all application code. In real enterprises, half the AI footprint consists of pre-built tools — Fa...">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/en/ch10.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains | NexusClaw">
+  <meta property="og:description" content="Embedding an SDK inside every microservice is clean when you own all application code. In real enterprises, half the AI footprint consists of pre-built tools — Fa...">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/en/ch10.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains | NexusClaw">
+  <meta name="twitter:description" content="Embedding an SDK inside every microservice is clean when you own all application code. In real enterprises, half the AI footprint consists of pre-built tools — Fa...">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/en/ch10.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/en/ch10.html",
+      "position": 10,
+      "headline": "Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains",
+      "name": "Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains",
+      "description": "Embedding an SDK inside every microservice is clean when you own all application code. In real enterprises, half the AI footprint consists of pre-built tools — Fa...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Deterministic Governance for Production AI Agents",
+        "url": "https://nexusclaw.cn/handbook/en/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Open-Source Handbook",
+          "item": "https://nexusclaw.cn/handbook/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 10",
+          "item": "https://nexusclaw.cn/handbook/en/ch10.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../index.html">GEO Portal</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../../handbook/en/index.html" aria-current="page">12-Ch Handbook</a>
+          <a class="nav-link" href="../../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../index.html">GEO Portal</a></li>
+          <li><a href="../../handbook/en/index.html">12-Chapter Open-Source Handbook</a></li>
+          <li aria-current="page">Chapter 10</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#10-1-multi-protocol-proxy-architecture">10.1 Multi-Protocol Proxy Architecture</a></li>
+          <li><a href="#10-2-defeating-sse-chunk-boundary-token-tearing">10.2 Defeating SSE Chunk-Boundary Token Tearing</a></li>
+          <li><a href="#10-3-atomic-yaml-hot-reload-and-tamper-evident-sqlite3-wal-hash-chains">10.3 Atomic YAML Hot-Reload and Tamper-Evident SQLite3 WAL Hash Chains</a></li>
+          <li><a href="#10-4-measured-10-000-request-stress-benchmark-36">10.4 Measured 10,000-Request Stress Benchmark (36/)</a></li>
+          <li><a href="#10-5-concrete-implementation-bounded-23-char-sse-filter-nginx-sidecar">10.5 Concrete Implementation: Bounded 23-Char SSE Filter &amp; Nginx Sidecar</a></li>
+          <li><a href="#10-6-honest-residual-boundaries">10.6 Honest Residual Boundaries</a></li>
+          <li><a href="#chapter-takeaways">Chapter Takeaways</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="chapter-10-streaming-reverse-proxies-sse-chunk-safety-and-audit-chains">Chapter 10: Streaming Reverse Proxies, SSE Chunk Safety, and Audit Chains</h1>
+<p>Embedding an SDK inside every microservice is clean when you own all application code. In real enterprises, half the AI footprint consists of pre-built tools — <strong>FastGPT</strong>, <strong>RAGFlow</strong>, <strong>Dify</strong>, <strong>n8n</strong>, internal Jupyter notebooks, or vendor SaaS copilots — where you cannot easily rewrite internal Python or Java call sites. All of them, however, speak one of three HTTP/SSE wire protocols: <strong>OpenAI Chat Completions</strong> (<code>/v1/chat/completions</code>), <strong>Alibaba DashScope</strong> (<code>/api/v1/services/aigc/text-generation/generation</code>), or <strong>Anthropic Messages</strong> (<code>/v1/messages</code>).</p>
+<p>Pointing <code>OPENAI_BASE_URL</code> (or an Nginx, Kong, or Envoy upstream route) at a <strong>zero-dependency AI governance reverse proxy</strong> (<code>nexusclaw-gateway-proxy</code>) deploys pre-model PII tokenization, fail-closed RBAC, blocked-pattern enforcement, role-scoped streaming restoration, atomic YAML policy hot-reload, and tamper-evident SQLite3 WAL audit logging across an entire organization <strong>without modifying a single line of application code</strong>.</p>
+<p>Building a streaming AI proxy correctly, however, hides two subtle systems engineering traps that break naive proxies in production: <strong>SSE chunk-boundary token tearing</strong> and <strong>audit ledger tampering or blocking I/O</strong>. This chapter walks through both traps and presents the verified <code>10,000</code>-request stress benchmark (<code>10,775.53 req/s</code>, <code>p99 0.353 ms</code>).</p>
+<hr>
+<h2 id="10-1-multi-protocol-proxy-architecture">10.1 Multi-Protocol Proxy Architecture <a class="heading-anchor" href="#10-1-multi-protocol-proxy-architecture" aria-label="10.1 Multi-Protocol Proxy Architecture">#</a></h2>
+<p>Built strictly on Node.js 24 standard library modules (<code>node:http</code>, <code>node:https</code>, <code>node:crypto</code>, <code>node:sqlite</code>, <code>node:fs</code>, <code>node:stream</code>) with zero <code>npm install</code> runtime dependencies, the reverse proxy processes every inbound request through seven ordered stages:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    APP[App / Sidecar / FastGPT / Dify\nX-NexusClaw-Role Header] --&gt; GATE[1. Fail-Closed Role &amp; Rate Gate\nconfig/policy.yaml Hot-Reload]
+    GATE --&gt; PII[2. Pre-Model Checksum PII Vault\n9 Entities + Unicode + BOM Guard]
+    PII --&gt; PAT[3. Blocked-Pattern Firewall\nSQL DDL / Shell / Secret Exfil]
+    PAT --&gt; PROTO[4. Multi-Protocol Upstream Adapter\nOpenAI / DashScope / Anthropic]
+    PROTO --&gt; UP[Upstream LLM Providers\nZero Raw PII Leaves VPC]
+    UP --&gt; SSE[5. Bounded 23-Char SSE Lookahead\nRole-Scoped Mask / Token / Plaintext]
+    SSE --&gt; WAL[(6. SQLite3 WAL SHA-256 Chain\nMetadata Only, Zero Raw PII)]
+    SSE --&gt; APP</code></pre></div>
+<p>Supporting all three major enterprise LLM protocols cleanly matters because token locations differ per protocol:</p>
+<ul>
+<li><strong>OpenAI-Compatible (<code>POST /v1/chat/completions</code>):</strong> Handles OpenAI, DeepSeek, vLLM, Ollama, and Qwen endpoints, inspecting <code>messages[].content</code> (string or multimodal array), <code>reasoning_content</code>, and <code>tool_calls[].function.arguments</code>, plus <code>data: {...}\n\n</code> and <code>[DONE]</code> SSE frames.</li>
+<li><strong>Alibaba DashScope (<code>POST /api/v1/services/aigc/text-generation/generation</code>):</strong> Inspects <code>input.messages</code>, <code>input.prompt</code>, <code>output.choices</code>, <code>output.text</code>, and incremental SSE output frames.</li>
+<li><strong>Anthropic Messages (<code>POST /v1/messages</code>):</strong> Inspects <code>system</code>, <code>messages[]</code> blocks (<code>text</code>, <code>tool_use</code>, <code>tool_result</code>), <code>content[].text</code>, and <code>event: content_block_delta</code> SSE streams.</li>
+</ul>
+<hr>
+<h2 id="10-2-defeating-sse-chunk-boundary-token-tearing">10.2 Defeating SSE Chunk-Boundary Token Tearing <a class="heading-anchor" href="#10-2-defeating-sse-chunk-boundary-token-tearing" aria-label="10.2 Defeating SSE Chunk-Boundary Token Tearing">#</a></h2>
+<p>Here is the classic streaming proxy bug: before forwarding a prompt upstream, the proxy tokenizes <code>13800138000</code> into <code>[CN_PHONE_a1b2c3d4]</code>. The upstream LLM streams its reply back token-by-token over Server-Sent Events (SSE). Because BPE tokenizers split ASCII identifiers arbitrarily, the 20-character vault token arrives across <strong>three or four separate SSE chunks</strong>:</p>
+<ul>
+<li>Chunk 1: <code>&quot;Confirm delivery for [CN_PH&quot;</code></li>
+<li>Chunk 2: <code>&quot;ONE_a1b&quot;</code></li>
+<li>Chunk 3: <code>&quot;2c3d4] tomorrow at 10:00.&quot;</code></li>
+</ul>
+<p>A naive chunk-by-chunk regex misses <code>[CN_PHONE_a1b2c3d4]</code> completely and leaks raw bracket fragments (<code>[CN_PH</code>) straight to the user&#39;s browser! Conversely, buffering the <em>entire</em> response before emitting breaks streaming UX and spikes time-to-first-token (TTFT) by several seconds.</p>
+<p>The exact solution is a <strong>bounded 23-character SSE lookahead prefix state machine</strong>:</p>
+<ol>
+<li>Normal text without <code>[</code> flushes <strong>immediately</strong> with zero buffering stall.</li>
+<li>When <code>[</code> appears, the filter inspects the trailing suffix. If the suffix matches a valid prefix of the canonical vault token grammar (<code>^\[[A-Z0-9_]{0,21}$</code>), it holds <strong>at most 23 characters</strong> in <code>pendingBuffer</code> and flushes everything before <code>[</code>.</li>
+<li>The instant the closing <code>]</code> arrives (or the suffix diverges from valid vault token characters — e.g., <code>[1]</code> or <code>[Note:</code>), it either resolves the token via the caller&#39;s role policy (<code>138****8000</code> for <code>frontline_agent</code>, opaque token for <code>external_readonly</code>, audited plaintext + <code>X-NexusClaw-Restore-Receipt</code> for <code>admin_compliance</code>) or flushes the non-token literal immediately.</li>
+<li>On stream EOF (<code>[DONE]</code>), any residual <code>pendingBuffer</code> flushes cleanly.</li>
+</ol>
+<p>Across <strong><code>3,500 / 3,500</code> adversarial split-chunk SSE streams</strong> in Module 36 (deliberately slicing tokens at every byte offset), this bounded lookahead achieved <strong><code>100.0%</code> restoration accuracy with <code>0</code> partial bracket leaks</strong> and zero perceptible TTFT stall.</p>
+<hr>
+<h2 id="10-3-atomic-yaml-hot-reload-and-tamper-evident-sqlite3-wal-hash-chains">10.3 Atomic YAML Hot-Reload and Tamper-Evident SQLite3 WAL Hash Chains <a class="heading-anchor" href="#10-3-atomic-yaml-hot-reload-and-tamper-evident-sqlite3-wal-hash-chains" aria-label="10.3 Atomic YAML Hot-Reload and Tamper-Evident SQLite3 WAL Hash Chains">#</a></h2>
+<p>Production security teams cannot restart the AI gateway and drop active streaming connections every time they add a blocked pattern or adjust a role rate limit. <code>POST /admin/policy/reload</code> (or <code>--watch</code>) implements <strong>atomic parse-validate-swap</strong>:</p>
+<ul>
+<li>A zero-dependency strict YAML parser reads the candidate <code>config/policy.yaml</code>, validates schema constraints and every regular expression pattern completely in memory before touching active traffic.</li>
+<li>If the YAML is malformed or a regex fails validation, the gateway returns <code>HTTP 422</code> and <strong>keeps the last-known-good policy active with zero downtime</strong>.</li>
+</ul>
+<p>Every completed or blocked request appends a <strong>metadata-only</strong> row (zero raw PII!) into a persistent SQLite3 database running in Write-Ahead Logging (<code>PRAGMA journal_mode = WAL</code>) mode (<code>src/audit-ledger.mjs</code>). Each row chains cryptographically to its predecessor:</p>
+<p><code>entry_hash = SHA256(prev_hash | request_id | ts | protocol | role | model | pii_count | entity_types_json | decision | latency_ms)</code></p>
+<p>Calling <code>GET /admin/audit/verify</code> recomputes the entire chain from genesis and returns <code>HTTP 409</code> pinpointing the exact <code>firstBrokenId</code> if any column of any historical row was modified.</p>
+<hr>
+<h2 id="10-4-measured-10-000-request-stress-benchmark-36">10.4 Measured 10,000-Request Stress Benchmark (<code>36/</code>) <a class="heading-anchor" href="#10-4-measured-10-000-request-stress-benchmark-36" aria-label="10.4 Measured 10,000-Request Stress Benchmark (36/)">#</a></h2>
+<p>Executed on <code>Node.js v24.10.0</code> via <code>npm run stress</code> through the live <code>createGatewayHandler()</code> pipeline writing <code>10,000</code> real SHA-256 hash-chained rows into <code>results/stress-10k-audit.sqlite</code> (measuring pure gateway overhead excluding external LLM network RTT):</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Stress Metric (<code>10,000</code> Requests)</th><th class="align-left">Measured Result</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Total Requests Completed</strong></td><td class="align-left"><code>10,000 / 10,000</code> (<code>100.0%</code> pass, <code>0</code> failed)</td></tr>
+<tr><td class="align-left"><strong>Aggregate Throughput</strong></td><td class="align-left"><strong><code>10,775.53 req/s</code></strong> (<code>928.03 ms</code> total wall time)</td></tr>
+<tr><td class="align-left"><strong>Gateway Overhead Latency</strong></td><td class="align-left"><strong><code>p50: 0.072 ms</code></strong> / <code>p95: 0.121 ms</code> / <strong><code>p99: 0.353 ms</code></strong> / <code>max: 3.922 ms</code></td></tr>
+<tr><td class="align-left"><strong>Upstream Raw PII Leaks</strong></td><td class="align-left"><strong><code>0 / 9,000</code></strong> forwarded requests (<code>0.0%</code>)</td></tr>
+<tr><td class="align-left"><strong>SSE Split-Chunk Token Accuracy</strong></td><td class="align-left"><strong><code>3,500 / 3,500</code> streams (<code>100.0%</code>, <code>0</code> partial bracket leaks)</strong></td></tr>
+<tr><td class="align-left"><strong>BOM/SKU Hard-Negative False Positives</strong></td><td class="align-left"><strong><code>0 / 1,000</code></strong> (<code>0.0%</code>)</td></tr>
+<tr><td class="align-left"><strong><code>&quot;SSN: &quot;</code> Boundary Recall (vs <code>&quot;SN: &quot;</code>)</strong></td><td class="align-left"><strong><code>500 / 500</code></strong> (<code>100.0%</code>)</td></tr>
+<tr><td class="align-left"><strong>Fail-Closed Block Enforcement</strong></td><td class="align-left"><strong><code>1,000 / 1,000</code></strong> (<code>400</code> auth + <code>300</code> policy + <code>300</code> invalid JSON)</td></tr>
+<tr><td class="align-left"><strong>SQLite3 <code>10,000</code>-Row SHA-256 Chain Verify</strong></td><td class="align-left"><strong><code>32.46 ms</code></strong> (<code>32.457 ms</code>, <code>10,000 / 10,000</code> rows intact)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="10-5-concrete-implementation-bounded-23-char-sse-filter-nginx-sidecar">10.5 Concrete Implementation: Bounded 23-Char SSE Filter &amp; Nginx Sidecar <a class="heading-anchor" href="#10-5-concrete-implementation-bounded-23-char-sse-filter-nginx-sidecar" aria-label="10.5 Concrete Implementation: Bounded 23-Char SSE Filter &amp; Nginx Sidecar">#</a></h2>
+<p>The core lookahead state machine below fits in 35 lines of zero-dependency ESM and handles arbitrary token splits cleanly:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JAVASCRIPT</span></div><pre><code class="language-javascript">const FULL_TOKEN_RE = /\[([A-Z0-9_]{3,14}_[a-f0-9]{8})\]/g;
+const MAX_TOKEN_LEN = 23;
+
+export function createSseTokenRestorer(vaultMap, role) {
+  let pending = &#39;&#39;;
+
+  function formatValue(rawVal, token) {
+    if (role === &#39;external_readonly&#39;) return token;
+    if (role === &#39;admin_compliance&#39;) return rawVal;
+    if (rawVal.length &lt;= 6) return &#39;***&#39;;
+    return rawVal.slice(0, 3) + &#39;****&#39; + rawVal.slice(-4);
+  }
+
+  function replaceComplete(text) {
+    return text.replace(FULL_TOKEN_RE, (full) =&gt; {
+      const raw = vaultMap.get(full);
+      return raw ? formatValue(raw, full) : full;
+    });
+  }
+
+  return {
+    push(chunk) {
+      const combined = replaceComplete(pending + chunk);
+      pending = &#39;&#39;;
+      const lastOpen = combined.lastIndexOf(&#39;[&#39;);
+      if (lastOpen !== -1 &amp;&amp; combined.length - lastOpen &lt;= MAX_TOKEN_LEN) {
+        const tail = combined.slice(lastOpen);
+        if (/^\[[A-Za-z0-9_]*$/.test(tail)) {
+          pending = tail;
+          return combined.slice(0, lastOpen);
+        }
+      }
+      return combined;
+    },
+    flush() {
+      const out = replaceComplete(pending);
+      pending = &#39;&#39;;
+      return out;
+    },
+  };
+}</code></pre></div>
+<p>Deploying the reverse proxy behind Nginx as an internal sidecar with SSE buffering disabled (<code>proxy_buffering off;</code>) and Prometheus telemetry exposed only to the private cluster network:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">NGINX</span></div><pre><code class="language-nginx"># deploy/nginx-sidecar.conf — Zero-Code-Change AI Governance Edge
+upstream nexusclaw_proxy {
+    server 127.0.0.1:8787;
+    keepalive 64;
+}
+
+server {
+    listen 8443 ssl;
+    server_name ai-gateway.internal;
+
+    location /v1/ {
+        proxy_pass http://nexusclaw_proxy;
+        proxy_http_version 1.1;
+        proxy_set_header Connection &quot;&quot;;
+        proxy_set_header X-NexusClaw-Role $verified_oidc_role;
+        proxy_buffering off;          # Mandatory for live SSE token streaming
+        proxy_cache off;
+        chunked_transfer_encoding on;
+        proxy_read_timeout 300s;
+    }
+
+    location /metrics {
+        allow 10.0.0.0/8;
+        deny all;
+        proxy_pass http://nexusclaw_proxy/metrics;
+    }
+}</code></pre></div>
+<p>And the atomic <code>config/policy.yaml</code> excerpt governing role permissions, rate limits, and blocked patterns:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">version: &quot;1.1&quot;
+fail_closed: true
+roles:
+  frontline_agent:
+    restore_mode: masked
+    rpm_limit: 120
+    admin_access: false
+  admin_compliance:
+    restore_mode: plaintext_audited
+    rpm_limit: 60
+    admin_access: true
+blocked_patterns:
+  - name: sql_destructive_ddl
+    regex: &quot;\\b(DROP|TRUNCATE|ALTER)\\s+(TABLE|DATABASE)\\b&quot;
+  - name: shell_exfil
+    regex: &quot;(curl|wget)\\s+https?://.*\\|\\s*(sh|bash)&quot;</code></pre></div>
+<hr>
+<h2 id="10-6-honest-residual-boundaries">10.6 Honest Residual Boundaries <a class="heading-anchor" href="#10-6-honest-residual-boundaries" aria-label="10.6 Honest Residual Boundaries">#</a></h2>
+<p>A streaming reverse proxy solves edge visibility and zero-code-change PII redaction rapidly, but architects must design around three operational boundaries:</p>
+<ol>
+<li><strong>Root-host SQLite truncation resistance:</strong> A local SHA-256 hash chain detects silent in-place row edits (<code>HTTP 409</code> with exact <code>firstBrokenId</code>), but an attacker who gains root SSH access to the proxy VM could delete the entire <code>.sqlite</code> file and rewrite a brand-new chain from genesis. Mitigate by periodically exporting signed chain-head checkpoints (every 60 seconds or 1,000 rows) into immutable WORM object storage (AWS S3 Object Lock / Alibaba Cloud OSS Compliance Retention).</li>
+<li><strong>Multi-replica horizontal scaling:</strong> Per-request ephemeral vault maps live in process memory for a single HTTP/SSE stream (meaning multi-replica round-robin works cleanly for stateless requests!). If your workflow spans <em>multi-turn cross-request</em> token consistency across replicas, back the short-TTL vault map with encrypted Redis/Valkey (<code>TTL 15 min</code>).</li>
+<li><strong>Opaque upstream tool execution:</strong> A proxy can inspect and sanitize every token crossing HTTP/SSE between your VPC and the LLM provider, but it cannot police internal third-party plugins executed directly inside a closed SaaS model provider&#39;s cloud. Keep enterprise tool execution inside your own VPC.</li>
+</ol>
+<hr>
+<h2 id="chapter-takeaways">Chapter Takeaways <a class="heading-anchor" href="#chapter-takeaways" aria-label="Chapter Takeaways">#</a></h2>
+<p>A zero-dependency multi-protocol reverse proxy (<code>OpenAI</code>, <code>DashScope</code>, <code>Anthropic</code>) brings deterministic PII vaults, fail-closed RBAC, atomic YAML hot-reload, and SQLite3 WAL SHA-256 audit chains to existing apps (<code>FastGPT</code>, <code>RAGFlow</code>, <code>Dify</code>, <code>n8n</code>, custom services) via a single <code>OPENAI_BASE_URL</code> switch. Measured across <code>10,000</code> live requests, it sustains <code>10,775.53 req/s</code> (<code>p50 0.072 ms</code>, <code>p99 0.353 ms</code>), eliminates SSE token tearing across <code>3,500 / 3,500</code> split-chunk streams (<code>100.0%</code>), blocks <code>100%</code> of fail-closed probes, and verifies a <code>10,000</code>-row SHA-256 WAL chain in <code>32.46 ms</code>.</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="Handbook Navigation">
+        <a class="btn btn-subtle" href="./ch09.html">&larr; Previous Chapter (Ch.09)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">All 12 Chapters</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 Print Edition</a>
+          <a class="btn btn-subtle" href="../zh/index.html">Simplified Chinese Edition (ZH)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch11.html">Next Chapter (Ch.11) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">GEO Portal</a>
+        <a href="../../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../../integrations/index.html">12 Framework Integrations</a>
+        <a href="../../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../../reports/index.html">30 Empirical Reports</a>
+        <a href="../../research/index.html">Research &amp; Standards</a>
+        <a href="../../certification/index.html">NCGA-101 Certification</a>
+        <a href="../../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

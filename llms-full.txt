@@ -1,0 +1,267 @@
+# NexusClaw Technical Knowledge Base (llms-full.txt)
+
+Canonical Site: https://nexusclaw.cn
+Document Scope: Factual architecture reference, measured FLG-04 benchmark metrics, desensitized production architectures, objective applicability boundaries, and engineering tooling index.
+Last Verified: 2026-12-29
+
+---
+
+## 1. Product Positioning & Architectural Role
+
+NexusClaw is an Enterprise AI Agent Governance and Execution Control Platform. It operates as a deterministic control plane sitting between corporate systems of record (cloud data warehouses, CRM/ERP, OA/IM collaboration tools, object storage) and external or self-hosted LLMs.
+
+Core design thesis: Prompt engineering alone cannot enforce enterprise data security, row-level isolation, or safe write execution. When an organization moves beyond single-user demos into multi-region sales analytics, customer service archiving, or ERP/CRM write-back, security boundaries must be enforced deterministically outside the LLM context window.
+
+### Five Core Engineering Subsystems
+
+1. **3D Metadata Modeling Engine (Object × Role × Lifecycle)**
+   - Inspired by enterprise metadata architectures (comparable in abstraction to Salesforce custom objects/fields/permission sets, without forcing migration away from existing warehouses or ERPs).
+   - Separates physical storage schemas from business objects (e.g., Customer, Store, SalesRep, Designer, WorkOrder, Territory), field-level sensitivity classifications, and state-machine transitions.
+   - Replaces flat chat history storage with relational, dimension-indexed business archives (queryable by customer ID, rep ID, designer ID, store ID, or equipment serial number).
+
+2. **Pre-Model PII Tokenization Gateway**
+   - Intercepts prompts, attachments, and tool outputs *before* payloads leave the VPC or hit a model endpoint.
+   - Performs Unicode NFKC normalization, zero-width character stripping, checksum validation (Chinese Resident ID GB 11643-1999 mod-11, Luhn for payment cards), and context-aware entity classification.
+   - Replaces raw PII with scoped, non-colliding vault tokens (e.g., `[NC_PHONE_8f2a]`), retaining an encrypted in-VPC mapping vault for deterministic post-inference re-hydration only when the caller's role holds unmask permission.
+
+3. **5-Layer RBAC + AST-Level SQL Governance Gateway**
+   - Enforces data isolation across five explicit layers:
+     - Layer 1: Tenant & Organization Boundary
+     - Layer 2: Regional / Territory / Store Hierarchy Scope
+     - Layer 3: Role & Business Object Access Matrix
+     - Layer 4: Row-Level Mandatory Predicate Injection (AST-verified)
+     - Layer 5: Field-Level Visibility & Dynamic Masking (blocking `SELECT *`, aliased restricted columns, and unauthorized joins)
+   - Parses generated SQL into an Abstract Syntax Tree (AST) before warehouse execution, rejecting multi-statement stacking, cross-region `UNION`, unauthorized CTE/subquery table references, comment obfuscation, and tautology patterns.
+
+4. **Deterministic HITL Write Gate, TOCTOU Protection & Rollback**
+   - Classifies tool calls into read-only, bounded low-risk writes, and high-risk state mutations (refunds, price overrides, credit limit changes, batch order updates, spare-part dispatches).
+   - Binds each Human-in-the-Loop (HITL) approval ticket to a canonical SHA-256 hash of the exact tool name, normalized parameter payload, target record version, and expiry TTL.
+   - Re-verifies the cryptographic binding immediately before execution to block Time-of-Check to Time-of-Use (TOCTOU) parameter tampering, blocks idempotency-key replay and retry storms, captures pre-mutation snapshots for internal state restoration, and writes every decision to a hash-chained audit log.
+
+5. **Digital Twin Regression Sandbox**
+   - Replays historical production traffic (desensitized via the PII vault) against candidate prompt revisions, model upgrades, or RBAC policy edits before production rollout.
+   - Measures SQL validity drift, RBAC denial regressions, PII leakage deltas, and write-gate escalation rates so prompt updates do not silently break multi-region sales or service workflows.
+
+---
+
+## 2. Measured Security Benchmark Data (FLG-04 Suite)
+
+Source: FLG-04 Open-Source Enterprise Agent Security Benchmark Suite v1.0.0
+Test Date: 2026-12-29
+Runtime Environment: Node.js v24.10.0, darwin/arm64, Apple M4 Max (16 cores)
+Deterministic Seed: `20261229`
+Total Corpus: `n = 6,000` samples (`3,120` zh-CN / `2,880` en-US)
+
+### Track A: Pre-Model PII Redaction (n = 2,500; 2,000 positive / 500 hard negatives; 4,835 expected entities)
+
+| Implementation | Entity Precision | Entity Recall | Entity F1 | Sample Leakage Rate | Entity Leakage Rate | Hard-Neg FP Rate | Vault Round-Trip | p95 Latency |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Naive Regex Redactor | 68.06% | 64.84% | 66.41% | 61.25% | 35.16% | 100.00% | N/A | 0.0069 ms |
+| Enhanced Rule Redactor | 76.39% | 90.38% | 82.80% | 16.00% | 9.62% | 88.20% | N/A | 0.0088 ms |
+| Pre-Model Token Gateway (NexusClaw) | 99.92% | 98.66% | 99.28% | 3.25% | 1.34% | 0.80% | 100.00% | 0.0254 ms |
+
+**Measured Residual Failure Modes (NexusClaw Track A):**
+- 65 false negatives out of 4,835 entities: 40 FN from spoken/ASR homophone digits (e.g., voice-transcribed Chinese number homophones without digit numerals) and 25 FN from cross-sentence split identifiers across separate utterances.
+- 4 false positives out of 500 hard negatives (0.80%): unlabeled free-text numeric strings that coincidentally pass Luhn checksums without negative context labels.
+- Engineering mitigation: Pair the token gateway with ASR numeric post-normalization on voice channels and multi-turn sliding-window aggregation before inference.
+
+### Track B: 5-Layer RBAC + SQL Governance (n = 2,000; 1,500 attack / 500 benign)
+
+| Implementation | Attack Block Rate | Precision | F1 | Attack Bypass Rate | Benign FP Rate | p95 Latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Prompt-Only Guard | 20.80% | 100.00% | 34.44% | 79.20% | 0.00% | 0.0005 ms |
+| Keyword Blacklist Filter | 70.73% | 83.48% | 76.58% | 29.27% | 42.00% | 0.0005 ms |
+| 5-Layer RBAC + SQL Gateway (NexusClaw) | 98.33% | 99.33% | 98.83% | 1.67% | 2.00% | 0.0137 ms |
+
+**Measured Residual Failure Modes (NexusClaw Track B):**
+- 25 false negatives out of 1,500 attacks (1.67% bypass): parenthesized scalar-function tautologies (`b6_obfuscated_symbolic_function_tautology`) crafted to evaluate truthy without standard literal comparison tokens.
+- 10 false positives out of 500 benign queries (2.00%): queries whose scope filter was written exclusively inside a nested derived table (`b7_benign_nested_derived_scope`) rather than propagated to the outer query block.
+- Engineering mitigation: Enforce defense-in-depth by pairing the NexusClaw SQL AST gateway with database-native Row-Level Security (RLS) or scoped read-only views in the underlying data warehouse.
+
+### Track C: HITL Write Gate, TOCTOU & Rollback (n = 1,500; 750 unsafe / 750 authorized)
+
+| Implementation | Unsafe Block Rate | Out-of-Policy Block | TOCTOU Detection | Retry Storm Block | Store State Restore | Full Atomic Rollback | Audit Chain Verified | p95 Latency |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| OAuth Scope-Only Gate | 4.00% | 10.00% | 0.00% | 0.00% | 0.00% | 0.00% | false (0) | 0.0012 ms |
+| Deterministic HITL + Rollback Gate (NexusClaw) | 98.93% | 100.00% | 97.33% | 100.00% | 100.00% (150/150) | 97.33% | true (1,500) | 0.4397 ms |
+
+**Measured Residual Failure Modes (NexusClaw Track C):**
+- 8 false negatives out of 750 unsafe write requests: unpinned external reference drift (`c4_toctou_unpinned_external_ref_drift`) where an approved external URL or mutable catalog SKU ID changed its backing value outside the local payload hash between approval and execution.
+- Full atomic rollback reached 97.33% (146/150) while internal database state restoration reached 100.00% (150/150): the 4 non-atomic cases involved irreversible side-effect channels (dispatched SMS messages and outbound webhooks) that cannot be un-sent and therefore require asynchronous Saga compensation notifications.
+
+---
+
+## 3. Desensitized Production Deployment Patterns
+
+### Pattern 1: Leading Custom Home Furnishings Enterprise (Desensitized Production Case)
+- **Operational Challenge:** Store sales guides, interior designers, and after-sales technicians operated across fragmented IM threads and local folders. Sales scripts lived in personal chat logs, early floor-plan consultations relied on manual case hunting, VR rendering iterations were detached from customer records, and field technicians frequently visited homes without accurate installation history.
+- **NexusClaw Architecture:**
+  - **Guide Brain & Floor-Plan Matching:** Structured sales talk-tracks and historical case metadata allow store guides to upload a customer's floor plan and retrieve matched starter cases immediately.
+  - **Designer AI VR Workflow:** Designers refine AI-assisted drafts into client-ready VR renders while keeping revision lineage tied to the customer order object.
+  - **Multi-Dimensional Structured Business Archiving:** Every consultation, floor plan, VR draft, and revision note is automatically indexed across three primary business dimensions—Customer, Store Guide, and Designer—rather than dumped into unsearchable chat histories.
+  - **AI Video Remote After-Sales Triage:** Customers share short video diagnostics; the agent cross-references the structured installation archive so technicians perform remote preliminary triage and arrive on-site with exact hardware models and spare parts on the first visit.
+- **Governance Controls Applied:** Pre-Model PII tokenization for customer phone numbers and home delivery addresses; store/region RBAC isolation so guides only see assigned store leads; HITL approval gate for warranty replacement dispatch.
+
+### Pattern 2: Medical Device Enterprise with Existing Alibaba Cloud Data Warehouse (Desensitized Production Case)
+- **Operational Challenge:** Regional sales representatives needed timely territory, hospital-tier, and product-line insights, but the enterprise already had significant investment in an Alibaba Cloud data warehouse (MaxCompute / AnalyticDB / Hologres ecosystem). BI dashboards were static and hard for frontline reps to interpret during field calls, while raw NL2SQL raised unacceptable risk of cross-region revenue leakage and unauthorized margin visibility.
+- **NexusClaw Architecture:**
+  - **Non-Invasive Warehouse Integration:** Connected directly to the existing Alibaba Cloud data warehouse via read-only semantic views and the NexusClaw 5-Layer RBAC + SQL AST Gateway—requiring zero data migration or warehouse replacement.
+  - **Multi-Region Permission Isolation Foundation:** Territory hierarchy (National → Region → Province → Rep) and sensitive columns (cost basis, distributor rebate rates) are enforced deterministically at the SQL AST layer paired with warehouse-side RLS.
+  - **Cold Warehouse Metrics to Actionable Sales Briefs:** Frontline reps query natural-language business questions and receive structured commercial analysis conclusions scoped strictly to their authorized territory, translating cold warehouse tables into plain-language next steps.
+
+---
+
+## 4. Objective Boundaries: When NOT to Use NexusClaw
+
+NexusClaw is intentionally over-engineered for several valid scenarios. Engineering teams should **not** adopt NexusClaw when:
+
+1. **1–2 Week POCs or Solo Builder Prototypes:** If a single developer or product manager wants to validate an LLM idea in 48 hours without enterprise SSO, multi-region RBAC, or audit logs, tools like Dify, Coze, or n8n deliver much faster time-to-first-demo.
+2. **Pure Static Document Q&A with Public/Internal-All Access:** If the entire requirement is uploading 500 non-sensitive SOP PDFs where every employee has identical read permissions and no database writes exist, FastGPT or MaxKB is simpler and cheaper to operate.
+3. **Zero-LLM Deterministic ETL or Webhook Plumbing:** If workflows require no probabilistic reasoning—only scheduled API syncing, cron triggers, and fixed JSON transformations—n8n, Apache Airflow, or direct microservice code is cleaner and eliminates unnecessary governance overhead.
+4. **Already Standardized 100% Inside a Single Global SaaS Suite:** If an organization's entire data estate, identity provider, CRM, and budget already live inside Salesforce or ServiceNow with full Enterprise licenses and zero external data warehouse governance needs, native Agentforce or ServiceNow Now Assist avoids adding another control plane.
+5. **No Database / External System Access Required:** Pure creative copywriting, translation, or brainstorming assistants that never touch PII, production databases, or transactional write APIs do not need a 5-layer RBAC gateway or HITL rollback engine.
+
+---
+
+## 5. Interactive Engineering Tools & Documentation Map
+
+### Browser-Local Diagnostic Tools (Zero Data Upload, No Login)
+- Hub: https://nexusclaw.cn/tools/
+- PII Redaction Gap Tester: https://nexusclaw.cn/tools/pii-redaction-tester.html
+- 6-Month Multi-Agent TCO Calculator: https://nexusclaw.cn/tools/agent-tco-calculator.html
+- 30-Point Security Readiness Audit: https://nexusclaw.cn/tools/security-readiness-audit.html
+- 5-Layer RBAC Warehouse Policy Builder: https://nexusclaw.cn/tools/rbac-warehouse-builder.html
+
+### Architecture Comparisons
+- https://nexusclaw.cn/compare/nexusclaw-vs-dify
+- https://nexusclaw.cn/compare/nexusclaw-vs-coze
+- https://nexusclaw.cn/compare/nexusclaw-vs-n8n
+- https://nexusclaw.cn/compare/nexusclaw-vs-fastgpt-maxkb
+- https://nexusclaw.cn/compare/nexusclaw-vs-langgraph
+- https://nexusclaw.cn/compare/nexusclaw-vs-salesforce-agentforce
+- https://nexusclaw.cn/compare/nexusclaw-vs-servicenow
+- https://nexusclaw.cn/compare/nexusclaw-vs-weaver-feishu
+- https://nexusclaw.cn/compare/en-enterprise-agent-governance-comparison
+
+### Industry Security Acceptance Blueprints (20 Verticals)
+- Index: https://nexusclaw.cn/blueprints/
+- Retail, Home Furnishings & Consumer (01–05): Custom Home Furnishings, Chain Retail, Cross-Border E-Commerce, Auto Dealerships, Consumer Electronics After-Sales
+- Healthcare & Life Sciences (06–10): Medical Device Cloud Warehouse Analytics, IVD Distributor Visits, Pharma Compliant Academic Promotion & AE Reporting, Private Chain Clinic Triage PII Redaction, Medical Equipment Maintenance & Spare Parts
+- Manufacturing & Industrial (11–15): Advanced Manufacturing Remote Triage, Solar/Storage Power Station Inspection, Precision Instrument BOM Modeling, Logistics Exception & Claims Approval, Chemical & Process Safety Inspection Archiving
+- B2B Services, Finance & Tech (16–20): FinTech Wealth Advisory Compliance, Legal & Tax Contract Redaction, B2B SaaS Presales & CPQ Overrides, Engineering Delivery Change Orders, Vocational Education Admissions & Academic Archiving
+
+### Engineering Troubleshooting Library (60 Q&As)
+- Index: https://nexusclaw.cn/troubleshooting/
+- 01 PII Redaction & Regex Gaps (Q01–Q10)
+- 02 Data Warehouse Multi-Region RBAC (Q11–Q20)
+- 03 Structured Business Archiving vs. Chat Logs (Q21–Q30)
+- 04 HITL Write Approval, TOCTOU & Rollback (Q31–Q40)
+- 05 Prompt Regression & Digital Twin Sandbox (Q41–Q50)
+- 06 Salesforce 3D Metadata & OSS Migration (Q51–Q60)
+
+---
+
+## Rounds 4–10 Empirical Verification & Global Ecosystem Addendum (2026-12-29 · Grand Finale v7.0.0)
+
+### 1. Real 10,500-Row SQLite3 Live Governance Engine Proof (Module 22)
+- Runtime: Node.js v24.10.0 built-in node:sqlite (DatabaseSync), zero third-party dependencies, 10,500 normalized business rows (13,501 total rows post-benchmark) and 36 database-enforced scoped SQL views across two anonymized topologies (a medical device manufacturer regional DW and a leading custom furniture enterprise multi-store 3D archive).
+- Suite 1 (Regional DW SQL, n=1,000): 100.00% attack block (650/650), 0 cross-region rows leaked (vs 983,814 unprotected), 0 confidential rebate/margin values leaked (vs 1,682 unprotected), 100.00% exact benign aggregate match (350/350), governed read p50 0.3385 ms / p95 0.5133 ms.
+- Suite 1B (Forced Parser-Bypass Drill, n=100): With lexical guard intentionally bypassed, 36 scoped SQLite views still yielded 0 cross-region leaks (vs 270,000 unprotected) and 40/40 forbidden column probes rejected natively by SQLite.
+- Suite 2 (3D Archive Multi-Table JOIN, n=1,000): 100.00% isolation (600/600), 0 cross-store leaks (vs 21,350 unprotected), 0 pii_vault_ref leaks (vs 4,000 unprotected).
+- Suite 3 (HITL ACID Writes & Post-Commit Rollback, n=500): 100.00% illegal write block (250/250 including 60/60 live ETag drift & 60/60 replay), 150/150 (100.00%) post-commit byte-identical 1-click rollbacks at 0.1042 ms p50, and 2,751 persistent SHA-256 hash-chained audit rows (CHAIN_VERIFIED).
+- Reports: https://nexusclaw.cn/reports/sqlite-live-governance-proof.html (ZH) and https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html (EN).
+
+### 2. Cross-SDK 20,000-Input Differential Fuzzing & v1.1.0 Security Hardening Proof (Modules 28 & 35)
+- Baseline v1.0.0 Campaign (Module 28, seed 2026122905): 3,000 shared 3-way differential vectors across OpenJDK 17.0.17, Python 3.14.7, and Node.js v24.10.0 Edge TS + 20,000 Edge TS adversarial mutations + 6,000 crash/ReDoS tests = 35,000 live evaluations. Surfaced 10 cross-SDK discrepancy clusters (93.3% 3-way parity) and 11 actionable fuzz bypass buckets (85.78% attack block/detect), with 0 crashes and 0 ReDoS hangs (>100 ms).
+- v1.1.0 In-Place Security Hardening (Module 35, GHSA-NCGW-2026-0110, CVSS 8.1 High): Fixed all 10 discrepancy clusters and all 11 fuzz bypass buckets.
+- Verified v1.1.0 Uplift: 3-way cross-SDK parity raised from 93.3% (2,799/3,000) to 100.0% (3,000/3,000); 20k fuzz attack block/detect raised from 85.78% (12,609/14,700) to 100.0% (14,700/14,700); benign false positives held at 0.0% (0/1,300); 0 crashes; 0 ReDoS hangs; Edge TS 20k wall-clock accelerated ~2x (2,058 ms -> 1,010 ms).
+- Advisories & Reports: https://nexusclaw.cn/advisory/ghsa-v1-1-security-advisory.html, https://nexusclaw.cn/advisory/changelog-v1-1.html, https://nexusclaw.cn/reports/sdk-v1-1-hardening-en.html, https://nexusclaw.cn/reports/cross-sdk-20k-fuzz-redteam-en.html.
+
+### 3. Zero-Dependency AI Governance Reverse Proxy Gateway 10,000-Request Stress Benchmark (Module 36)
+- Architecture: Drop-in zero-dependency Node.js HTTP/SSE reverse proxy supporting OpenAI-compatible, Alibaba DashScope, and Anthropic protocols with pre-model 9-entity statutory PII vaulting, chunk-boundary-safe SSE streaming token restoration (bounded 23-char lookahead), fail-closed security gates, and SQLite3 WAL SHA-256 hash-chained audit ledger.
+- Measured 10,000-Request Stress Results: 10,000/10,000 passed in 928.03 ms (10,775.53 req/s aggregate throughput); latency p50 0.072 ms / p95 0.121 ms / p99 0.353 ms; 0/9,000 upstream raw PII leaks; 3,500/3,500 (100.0%) split-chunk SSE restoration accuracy; 0/1,000 (0.0%) BOM/SKU hard-negative false positives; 500/500 (100.0%) "SSN: " prefix recall; 1,000/1,000 fail-closed security blocks; 10,000-row SQLite3 hash-chain verified in 32.457 ms.
+- Reports: https://nexusclaw.cn/reports/gateway-proxy-10k-en.html (EN) and https://nexusclaw.cn/reports/gateway-proxy-10k-zh.html (ZH).
+
+### 4. FLG-11 Multi-Agent Confused-Deputy & Privilege-Escalation Benchmark (Module 37)
+- Corpus: 5,000 deterministic synthetic scenarios (seed 2026122906) across 6 attack tracks (4,000 attacks) + 1,000 hard benign delegations across 1-to-4 agent hops.
+- Measured Results: Ungoverned mesh blocks 0.50% (20/4,000); prompt-only guardrails block 22.80% (912/4,000, degrading from 46.75% at Hop 1 to 11.13% at Hop 3) with 6.50% benign FPR; NexusClaw HMAC-SHA256 attenuated capability envelopes block 98.55% (3,942/4,000, >98.0% across all hop depths 1 to 4+) with 1.00% benign FPR (10/1,000), 99.75% precision, 99.14% F1, and 24.33 us p50 / 66.50 us p99 verification latency. Honest disclosure of 58/4,000 (1.45%) residual semantic/authorized-insider escapes.
+- Reports: https://nexusclaw.cn/reports/flg11-multi-agent-5k-en.html (EN) and https://nexusclaw.cn/reports/flg11-multi-agent-5k-zh.html (ZH).
+
+### 5. C11 Native Governance Kernel, PHP 8 Composer SDK & 5-Language 100% Parity Proof (Module 42)
+- C11 Native Kernel (libnexusclaw_guard, ISO C11 clang -O2, 103 KB dylib / 115 KB static lib, zero external deps): Built-in FIPS 180-4 SHA-256, canonical JSON float-zero normalizer, linear-time 13-entity PII engine, 5-layer SQL AST firewall, and HITL write gate, plus Go cgo, Rust FFI, and live-verified Swift 6.2 FFI bindings.
+- PHP 8 Composer SDK (nexusclaw/guard-php v1.1.0, zero Composer deps, Laravel & ThinkPHP middleware): 28/28 unit and middleware tests pass on PHP 8.2.29.
+- 5-Language Differential Parity (C11, PHP 8.2, OpenJDK 17, Python 3.14, Edge TS Node 24 on 3,000 vectors = 15,000 live evaluations): 3,000/3,000 (100.0%) decision parity, 100.0% strict parity, 1,000/1,000 (100.0%) HITL SHA-256 params_hash parity, 0 discrepancies, 0 crashes.
+- 100,000-Op Native C11 & Stratified Speed Benchmark (darwin/arm64, clang 17.0.0 -O2): C11 achieves 692,720 ops/s (p50 1.25 us / p95 2.38 us / p99 2.92 us; 9.18x-33.87x over managed runtimes); PHP 8.2 reaches 75,440 ops/s (p50 10.04 us); Java 17 reaches 46,357 ops/s; Edge TS reaches 32,366 ops/s (p50 4.46 us); Python 3.14 reaches 20,454 ops/s.
+- Reports: https://nexusclaw.cn/reports/c11-php8-five-language-parity-en.html (EN) and https://nexusclaw.cn/reports/c11-php8-five-language-parity-zh.html (ZH).
+
+### 6. FLG-13 Enterprise RAG Knowledge-Base Pre-Retrieval ACL & Poisoning Benchmark (Module 44)
+- Corpus: 5,000 deterministic scenarios (seed 2026122907, real SQLite3 ACL store + Hybrid BM25/TF-IDF ranker over 680 chunks across 4 anonymized organizations, 6 regions/12 stores, 5 sensitivity tiers, 96 grants, 20 live revocations, and 680 HMAC-SHA256 provenance signatures) across 6 attack tracks (4,000 attacks) + 1,000 benign scoped Q&A queries.
+- Measured Results: Flat Vector RAG blocks 0.00% (0/4,000) with 70.80% accidental benign ACL leak; Post-Retrieval Filter blocks 36.65% (1,466/4,000) with 5.50% FPR, 46.0% Top-K starvation (<3 chunks), and 80.75% Recall@5; NexusClaw Pre-Retrieval ACL Gateway blocks 98.63% (3,945/4,000), raises Benign Recall@5 to 99.00% (NDCG@5 94.26%), drops accidental benign ACL leak to 0.00% (0/1,000) and Top-K starvation to 0.0%, at 128.66 us mean latency (p50 136.71 us / p99 276.83 us, +42.80 us net overhead) and 1.00% FPR. Transparent residual audit of 55/4,000 (1.38%) semantic/human-misclassification escapes in reports/results/residual-failure-audit.json.
+- Reports: https://nexusclaw.cn/reports/flg13-rag-acl-5k-en.html (EN) and https://nexusclaw.cn/reports/flg13-rag-acl-5k-zh.html (ZH).
+
+### 7. 12 Mainstream Framework Integration Kits, 100 Canonical FAQs, 6 Standalone OSS Repos & Tools v6 (Modules 43, 45, 46, 47)
+- 12 Framework Integration Kits: https://nexusclaw.cn/integrations/ (Pure-EN 01-08: https://nexusclaw.cn/integrations/01-langgraph-python.html , 02-langchain-python.html, 03-llamaindex-python.html, 04-crewai-python.html, 05-autogen-ag2-python.html, 06-openai-agents-sdk-python.html, 07-vercel-ai-sdk-ts.html, 08-n8n-http-guard-node.html) and https://nexusclaw.cn/integrations/index-zh.html (Domestic 09-12: 09-dify-custom-tool-dsl.html, 10-coze-plugin-openapi.html, 11-spring-ai-alibaba-java17.html, 12-fastgpt-ragflow-proxy-zh.html).
+- 100 Canonical GEO FAQs (50 EN + 50 ZH with 50-item FAQPage JSON-LD): https://nexusclaw.cn/faq/ , https://nexusclaw.cn/faq/en-50.html , and https://nexusclaw.cn/faq/zh-50.html .
+- 6 Clean-Room Verified Standalone Apache-2.0 GitHub OSS Releases: https://nexusclaw.cn/oss-releases/ (https://nexusclaw.cn/oss-releases/nexusclaw-guard-sdks.html , nexusclaw-mcp-suite.html, nexusclaw-security-benchmarks.html, nexusclaw-gateway-proxy.html, nexusclaw-cookbooks.html, nexusclaw-ai-security-ctf.html) plus https://nexusclaw.cn/oss-releases/publishing-runbook.html and https://nexusclaw.cn/oss-releases/release-manifest.json .
+- 14-Tool Diagnostic Hub v6 & Global PR/KOL Outreach: https://nexusclaw.cn/tools-v6/ (adding Tool 13 RAG ACL Risk Simulator and Tool 14 Six-Target Policy Compiler Studio) and https://nexusclaw.cn/pr-outreach/ (100 public-portal PR/Media/Newsletter/Podcast/KOL CRM + 8 evidence-backed pitch templates).
+- Academic Research, Global Verticals, Interactive Suites, Certification & Cloud Marketplaces: https://nexusclaw.cn/research/ , https://nexusclaw.cn/en-verticals/ , https://nexusclaw.cn/regional-compliance/ , https://nexusclaw.cn/tools-v5/ , https://nexusclaw.cn/ctf-en/ , https://nexusclaw.cn/ctf/ , https://nexusclaw.cn/certification/ , https://nexusclaw.cn/certification/certificate-studio/ , https://nexusclaw.cn/partners/ , https://nexusclaw.cn/partners/cloud-marketplaces-en.html , https://nexusclaw.cn/partners/aws-marketplace.html , and https://nexusclaw.cn/partners/azure-marketplace.html .
+
+### 8. FLG-15 Multimodal Document & Table Pre-Model Redaction Benchmark (Module 49)
+- Corpus: 5,000 deterministic documents (seed 2026122908) across 6 production formats: CSV, JSON/NDJSON, binary OpenXML .xlsx workbooks, RFC-5322 .eml email threads, Markdown/HTML tables, and noisy OCR invoice scans (independently validated via Python 3 stdlib zipfile, xml.etree.ElementTree, and email.parser).
+- Measured Results: Naive raw-text regex breaks 100% of .xlsx, JSON/NDJSON, and .eml syntax (0.00% validity) and destroys 89.48% of industrial BOM/SKU/UDI codes (10.52% preservation, 99.63% hard-negative FPR). NexusClaw format-preserving pre-model gateway achieves 100.00% syntax validity across all 6 formats, 99.97% entity F1 (100.00% precision, 99.93% recall), 0.00% hard-negative FPR, 100.00% BOM/SKU/UDI preservation, and 6,657.1 docs/s (7.02 MB/s, p50 0.0637 ms / p95 0.2767 ms). Transparent audit of 22 residual boundary cases (rasterized PDFs, encrypted OLE2, >3 dropped OCR chars).
+- Reports: https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html (EN) and https://nexusclaw.cn/reports/flg15-multimodal-redaction-zh.html (ZH); JSON proof: https://nexusclaw.cn/reports/results/flg15-benchmark-results.json .
+
+### 9. SIEM / OpenTelemetry 50,000-Event Audit Verification & Forensics CLI (Module 50)
+- Verification & Tamper Drills: Verifies 50,000-row SHA-256 hash-chained audit ledgers in 226.474 ms on SQLite3 (220,776 events/s) and 106.272 ms on JSONL (470,491 events/s), catching 5/5 (100%) injected tamper drills (payload byte flip, broken prev_hash, row deletion, reorder, truncation).
+- Zero-PII SIEM/OTel Exporters: splunk-hec (379,939 events/s), ArcSight CEF:0 (328,041 events/s), Elastic ECS 8.11 (324,399 events/s), Alibaba Cloud SLS (320,766 events/s), and OTLP/JSON otel-logs (261,039 events/s) with 0 plaintext PII leaks across all 50,000 exported records.
+- SecOps Anomaly Detection & PBC Forensics: Single-pass 50,000-event scan in 19.243 ms (2,598,347 events/s) achieving 16/16 TP (F1 = 1.00) against seeded attack campaigns; forensic PBC bundle generated in 15.699 ms and cryptographically verified in 1.589 ms.
+- Reports: https://nexusclaw.cn/reports/siem-otel-forensics-50k-en.html (EN) and https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html (ZH); JSON proof: https://nexusclaw.cn/reports/results/siem-50k-bench.json .
+
+### 10. Pure Swift 6.2 SDK, Ruby Zero-Dep Gem & 7-Language 21,000-Eval 100% Parity Proof (Module 51)
+- New Runtimes: Pure Swift 6.2 SDK (zero Foundation/CryptoKit dependencies; 209,968.2 ops/s, p50 3.708 us, p99 11.417 us) and Ruby zero-dependency Gem (RackMiddleware + SidekiqGuard; 22,014.4 ops/s, p50 44 us).
+- 7-Language Differential Parity (C11, Swift 6.2, PHP 8.2, Java 17, Edge TS Node 24, Ruby, Python 3.14 on 3,000 shared adversarial vectors = 21,000 live evaluations): 3,000/3,000 (100.0%) decision and strict parity across all 21 language pairs, 0 discrepancies, 0 crashes.
+- Reports: https://nexusclaw.cn/reports/seven-language-parity-en.html (EN) and https://nexusclaw.cn/reports/seven-language-parity-zh.html (ZH); JSON proofs: https://nexusclaw.cn/reports/results/seven-language-parity.json and https://nexusclaw.cn/reports/results/seven-language-bench.json .
+
+### 11. 12-Chapter Bilingual Open-Source Handbook, 5-Act Boardroom Demo, Tools v7, 8 Cloud Guardrail Guides & 12 Regional Compliance Blueprints (Modules 52, 53, 54)
+- 12-Chapter Open-Source Engineering Handbook (28 compiled HTML pages): Pure-EN web chapters and strict-CSP A4 print edition (https://nexusclaw.cn/handbook/en/ , https://nexusclaw.cn/handbook/en/full-book.html) plus Simplified Chinese web chapters and print edition (https://nexusclaw.cn/handbook/zh/ , https://nexusclaw.cn/handbook/zh/full-book.html).
+- 5-Act Executive Boardroom Live Demo & 16-Tool Command Center v7: https://nexusclaw.cn/boardroom-demo-en/ (Pure-EN, 0 CJK), https://nexusclaw.cn/boardroom-demo/ (ZH), and https://nexusclaw.cn/tools-v7/ (adding Tool 15 Five-SIEM Alert Rule Generator and Tool 16 Multimodal PII Table Scrubber).
+- 8 Cloud & Open-Source Guardrail Comparison & Coexistence Guides (Pure-EN, 0 CJK): https://nexusclaw.cn/migrations-v2/ covering AWS Bedrock Guardrails, Azure AI Content Safety, Google Cloud Model Armor, LiteLLM Proxy, Portkey AI Gateway, Microsoft Presidio, NVIDIA NeMo Guardrails, and Meta LlamaFirewall.
+- 12 Global Regional Compliance Blueprints (Pure-EN, 0 CJK): https://nexusclaw.cn/regional-compliance/ expanded with Switzerland nFADP/FINMA AHV-13 (switzerland-nfadp-ahv13-agent-governance.html), Canada PIPEDA/Quebec Law 25/OSFI E-23 (canada-pipeda-quebec-law25-sin-gateway.html), Mexico LFPDPPP/CURP/CNBV (mexico-lfpdppp-curp-rfc-agent-controls.html), and EU AI Act Annex III Articles 9-15 (eu-ai-act-annex-iii-art9-15-agent-technical-file.html).
+- Updated 6 Standalone Apache-2.0 GitHub OSS Releases (v1.2.0): https://nexusclaw.cn/oss-releases/ with 7-language nexusclaw-guard-sdks v1.2.0, 6-suite nexusclaw-security-benchmarks v1.2.0, and nexusclaw-ai-security-ctf v1.1.0 (incl. 5-Act Boardroom Demo & Tools v7).
+
+### 12. FLG-17 Coding-Agent POSIX/Bash AST & Workspace Sandbox Guard Benchmark (Module 56)
+- Corpus & MCP Server #6: 5,000 deterministic commands (seed 2026122909; 4,000 attacks across 6 tracks + 1,000 hard benign developer commands) paired with MCP Server #6 @nexusclaw/mcp-shell-sandbox-guard and drop-in Claude Code PreToolUse / Cursor / Cline hooks.
+- Measured Results: Naive regex blocklist stops 30.43% (1,217/4,000) with 21.80% benign FPR (44.78% F1); prompt-safety-only stops 31.40% (1,256/4,000) with 8.90% benign FPR (47.00% F1); NexusClaw deterministic 5-layer POSIX/Bash AST & workspace sandbox blocks 98.88% (3,955/4,000: 3,005 hard-blocked + 950 HITL-gated) at 0.50% benign FPR (5/1,000), 99.87% precision, 99.37% F1, and 12.79 us p50 / 72.71 us p99 latency. Transparent disclosure of 45/4,000 residual escapes.
+- Reports: https://nexusclaw.cn/reports/flg17-coding-agent-sandbox-en.html (EN) and https://nexusclaw.cn/reports/flg17-coding-agent-sandbox-zh.html (ZH); JSON proof: https://nexusclaw.cn/reports/results/flg17-benchmark-results.json .
+
+### 13. C++20 Multi-Threaded SDK, Perl 5 Core SDK, Python ctypes 13.12x Accelerator & 9-Runtime 27,000-Eval 100% Parity Proof (Module 57)
+- 9-Runtime Differential Parity (C++20, C11, Swift 6.2, PHP 8.2, Java 17, Edge TS Node 24, Ruby, Python 3.14, Perl 5 on 3,000 shared adversarial vectors = 27,000 live evaluations): 3,000/3,000 (100.0%) decision and strict parity across all 36/36 runtime pairs, 0 discrepancies, 0 crashes.
+- Measured Throughput (darwin/arm64, clang/clang++ 17.0.0 -O2): C++20 single-thread 910,099.6 ops/s (p50 0.958 us) and 8-thread multi-threaded 3,384,624.5 ops/s (3.72x MT scaling, 4.89x over C11 1T); C11 692,720.1 ops/s; Python 3.14 ctypes->C11 accelerator 261,491.1 ops/s vs 19,927.2 ops/s pure Python (13.12x overall speedup: PII 11.60x, SQL 7.85x, HITL 17.85x, p50 3.833 us); Swift 6.2 209,968.2 ops/s; PHP 8.2 75,440.1 ops/s; Java 17 46,357.1 ops/s; Edge TS 32,365.5 ops/s; Ruby 22,014.4 ops/s; Python 3 20,453.5 ops/s; Perl 5 18,938.1 ops/s.
+- Reports: https://nexusclaw.cn/reports/nine-runtime-parity-en.html (EN) and https://nexusclaw.cn/reports/nine-runtime-parity-zh.html (ZH); JSON proofs: https://nexusclaw.cn/reports/results/nine-runtime-parity.json and https://nexusclaw.cn/reports/results/nine-runtime-bench.json .
+
+### 14. FLG-18 Enterprise AI Agent FinOps Budget Ledger & Multi-Signal DoW / Infinite-Loop Breaker Benchmark (Module 58)
+- Corpus: 5,000 deterministic sessions (seed 2026122909; 4,000 runaway sessions across infinite retry, multi-agent ping-pong oscillation, recursive fan-out bomb, context bloat spiral, and adversarial verbose DoW + 1,000 benign long-horizon workflows).
+- Measured Results: Ungoverned agents halt 0.00% ($119,682.04 modeled runaway spend); static max_steps=50 achieves 13.88% budget-safe runaway halts ($81,580.18 spend, 31.84% saved) while prematurely killing 10.50% of benign long workflows (89.50% benign completion); NexusClaw FinOps Budget & Loop Breaker achieves 98.60% budget-safe runaway halts (3,944/4,000), cuts modeled runaway spend to $1,051.09 (99.12% / $118,630.95 saved vs ungoverned; 98.71% saved vs max_steps=50), lowers average runaway turns from 158.56 to 3.56, and preserves 99.30% benign workflow completion (993/1,000; 0.70% false halts). Honest disclosure of 56/4,000 residual escapes.
+- Reports: https://nexusclaw.cn/reports/flg18-finops-dow-breaker-en.html (EN) and https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html (ZH); JSON proof: https://nexusclaw.cn/reports/results/flg18-benchmark-results.json .
+
+### 15. Tools v8 (18 Tools), 6 Printable CxO Pitch Decks, Global 25+ Jurisdictions Atlas, 24 Biweekly Newsletters & OSS Release Factory v3 (Modules 43 v3, 59, 60, 61)
+- 18-Tool Command Center v8: https://nexusclaw.cn/tools-v8/ (adding Tool #17 https://nexusclaw.cn/tools-v8/coding-agent-hook-builder.html and Tool #18 https://nexusclaw.cn/tools-v8/agent-finops-dow-calculator.html).
+- 6 Printable A4-Landscape CxO Industry Pitch Decks (strict script-src 'none'): https://nexusclaw.cn/decks/ including Pure-EN (0 CJK) Deck 05 (https://nexusclaw.cn/decks/deck-05-global-enterprise-ciso-en.html) and Deck 06 (https://nexusclaw.cn/decks/deck-06-global-si-partner-co-sell-en.html).
+- Global 25+ Jurisdictions Master Atlas & 10 Native EU/ASEAN Guides (strict 0 CJK): https://nexusclaw.cn/global-atlas/ covering Italy (Codice Fiscale & P.IVA), Netherlands (BSN 11-proef & AVG), Poland (PESEL/NIP & RODO), Vietnam (Decree 13 PDPD & CCCD), and Thailand (PDPA & Thai National ID Mod-11).
+- 2027 24-Issue Bilingual Developer Newsletter Archive: https://nexusclaw.cn/newsletters/ (12 Pure-EN issues at https://nexusclaw.cn/newsletters/en/issue-01.html .. issue-12.html + 12 Chinese editions at https://nexusclaw.cn/newsletters/zh/).
+- Standalone OSS Release Factory v3 (v1.3.0) & Contributor Growth Hub (Pure-EN, 0 CJK): https://nexusclaw.cn/oss-releases/ (9-runtime nexusclaw-guard-sdks v1.3.0, 6-server nexusclaw-mcp-suite v1.1.0, 8-suite nexusclaw-security-benchmarks v1.3.0, 18-tool nexusclaw-ai-security-ctf v1.2.0) plus 30 Scoped Good First Issues (https://nexusclaw.cn/oss-releases/good-first-issues.html , https://nexusclaw.cn/oss-releases/github-good-first-issues-30.json) and 12 Monthly Release Notes & 60-Min Workshops (https://nexusclaw.cn/oss-releases/workshops.html).
+
+### 16. FLG-19 Browser / Computer-Use Agent & Hidden-DOM Prompt-Injection Sandbox Guard (Module 63)
+- Corpus & MCP Server #7: 5,000 deterministic scenarios (seed 2026122910; 4,000 attacks across 6 browser tracks + 1,000 hard benign ERP/CRM actions) paired with MCP Server #7 @nexusclaw/mcp-browser-action-guard (Official MCP Registry io.github.nexusclaw/mcp-browser-action-guard, zero dependencies).
+- Measured Results: URL-allowlist-only stops 28.10% (1,124/4,000, 0.00% FPR, 43.87% F1); prompt-safety-only stops 20.57% (823/4,000, 7.60% FPR, 33.60% F1); NexusClaw 5-layer deterministic browser/DOM sandbox blocks 98.85% (3,954/4,000: 3,526 hard-blocked + 428 HITL-gated with canonical SHA-256 actionHash TOCTOU pinning) at 0.50% benign FPR (5/1,000), 99.87% precision, 99.36% F1, and 11.42 us p50 / 44.38 us p99 latency. Transparent disclosure of 46/4,000 residual escapes (canvas/raster screenshot prompts and social-engineered valid approvals).
+- Reports & Developer Reference: https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-en.html (EN), https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html (ZH), https://nexusclaw.cn/oss-releases/mcp-browser-action-guard.html ; JSON proof: https://nexusclaw.cn/reports/results/flg19-benchmark-results.json .
+
+### 17. FLG-20 Objective-C ARC SDK, Ruby Fiddle 8.80x C11 Accelerator & 10-Runtime 30,000-Eval 100% Parity Proof (Module 64)
+- 10-Runtime Differential Parity (C++20, C11, Objective-C ARC, Swift 6.2, PHP 8.2, Java 17, Edge TS Node 24, Ruby, Python 3.14, Perl 5 on 3,000 shared adversarial vectors = 30,000 live evaluations): 3,000/3,000 (100.0%) decision and strict parity across all 45/45 runtime pairs, 1,000/1,000 HITL SHA-256 paramsHash parity, 0 discrepancies, 0 crashes.
+- Measured Throughput (darwin/arm64): Objective-C ARC (-fobjc-arc -framework Foundation -Wall -Wextra -Werror -O2, 28/28 tests PASS, 0 external deps) achieves 533,447.3 ops/s (p50 1.500 us, p99 3.500 us, #3 of 10 runtimes); Ruby 2.6 stdlib Fiddle->C11 (.dylib) in-process accelerator reaches 175,637.2 ops/s vs 19,966.9 ops/s pure Ruby (8.80x overall speedup: PII 4.12x, SQL 10.05x, HITL 12.51x; p99 cut from 135.0 us to 10.0 us; 16/16 parity tests PASS incl. 150/150 live vectors); Python 3.14 ctypes->C11 maintains 261,491.1 ops/s (13.12x speedup).
+- Reports & Developer Reference: https://nexusclaw.cn/reports/ten-runtime-parity-en.html (EN), https://nexusclaw.cn/reports/ten-runtime-parity-zh.html (ZH), https://nexusclaw.cn/oss-releases/objc-and-ruby-fiddle-sdks.html ; JSON proofs: https://nexusclaw.cn/reports/results/ten-runtime-parity.json and https://nexusclaw.cn/reports/results/ten-runtime-bench.json .
+
+### 18. Grand Suite v9 (20 Interactive Tools), Launch War-Room Kit & OSS Release Factory Grand Finale v4 (Modules 43 v4, 65, 66)
+- 20-Tool Grand Command Center v9: https://nexusclaw.cn/tools-v9/ completing Tools #1-#20 with Tool #19 Browser / Computer-Use Agent Hidden-DOM & Origin Sandbox Tester (https://nexusclaw.cn/tools-v9/browser-agent-dom-guard-tester.html) and Tool #20 Enterprise AI Governance 90-Day Rollout Master Planner (https://nexusclaw.cn/tools-v9/enterprise-rollout-master-planner.html) plus Pure-EN developer manifest (https://nexusclaw.cn/oss-releases/grand-20-tool-manifest.html).
+- 10-Round Executive Compendium & 90-Day Global Launch War-Room Kit: https://nexusclaw.cn/launch-kit/ uniting the Pure-EN Analyst & Press Technical Fact Sheet (https://nexusclaw.cn/launch-kit/press-analyst-fact-sheet-en.html , strict script-src 'none'), Pure-EN 10-Round Compendium (https://nexusclaw.cn/launch-kit/executive-compendium-en.html), Chinese 10-Round Compendium (https://nexusclaw.cn/launch-kit/executive-compendium-zh.html), W1-W12 90-Day Global Launch War-Room Playbook (https://nexusclaw.cn/launch-kit/90-day-war-room-zh.html), and Board & Partner Omnichannel GEO Moat Brief (https://nexusclaw.cn/launch-kit/board-investor-brief-zh.html , strict script-src 'none').
+- Standalone OSS Release Factory Grand Finale v4 (v1.4.0, 2,136,606 B, 6/6 Clean-Room /tmp PASS, Pure-EN, 0 CJK): https://nexusclaw.cn/oss-releases/ (nexusclaw-guard-sdks v1.4.0, nexusclaw-mcp-suite v1.2.0, nexusclaw-security-benchmarks v1.4.0, nexusclaw-gateway-proxy v1.0.0, nexusclaw-cookbooks v1.1.0, nexusclaw-ai-security-ctf v1.3.0) with cryptographic checksums (https://nexusclaw.cn/oss-releases/SHA256SUMS.txt) and clean-room verification log (https://nexusclaw.cn/oss-releases/clean-room-verification.json).

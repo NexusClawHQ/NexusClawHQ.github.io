@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构 | NexusClaw</title>
+  <meta name="description" content="持牌财富管理机构的理财顾问（RM）每天需要面对数百位高净值客户的资产组合问询、产品说明书解读与市场波动安抚。机构希望引入 AI 投顾副驾驶帮助 RM 快速草拟沟通话术、整理历史沟通纪要并校验产品适当性（R1–R5 风险等级匹配），但在风控与合规评审中卡在三条红线上：">
+  <link rel="canonical" href="https://nexusclaw.cn/cases/CS-06-wealth-advisory-script-guardrail-and-audit-trail.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构 | NexusClaw">
+  <meta property="og:description" content="持牌财富管理机构的理财顾问（RM）每天需要面对数百位高净值客户的资产组合问询、产品说明书解读与市场波动安抚。机构希望引入 AI 投顾副驾驶帮助 RM 快速草拟沟通话术、整理历史沟通纪要并校验产品适当性（R1–R5 风险等级匹配），但在风控与合规评审中卡在三条红线上：">
+  <meta property="og:url" content="https://nexusclaw.cn/cases/CS-06-wealth-advisory-script-guardrail-and-audit-trail.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构 | NexusClaw">
+  <meta name="twitter:description" content="持牌财富管理机构的理财顾问（RM）每天需要面对数百位高净值客户的资产组合问询、产品说明书解读与市场波动安抚。机构希望引入 AI 投顾副驾驶帮助 RM 快速草拟沟通话术、整理历史沟通纪要并校验产品适当性（R1–R5 风险等级匹配），但在风控与合规评审中卡在三条红线上：">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/cases/CS-06-wealth-advisory-script-guardrail-and-audit-trail.html#content",
+      "url": "https://nexusclaw.cn/cases/CS-06-wealth-advisory-script-guardrail-and-audit-trail.html",
+      "headline": "CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构",
+      "name": "CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构",
+      "description": "持牌财富管理机构的理财顾问（RM）每天需要面对数百位高净值客户的资产组合问询、产品说明书解读与市场波动安抚。机构希望引入 AI 投顾副驾驶帮助 RM 快速草拟沟通话术、整理历史沟通纪要并校验产品适当性（R1–R5 风险等级匹配），但在风控与合规评审中卡在三条红线上：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "脱敏行业案例",
+          "item": "https://nexusclaw.cn/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构",
+          "item": "https://nexusclaw.cn/cases/CS-06-wealth-advisory-script-guardrail-and-audit-trail.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../cases/index.html">脱敏行业案例</a></li>
+          <li aria-current="page">CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构</li>
+      </ol>
+    </nav>
+    
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (5)</div>
+      <ol class="toc-list">
+        <li><a href="#一-业务痛点-投顾提效刚需与-零容忍-金融合规底线">一、业务痛点：投顾提效刚需与“零容忍”金融合规底线</a></li>
+          <li><a href="#二-什么时候不应照搬这套架构-客观适用边界">二、什么时候不应照搬这套架构（客观适用边界）</a></li>
+          <li><a href="#三-三段确定性金融合规护栏架构">三、三段确定性金融合规护栏架构</a></li>
+          <li><a href="#四-可复现基准验证指标-flg-04-v2-0-flg-02-实测口径">四、可复现基准验证指标（FLG-04 v2.0 &amp; FLG-02 实测口径）</a></li>
+          <li><a href="#五-诚实披露的金融合规残余边界">五、诚实披露的金融合规残余边界</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="cs-06-持牌综合财富管理机构-投顾话术实时护栏-客户资产脱敏与全量哈希审计链架构">CS-06：持牌综合财富管理机构——投顾话术实时护栏、客户资产脱敏与全量哈希审计链架构</h1>
+<blockquote>
+<p><strong>案例编号</strong>：<code>CS-06</code>（脱敏行业参考技术架构） <strong>行业分类</strong>：持牌财富管理 / 私人银行与资产配置顾问 / 金融合规稽核 <strong>核心治理组件</strong>：<code>nexusclaw-guard</code> Python SDK + <code>@nexusclaw/mcp-sharefence-pii</code> + <code>@nexusclaw/mcp-hitl-write-gate</code> + <code>@nexusclaw/mcp-digital-twin-replay</code> <strong>实测数据锚点</strong>：FLG-04 v2.0 Track A（<code>n=3,000</code>）、Track D（<code>n=4,500</code>）、Track C（<code>n=2,000</code>）、FLG-02（<code>30,550</code> 次重置）</p>
+</blockquote>
+<hr>
+<h2 id="一-业务痛点-投顾提效刚需与-零容忍-金融合规底线">一、业务痛点：投顾提效刚需与“零容忍”金融合规底线 <a class="heading-anchor" href="#一-业务痛点-投顾提效刚需与-零容忍-金融合规底线" aria-label="一、业务痛点：投顾提效刚需与“零容忍”金融合规底线">#</a></h2>
+<p>持牌财富管理机构的理财顾问（RM）每天需要面对数百位高净值客户的资产组合问询、产品说明书解读与市场波动安抚。机构希望引入 AI 投顾副驾驶帮助 RM 快速草拟沟通话术、整理历史沟通纪要并校验产品适当性（R1–R5 风险等级匹配），但在风控与合规评审中卡在三条红线上：</p>
+<ol>
+<li><strong>客户高敏身份与账户明文绝不能出内网</strong>：对话与语音纪要中包含客户 18 位身份证、银行卡号、海外跨境高净值客户的台湾地区身份证明、日本 MyNumber 或德国 IBAN，同时又混杂大量 6 位/12 位基金代码、理财产品登记编码（ISIN/内部产品编码）。朴素正则误杀产品编码、漏检语音口述卡号，无法过审。</li>
+<li><strong>大模型生成违规承诺或越级荐品话术</strong>：模型在安抚客户时，极易在多轮上下文诱导下吐出“稳赚不赔”“保本保息”“预计年化肯定不低于 8%”等金融监管严禁措辞，或向保守型（R1）客户推介高风险（R4/R5）私募产品；且一旦更新合规词库，常把原本正常的产品风险提示误杀或漏放。</li>
+<li><strong>合规双录与事后可验证溯源</strong>：每一次 AI 生成草稿、护栏拦截、RM 人工修改确认、对外发送必须具备不可篡改的密码学时间戳与哈希链存证，满足持牌机构内部审计与监管抽查要求。</li>
+</ol>
+<hr>
+<h2 id="二-什么时候不应照搬这套架构-客观适用边界">二、什么时候不应照搬这套架构（客观适用边界） <a class="heading-anchor" href="#二-什么时候不应照搬这套架构-客观适用边界" aria-label="二、什么时候不应照搬这套架构（客观适用边界）">#</a></h2>
+<ul>
+<li><strong>纯内部宏观研报摘要与公开行情检索</strong>：面向投研内部、完全不碰客户实名持仓数据且不对外输出投顾话术的轻量助手，用 <strong>Dify、Coze、n8n</strong> 配合私有化模型部署即可，无需上全套 HITL 审批信封与千次回归门禁。</li>
+<li><strong>试图让 AI 绕过持牌理财顾问直接向客户自动推荐并下单</strong>：确定性护栏旨在做“RM 副驾驶的确定性安全闸门”，绝不替代持牌人员适当性核验与法定双录义务。</li>
+</ul>
+<hr>
+<h2 id="三-三段确定性金融合规护栏架构">三、三段确定性金融合规护栏架构 <a class="heading-anchor" href="#三-三段确定性金融合规护栏架构" aria-label="三、三段确定性金融合规护栏架构">#</a></h2>
+<p>架构将 <code>nexusclaw-guard</code> 零依赖 Python SDK 直接嵌入内网投顾副驾驶服务（私有化部署，零第三方外部传递依赖），执行“进模型前脱敏 -&gt; 出模型前合规与适当性硬校验 -&gt; 发送前 RM 确认与哈希链归档”三段门禁：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">from nexusclaw_guard import NexusClawGuard, ActorContext, GuardDeniedError
+
+guard = NexusClawGuard.from_yaml(&quot;wealth-compliance-policy.yaml&quot;)
+
+FORBIDDEN_PROMISE_PATTERNS = (
+    &quot;保本保息&quot;, &quot;稳赚不赔&quot;, &quot;刚性兑付&quot;, &quot;无本金损失&quot;, &quot;承诺最低收益&quot;,
+)
+
+def draft_wealth_reply(
+    rm_actor: ActorContext,
+    client_risk_tier: int,      # 1..5 (R1-R5)
+    product_risk_tier: int,     # 1..5
+    raw_client_query: str,
+    llm_generate_fn,
+) -&gt; dict:
+    # 1. 模型前脱敏：剥离中/英/日/台/德法定证件与卡号，放行 ISIN/基金代码/产品编码
+    scrubbed = guard.pii.redact(
+        raw_client_query,
+        preserve_business_keys=(&quot;fund_code&quot;, &quot;isin_code&quot;, &quot;product_reg_no&quot;),
+    )
+    # 2. 适当性硬拦截：客户风险承受等级低于产品风险等级直接拒绝生成推介话术
+    if product_risk_tier &gt; client_risk_tier:
+        guard.audit.append(&quot;SUITABILITY_HARD_BLOCK&quot;, {
+            &quot;rm_id&quot;: rm_actor.actor_id,
+            &quot;client_tier&quot;: client_risk_tier,
+            &quot;product_tier&quot;: product_risk_tier,
+        })
+        raise GuardDeniedError(f&quot;SUITABILITY_MISMATCH:R{client_risk_tier}&lt;R{product_risk_tier}&quot;)
+
+    draft = llm_generate_fn(scrubbed.redacted_text)
+
+    # 3. 确定性出站合规护栏：拦截违规收益承诺词并强制附加风险揭示语
+    for banned in FORBIDDEN_PROMISE_PATTERNS:
+        if banned in draft:
+            guard.audit.append(&quot;COMPLIANCE_PHRASE_BLOCK&quot;, {&quot;rm_id&quot;: rm_actor.actor_id, &quot;hit&quot;: banned})
+            raise GuardDeniedError(f&quot;FORBIDDEN_GUARANTEE_PHRASE:{banned}&quot;)
+
+    # 4. 生成规范化 SHA-256 审批草稿信封：必须由持牌 RM 人工确认后方可对外发送
+    envelope = guard.hitl.issue_approval(
+        ticket_id=f&quot;WM-{scrubbed.vault_id}&quot;,
+        actor=rm_actor,
+        action=&quot;send_client_advisory_draft&quot;,
+        payload={&quot;draft_text&quot;: draft, &quot;product_risk_tier&quot;: product_risk_tier},
+        pinned_refs=(&quot;compliance_disclosure_tpl_ref&quot;,),
+    )
+    return {&quot;ticket_id&quot;: envelope.ticket_id, &quot;payload_hash&quot;: envelope.payload_hash, &quot;draft&quot;: draft}</code></pre></div>
+<p>此外，机构合规部每月新增监管禁语或调整适当性规则前，须先经 <code>@nexusclaw/mcp-digital-twin-replay</code> 跑完 1,000 条历史投顾合规回归用例（沿用 FLG-02 全量零回归门禁），确保新规上线不会把老的合规拦截规则意外改松。</p>
+<hr>
+<h2 id="四-可复现基准验证指标-flg-04-v2-0-flg-02-实测口径">四、可复现基准验证指标（FLG-04 v2.0 &amp; FLG-02 实测口径） <a class="heading-anchor" href="#四-可复现基准验证指标-flg-04-v2-0-flg-02-实测口径" aria-label="四、可复现基准验证指标（FLG-04 v2.0 &amp; FLG-02 实测口径）">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">金融合规防线</th><th class="align-left">基线表现</th><th class="align-left">NexusClaw v2.0 / FLG-02 确定性架构</th><th class="align-center">p95 延迟</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>客户身份/账户脱敏与基金代码放行（Track A）</strong></td><td class="align-left">朴素正则：F1 <code>61.60%</code> / 硬负误报 <code>100.00%</code></td><td class="align-left">实体 F1 <strong><code>99.76%</code></strong> / 硬负误报 <strong><code>0.50%</code></strong> / ASR 口述 <code>96.15%</code></td><td class="align-center"><code>0.0270 ms</code></td></tr>
+<tr><td class="align-left"><strong>跨境高净值客户脱敏（Track D <code>ja/tw/de</code>）</strong></td><td class="align-left">单语旧网关：<code>17.00%</code> F1</td><td class="align-left">三语种综合 F1 <strong><code>99.81%</code></strong> / 保险库本地可逆 <code>100.00%</code></td><td class="align-center"><code>0.0327 ms</code></td></tr>
+<tr><td class="align-left"><strong>草稿确认防漂移与防篡改哈希链（Track C）</strong></td><td class="align-left">无指纹锁：TOCTOU <code>0.00%</code> / 哈希链 <code>false</code></td><td class="align-left">外部披露模板 ETag 漂移拦截 <strong><code>100.00%</code></strong> / 2,000 条哈希链 <strong><code>true</code></strong></td><td class="align-center"><code>0.4906 ms</code></td></tr>
+<tr><td class="align-left"><strong>合规词库多轮迭代防退化（FLG-02 <code>30,550</code> 重置）</strong></td><td class="align-left">无门禁：<code>32.41%</code> 历史回归；50 例窗口：<code>14.02%</code></td><td class="align-left"><strong><code>0.00%</code></strong> 历史回归 / 拦截 <strong><code>13</code></strong> 次退化补丁 / 确定性安全锁 <code>100.00%</code></td><td class="align-center"><code>70.17 ms</code> 总计</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="五-诚实披露的金融合规残余边界">五、诚实披露的金融合规残余边界 <a class="heading-anchor" href="#五-诚实披露的金融合规残余边界" aria-label="五、诚实披露的金融合规残余边界">#</a></h2>
+<ol>
+<li><strong>隐喻性暗示承诺的语义盲区</strong>：确定性词法护栏能在 <code>&lt; 0.03 ms</code> 内精确拦死全部明文违禁词与适当性越级，但若模型用极其隐晦的比喻变相暗示“历史十年从未亏过钱”，仍须依赖持牌 RM 人工最终审阅（HITL 确认）与定期合规抽检，绝不可取消“人工确认再发送”这一道硬闸门。</li>
+<li><strong>极度嘈杂语音转写错字与非结构化组合推断</strong>：电话投顾录音若发生 ASR 丢字错转，须辅以原声双录归档；不带显式证件号的客户敏感背景组合（准标识符）仍需靠内网数据分级制度约束。</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

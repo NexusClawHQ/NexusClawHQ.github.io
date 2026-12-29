@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bgGrad7b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bgGrad7b)" rx="12"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#f8fafc" font-size="21" font-weight="700">NexusClaw v1.1: 7-Language Differential Parity Matrix (21,000 Live Evaluations)</text>
+  <text x="36" y="64" fill="#94a3b8" font-size="13">Live cross-SDK verification across C11, Swift 6.2, PHP 8.2, Java 17, Edge TS, Ruby, and Python 3 on 3,000 adversarial vectors</text>
+
+  <!-- KPI Row -->
+  <rect x="32" y="84" width="270" height="84" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.2"/>
+  <text x="52" y="112" fill="#6ee7b7" font-size="11" font-weight="700">7-WAY DECISION PARITY</text>
+  <text x="52" y="144" fill="#f8fafc" font-size="24" font-weight="800">100.0%</text>
+  <text x="150" y="144" fill="#a7f3d0" font-size="13">3000 / 3000</text>
+
+  <rect x="320" y="84" width="270" height="84" rx="10" fill="#0b1f3a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="340" y="112" fill="#93c5fd" font-size="11" font-weight="700">7-WAY STRICT PARITY</text>
+  <text x="340" y="144" fill="#f8fafc" font-size="24" font-weight="800">100.0%</text>
+  <text x="438" y="144" fill="#bfdbfe" font-size="13">3000 / 3000</text>
+
+  <rect x="608" y="84" width="270" height="84" rx="10" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="628" y="112" fill="#c4b5fd" font-size="11" font-weight="700">TOTAL LIVE EVALUATIONS</text>
+  <text x="628" y="144" fill="#f8fafc" font-size="24" font-weight="800">21,000</text>
+  <text x="730" y="144" fill="#ddd6fe" font-size="13">0 crashes</text>
+
+  <rect x="896" y="84" width="272" height="84" rx="10" fill="#2a1205" stroke="#f97316" stroke-width="1.2"/>
+  <text x="916" y="112" fill="#fdba74" font-size="11" font-weight="700">PAIRWISE AGREEMENT</text>
+  <text x="916" y="144" fill="#f8fafc" font-size="24" font-weight="800">21 / 21</text>
+  <text x="1008" y="144" fill="#fed7aa" font-size="13">pairs at 100.0%</text>
+
+  <!-- Left Panel: Track Breakdown -->
+  <rect x="32" y="184" width="510" height="412" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="54" y="208" fill="#f8fafc" font-size="15" font-weight="700">Strict Track-by-Track 7-Language Agreement</text>
+  
+      <text x="54" y="228" fill="#f8fafc" font-size="13" font-weight="600">PII Governance Track (1,000 vectors)</text>
+      <text x="510" y="228" text-anchor="end" fill="#6ee7b7" font-size="13" font-weight="700">1000/1000 (100.0%)</text>
+      <text x="54" y="245" fill="#94a3b8" font-size="11">Strict entity-type set &amp; decision parity across 7 SDKs</text>
+      <rect x="54" y="254" width="456" height="18" rx="5" fill="#1e293b"/>
+      <rect x="54" y="254" width="456" height="18" rx="5" fill="#10b981"/>
+    
+      <text x="54" y="316" fill="#f8fafc" font-size="13" font-weight="600">5-Layer SQL AST Track (1,000 vectors)</text>
+      <text x="510" y="316" text-anchor="end" fill="#6ee7b7" font-size="13" font-weight="700">1000/1000 (100.0%)</text>
+      <text x="54" y="333" fill="#94a3b8" font-size="11">Strict blocked-layer &amp; decision parity across 7 SDKs</text>
+      <rect x="54" y="342" width="456" height="18" rx="5" fill="#1e293b"/>
+      <rect x="54" y="342" width="456" height="18" rx="5" fill="#3b82f6"/>
+    
+      <text x="54" y="404" fill="#f8fafc" font-size="13" font-weight="600">HITL Write Gate Track (1,000 vectors)</text>
+      <text x="510" y="404" text-anchor="end" fill="#6ee7b7" font-size="13" font-weight="700">1000/1000 (100.0%)</text>
+      <text x="54" y="421" fill="#94a3b8" font-size="11">Decision + SoD + ETag drift + single-use replay parity</text>
+      <rect x="54" y="430" width="456" height="18" rx="5" fill="#1e293b"/>
+      <rect x="54" y="430" width="456" height="18" rx="5" fill="#8b5cf6"/>
+    
+      <text x="54" y="492" fill="#f8fafc" font-size="13" font-weight="600">Canonical SHA-256 paramsHash (1,000 vectors)</text>
+      <text x="510" y="492" text-anchor="end" fill="#6ee7b7" font-size="13" font-weight="700">1000/1000 (100.0%)</text>
+      <text x="54" y="509" fill="#94a3b8" font-size="11">Bit-for-bit 64-hex digest parity (10.0 == 10, -0.0 == 0)</text>
+      <rect x="54" y="518" width="456" height="18" rx="5" fill="#1e293b"/>
+      <rect x="54" y="518" width="456" height="18" rx="5" fill="#f97316"/>
+    
+  <text x="54" y="576" fill="#94a3b8" font-size="11">Discrepancies: 0 | Expected-intent accuracy: 100.0% across all 7 languages.</text>
+
+  <!-- Right Panel: 7x7 Pairwise Matrix -->
+  <rect x="560" y="184" width="608" height="412" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="584" y="208" fill="#f8fafc" font-size="15" font-weight="700">7 x 7 Pairwise Decision Agreement Matrix (3,000 Shared Vectors)</text>
+  <text x="681" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">C11</text><text x="636" y="274" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">C11</text>
+        <rect x="648" y="250" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="681" y="275" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="718" y="250" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="250" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="821" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="250" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="891" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="250" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="961" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="250" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="250" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="1101" y="275" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="751" y="236" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="700">Swift 6</text><text x="636" y="318" text-anchor="end" fill="#fdba74" font-size="11" font-weight="700">Swift 6</text>
+        <rect x="648" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="681" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="294" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="751" y="319" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="788" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="821" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="891" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="961" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="294" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1101" y="319" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="821" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">PHP 8</text><text x="636" y="362" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">PHP 8</text>
+        <rect x="648" y="338" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="681" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="338" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="338" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="821" y="363" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="858" y="338" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="891" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="338" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="961" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="338" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="338" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="1101" y="363" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="891" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Java 17</text><text x="636" y="406" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">Java 17</text>
+        <rect x="648" y="382" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="681" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="382" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="382" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="821" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="382" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="891" y="407" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="928" y="382" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="961" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="382" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="382" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="1101" y="407" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="961" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Edge TS</text><text x="636" y="450" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">Edge TS</text>
+        <rect x="648" y="426" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="681" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="426" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="426" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="821" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="426" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="891" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="426" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="961" y="451" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="998" y="426" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="426" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="1101" y="451" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="1031" y="236" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="700">Ruby</text><text x="636" y="494" text-anchor="end" fill="#fdba74" font-size="11" font-weight="700">Ruby</text>
+        <rect x="648" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="681" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="821" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="891" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="961" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="470" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="1031" y="495" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+        <rect x="1068" y="470" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1101" y="495" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      <text x="1101" y="236" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Py 3</text><text x="636" y="538" text-anchor="end" fill="#cbd5e1" font-size="11" font-weight="700">Py 3</text>
+        <rect x="648" y="514" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="681" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="718" y="514" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="751" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="788" y="514" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="821" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="858" y="514" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="891" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="928" y="514" width="66" height="40" rx="6" fill="#065f46" stroke="#1f2937" stroke-width="1"/>
+        <text x="961" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="998" y="514" width="66" height="40" rx="6" fill="#047857" stroke="#34d399" stroke-width="1"/>
+        <text x="1031" y="539" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="700">100.0%</text>
+      
+        <rect x="1068" y="514" width="66" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <text x="1101" y="539" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">SELF</text>
+      
+  <text x="584" y="580" fill="#94a3b8" font-size="11">Highlighted cells mark newly verified Swift 6.2 and Ruby cross-language pairs (11 new pairs, all 100.0%).</text>
+
+  <!-- Footer -->
+  <text x="36" y="630" fill="#94a3b8" font-size="11">Corpus p50 latency (PII / SQL / HITL):  C11: 1.8/2.8/4.7 us   |   Swift 6: 2.8/7.0/15.9 us   |   PHP 8: 5.5/26.3/22.5 us   |   Java 17: 46.8/14.8/59.7 us</text>
+  <text x="36" y="652" fill="#94a3b8" font-size="11">                                        Edge TS: 3.7/8.5/119.6 us   |   Ruby: 19.0/53.0/133.0 us   |   Py 3: 28.9/26.9/51.5 us</text>
+</svg>

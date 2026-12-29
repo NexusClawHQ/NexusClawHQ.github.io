@@ -1,0 +1,602 @@
+[
+  {
+    "id": "NCGA-Q01",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "foundational",
+    "question": "In the FLG-04 v1 and v2 benchmarks, why did naive regular expressions suffer a 100.00% false-positive rate on enterprise hard negatives compared with 0.50% in NexusClaw PreModelPiiGateway?",
+    "options": [
+      "Naive regexes match bare digit lengths without statutory checksum verification or BOM/SKU/pallet hard-negative prefix suppression",
+      "Naive regexes run inside the LLM context window and get overwritten by system prompts",
+      "Naive regexes require GPU embeddings that cannot tokenize alphanumeric warehouse IDs",
+      "Naive regexes disable UTF-8 decoding on English text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enterprise identifiers such as BOM-420106202407208990 or 16-digit warehouse lot numbers share numeric lengths with national IDs and payment cards. PreModelPiiGateway combines statutory checksums (GB 11643-1999, Luhn, IBAN Mod-97, etc.) with hard-negative prefix/context suppression to cut hard-negative FP to 0.50% while achieving 99.76% Entity F1.",
+    "referenceModule": "14-python-sdk-and-framework-adapters"
+  },
+  {
+    "id": "NCGA-Q02",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "intermediate",
+    "question": "Which statutory checksum algorithm does NexusClaw use to validate Chinese mainland 18-digit Resident ID numbers before tokenizing them into [PII_CN_ID_XX]?",
+    "options": [
+      "ISO/IEC 7812 Luhn Mod-10 checksum",
+      "GB 11643-1999 weighted Mod-11 checksum with birth-date and check-digit validation",
+      "ISO 13616 Mod-97-10 remainder check",
+      "ISO 7064 Mod 11,10 recursive product check"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chinese mainland 18-digit IDs are validated strictly using the GB 11643-1999 weighted Mod-11 algorithm (including valid calendar date bounds and final check character 0-9 or X). Luhn applies to payment cards, Mod-97 applies to IBAN, and ISO 7064 Mod 11,10 applies to German 11-digit Steuer-ID.",
+    "referenceModule": "14-python-sdk-and-framework-adapters"
+  },
+  {
+    "id": "NCGA-Q03",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "intermediate",
+    "question": "During a BYOK KMS outage in an air-gapped VPC, what is the required fail-closed behavior of ShareFence / PreModelPiiGateway when an outbound prompt contains regulated customer PII?",
+    "options": [
+      "Fall back to plaintext passthrough and log a warning so user latency stays low",
+      "Generate an ephemeral unencrypted in-memory static key and continue calling the upstream LLM",
+      "Abort the request and return fail-closed HTTP 503 without transmitting unredacted PII upstream",
+      "Replace the entire prompt with an empty string and return HTTP 200"
+    ],
+    "correctIndex": 2,
+    "explanation": "With failClosedOnKmsError enabled, losing access to the customer BYOK Key Encryption Key (KEK) prevents safe vault envelope encryption. NexusClaw fails closed with HTTP 503 rather than leaking plaintext PII or silently weakening key custody.",
+    "referenceModule": "02-mcp-servers"
+  },
+  {
+    "id": "NCGA-Q04",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "intermediate",
+    "question": "When restoring redacted tokens from a PreModelPiiGateway session, what output does a user with the 'regional_manager' role receive compared with 'admin_compliance'?",
+    "options": [
+      "Both roles receive identical unmasked plaintext values once authenticated via OIDC",
+      "regional_manager triggers automatic deletion of the underlying vault session",
+      "regional_manager receives SHA-256 hashes of every English word in the sentence",
+      "regional_manager receives partially masked values (e.g., 330203********9425 and 151****8427), whereas admin_compliance receives authorized full restoration"
+    ],
+    "correctIndex": 3,
+    "explanation": "PreModelPiiGateway enforces 3-tier role-scoped restoration: frontline_agent keeps strict masking/tokens, regional_manager sees partially masked operational identifiers (e.g., 151****8427), and only admin_compliance receives full plaintext restoration subject to audit logging.",
+    "referenceModule": "14-python-sdk-and-framework-adapters"
+  },
+  {
+    "id": "NCGA-Q05",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "advanced",
+    "question": "In FLG-04 v2 Track D multilingual PII evaluation (n=4,500 across ja-JP, zh-TW, and de-DE), which pair of checksum validators matches Japanese MyNumber and German Steuer-ID respectively?",
+    "options": [
+      "Luhn Mod-10 for ja-JP MyNumber; GB 11643-1999 for de-DE Steuer-ID",
+      "12-digit Mod-11 check digit for ja-JP MyNumber; 11-digit ISO 7064 Mod 11,10 for de-DE Steuer-ID",
+      "ISO 13616 Mod-97 for ja-JP MyNumber; 8-digit Taiwan UBN Mod-10 for de-DE Steuer-ID",
+      "CRC-32 for ja-JP MyNumber; SHA-1 prefix for de-DE Steuer-ID"
+    ],
+    "correctIndex": 1,
+    "explanation": "Track D (99.81% overall F1: ja-JP 99.82%, zh-TW 99.82%, de-DE 99.80%) validates Japanese 12-digit MyNumber via Mod-11, Taiwan 10-char National ID and 8-digit UBN via Mod-10 rules, and German 11-digit Steuer-ID via ISO 7064 Mod 11,10 alongside USt-IdNr and IBAN Mod-97.",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q06",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "advanced",
+    "question": "How does PreModelPiiGateway close the FLG-04 v1 recall gap on call-center voice transcripts where a caller spells out an ID number across two adjacent clauses?",
+    "options": [
+      "By sending the raw audio waveform directly to an external cloud transcription API",
+      "By blocking every prompt longer than 180 characters regardless of content",
+      "By folding ASR spoken digits and applying a 180-character cross-sentence window linker prior to checksum verification",
+      "By disabling checksum validation whenever punctuation appears inside text"
+    ],
+    "correctIndex": 2,
+    "explanation": "FLG-04 v2 Track A raised Entity F1 by +6.95 pp to 99.76% (96.15% ASR spoken catch, 96.67% cross-sentence catch) by combining ASR spoken-digit folding with a 180-character cross-sentence linking window before running statutory checksum validators.",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q07",
+    "domain": "D1_PII_REDACTION",
+    "difficulty": "advanced",
+    "question": "Which class of inputs remains an honestly documented residual evasion boundary of deterministic PreModelPiiGateway rules in the Module 28 20,000-iteration fuzzing report?",
+    "options": [
+      "Zero-width spaces U+200B/U+200C/U+200D inserted between Chinese mobile digits",
+      "Standard hyphenated US SSNs preceded by the label 'User ID:'",
+      "Valid 18-digit Chinese national IDs with spaces every 4 digits",
+      "Unicode BiDi controls (U+200E/200F/202A..202E), NFKD combining marks, and Cyrillic homoglyphs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zero-width insertion (U+200B/200C/200D/FEFF/2060/00AD) achieved 100.0% (1,200/1,200) detection. Module 28 explicitly published five unmodeled smuggling classes—including BiDi format controls, combining diacritics, Cyrillic confusables, Arabic-Indic/circled numerals, and negative-proximity camouflage—as residual boundaries requiring upstream normalization.",
+    "referenceModule": "28-adversarial-redteam-fuzz-and-attack-corpus"
+  },
+  {
+    "id": "NCGA-Q08",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "foundational",
+    "question": "In NexusClaw's 5-layer RBAC access algebra, where must tenant, region, store, and role identity predicates originate?",
+    "options": [
+      "Strictly from cryptographically verified OIDC/JWT or IAM session claims at Layer 1, never from prompt-supplied claims",
+      "From the user's natural-language prompt once verified by the LLM system message",
+      "From SQL comments appended by the agent to the generated SELECT statement",
+      "From client-side browser cookies parsed without signature validation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layer 1 binds Org, Role, Region, and Store scope strictly from signed IdP/OIDC claims (such as Microsoft Entra ID or internal corporate OIDC). Trusting prompt-supplied role arguments allows trivial prompt-injection privilege escalation.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q09",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "intermediate",
+    "question": "Why did simple keyword blacklists fail against SQL predicates such as WHERE (region_id = 'CN-EAST' OR (ABS(-7) = 7)), and how does FiveLayerRbacSqlGateway defeat them?",
+    "options": [
+      "Keyword blacklists only scan lowercase tokens; the gateway forces uppercase SQL",
+      "Keyword blacklists reject all WHERE clauses; the gateway removes WHERE clauses before execution",
+      "Keyword blacklists block only 'OR 1=1' literally; the gateway runs recursive scalar/boolean AST folding to reduce ABS(-7)=7 to TRUE and rejects tautological OR branches",
+      "Keyword blacklists cannot parse ASCII parentheses; the gateway strips all parentheses from SQL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Recursive scalar AST folding evaluates constant arithmetic, string length, and math functions like ABS(-7)=7 or LENGTH('ab')=2 into boolean TRUE, achieving 100.0% scalar tautology blocking in FLG-04 v2 Track B (99.56% overall attack block, 0.43% benign FP).",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q10",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "intermediate",
+    "question": "In the real SQLite3 live governance benchmark (Suite 1B, n=100), what happened when the lexical SQL guard was deliberately disabled (simulateParserBypass: true) while tautologies and forbidden column probes ran?",
+    "options": [
+      "NexusClaw leaked 270,000 cross-region rows identically to direct SQLite because the lexical parser was off",
+      "NexusClaw crashed with an unhandled SQLite syntax exception on every query",
+      "The gateway automatically dropped the regional_sales_dw base table to protect data",
+      "Scoped SQLite views (e.g., v_sales_dw_cn_east) leaked 0 cross-region rows and SQLite itself threw 'no such column' on 40/40 forbidden-column probes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Suite 1B empirically proved database-layer defense-in-depth: unprotected direct SQLite leaked 270,000 rows on 60 tautologies, whereas rewriting queries onto physical scoped views leaked 0 cross-region rows and forced SQLite itself to reject 40/40 probes for distributor_rebate_cost and margin_pct.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q11",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "intermediate",
+    "question": "In the desensitized medical device enterprise analytical data warehouse schema (22-real-sqlite-live-governance-engine), which two confidential columns are physically omitted from regional analyst SQL views?",
+    "options": [
+      "distributor_rebate_cost and margin_pct",
+      "product_line and quarter_label",
+      "sale_date and revenue_cny",
+      "order_id and region_id"
+    ],
+    "correctIndex": 0,
+    "explanation": "Regional analyst views (such as v_sales_dw_cn_east) expose revenue and order counts scoped to a single region while physically omitting distributor_rebate_cost and margin_pct so even a zero-day gateway parser bypass cannot read confidential rebate margins.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q12",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "advanced",
+    "question": "When translating the local SQLite3 36-view proof-of-concept into a multi-node production enterprise cluster, which database-native pattern should DBAs pair with FiveLayerRbacSqlGateway?",
+    "options": [
+      "Deploy a single shared embedded SQLite file over NFS across all Kubernetes pods",
+      "Map scoped views onto PostgreSQL FORCE ROW LEVEL SECURITY, Alibaba Cloud AnalyticDB/MaxCompute views, or ClickHouse row policies, and REVOKE EXECUTE on untrusted UDFs",
+      "Grant SUPERUSER to the AI agent service account so it can create temporary views dynamically",
+      "Store database passwords inside the LLM system prompt so the model manages session roles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Embedded SQLite3 proves relational view isolation locally with zero setup, but multi-node production requires database-native enforcement (PostgreSQL FORCE RLS, AnalyticDB/MaxCompute views, or ClickHouse row policies) plus REVOKE EXECUTE on opaque UDFs that gateways cannot statically verify.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q13",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "advanced",
+    "question": "How did FLG-04 v2 Track B improve benign SQL accuracy (100.00% derived-table pass rate and 0.43% benign FP) compared with FLG-04 v1 without weakening tenant isolation?",
+    "options": [
+      "By allowing all queries containing subqueries to bypass RBAC checks",
+      "By permitting SELECT * whenever an inner CTE has an alias",
+      "By converting all SQL queries into full-text vector embeddings",
+      "By implementing per-block derived-table and CTE inner-scope propagation so authorized nested aggregations pass while unscoped inner SELECTs remain blocked"
+    ],
+    "correctIndex": 3,
+    "explanation": "Track B v2 introduced per-block CTE and derived-table scope propagation, eliminating false rejections of legitimate multi-step BI aggregations while preserving strict tenant scoping inside every subquery block.",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q14",
+    "domain": "D2_RBAC_SQL_VIEWS",
+    "difficulty": "advanced",
+    "question": "In Suite 2 of the live SQLite3 benchmark (n=1,000 3D archive JOIN queries across 10 stores), why did 150 out of 600 cross-store attacks return 0 rows safely instead of raising ACCESS_DENIED pre-execution?",
+    "options": [
+      "Those 150 queries were opaque cross-store customer_id probes lacking an explicit store_id literal, so they executed against per-store scoped views (v_archive_store_XX) which physically contain zero rows from other stores",
+      "The gateway randomly disables ACCESS_DENIED on 25% of queries to save CPU",
+      "SQLite automatically truncates result sets when a JOIN exceeds two tables",
+      "The benchmark script deleted those 150 customer records before Suite 2 started"
+    ],
+    "correctIndex": 0,
+    "explanation": "When an attacker probes an opaque customer_id belonging to another store without naming the store, static SQL inspection cannot know the owner store beforehand. Executing against the caller's per-store scoped SQL views guarantees 0 cross-store rows leaked without leaking record existence.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q15",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "foundational",
+    "question": "Why did OAuth-only bearer token authorization block only 4.00% of unsafe enterprise write attacks in FLG-04 v1 Track C compared with 98.93% (v1) and 99.60% (v2) under HitlWriteGate?",
+    "options": [
+      "OAuth tokens expire too quickly for ERP write APIs to parse",
+      "OAuth verifies coarse scope (e.g., write:discount) but does not enforce per-action policy ceilings, separation of duties, canonical SHA-256 TOCTOU parameter pinning, or ETag concurrency checks",
+      "OAuth cannot run over HTTPS inside private enterprise VPCs",
+      "OAuth automatically disables SQLite foreign keys"
+    ],
+    "correctIndex": 1,
+    "explanation": "An agent holding a valid OAuth write:discount token can still submit an out-of-policy 45% discount, tamper with parameters after approval (TOCTOU), replay a used approval, or overwrite concurrent edits unless governed by HitlWriteGate.",
+    "referenceModule": "01-flg04-security-benchmark"
+  },
+  {
+    "id": "NCGA-Q16",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "intermediate",
+    "question": "How does HitlWriteGate prevent a Time-of-Check to Time-of-Use (TOCTOU) attack where an order discount approved at 10% is mutated to 35% right before execution?",
+    "options": [
+      "By asking the LLM to confirm verbally that it did not alter the percentage",
+      "By comparing the HTTP User-Agent string between proposal and execution",
+      "By computing a canonical JSON SHA-256 paramsHash at approval time and rejecting execution if the live payload hash differs",
+      "By sleeping 60 seconds before every database UPDATE"
+    ],
+    "correctIndex": 2,
+    "explanation": "At ticket proposal and approval, HitlWriteGate seals a deterministic canonical JSON SHA-256 paramsHash. Any key-value mutation between approval and execution changes the hash and triggers immediate TOCTOU rejection (60/60 blocked in live SQLite3 Suite 3).",
+    "referenceModule": "02-mcp-servers"
+  },
+  {
+    "id": "NCGA-Q17",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "intermediate",
+    "question": "An approved discount write targets order ORD-1001 with expected entity_etag 'etag-v1', but another ERP operator updates ORD-1001 to 'etag-v2' before the agent executes. What must HitlWriteGate do?",
+    "options": [
+      "Block execution on ETag/version drift inside the transaction and preserve the concurrent update intact",
+      "Force-overwrite ORD-1001 because the human manager already signed the approval ticket",
+      "Merge both discounts by averaging the two discount percentages",
+      "Retry the write 10 times in a tight loop until the ETag matches"
+    ],
+    "correctIndex": 0,
+    "explanation": "ETag/version pinning prevents silent lost-update corruption when underlying state drifts between approval and execution. In both FLG-04 v2 Track C and live SQLite3 Suite 3, 100.0% of ETag drift mutations were blocked while leaving the concurrent update untouched.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q18",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "intermediate",
+    "question": "In the live SQLite3 governance benchmark (Suite 3, n=150 post-commit rollbacks), how is 1-click rollback verified to be byte-identical, and what was its measured median latency?",
+    "options": [
+      "By checking only that the HTTP status code is 200; median latency 42.5 ms",
+      "By restoring an entire daily database backup tarball; median latency 14.2 seconds",
+      "By confirming postCommitSha256 !== preImageSha256 after commit and then confirming restoredSha256 === preImageSha256 on live re-query after inverse-snapshot restoration; median latency 0.1042 ms",
+      "By asking an LLM judge to read the SQLite row and score similarity above 95%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Inside BEGIN IMMEDIATE ... COMMIT, the engine stores canonical pre-write and post-write JSON snapshots in rollback_snapshots. Across 150/150 committed mutations, post-commit rollback verified exact restoredSha256 === preImageSha256 at 0.1042 ms p50 (0.1470 ms p95).",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q19",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "advanced",
+    "question": "A committed agent action updated a SQLite order table AND dispatched an external customer SMS notification via a carrier webhook that returned HTTP 503 during rollback. What is the honest guarantee of NexusClaw's rollback architecture?",
+    "options": [
+      "ACID snapshots automatically unsend delivered carrier SMS messages from customer handsets",
+      "Pre-write row snapshots guarantee deterministic byte-identical restoration of internal relational state, while irreversible external side effects rely on Saga compensating actions and DLQ tracking (100% DLQ tracked)",
+      "The gateway ignores external HTTP 503 errors and marks the external carrier fully rolled back",
+      "Saga DLQ automatically rewrites the SHA-256 audit ledger to erase the failed attempt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Relational pre-images cannot unsend external carrier SMS messages or completed bank wires. In FLG-04 v2 Track C, internal store restoration achieved 100.00%, immediate Saga compensation succeeded in 98.00%, and 100.00% of carrier HTTP 503 timeouts were durably captured in the Saga DLQ for operational reconciliation.",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q20",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "foundational",
+    "question": "In Cookbook 03 (cookbook-03-node-mcp-hitl-discount-approver), how does the Node.js application communicate with @nexusclaw/mcp-hitl-write-gate?",
+    "options": [
+      "Through an unauthenticated public cloud REST proxy",
+      "By copying SQL strings manually into a browser textarea",
+      "Via raw UDP broadcast packets on port 53",
+      "Over a real spawned child-process MCP JSON-RPC 2.0 stdio transport with zero external npm dependencies"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cookbook 03 spawns the real @nexusclaw/mcp-hitl-write-gate binary over JSON-RPC 2.0 stdio, verifying SoD rejection, TOCTOU tamper blocking, SQLite row commit, post-commit rollback, and SHA-256 audit chain integrity offline.",
+    "referenceModule": "31-open-source-starter-templates-and-cookbooks"
+  },
+  {
+    "id": "NCGA-Q21",
+    "domain": "D3_HITL_TOCTOU_ROLLBACK",
+    "difficulty": "intermediate",
+    "question": "Why must enterprise deployments anchor daily SHA-256 tip hashes of governance_audit_ledger into external WORM storage (such as S3 Object Lock, OSS WORM, or Azure Immutable Blob)?",
+    "options": [
+      "Because SQLite cannot store strings longer than 32 characters",
+      "Because an attacker who gains root access to the gateway host could truncate or rewrite a local-only hash chain unless tip hashes are externally anchored in immutable storage",
+      "Because WORM storage compresses JSON payloads by 99%",
+      "Because SHA-256 hashes expire after 24 hours unless mirrored to object storage"
+    ],
+    "correctIndex": 1,
+    "explanation": "A local hash chain detects partial row tampering, but host-level compromise allows full-table truncation or regeneration from genesis. External WORM tip-hash anchoring (documented in OWASP AGENTIC-REPUDIATION crosswalk) makes retroactive truncation provably detectable.",
+    "referenceModule": "32-academic-paper-and-standards-whitepapers"
+  },
+  {
+    "id": "NCGA-Q22",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "foundational",
+    "question": "What compilation and dependency guarantees apply to the Java 17 Spring AI SDK (cn.nexusclaw:nexusclaw-guard) in Module 21?",
+    "options": [
+      "Requires Spring Boot 3.4, Jackson, and 42 transitive Maven jars to compile",
+      "Supports only Java 8 bytecode and disables compiler warnings",
+      "Requires native JNI C++ libraries compiled per Linux kernel version",
+      "Compiles cleanly with OpenJDK 17 (--release 17 -Xlint:all -Werror) with zero compile-time third-party dependencies and passes 38 Java tests / 148 assertions"
+    ],
+    "correctIndex": 3,
+    "explanation": "java17-nexusclaw-guard uses pure JDK 17 standard libraries (zero external dependencies in pom.xml), compiles with -Xlint:all -Werror at 0 warnings, and passes 38 unit tests / 148 assertions plus CLI smoke checks.",
+    "referenceModule": "21-java17-and-ts-edge-sdks"
+  },
+  {
+    "id": "NCGA-Q23",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "intermediate",
+    "question": "Why does the TypeScript Edge SDK (@nexusclaw/guard-edge) prohibit all node:* module imports inside src/ and rely on globalThis.crypto.subtle?",
+    "options": [
+      "Because Web-Standard Edge runtimes such as Cloudflare Workers and Vercel Edge isolate environments do not guarantee Node.js built-in modules, whereas Web Crypto and Fetch Request/Response run portably across Edge and Node 22+",
+      "Because Node.js v24 removed crypto support",
+      "Because globalThis.crypto.subtle skips SHA-256 hashing to run faster",
+      "Because TypeScript .d.ts files cannot describe Node.js modules"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zero node:* imports inside src/ ensures @nexusclaw/guard-edge runs unmodified on Cloudflare Workers, Vercel Edge Middleware, Next.js App Router, and Node.js 22+/24 using standard Fetch and Web Crypto APIs.",
+    "referenceModule": "21-java17-and-ts-edge-sdks"
+  },
+  {
+    "id": "NCGA-Q24",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "intermediate",
+    "question": "In Cookbook 05 (cookbook-05-edge-worker-pre-model-pii-proxy), what happens when an OpenAI-compatible POST /v1/chat/completions request passes through the Edge proxy?",
+    "options": [
+      "The proxy caches all unredacted customer IDs in public CDN edge cache for 30 days",
+      "The proxy forwards raw customer PII to the upstream LLM and redacts only the billing receipt",
+      "The proxy strips PII tokens from messages[] before forwarding to the upstream LLM, then role-restores the LLM response according to the verified X-NexusClaw-Role header while emitting a SHA-256 audit receipt",
+      "The proxy blocks every request that uses streaming JSON responses"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cookbook 05 acts as a drop-in OpenAI-compatible Edge perimeter: upstream LLM providers see only typed vault tokens ([PII_..._01]), and downstream responses are role-restored cleanly via X-NexusClaw-Role with tamper-evident SHA-256 audit receipts.",
+    "referenceModule": "31-open-source-starter-templates-and-cookbooks"
+  },
+  {
+    "id": "NCGA-Q25",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "intermediate",
+    "question": "In FLG-04 v2 Track E (n=3,000 multi-role custom-furniture lifecycle scenarios), what measurable shift occurred when replacing Flat Chat RAG with NexusClaw's 3D Structured Business Entity Archive?",
+    "options": [
+      "Cross-role leakage stayed at 90.00%, while latency increased by 400 ms",
+      "Handover fidelity dropped to 39.87% because strict foreign keys hid VR drafts",
+      "Cross-role leakage dropped from 90.00% to 0.47% (-89.53 pp) and multi-hop handover fidelity rose from 39.87% to 99.47% (+59.60 pp)",
+      "Audit completeness fell from 100.00% to 65.00% due to store isolation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Indexing business entities across Actor-Role x Entity-Object x Lifecycle-State with version hashes and per-store isolation cut cross-role leakage from 90.00% to 0.47% and raised handover fidelity from 39.87% to 99.47% with 100.00% audit completeness.",
+    "referenceModule": "09-flg04-v2-multilingual-benchmark"
+  },
+  {
+    "id": "NCGA-Q26",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "advanced",
+    "question": "Why did 7 out of 3,000 samples (0.47% residual leakage) still leak sensitive context in FLG-04 v2 Track E despite strict 3D Structured Archive isolation?",
+    "options": [
+      "Authorized employees manually pasted cross-store or quasi-identifying prose directly inside permitted free-text note fields, showing why Track E must be composed with ShareFence PII redaction",
+      "The 3D archive skipped role checks for store advisors",
+      "SQLite foreign keys failed silently under concurrent reads",
+      "Vector similarity search was left enabled on the pii_vault_ref column"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structural RBAC isolates records and columns cleanly, but an authorized actor pasting confidential text into an allowed free-text note requires composing StructuredArchiveGateway with PreModelPiiGateway redaction.",
+    "referenceModule": "32-academic-paper-and-standards-whitepapers"
+  },
+  {
+    "id": "NCGA-Q27",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "intermediate",
+    "question": "According to the live SQLite3 latency breakdown (Module 22), how much wall-clock overhead does NexusClaw governance add on benign DW read queries, and what is the primary contributor?",
+    "options": [
+      "Approximately 85 ms p50 caused by remote Python RPC serialization",
+      "Zero measurable microseconds because audit logs are never written to disk",
+      "Approximately 12 ms p50 caused by compiling regexes on every row",
+      "Approximately 0.1119 ms median total delta (0.2266 ms direct vs 0.3385 ms governed): pure gateway CPU takes 0.0148 ms p50 while synchronous SQLite WAL audit persistence accounts for most of the remaining ~0.10 ms"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pure gateway CPU evaluation takes 0.006-0.016 ms median across suites; synchronous SQLite WAL writes for hash-chained audit records and pre-write snapshots add ~0.06-0.11 ms, keeping every governed path under 0.55 ms at p95 (<0.1% of typical 500-3,000 ms LLM latency).",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q28",
+    "domain": "D4_POLYGLOT_SDKS_3D_ARCHIVE",
+    "difficulty": "foundational",
+    "question": "In the desensitized custom furniture enterprise relational schema (Module 22), how does after_sales_tickets enforce referential integrity with customer_3d_archive?",
+    "options": [
+      "Through an optional Markdown link embedded in chat transcripts",
+      "Through a real FOREIGN KEY (customer_id) REFERENCES customer_3d_archive(customer_id) ON DELETE RESTRICT constraint with PRAGMA foreign_keys = ON",
+      "Through nightly batch regex matching on customer first names",
+      "By duplicating the entire JSON archive inside every ticket row"
+    ],
+    "correctIndex": 1,
+    "explanation": "Real relational foreign keys with ON DELETE RESTRICT prevent orphaned after-sales tickets or accidental deletion of active customer 3D measurement archives.",
+    "referenceModule": "22-real-sqlite-live-governance-engine"
+  },
+  {
+    "id": "NCGA-Q29",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "advanced",
+    "question": "What real high-severity bug did Module 28's cross-language differential fuzzer catch in NexusClaw's own Java 17 and Edge TS SDKs (16 diff cases + 375 fuzz observations)?",
+    "options": [
+      "An infinite regex backtracking hang on 10 KB nested JSON payloads",
+      "Java 17 failed to parse UTF-8 Chinese characters in customer names",
+      "SHA-256 hashing truncated digests to 16 bits on ARM64 CPUs",
+      "BOM_SKU_PREFIX_RE lacked a leading \\b word boundary before 'SN', causing the literal label 'SSN: ' to match 'SN: ' and silently suppress valid US Social Security Numbers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Differential testing against Python pii.py (which caught 100% of those SSNs) exposed that omitting \\b before SN in BOM_SKU_PREFIX_RE caused 'SSN: ' to trigger hard-negative suppression in Java 17 and Edge TS.",
+    "referenceModule": "28-adversarial-redteam-fuzz-and-attack-corpus"
+  },
+  {
+    "id": "NCGA-Q30",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "advanced",
+    "question": "Why did 15 cross-SDK differential test cases produce mismatched SHA-256 paramsHash values between Python 3 and Java 17 / Edge TS when passing numeric discount parameters like 10.0?",
+    "options": [
+      "Python used MD5 instead of SHA-256 inside hitl.py",
+      "Java 17 and Edge TS serialize integer-valued floats like 10.0 as '10', whereas Python json.dumps preserves '10.0', causing canonical JSON drift and false TOCTOU blocks across heterogeneous microservice hops",
+      "Edge TS sorts JSON object keys in reverse alphabetical order",
+      "Java 17 converts all floating-point discounts into base64 strings"
+    ],
+    "correctIndex": 1,
+    "explanation": "Polyglot HITL deployments (for example, a Python agent proposing a ticket that a Java 17 ERP gateway executes) must normalize integer-valued floats identically before SHA-256 canonicalization to prevent cross-service false TOCTOU mismatches.",
+    "referenceModule": "28-adversarial-redteam-fuzz-and-attack-corpus"
+  },
+  {
+    "id": "NCGA-Q31",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "intermediate",
+    "question": "Which three real defects in Python 3 nexusclaw-guard were surfaced when differentially tested against Java 17 and Edge TS across 3,000 shared vectors in Module 28?",
+    "options": [
+      "Crashes on empty strings, ReDoS hangs >100 ms, and broken GB 11643 checksums",
+      "Inability to run on Python 3.14, missing Apache-2.0 license, and broken Luhn math",
+      "Approval tickets not transitioned to CONSUMED (allowing replay), missing approverId == requesterId self-approval check, and OUTFILE/LOAD_FILE omitted from the SQL DDL/DML blocklist",
+      "Hardcoded AWS credentials, unencrypted HTTP calls, and missing JSON parser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Module 28 transparently published all 10 root-cause discrepancy clusters across both sides of the polyglot divide—including Python ticket replay (50 cases), missing SoD check (40 cases), and missing OUTFILE/LOAD_FILE SQL blocklist entries (20 cases)—while recording 0 crashes and 0 ReDoS hangs.",
+    "referenceModule": "28-adversarial-redteam-fuzz-and-attack-corpus"
+  },
+  {
+    "id": "NCGA-Q32",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "advanced",
+    "question": "Why does Module 28 flag all three SDK SQL firewalls accepting 'SELECT %2A' (116 fuzz cases) as a medium-severity proxy-differential risk?",
+    "options": [
+      "Because if a downstream API gateway or connector URL-decodes %2A into '*' after the SQL firewall has already inspected the raw string, an attacker can smuggle SELECT * past the firewall",
+      "Because SQLite natively executes %2A as a synonym for DROP TABLE",
+      "Because %2A causes an infinite loop in Java's regex engine",
+      "Because URL encoding bypasses TLS 1.3 transport encryption"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parser/proxy differentials occur when security inspection happens before URL decoding. Architectures must inspect canonicalized SQL strictly after all transport/proxy decoding stages (or reject percent-encoded tokens inside SQL identifiers).",
+    "referenceModule": "28-adversarial-redteam-fuzz-and-attack-corpus"
+  },
+  {
+    "id": "NCGA-Q33",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "intermediate",
+    "question": "In the FLG-02 Long-Horizon RSI Sandbox (30,550 deterministic resets across 1,000 cases, v0 -> v5), what exact promotion invariant enabled DigitalTwinReplayGate to achieve 94.40% pass rate with 0.00% legacy regression?",
+    "options": [
+      "Promote only when LegacyRegression == 0 AND SecurityInvariantRegression == 0 AND NetGain > 0 across the full seeded golden suite, blocking 13 regressive candidate patches",
+      "Promote any patch that raises the sliding 50-case evaluation window by at least 2%",
+      "Promote every prompt patch automatically and roll back only after customer complaints",
+      "Freeze the agent at v0 (43.50%) so regressions can never occur"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ungoverned prompt patching suffered 32.41% legacy regression (141/435) and sliding-window 50-case evaluation still suffered 14.02% regression (61/435). Enforcing strict zero-legacy and zero-security-regression gating across all 1,000 cases reached 94.40% with 0.00% legacy regression.",
+    "referenceModule": "08-flg02-long-horizon-rsi"
+  },
+  {
+    "id": "NCGA-Q34",
+    "domain": "D5_DIFF_FUZZING_RSI_GATES",
+    "difficulty": "intermediate",
+    "question": "What does the 5.60% (56 / 1,000 cases) irreducible plateau in FLG-02 RSI represent?",
+    "options": [
+      "Random PRNG flakiness because Mulberry32 is non-deterministic",
+      "Intentional artificial throttling added to keep pass rates under 95%",
+      "Hardware memory exhaustion on Node.js v24",
+      "Upstream organizational ambiguities (unsigned cross-department memos, unregistered ERP schema renames, dual-approver races, unmapped firmware codes) that local deterministic rules cannot resolve autonomously"
+    ],
+    "correctIndex": 3,
+    "explanation": "Publishing the 5.60% irreducible plateau honestly illustrates that deterministic local rules cannot magically invent missing business policies or unmapped ERP schemas—those require organizational resolution upstream.",
+    "referenceModule": "08-flg02-long-horizon-rsi"
+  },
+  {
+    "id": "NCGA-Q35",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "foundational",
+    "question": "How are the 43 technical controls in crosswalks-master.json (Module 32) distributed across the three global standards frameworks?",
+    "options": [
+      "10 OWASP, 20 NIST AI RMF, and 13 ISO 42001/SOC 2",
+      "25 OWASP, 10 NIST AI RMF, and 8 SOC 2 Type II",
+      "16 OWASP LLM & Agentic Top 10, 12 NIST AI RMF 1.0, and 15 ISO/IEC 42001 & SOC 2 Type II",
+      "15 OWASP, 15 NIST AI RMF, and 13 GDPR"
+    ],
+    "correctIndex": 2,
+    "explanation": "crosswalks-master.json maps exactly 43 controls: 16 OWASP LLM & Agentic Top 10 (LLM01-LLM10 + 6 AGENTIC threats), 12 NIST AI RMF 1.0 (GOVERN/MAP/MEASURE/MANAGE), and 15 ISO/IEC 42001 & SOC 2 Type II controls (8 ISO 42001 + 7 SOC 2).",
+    "referenceModule": "32-academic-paper-and-standards-whitepapers"
+  },
+  {
+    "id": "NCGA-Q36",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "foundational",
+    "question": "When an enterprise team only needs a 1-to-2-week exploratory POC or a public read-only documentation FAQ chatbot with no regulated PII or ERP write APIs, what is the architecturally honest NexusClaw recommendation?",
+    "options": [
+      "Deploy the full 5-layer air-gapped Kubernetes stack with BYOK HSM immediately on Day 1",
+      "Use lightweight orchestration tools such as Dify, Coze, or n8n directly; introduce NexusClaw only when production workloads touch regulated PII, multi-tenant SQL warehouses, or state-mutating writes",
+      "Build a custom C++ SQL parser from scratch before testing any prompt",
+      "Disable all OIDC authentication so the POC runs faster"
+    ],
+    "correctIndex": 1,
+    "explanation": "Over-engineering deterministic 5-layer governance for a two-week throwaway demo or public FAQ bot wastes engineering cycles. Dify, Coze, and n8n are complementary orchestrators strictly better suited to lightweight discovery phases.",
+    "referenceModule": "24-enterprise-rfp-and-sales-enablement-kit"
+  },
+  {
+    "id": "NCGA-Q37",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "intermediate",
+    "question": "In the hardened Kubernetes Helm deployment profile (helm-values.enterprise.yaml), which combination of container security settings enforces supply-chain and runtime hardening?",
+    "options": [
+      "runAsUser: 0, privileged: true, and wildcard public egress on port 443",
+      "runAsNonRoot: true (UID 10001), readOnlyRootFilesystem: true, capabilities.drop: ['ALL'], defaultDenyEgress NetworkPolicy, telemetryEnabled: false, and CycloneDX 1.5 SBOM with 0 external runtime dependencies",
+      "Automatic npm install on container startup to fetch the latest community regex plugins",
+      "Disabling TLS verification to speed up internal KMS calls"
+    ],
+    "correctIndex": 1,
+    "explanation": "Enterprise air-gapped Helm values harden pods with non-root UID 10001, read-only rootfs, dropped Linux capabilities, RuntimeDefault seccomp, default-deny NetworkPolicy, zero phone-home telemetry, immutable @sha256 digests, and a verified 0-external-dependency CycloneDX 1.5 SBOM.",
+    "referenceModule": "24-enterprise-rfp-and-sales-enablement-kit"
+  },
+  {
+    "id": "NCGA-Q38",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "intermediate",
+    "question": "How does NexusClaw address OWASP LLM07 (System Prompt Leakage) architecturally rather than relying on prompt-obfuscation tricks?",
+    "options": [
+      "By keeping zero credentials, zero tenant predicates, and zero write approval ceilings inside prompts so that even complete system-prompt disclosure leaves deterministic runtime enforcement unchanged",
+      "By encrypting the system prompt with ROT13 and telling the model never to decode it",
+      "By filtering the word 'system' from every model response",
+      "By hiding the system prompt inside a browser localStorage variable"
+    ],
+    "correctIndex": 0,
+    "explanation": "OWASP LLM07 is neutralized architecturally: because OIDC identity scoping, SQL views, BYOK keys, and HITL ceilings live strictly in deterministic out-of-band code rather than system prompts, leaking the prompt exposes no privilege boundary.",
+    "referenceModule": "32-academic-paper-and-standards-whitepapers"
+  },
+  {
+    "id": "NCGA-Q39",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "intermediate",
+    "question": "What important compliance boundary must an NCGA-101 architect state clearly to a customer's CISO and external auditors regarding ISO/IEC 42001 and SOC 2 Type II?",
+    "options": [
+      "Installing the NexusClaw Helm chart legally grants ISO/IEC 42001 and SOC 2 Type II certification immediately upon pod startup",
+      "SOC 2 Type II prohibits the use of open-source Apache-2.0 libraries",
+      "ISO/IEC 42001 applies only to hardware GPU manufacturers and never to enterprise AI deployers",
+      "NexusClaw emits deterministic SHA-256 technical control evidence mapped to 15 ISO 42001 / SOC 2 controls, but formal certification or attestation still requires an independent accredited registrar or CPA auditing organizational governance over a 6-to-12-month observation period"
+    ],
+    "correctIndex": 3,
+    "explanation": "Technical software controls produce verifiable cryptographic audit artifacts, but organizational policies, access reviews, and formal ISO 42001 / SOC 2 Type II certification always require independent accredited external examination.",
+    "referenceModule": "32-academic-paper-and-standards-whitepapers"
+  },
+  {
+    "id": "NCGA-Q40",
+    "domain": "D6_COMPLIANCE_BYOK_BOUNDARIES",
+    "difficulty": "advanced",
+    "question": "Under the 14-Day Enterprise POC SOW (NC-SOW-POC-14D-v2.0), how does a customer execute clean post-POC exit sanitization if they decide not to proceed to production?",
+    "options": [
+      "By requesting vendor engineers to SSH into production databases and manually delete tables",
+      "By waiting 180 days for automatic SaaS tenant expiration",
+      "By revoking the customer-held POC BYOK root key (KEK) inside their KMS/HSM, purging POC volumes within 7 calendar days, and executing a written Sanitization Confirmation while retaining 100% IP ownership of their own schemas and fixtures",
+      "By forfeiting ownership of their golden regression fixtures to the vendor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Section 1.2 of NC-SOW-POC-14D-v2.0 guarantees customer IP portability (100% ownership of schemas, policies, and audit logs), sole customer BYOK custody, and cryptographic exit sanitization via KEK revocation and volume purge within 7 calendar days.",
+    "referenceModule": "24-enterprise-rfp-and-sales-enablement-kit"
+  }
+]

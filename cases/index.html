@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 企业级 AI Agent 行业技术案例库（CS-01 ~ CS-08 · 100% 脱敏深度架构实录）</title>
+  <meta name="description" content="| 编号 | 行业与脱敏主体 | 核心业务痛点 | 关键 NexusClaw 架构组件 | 对应开源实测基线 | 文件路径 | | :-: | :--- | :--- | :--- | :--- | :--- | | CS-01 | 定制家居（CASE-REAL-01） 某头部定制家居企业 | 导购/设计/VR 改稿/售后...">
+  <link rel="canonical" href="https://nexusclaw.cn/cases/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 企业级 AI Agent 行业技术案例库（CS-01 ~ CS-08 · 100% 脱敏深度架构实录）">
+  <meta property="og:description" content="| 编号 | 行业与脱敏主体 | 核心业务痛点 | 关键 NexusClaw 架构组件 | 对应开源实测基线 | 文件路径 | | :-: | :--- | :--- | :--- | :--- | :--- | | CS-01 | 定制家居（CASE-REAL-01） 某头部定制家居企业 | 导购/设计/VR 改稿/售后...">
+  <meta property="og:url" content="https://nexusclaw.cn/cases/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 企业级 AI Agent 行业技术案例库（CS-01 ~ CS-08 · 100% 脱敏深度架构实录）">
+  <meta name="twitter:description" content="| 编号 | 行业与脱敏主体 | 核心业务痛点 | 关键 NexusClaw 架构组件 | 对应开源实测基线 | 文件路径 | | :-: | :--- | :--- | :--- | :--- | :--- | | CS-01 | 定制家居（CASE-REAL-01） 某头部定制家居企业 | 导购/设计/VR 改稿/售后...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nexusclaw.cn/cases/#content",
+      "url": "https://nexusclaw.cn/cases/",
+      "headline": "NexusClaw 企业级 AI Agent 行业技术案例库（CS-01 ~ CS-08 · 100% 脱敏深度架构实录）",
+      "name": "NexusClaw 企业级 AI Agent 行业技术案例库（CS-01 ~ CS-08 · 100% 脱敏深度架构实录）",
+      "description": "| 编号 | 行业与脱敏主体 | 核心业务痛点 | 关键 NexusClaw 架构组件 | 对应开源实测基线 | 文件路径 | | :-: | :--- | :--- | :--- | :--- | :--- | | CS-01 | 定制家居（CASE-REAL-01） 某头部定制家居企业 | 导购/设计/VR 改稿/售后...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "脱敏行业案例",
+          "item": "https://nexusclaw.cn/cases/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li aria-current="page">脱敏行业案例</li>
+      </ol>
+    </nav>
+    <section class="search-panel" data-search-root data-search-index="../search-index.json" data-base-prefix="../" data-search-scope="cases" data-lang="zh-CN">
+      <div class="search-panel-head">
+        <h2 class="search-panel-title">检索 脱敏行业案例（可切换全站）</h2>
+        <div class="search-scope-row" role="group" aria-label="Search scope">
+          <button type="button" class="scope-btn active" data-scope-choice="cases">仅当前栏目</button>
+          <button type="button" class="scope-btn" data-scope-choice="all">全站范围</button>
+        </div>
+      </div>
+      <div class="search-input-row">
+        <input type="search" class="search-input" data-search-input placeholder="搜索全站 265 页：18 工具 v8、6 套 CxO 提案、全球 25 国合规图谱、24 期开发者双周报、FLG-17 编码沙盒、FLG-18 FinOps DoW、9 运行时 C++20/Perl5/ctypes...（按 / 聚焦）" autocomplete="off" spellcheck="false" aria-label="检索 脱敏行业案例（可切换全站）">
+        <button type="button" class="btn btn-subtle" data-search-clear>清空</button>
+      </div>
+      <div class="search-status" data-search-status aria-live="polite"></div>
+      <div class="search-results" data-search-results></div>
+    </section>
+    <article class="doc-shell">
+      
+      <div class="doc-content">
+        <h1 id="nexusclaw-企业级-ai-agent-行业技术案例库-cs-01-cs-08-100-脱敏深度架构实录">NexusClaw 企业级 AI Agent 行业技术案例库（<code>CS-01</code> ~ <code>CS-08</code> · 100% 脱敏深度架构实录）</h1>
+<blockquote>
+<p><strong>发布说明</strong>：本目录收录 8 篇可直接独立发布至 <code>nexusclaw.cn/cases/</code> 及外部技术媒体的深度行业架构案例。全部案例严格遵守 <strong>零真实客户名称泄露</strong>（<code>CS-01</code> 与 <code>CS-02</code> 分别对应真实生产脱敏蓝本 <code>CASE-REAL-01</code> 某头部定制家居企业、<code>CASE-REAL-02</code> 某医疗设备企业；<code>CS-03</code> ~ <code>CS-08</code> 为垂直行业脱敏技术参考架构）、<strong>零夸大宣传</strong>、<strong>每篇附客观不适用边界与残余工程缺口</strong>。 <strong>实测数据口径</strong>：案例中引用的确定性守卫指标全部锚定开源可复现基准 <strong>FLG-04 v1.0（<code>n=6,000</code>）</strong>、<strong>FLG-04 v2.0（<code>n=15,000</code>，Track A–E）</strong> 与 <strong>FLG-02 Long-Horizon RSI（<code>30,550</code> 次沙箱重置）</strong>，核心实现复用 Apache-2.0 <strong>5 套零依赖 MCP 安全服务</strong> 与 <strong><code>nexusclaw-guard</code> 零依赖 Python SDK</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="一-8-大行业技术案例全景索引">一、8 大行业技术案例全景索引 <a class="heading-anchor" href="#一-8-大行业技术案例全景索引" aria-label="一、8 大行业技术案例全景索引">#</a></h2>
+<p>| 编号 | 行业与脱敏主体 | 核心业务痛点 | 关键 NexusClaw 架构组件 | 对应开源实测基线 | 文件路径 | | :-: | :--- | :--- | :--- | :--- | :--- | | <strong>CS-01</strong> | <strong>定制家居（<code>CASE-REAL-01</code>）</strong><br>某头部定制家居企业 | 导购/设计/VR 改稿/售后跨岗位交接串台、旧稿压终稿、18 位 BOM 误脱敏、盲派上门 | <code>@nexusclaw/mcp-structured-archive</code> + <code>mcp-sharefence-pii</code> + <code>mcp-hitl-write-gate</code> | Track E 泄露 <code>90.00% -&gt; 0.47%</code> / 保真 <code>99.47%</code>；Track A F1 <code>99.76%</code> / 硬负误报 <code>0.50%</code> | <a href="./CS-01-custom-furniture-archiving-remote-aftersales.html">CS-01</a> | | <strong>CS-02</strong> | <strong>医疗设备（<code>CASE-REAL-02</code>）</strong><br>某医疗设备企业（阿里云数仓） | 全国七大区销售 AI 问数防跨区毛利/返点泄露、派生表误杀与标量恒真式绕过 | <code>@nexusclaw/mcp-rbac-warehouse-guard</code> + 阿里云数仓原生 RLS + 列级安全视图 | Track B 拦截 <code>99.56%</code> / 合法误报 <code>0.43%</code>；标量恒真式与派生表双 <code>100.00%</code> | <a href="./CS-02-medical-device-alicloud-dw-regional-bi.html">CS-02</a> | | <strong>CS-03</strong> | <strong>高端制造</strong><br>工业成套装备售后中心 | 保内免费备件错发、保修模板审批后漂移（TOCTOU）、超时重试风暴、短信难撤回 | <code>@nexusclaw/mcp-hitl-write-gate</code> + <code>nexusclaw-guard</code> | Track C 拦截 <code>99.60%</code> / ETag <code>100%</code> / Saga <code>98%</code> + DLQ <code>100%</code> | <a href="./CS-03-advanced-manufacturing-aftersales-spare-parts-hitl.html">CS-03</a> | | <strong>CS-04</strong> | <strong>跨境电商</strong><br>多站点出海品牌集团 | 日/台/德多法域 PII 裸奔出境、运单/SKU 误杀、跨店铺串单越权退款赔穿毛利 | <code>@nexusclaw/mcp-sharefence-pii</code> + <code>mcp-hitl-write-gate</code> | Track D <code>ja/tw/de</code> F1 <code>99.81%</code>；Track C 写拦截 <code>99.60%</code> / 重试熔断 <code>100%</code> | <a href="./CS-04-cross-border-ecommerce-multi-store-refund-guard.html">CS-04</a> | | <strong>CS-05</strong> | <strong>生物医药与 IVD</strong><br>体外诊断试剂与器械企业 | 渠道代表拜访记录跨区泄露、临床样本准标识符隐私红线、学术推广合规审计追溯 | <code>@nexusclaw/mcp-structured-archive</code> + <code>mcp-sharefence-pii</code> + SHA-256 哈希链 | Track E 跨角色泄露 <code>0.47%</code> / 审计血缘 <code>100%</code>；诚实单列准标识符边界 | <a href="./CS-05-biopharma-ivd-distributor-visit-compliance-archive.html">CS-05</a> | | <strong>CS-06</strong> | <strong>财富与资管</strong><br>持牌综合财富管理机构 | 投顾话术违规承诺收益、客户资产明文出网、监管合规抽检需毫秒级全量验签溯源 | <code>nexusclaw-guard</code> Python SDK + <code>@nexusclaw/mcp-sharefence-pii</code> + 哈希审计账本 | Track A F1 <code>99.76%</code>（p95 <code>0.0270 ms</code>）；Track C 哈希链 <code>100%</code> 验签通过 | <a href="./CS-06-wealth-advisory-script-guardrail-and-audit-trail.html">CS-06</a> | | <strong>CS-07</strong> | <strong>连锁零售</strong><br>全国直营/加盟门店网络 | 金牌导购话术沉淀易退化、多轮改规则引发老门店流程回归、跨加盟商底价隔离 | <code>@nexusclaw/mcp-digital-twin-replay</code> + <code>mcp-structured-archive</code> | FLG-02 <code>30,550</code> 次重置：<code>43.50% -&gt; 94.40%</code>、<code>0.00%</code> 老退化、拦截 <code>13</code> 次 | <a href="./CS-07-chain-retail-store-advisor-knowledge-flywheel.html">CS-07</a> | | <strong>CS-08</strong> | <strong>B2B SaaS</strong><br>企业级软件销售与法务团队 | CPQ 分级折扣审批漂移、超限特批绕过、审批通过后价目模板被改与一键回滚 | <code>@nexusclaw/mcp-hitl-write-gate</code> + <code>nexusclaw-guard</code> | Track C TOCTOU <code>99.13%</code> / ETag <code>100%</code> / 内部还原 <code>100%</code> / Saga <code>98%</code> + DLQ <code>100%</code> | <a href="./CS-08-b2b-saas-cpq-discount-approval-rollback.html">CS-08</a> |</p>
+<hr>
+<h2 id="二-全行业共通的客观选型前置筛查">二、全行业共通的客观选型前置筛查 <a class="heading-anchor" href="#二-全行业共通的客观选型前置筛查" aria-label="二、全行业共通的客观选型前置筛查">#</a></h2>
+<p>在参照任一案例启动内部立项前，建议架构团队先过一遍三项否决检查：</p>
+<ol>
+<li><strong>仍在 1–2 周验证期或无真实敏感数据</strong>：优先使用 <strong>Dify、Coze、n8n</strong> 跑通业务体验，不要在验证第一周投入治理架构建设。</li>
+<li><strong>基础主数据尚未数字化</strong>：如果数仓毛利/回款指标口径尚未统一，或制造/家居交付 BOM 仍停留在纸质手写单，请先补齐主数据底座再接入 AI 商业分析或远程视频售后。</li>
+<li><strong>接受确定性治理的真实上限</strong>：每篇案例均显式列明了需要数据库原生 RLS、运维 DLQ 告警、前端下拉框约束与人工升级通道共同兜底的 <code>0.4%–5.6%</code> 残余边界，切忌以“零人工兜底”为前提做上线承诺。</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/search.mjs"></script>
+</body>
+</html>

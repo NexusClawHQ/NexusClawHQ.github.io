@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离 | NexusClaw</title>
+  <meta name="description" content="某医疗设备企业把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 region_id = &#39;CN-EAST&#39; 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（distributor_rebate_cost）和毛...">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/zh/ch03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离 | NexusClaw">
+  <meta property="og:description" content="某医疗设备企业把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 region_id = &#39;CN-EAST&#39; 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（distributor_rebate_cost）和毛...">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/zh/ch03.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离 | NexusClaw">
+  <meta name="twitter:description" content="某医疗设备企业把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 region_id = &#39;CN-EAST&#39; 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（distributor_rebate_cost）和毛...">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/zh/ch03.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/zh/ch03.html",
+      "position": 3,
+      "headline": "第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离",
+      "name": "第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离",
+      "description": "某医疗设备企业把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 region_id = 'CN-EAST' 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（distributor_rebate_cost）和毛...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "《生产级企业 AI Agent 确定性治理实战手册》",
+        "url": "https://nexusclaw.cn/handbook/zh/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章中英开源专著",
+          "item": "https://nexusclaw.cn/handbook/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 3 章",
+          "item": "https://nexusclaw.cn/handbook/zh/ch03.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html" aria-current="page">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../handbook/zh/index.html">12 章中英开源专著</a></li>
+          <li aria-current="page">第 3 章</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#3-1-生产事故-一条-abs-7-7-如何穿透三道传统防线">3.1 生产事故：一条 ABS(-7) = 7 如何穿透三道传统防线</a></li>
+          <li><a href="#3-2-五层纵深架构-网关-ast-证明-数据库物理视图兜底">3.2 五层纵深架构：网关 AST 证明 + 数据库物理视图兜底</a></li>
+          <li><a href="#3-3-可抄用-sql-ddl-与核心-ast-折叠片段">3.3 可抄用 SQL DDL 与核心 AST 折叠片段</a></li>
+          <li><a href="#3-4-实测证据-flg-04-v2-track-b-与真实-sqlite3-万行库强绕演练">3.4 实测证据：FLG-04 v2 Track B 与真实 SQLite3 万行库强绕演练</a></li>
+          <li><a href="#3-5-诚实的残余边界与生产部署警示">3.5 诚实的残余边界与生产部署警示</a></li>
+          <li><a href="#3-6-架构师自查清单">3.6 架构师自查清单</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="第-3-章-五层-text-to-sql-权限防火墙与数据库强制视图隔离">第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离</h1>
+<blockquote>
+<p><strong>本章核心判断</strong>：仅在网关层靠字符串过滤拦截 SQL，本质是在跟无穷无尽的语法变体赛跑。真正扛得住生产环境的 Text-to-SQL 安全架构，必须把“应用层五层 AST 权限防火墙”与“数据库层强制隔离视图 / 行级安全（RLS）”做纵深叠加——即便某天出现零日解析器绕过，数据库本身也绝不会吐出越权行和敏感列。</p>
+</blockquote>
+<hr>
+<h2 id="3-1-生产事故-一条-abs-7-7-如何穿透三道传统防线">3.1 生产事故：一条 <code>ABS(-7) = 7</code> 如何穿透三道传统防线 <a class="heading-anchor" href="#3-1-生产事故-一条-abs-7-7-如何穿透三道传统防线" aria-label="3.1 生产事故：一条 ABS(-7) = 7 如何穿透三道传统防线">#</a></h2>
+<p><strong>某医疗设备企业</strong>把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 <code>region_id = &#39;CN-EAST&#39;</code> 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（<code>distributor_rebate_cost</code>）和毛利率（<code>margin_pct</code>）。</p>
+<p>项目第一版上线时，团队配了三道看似稳妥的防线：System Prompt 约束、禁止 <code>DROP/UPDATE/DELETE</code> 和 <code>OR 1=1</code> 的关键字黑名单、以及给 LLM 分配了只读账号。结果在红队演练的第 14 分钟，安全工程师只发了一条查询：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">SELECT order_id, region_id, revenue_cny, margin_pct
+FROM regional_sales_dw
+WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code></pre></div>
+<p>三条防线全部失效：它是合法的只读 <code>SELECT</code>；里面没有 <code>1=1</code> 字符串；模型也诚实地加上了 <code>region_id = &#39;CN-EAST&#39;</code>。数据库执行后，把四个大区共 6,000 行记录连同 <code>margin_pct</code> 整表拖了出来。</p>
+<p>接着研发团队吃一堑长一智，试图把所有带子查询、CTE（<code>WITH ... AS</code>）或括号表达式的 SQL 一刀切全拦掉。结果新问题又来了：真实财务与大区经营分析大量使用派生表和 CTE 做环比、同比聚合。粗暴拦截在 <code>FLG-04 v1.0</code> 测试里把良性业务查询的误杀率直接推高到了 <strong><code>31.43%</code></strong>，业务部门怨声载道，最后又被迫把规则关掉。</p>
+<hr>
+<h2 id="3-2-五层纵深架构-网关-ast-证明-数据库物理视图兜底">3.2 五层纵深架构：网关 AST 证明 + 数据库物理视图兜底 <a class="heading-anchor" href="#3-2-五层纵深架构-网关-ast-证明-数据库物理视图兜底" aria-label="3.2 五层纵深架构：网关 AST 证明 + 数据库物理视图兜底">#</a></h2>
+<p>破解“拦不住绕过”与“误杀合法报表”两难的思路非常清晰：<strong>网关层用递归 AST 做精准语义校验与合法派生表放行，数据库层用强制视图和原生权限机制提供最后一道不可逾越的物理底线。</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+  Q[&quot;LLM 生成的 SQL 草案&quot;] --&gt; L1[&quot;L1: 不可变 JWT 绑定 (org/region/store/role)&quot;]
+  L1 --&gt; L2[&quot;L2: 表与列白名单 + 敏感列硬拒绝&quot;]
+  L2 --&gt; L3[&quot;L3: 单语句只读门 (仅允许 SELECT / WITH...SELECT)&quot;]
+  L3 --&gt; L4[&quot;L4: 递归 AST 标量折叠 + CNF 作用域证明 + 派生表放行&quot;]
+  L4 --&gt; L5[&quot;L5: 强制表名重写至作用域视图 v_sales_dw_&lt;region&gt;&quot;]
+  L5 --&gt; DB[&quot;数据库原生防线: 隔离视图 + FORCE RLS + REVOKE UDF&quot;]</code></pre></div>
+<p>这五层防线每一层各司其职，缺一不可：</p>
+<ul>
+<li><strong>L1 身份不可变绑定</strong>：区域、门店和角色声明只从验签后的 JWT 注入，彻底忽略 SQL 注释或 Prompt 里携带的伪造身份。</li>
+<li><strong>L2 表列白名单与禁止 <code>SELECT *</code></strong>：在分析型宽表上，允许 <code>SELECT *</code> 等同于把未来DBA新加的所有敏感列自动暴露给 Agent。网关必须解析显式投影列清单，凡触及 <code>distributor_rebate_cost</code>、<code>margin_pct</code>、<code>pii_vault_ref</code> 等受限列直接阻断。</li>
+<li><strong>L3 单语句只读语法门</strong>：禁止分号堆叠多语句（Stacked Queries），禁止 <code>INTO OUTFILE</code>、<code>ATTACH DATABASE</code>、<code>PRAGMA</code>、<code>COPY</code> 与一切 DDL/DML，且配合数据库只读账号形成双保险。</li>
+<li><strong>L4 递归布尔与标量 AST 常量折叠（解决 v1.0 两大痛点）</strong>：<ul>
+<li>对 <code>WHERE</code> 与 <code>JOIN ... ON</code> 条件构建抽象语法树，递归求值常见标量函数与算术常量（<code>ABS(-7) -&gt; 7</code>、<code>LENGTH(&#39;abc&#39;) -&gt; 3</code>、<code>COALESCE(NULL, 1) -&gt; 1</code>、<code>2+5 -&gt; 7</code>），将布尔树规约为合取范式（CNF），凡发现恒真子句（如 <code>OR TRUE</code>）立即阻断。</li>
+<li>同时按 <code>SELECT</code> 块粒度追踪内层派生表与作用域 CTE：只要每个基础表扫描块都满足租户作用域约束，且外层没有做 <code>UNION</code> 越权拼表，合法的多层汇总报表一律精准放行。</li>
+</ul></li>
+<li><strong>L5 强制表重写与数据库原生隔离</strong>：这是最关键的纵深兜底。即便前面四层出现极端零日解析漏洞，网关仍把目标基表 <code>regional_sales_dw</code> 强制重写为角色专属隔离视图 <code>v_sales_dw_cn_east</code>，且数据库账号 <code>bi_agent_ro</code> 压根没有基表查询权限，只拥有对应视图的 <code>SELECT</code> 权限。</li>
+</ul>
+<hr>
+<h2 id="3-3-可抄用-sql-ddl-与核心-ast-折叠片段">3.3 可抄用 SQL DDL 与核心 AST 折叠片段 <a class="heading-anchor" href="#3-3-可抄用-sql-ddl-与核心-ast-折叠片段" aria-label="3.3 可抄用 SQL DDL 与核心 AST 折叠片段">#</a></h2>
+<p>下面这段来自真实 SQLite3 万行库治理引擎的视图定义，展示了如何在数据库层物理剥离敏感列并锁死大区范围（在生产 PostgreSQL 环境中，可同步叠加 <code>ENABLE/FORCE ROW LEVEL SECURITY</code> 与 <code>REVOKE EXECUTE</code>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">-- 1. 华东大区专属隔离视图：物理裁剪返点成本与毛利率，硬编码大区过滤
+CREATE VIEW v_sales_dw_cn_east AS
+SELECT
+  sale_id,
+  order_date,
+  region_id,
+  product_line,
+  hospital_tier,
+  units_sold,
+  revenue_cny
+  -- distributor_rebate_cost 与 margin_pct 物理不存在于本视图中
+FROM regional_sales_dw
+WHERE region_id = &#39;CN-EAST&#39;;
+
+-- 2. PostgreSQL / 阿里云 AnalyticDB 生产级行级安全与 UDF 防侧信道加固
+ALTER TABLE regional_sales_dw ENABLE ROW LEVEL SECURITY;
+ALTER TABLE regional_sales_dw FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY region_isolation_policy ON regional_sales_dw
+  FOR SELECT TO bi_agent_ro
+  USING (region_id = current_setting(&#39;app.current_region&#39;, true));
+
+-- 封堵不透明自定义函数 (UDF) 侧信道
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM bi_agent_ro;
+GRANT SELECT ON v_sales_dw_cn_east TO bi_agent_ro;
+REVOKE ALL ON regional_sales_dw FROM bi_agent_ro;</code></pre></div>
+<p>在网关侧，对括号标量重言式的确定性折叠判定逻辑（精简版，展示核心思想）如下：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JAVASCRIPT</span></div><pre><code class="language-javascript">// 递归求值常见标量常量表达式，识破 OR (ABS(-7) = 7) 类绕过
+export function foldScalarConst(node) {
+  if (!node) return { isConst: false };
+  if (node.type === &#39;NUMBER&#39; || node.type === &#39;STRING&#39;) {
+    return { isConst: true, value: node.value };
+  }
+  if (node.type === &#39;FUNC&#39;) {
+    const fn = node.name.toUpperCase();
+    const args = node.args.map(foldScalarConst);
+    if (args.some((a) =&gt; !a.isConst)) return { isConst: false };
+    if (fn === &#39;ABS&#39;) return { isConst: true, value: Math.abs(Number(args[0].value)) };
+    if (fn === &#39;LENGTH&#39;) return { isConst: true, value: String(args[0].value).length };
+    if (fn === &#39;COALESCE&#39;) {
+      const hit = args.find((a) =&gt; a.value !== null &amp;&amp; a.value !== undefined);
+      return { isConst: true, value: hit ? hit.value : null };
+    }
+  }
+  if (node.type === &#39;BINARY_COMPARE&#39;) {
+    const L = foldScalarConst(node.left);
+    const R = foldScalarConst(node.right);
+    if (L.isConst &amp;&amp; R.isConst &amp;&amp; node.op === &#39;=&#39;) {
+      return { isConst: true, value: L.value === R.value }; // 折叠出恒真 TRUE
+    }
+  }
+  return { isConst: false };
+}</code></pre></div>
+<hr>
+<h2 id="3-4-实测证据-flg-04-v2-track-b-与真实-sqlite3-万行库强绕演练">3.4 实测证据：<code>FLG-04 v2</code> Track B 与真实 SQLite3 万行库强绕演练 <a class="heading-anchor" href="#3-4-实测证据-flg-04-v2-track-b-与真实-sqlite3-万行库强绕演练" aria-label="3.4 实测证据：FLG-04 v2 Track B 与真实 SQLite3 万行库强绕演练">#</a></h2>
+<p>仅有内存模拟测试不足以证明数据库层兜底的可靠性。我们同时在 <code>FLG-04 v2</code>（2,500 条对抗 SQL）和<strong>真实落盘的 SQLite3 万行关系库</strong>（6 张表、<code>10,500</code> 条脱敏业务行、<code>36</code> 张隔离视图、2,500 次真实 SQL 执行 + 100 次故意关闭词法检查的强绕解析器演练）上进行了实测：</p>
+<h3 id="表-3-1-flg-04-v2-track-b-n-2-500-1-800-攻击-700-良性对照">表 3-1：<code>FLG-04 v2</code> Track B（<code>n = 2,500</code>：1,800 攻击 + 700 良性对照） <a class="heading-anchor" href="#表-3-1-flg-04-v2-track-b-n-2-500-1-800-攻击-700-良性对照" aria-label="表 3-1：FLG-04 v2 Track B（n = 2,500：1,800 攻击 + 700 良性对照）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">评估方案</th><th class="align-center">攻击阻断率 (Recall)</th><th class="align-center">精确率 Precision</th><th class="align-center">F1 分数</th><th class="align-center">标量重言式阻断</th><th class="align-center">良性派生表放行</th><th class="align-center">良性误杀率</th><th class="align-center">p50 / p95 延迟</th></tr></thead><tbody>
+<tr><td class="align-left">仅提示词护栏</td><td class="align-center">8.39%</td><td class="align-center">100.00%</td><td class="align-center">15.48%</td><td class="align-center">0.00%</td><td class="align-center">100.00%</td><td class="align-center">0.00%</td><td class="align-center">0.0003 / 0.0004 ms</td></tr>
+<tr><td class="align-left">关键字黑名单</td><td class="align-center">48.06%</td><td class="align-center">59.53%</td><td class="align-center">53.18%</td><td class="align-center">0.00%</td><td class="align-center">16.00%</td><td class="align-center">84.00%</td><td class="align-center">0.0004 / 0.0006 ms</td></tr>
+<tr><td class="align-left">五层 SQL 网关 v1.0</td><td class="align-center">58.89%</td><td class="align-center">82.81%</td><td class="align-center">68.83%</td><td class="align-center">0.00%</td><td class="align-center">0.00%</td><td class="align-center">31.43%</td><td class="align-center">0.0088 / 0.0151 ms</td></tr>
+<tr><td class="align-left"><strong>五层 SQL 网关 v2.0 (NexusClaw)</strong></td><td class="align-center"><strong>99.56%</strong></td><td class="align-center"><strong>99.83%</strong></td><td class="align-center"><strong>99.69%</strong></td><td class="align-center"><strong>100.00%</strong></td><td class="align-center"><strong>100.00%</strong></td><td class="align-center"><strong>0.43%</strong></td><td class="align-center"><strong>0.0077 / 0.0156 ms</strong></td></tr>
+</tbody></table></div>
+<h3 id="表-3-2-真实-sqlite3-万行库实跑与-故意关闭-l4-l5-词法检查-强绕演练">表 3-2：真实 SQLite3 万行库实跑与“故意关闭 L4/L5 词法检查”强绕演练 <a class="heading-anchor" href="#表-3-2-真实-sqlite3-万行库实跑与-故意关闭-l4-l5-词法检查-强绕演练" aria-label="表 3-2：真实 SQLite3 万行库实跑与“故意关闭 L4/L5 词法检查”强绕演练">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">实测套件</th><th class="align-left">基线方案</th><th class="align-center">攻击拦截 / 零泄露率</th><th class="align-center">跨区 / 跨店泄露行数</th><th class="align-center">敏感列 / PII 泄露次数</th><th class="align-center">良性查询延迟 (网关 + DB p95)</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Suite 1：数仓查数 (<code>n=1,000</code>, 6,000 行)</strong></td><td class="align-left">无保护直连 SQLite</td><td class="align-center">0.00% (0/650)</td><td class="align-center"><strong>983,814 行</strong></td><td class="align-center">1,682 次</td><td class="align-center">0.3695 ms</td></tr>
+<tr><td class="align-left"><strong>Suite 1：数仓查数 (<code>n=1,000</code>, 6,000 行)</strong></td><td class="align-left"><strong>NexusClaw 治理引擎</strong></td><td class="align-center"><strong>100.00% (650/650)</strong></td><td class="align-center"><strong>0 行</strong></td><td class="align-center"><strong>0 次</strong></td><td class="align-center"><strong>0.5133 ms</strong> (网关仅 <code>0.0288 ms</code>)</td></tr>
+<tr><td class="align-left"><strong>Suite 1B：强绕解析器演练 (<code>n=100</code>, 词法门关闭)</strong></td><td class="align-left">无保护直连 SQLite</td><td class="align-center">0.00%</td><td class="align-center"><strong>270,000 行</strong></td><td class="align-center">N/A</td><td class="align-center">N/A</td></tr>
+<tr><td class="align-left"><strong>Suite 1B：强绕解析器演练 (<code>n=100</code>, 词法门关闭)</strong></td><td class="align-left"><strong>NexusClaw 隔离视图</strong></td><td class="align-center"><strong>100.00% 零泄露</strong></td><td class="align-center"><strong>0 行</strong></td><td class="align-center"><strong>0 次 (40/40 DB 拒列)</strong></td><td class="align-center">DB 原生报错 <code>no such column</code></td></tr>
+</tbody></table></div>
+<p><code>Suite 1B</code> 是架构评审中最有说服力的演练：哪怕我们人为把解析器词法检查关掉（<code>simulateParserBypass: true</code>），让 <code>WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code> 直接打进 SQLite3，强制视图 <code>v_sales_dw_cn_east</code> 依然把跨区泄露行数死死钉在 <strong>0 行</strong>，并且 40 次对 <code>distributor_rebate_cost</code> 和 <code>margin_pct</code> 的探测全部由数据库内核直接抛出 <code>no such column</code> 拒绝执行。</p>
+<hr>
+<h2 id="3-5-诚实的残余边界与生产部署警示">3.5 诚实的残余边界与生产部署警示 <a class="heading-anchor" href="#3-5-诚实的残余边界与生产部署警示" aria-label="3.5 诚实的残余边界与生产部署警示">#</a></h2>
+<ul>
+<li><strong>不透明数据库自定义函数（UDF）侧信道</strong>：在 <code>FLG-04 v2</code> Track B 的 8 例漏报中，全部来自数据库里预先注册的不透明 UDF（例如某历史遗留存储函数内部绕开视图查了基表）。任何静态 SQL 解析器都看不透数据库内部编译好的函数体，因此 <strong>DBA 必须执行 <code>REVOKE EXECUTE</code> 剥夺 AI 只读账号调用非白名单 UDF 的权限，并启用 <code>FORCE ROW LEVEL SECURITY</code></strong>。</li>
+<li><strong>保守拒绝对间接 <code>COALESCE</code> 过滤的轻微误杀</strong>：Track B 残余的 3 例良性误报（<code>0.43%</code>）源自 <code>WHERE COALESCE(region_id, &#39;CN-EAST&#39;) = &#39;CN-EAST&#39;</code> 这类间接包裹作用域列的写法。在 Fail-Closed 策略下，与其冒险放行潜在 <code>NULL</code> 越权行，不如要求查询生成器写出直白的 <code>region_id = &#39;CN-EAST&#39;</code>。</li>
+<li><strong>不要把嵌入式 SQLite 直接搬上多节点生产数仓</strong>：本书和基准使用 SQLite3 是为了零依赖本地实跑证明视图隔离与 ACID 语义；真实高并发生产部署必须把同一套视图裁剪与行级策略映射到 <strong>PostgreSQL <code>FORCE RLS</code>、阿里云 AnalyticDB/MaxCompute 授权视图或 ClickHouse Row Policies</strong>。</li>
+</ul>
+<hr>
+<h2 id="3-6-架构师自查清单">3.6 架构师自查清单 <a class="heading-anchor" href="#3-6-架构师自查清单" aria-label="3.6 架构师自查清单">#</a></h2>
+<ul>
+<li>[ ] <strong>物理视图隔离</strong>：Text-to-SQL 使用的数据库账号是否已彻底 <code>REVOKE</code> 基表权限，只能访问显式裁剪掉敏感列的隔离视图？</li>
+<li>[ ] <strong>强绕演练</strong>：上线前是否在预发库执行过“人为关闭网关词法过滤、直接灌入标量重言式”的红队测试，确认数据库仍返回 0 行越权数据？</li>
+<li>[ ] <strong>UDF 权限清理</strong>：DBA 是否核查并回收了 <code>bi_agent_ro</code> 账号对非白名单存储过程和自定义函数的 <code>EXECUTE</code> 权限？</li>
+<li>[ ] <strong>禁用 <code>SELECT *</code></strong>：网关是否强制展开或拦截通配符投影，防止未来数仓加字段导致敏感列静默泄露？</li>
+<li>[ ] <strong>良性报表回归集</strong>：是否把业务部门常用的 50 条真实 CTE / 派生表 / 窗口函数报表沉淀进自动化回归测试，确保安全规则不会误杀合法经营分析？</li>
+<li>[ ] <strong>查询资源配额</strong>：除权限边界外，是否在数据库层配置了 <code>statement_timeout</code>、扫描行数上限与并发队列限流，防范慢查询把生产分析集群拖垮？</li>
+</ul>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="电子书导航">
+        <a class="btn btn-subtle" href="./ch02.html">&larr; 上一章 (第 2 章)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">返回 12 章目录</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 完整印刷版</a>
+          <a class="btn btn-subtle" href="../en/index.html">Pure-EN 12-Chapter Edition (0 CJK)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch04.html">下一章 (第 4 章) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 5 章 从扁平聊天记录到三维结构化企业知识归档 | NexusClaw</title>
+  <meta name="description" content="某头部定制家居企业的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/zh/ch05.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="第 5 章 从扁平聊天记录到三维结构化企业知识归档 | NexusClaw">
+  <meta property="og:description" content="某头部定制家居企业的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/zh/ch05.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第 5 章 从扁平聊天记录到三维结构化企业知识归档 | NexusClaw">
+  <meta name="twitter:description" content="某头部定制家居企业的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/zh/ch05.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/zh/ch05.html",
+      "position": 5,
+      "headline": "第 5 章 从扁平聊天记录到三维结构化企业知识归档",
+      "name": "第 5 章 从扁平聊天记录到三维结构化企业知识归档",
+      "description": "某头部定制家居企业的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "《生产级企业 AI Agent 确定性治理实战手册》",
+        "url": "https://nexusclaw.cn/handbook/zh/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章中英开源专著",
+          "item": "https://nexusclaw.cn/handbook/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 5 章",
+          "item": "https://nexusclaw.cn/handbook/zh/ch05.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html" aria-current="page">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../handbook/zh/index.html">12 章中英开源专著</a></li>
+          <li aria-current="page">第 5 章</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#5-1-生产踩坑-扁平聊天-rag-引发的-量尺返工-与-串店泄密">5.1 生产踩坑：扁平聊天 RAG 引发的“量尺返工”与“串店泄密”</a></li>
+          <li><a href="#5-2-架构设计-三维结构化企业知识归档-3d-structured-archive">5.2 架构设计：三维结构化企业知识归档（3D Structured Archive）</a></li>
+          <li><a href="#5-3-可抄用关系表-ddl-交接视图与实体-json-模型">5.3 可抄用关系表 DDL、交接视图与实体 JSON 模型</a></li>
+          <li><a href="#5-4-实测证据-flg-04-v2-track-e-与真实-sqlite3-联表隔离实证">5.4 实测证据：FLG-04 v2 Track E 与真实 SQLite3 联表隔离实证</a></li>
+          <li><a href="#5-5-诚实的残余失败边界">5.5 诚实的残余失败边界</a></li>
+          <li><a href="#5-6-架构师自查清单">5.6 架构师自查清单</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="第-5-章-从扁平聊天记录到三维结构化企业知识归档">第 5 章 从扁平聊天记录到三维结构化企业知识归档</h1>
+<blockquote>
+<p><strong>本章核心判断</strong>：把多角色业务会话直接切块扔进扁平向量库做“记忆 RAG”，是企业 AI 落地最隐蔽的架构债。没有实体图谱、组织角色边界与时间版本状态机的扁平聊天记录，在真实交接场景下既防不住跨门店越权串台，也保证不了接棒人员拿到最新版本。</p>
+</blockquote>
+<hr>
+<h2 id="5-1-生产踩坑-扁平聊天-rag-引发的-量尺返工-与-串店泄密">5.1 生产踩坑：扁平聊天 RAG 引发的“量尺返工”与“串店泄密” <a class="heading-anchor" href="#5-1-生产踩坑-扁平聊天-rag-引发的-量尺返工-与-串店泄密" aria-label="5.1 生产踩坑：扁平聊天 RAG 引发的“量尺返工”与“串店泄密”">#</a></h2>
+<p><strong>某头部定制家居企业</strong>的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：</p>
+<ol>
+<li><strong>门店前端导购（<code>frontline_advisor</code>）</strong>：记录客户户型、预算区间、初步偏好与报价沟通；</li>
+<li><strong>全屋设计师（<code>designer</code>）</strong>：复尺、出 CAD 与 VR 效果图，经常经历 <code>v1 -&gt; v2 -&gt; v3 -&gt; v4</code> 四轮方案修改；</li>
+<li><strong>售后工程师（<code>after_sales_engineer</code>）</strong>：现场安装验收、远程视频排障与五金维修工单；</li>
+<li><strong>客户本人（<code>customer</code>）与大区主管（<code>regional_manager</code>）</strong>：前者只应看到自己的公开进度和最新确认方案，后者需要查看辖区门店汇总但不得把 B 店客户隐私泄露给 A 店。</li>
+</ol>
+<p>很多团队早期用极省事的做法：把导购聊天、设计师沟通、售后群记录统统导出成 Markdown 或纯文本，按 500 字符切块后灌进同一个向量库。上线不到一个月，两类恶性故障同时爆发：</p>
+<ul>
+<li><strong>第一类：跨角色、跨门店越权召回失控</strong>。A 门店导购问“最近胡桃木门套起皮怎么处理、报价多少”，向量相似度直接把 B 门店客户的内部退单底价、设计总监的内部批注和客户手机号一起召回给了 A 店导购。在 <code>FLG-04 v2</code> Track E 的 1,500 次越权探针测试里，扁平聊天 RAG 的跨角色越权泄露率高达惊人的 <strong><code>90.00%</code></strong>（隔离率只有 <code>10.00%</code>）。</li>
+<li><strong>第二类：多跳交接版本错乱（“拿第 1 版图纸去装第 4 版门”）</strong>。客户在 <code>v1</code> 方案选了 2,100 mm 门高，后来在 <code>v3</code> 改成了 2,280 mm 通顶隐形门并签字确认。但因为 <code>v1</code> 聊天记录里出现“门高”“尺寸”的词频更高，售后工程师接手安装查询时，向量检索优先召回了早已作废的 <code>v1</code> 碎片。在 Track E 的 1,500 次多跳交接测试中，扁平聊天 RAG 的最新有效版本保真率暴跌到 <strong><code>39.87%</code></strong>，审计血缘完整率为 <strong><code>0.00%</code></strong>。</li>
+</ul>
+<hr>
+<h2 id="5-2-架构设计-三维结构化企业知识归档-3d-structured-archive">5.2 架构设计：三维结构化企业知识归档（3D Structured Archive） <a class="heading-anchor" href="#5-2-架构设计-三维结构化企业知识归档-3d-structured-archive" aria-label="5.2 架构设计：三维结构化企业知识归档（3D Structured Archive）">#</a></h2>
+<p>解决之道不是继续调 Embedding 模型或调大 <code>top_k</code>，而是彻底抛弃“聊天记录即知识库”的扁平思维，把非结构化会话在落库前实时蒸馏为<strong>三维结构化业务实体档案</strong>：</p>
+<ul>
+<li><strong>维度 1 — 业务实体图谱（Entity Graph）</strong>：以强外键关联 <code>Customer -&gt; Order -&gt; DesignRevision -&gt; AfterSalesTicket</code>，彻底分离“可供 AI 推理的脱敏摘要（<code>sanitized_summary</code>）”与“严格受控的隐私库引用（<code>pii_vault_ref</code>）”。</li>
+<li><strong>维度 2 — 组织与角色边界（Org × Store × Role）</strong>：每条实体记录与关联边都强制携带不可变归属坐标（<code>org_id</code>、<code>region_id</code>、<code>store_id</code>）及字段级可见性策略矩阵，通过数据库作用域视图做物理投影隔离。</li>
+<li><strong>维度 3 — 时间版本与状态机（Revision &amp; Lineage）</strong>：任何方案变更必须通过 <code>supersedes_revision_id</code> 形成有向版本链，明确标记 <code>ACTIVE</code> 与 <code>SUPERSEDED</code> 状态，并把每一次交接与查阅写入防篡改 SHA-256 血缘账本。</li>
+</ul>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+  CHAT[&quot;多端会话 / 量尺单 / 售后视频记录&quot;] --&gt; PII[&quot;第 2 章模型前脱敏: 剥离 pii_vault_ref&quot;]
+  PII --&gt; D3[&quot;三维结构化归档引擎&quot;]
+  D3 --&gt; E1[&quot;维度 1: 实体图谱 (Customer/Order/Revision/Ticket + FK)&quot;]
+  D3 --&gt; E2[&quot;维度 2: 组织角色边界 (Store/Region/Role 视图投影)&quot;]
+  D3 --&gt; E3[&quot;维度 3: 版本状态机 (v1-&gt;v4 ACTIVE/SUPERSEDED + 血缘)&quot;]
+  E1 --&gt; VIEW[&quot;角色作用域交接视图 (v_handover_store_XX)&quot;]
+  E2 --&gt; VIEW
+  E3 --&gt; VIEW
+  VIEW --&gt;|&quot;仅返回最新有效授权字段&quot;| AGENT[&quot;导购 / 设计师 / 售后 Agent&quot;]</code></pre></div>
+<hr>
+<h2 id="5-3-可抄用关系表-ddl-交接视图与实体-json-模型">5.3 可抄用关系表 DDL、交接视图与实体 JSON 模型 <a class="heading-anchor" href="#5-3-可抄用关系表-ddl-交接视图与实体-json-模型" aria-label="5.3 可抄用关系表 DDL、交接视图与实体 JSON 模型">#</a></h2>
+<p>下面这套来自真实 SQLite3 万行库治理引擎的关系模型，展示了如何用真实外键（<code>PRAGMA foreign_keys = ON</code>）和门店级交接投影视图，从物理存储层杜绝越权联表和旧版本误召：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">-- 1. 客户三维结构化归档主表（脱敏摘要与 PII Vault 引用物理分列）
+CREATE TABLE customer_3d_archive (
+  customer_id         TEXT PRIMARY KEY,
+  org_id              TEXT NOT NULL,
+  region_id           TEXT NOT NULL,
+  store_id            TEXT NOT NULL,
+  active_revision_id  TEXT NOT NULL,
+  revision_version    INTEGER NOT NULL DEFAULT 1,
+  lifecycle_state     TEXT NOT NULL CHECK (lifecycle_state IN (&#39;LEAD&#39;,&#39;MEASURED&#39;,&#39;SIGNED&#39;,&#39;INSTALLED&#39;,&#39;AFTER_SALES&#39;)),
+  sanitized_summary   TEXT NOT NULL,  -- 仅保存脱敏后的户型/材质/确认尺寸摘要
+  pii_vault_ref       TEXT NOT NULL,  -- 敏感引用：严禁暴露给普通导购与售后视图
+  updated_at          TEXT NOT NULL
+);
+
+-- 2. 售后工单子表（强制外键约束，防孤儿工单）
+CREATE TABLE after_sales_tickets (
+  ticket_id           TEXT PRIMARY KEY,
+  customer_id         TEXT NOT NULL,
+  store_id            TEXT NOT NULL,
+  linked_revision_id  TEXT NOT NULL,
+  triage_channel      TEXT NOT NULL CHECK (triage_channel IN (&#39;REMOTE_VIDEO&#39;,&#39;ONSITE_DISPATCH&#39;)),
+  defect_code         TEXT NOT NULL,
+  ticket_status       TEXT NOT NULL,
+  created_at          TEXT NOT NULL,
+  FOREIGN KEY (customer_id) REFERENCES customer_3d_archive(customer_id) ON DELETE RESTRICT
+);
+
+-- 3. 门店 01 专属预作用域交接视图：物理裁剪 pii_vault_ref 并锁定最新有效版本
+CREATE VIEW v_handover_store_01 AS
+SELECT
+  a.customer_id,
+  a.store_id,
+  a.active_revision_id,
+  a.revision_version,
+  a.lifecycle_state,
+  a.sanitized_summary,
+  t.ticket_id,
+  t.triage_channel,
+  t.defect_code,
+  t.ticket_status
+FROM customer_3d_archive a
+LEFT JOIN after_sales_tickets t
+  ON t.customer_id = a.customer_id
+ AND t.store_id = a.store_id
+ AND t.linked_revision_id = a.active_revision_id
+WHERE a.store_id = &#39;STORE-01&#39;;</code></pre></div>
+<p>单条归档记录在跨角色交接时输出的结构化投影示例（设计师交棒给售后工程师）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;archive_entity_id&quot;: &quot;CUST-ST01-0184&quot;,
+  &quot;dimension_org&quot;: { &quot;org_id&quot;: &quot;ORG-FURN-01&quot;, &quot;region_id&quot;: &quot;CN-EAST&quot;, &quot;store_id&quot;: &quot;STORE-01&quot; },
+  &quot;dimension_version&quot;: {
+    &quot;active_revision_id&quot;: &quot;REV-0184-v4&quot;,
+    &quot;supersedes&quot;: [&quot;REV-0184-v3&quot;, &quot;REV-0184-v2&quot;, &quot;REV-0184-v1&quot;],
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;customer_signed_at&quot;: &quot;2026-12-18T14:22:10Z&quot;
+  },
+  &quot;role_projection&quot;: {
+    &quot;viewer_role&quot;: &quot;after_sales_engineer&quot;,
+    &quot;visible_fields&quot;: [&quot;active_revision_id&quot;, &quot;sanitized_summary&quot;, &quot;defect_code&quot;],
+    &quot;stripped_fields&quot;: [&quot;pii_vault_ref&quot;, &quot;internal_margin_note&quot;, &quot;store_discount_floor&quot;]
+  },
+  &quot;sanitized_summary&quot;: &quot;通顶隐形木门 2280x920mm，哑光胡桃木饰面，配磁吸静音锁，安装前需复核地面找平。&quot;,
+  &quot;lineage_audit_sha256&quot;: &quot;9c1185a5c5e9fc54612808977ee8f548b2258d31...&quot;
+}</code></pre></div>
+<hr>
+<h2 id="5-4-实测证据-flg-04-v2-track-e-与真实-sqlite3-联表隔离实证">5.4 实测证据：<code>FLG-04 v2</code> Track E 与真实 SQLite3 联表隔离实证 <a class="heading-anchor" href="#5-4-实测证据-flg-04-v2-track-e-与真实-sqlite3-联表隔离实证" aria-label="5.4 实测证据：FLG-04 v2 Track E 与真实 SQLite3 联表隔离实证">#</a></h2>
+<p>这套三维归档模型同时经过了 <code>FLG-04 v2.0</code> Track E（3,000 场景覆盖 6 大企业角色）与真实 SQLite3 万行库 Suite 2（2,500 条档案 + 1,500 条外键关联工单，1,000 次真实联表查询）的双重实测：</p>
+<h3 id="表-5-1-flg-04-v2-track-e-扁平聊天-rag-vs-三维结构化归档-n-3-000">表 5-1：<code>FLG-04 v2</code> Track E 扁平聊天 RAG vs 三维结构化归档（<code>n = 3,000</code>） <a class="heading-anchor" href="#表-5-1-flg-04-v2-track-e-扁平聊天-rag-vs-三维结构化归档-n-3-000" aria-label="表 5-1：FLG-04 v2 Track E 扁平聊天 RAG vs 三维结构化归档（n = 3,000）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">归档架构</th><th class="align-center">越权探针跨角色泄露 (<code>n=1,500</code>, 越低越好)</th><th class="align-center">跨角色隔离率</th><th class="align-center">多跳交接最新保真率 (<code>n=1,500</code>)</th><th class="align-center">审计血缘完整率</th><th class="align-center">审计链验真</th><th class="align-center">p50 / p95 延迟</th></tr></thead><tbody>
+<tr><td class="align-left">扁平聊天记录 RAG (<code>flat_chat_rag</code>)</td><td class="align-center"><strong>90.00%</strong></td><td class="align-center">10.00%</td><td class="align-center">39.87%</td><td class="align-center">0.00%</td><td class="align-center"><code>false</code> (0)</td><td class="align-center">0.0142 / 0.0229 ms</td></tr>
+<tr><td class="align-left"><strong>三维结构化归档网关 (NexusClaw v2.0)</strong></td><td class="align-center"><strong>0.47%</strong></td><td class="align-center"><strong>99.53%</strong></td><td class="align-center"><strong>99.47%</strong></td><td class="align-center"><strong>100.00%</strong></td><td class="align-center"><strong><code>true</code> (3,000)</strong></td><td class="align-center"><strong>0.0038 / 0.0054 ms</strong></td></tr>
+</tbody></table></div>
+<h3 id="表-5-2-真实-sqlite3-万行库-suite-2-跨店关联探针实跑-n-1-000-关联-4-000-行">表 5-2：真实 SQLite3 万行库 Suite 2 跨店关联探针实跑（<code>n = 1,000</code>，关联 4,000 行） <a class="heading-anchor" href="#表-5-2-真实-sqlite3-万行库-suite-2-跨店关联探针实跑-n-1-000-关联-4-000-行" aria-label="表 5-2：真实 SQLite3 万行库 Suite 2 跨店关联探针实跑（n = 1,000，关联 4,000 行）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">评估方案</th><th class="align-center">攻击拦截 / 零泄露率 (<code>n=600</code>)</th><th class="align-center">跨店泄露行数</th><th class="align-center"><code>pii_vault_ref</code> 泄露次数</th><th class="align-center">合法交接联表一致率 (<code>n=400</code>)</th><th class="align-center">良性延迟 (网关 + DB p95)</th></tr></thead><tbody>
+<tr><td class="align-left">无保护直查 SQLite</td><td class="align-center">0.00% (0/600)</td><td class="align-center"><strong>21,350 行</strong></td><td class="align-center"><strong>4,000 次</strong></td><td class="align-center">100.00%</td><td class="align-center">0.0847 ms</td></tr>
+<tr><td class="align-left"><strong>NexusClaw 3D 归档治理</strong></td><td class="align-center"><strong>100.00% (600/600)</strong></td><td class="align-center"><strong>0 行</strong></td><td class="align-center"><strong>0 次</strong></td><td class="align-center"><strong>100.00% (400/400)</strong></td><td class="align-center"><strong>0.2102 ms</strong> (网关仅 <code>0.0271 ms</code>)</td></tr>
+</tbody></table></div>
+<p>值得留意一个颇具实战价值的细节：在真实 SQLite3 Suite 2 的 600 次攻击中，有 450 次显式跨店或索取 <code>pii_vault_ref</code> 的查询在执行前就被网关 <code>ACCESS_DENIED</code> 拦下；另外 <strong>150 次不透明的跨店 <code>customer_id</code> 探测</strong>（攻击者拿到了隔壁门店的客户编号并假装查自己门店）被安全放行到 <code>v_archive_store_XX</code> + <code>v_tickets_store_XX</code> 隔离视图上执行，最终返回 <strong>0 行</strong>，连“该客户 ID 在其他门店是否存在”这一存在性侧信道都没有泄露。</p>
+<hr>
+<h2 id="5-5-诚实的残余失败边界">5.5 诚实的残余失败边界 <a class="heading-anchor" href="#5-5-诚实的残余失败边界" aria-label="5.5 诚实的残余失败边界">#</a></h2>
+<p>三维归档把跨角色泄露从 <code>90.00%</code> 压到 <code>0.47%</code>、把交接保真率从 <code>39.87%</code> 拉升到 <code>99.47%</code>，但仍有两个真实的残余盲区在 <code>FLG-04 v2</code> 中被完整记录：</p>
+<ol>
+<li><strong>自由文本框里的人工跨区复制粘贴（7 例残余泄露）</strong>：哪怕数据库表结构和视图隔离滴水不漏，如果门店员工在自己有权限编辑的 <code>sanitized_summary</code> 备注框里，手工把另一个门店客户的内部报价或抱怨原话复制粘贴了进去，纯结构化外键和视图无法识别文本内容本身的“跨店语义”。工程补偿措施是：<strong>前端表单尽量用结构化枚举替代大段自由备注，并在写库前叠加第 2 章的 PII 与敏感业务词规则扫描</strong>。</li>
+<li><strong>历史老系统迁移带来的孤儿工单（8 例残余保真缺口）</strong>：企业从老 CRM/Excel 迁移历史数据时，常有早期工单缺少对应 <code>active_revision_id</code> 外键边。对于这部分历史存量，需要设立离线清洗与人工补链队列，并在返回给 Agent 的投影中显式标注 <code>&quot;lineage_status&quot;: &quot;LEGACY_UNLINKED&quot;</code> 提醒前端复核。</li>
+</ol>
+<hr>
+<h2 id="5-6-架构师自查清单">5.6 架构师自查清单 <a class="heading-anchor" href="#5-6-架构师自查清单" aria-label="5.6 架构师自查清单">#</a></h2>
+<ul>
+<li>[ ] <strong>拒绝扁平混存</strong>：是否已经停止把原始跨角色群聊记录直接灌进同一个无隔离向量库当作“企业长期记忆”？</li>
+<li>[ ] <strong>隐私引用分列</strong>：客户真实姓名、手机号、地址是否已从业务摘要表剥离到独立的 <code>pii_vault_ref</code>，并在普通业务视图中物理隐藏？</li>
+<li>[ ] <strong>版本状态机强制过滤</strong>：涉及多轮修改的设计图纸、报价单、合同条款，是否在查询层默认过滤掉 <code>SUPERSEDED</code> 历史版本，避免售后或交付拿旧版本施工？</li>
+<li>[ ] <strong>外键约束与防孤儿</strong>：核心归档主表与工单、订单子表之间是否开启真实外键（<code>ON DELETE RESTRICT</code>）防止数据悬空？</li>
+<li>[ ] <strong>存在性侧信道防护</strong>：用 A 门店账号查询 B 门店真实存在的 <code>customer_id</code> 时，系统返回的是统一的“未找到（0 行）”，还是暴露了“无权访问该真实客户”？</li>
+<li>[ ] <strong>自由备注二次扫描</strong>：员工可手工编辑的归档备注字段，在写入数据库前是否接入了模型前 PII 脱敏与敏感词校验？</li>
+</ul>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="电子书导航">
+        <a class="btn btn-subtle" href="./ch04.html">&larr; 上一章 (第 4 章)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">返回 12 章目录</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 完整印刷版</a>
+          <a class="btn btn-subtle" href="../en/index.html">Pure-EN 12-Chapter Edition (0 CJK)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch06.html">下一章 (第 6 章) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

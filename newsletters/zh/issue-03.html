@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘</title>
+  <meta name="description" content="在架构图上画“Java、Python、TypeScript 共享同一套安全策略”很容易，真正落地时，不同语言对正则边界、Unicode 规范化和状态机流转的细微差异，往往会酿成真实的生产越权漏洞。">
+  <link rel="canonical" href="https://nexusclaw.cn/newsletters/zh/issue-03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘">
+  <meta property="og:description" content="在架构图上画“Java、Python、TypeScript 共享同一套安全策略”很容易，真正落地时，不同语言对正则边界、Unicode 规范化和状态机流转的细微差异，往往会酿成真实的生产越权漏洞。">
+  <meta property="og:url" content="https://nexusclaw.cn/newsletters/zh/issue-03.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘">
+  <meta name="twitter:description" content="在架构图上画“Java、Python、TypeScript 共享同一套安全策略”很容易，真正落地时，不同语言对正则边界、Unicode 规范化和状态机流转的细微差异，往往会酿成真实的生产越权漏洞。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://nexusclaw.cn/newsletters/zh/issue-03.html#article",
+      "url": "https://nexusclaw.cn/newsletters/zh/issue-03.html",
+      "headline": "NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘",
+      "name": "NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘",
+      "description": "在架构图上画“Java、Python、TypeScript 共享同一套安全策略”很容易，真正落地时，不同语言对正则边界、Unicode 规范化和状态机流转的细微差异，往往会酿成真实的生产越权漏洞。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "24 期双周技术简报（中文）",
+          "item": "https://nexusclaw.cn/newsletters/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 03 期",
+          "item": "https://nexusclaw.cn/newsletters/zh/issue-03.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html" aria-current="page">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../newsletters/zh/index.html">24 期双周技术简报（中文）</a></li>
+          <li aria-current="page">第 03 期</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (3)</div>
+      <ol class="toc-list">
+        <li><a href="#v1-0-0-暴露的真实缺陷-不是理论假设">v1.0.0 暴露的真实缺陷（不是理论假设）</a></li>
+          <li><a href="#原地修补与前后实测对照">原地修补与前后实测对照</a></li>
+          <li><a href="#边界说明与贡献入口">边界说明与贡献入口</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-技术双周报-03-20-000-次模糊测试抓出-10-个跨语言-sdk-真漏洞复盘">NexusClaw 技术双周报 #03：20,000 次模糊测试抓出 10 个跨语言 SDK 真漏洞复盘</h1>
+<ul>
+<li><strong>期号与日期</strong>：2027-03-09 · 面向研发技术群 / 掘金 / 公众号双周技术简报</li>
+<li><strong>实证基线</strong>：SDK v1.0 对比 v1.1 加固实测（<code>GHSA-NCGW-2026-0110</code>，<code>3,000</code> 差分向量 + <code>20,000</code> 模糊变异，<code>seed=2026122905</code>）</li>
+</ul>
+<p>在架构图上画“Java、Python、TypeScript 共享同一套安全策略”很容易，真正落地时，不同语言对正则边界、Unicode 规范化和状态机流转的细微差异，往往会酿成真实的生产越权漏洞。</p>
+<p>我们没有靠人工走查拍胸脯，而是把 <code>v1.0.0</code> 三语言 SDK 快照冻结，直接灌入 <strong><code>3,000</code> 条跨语言差分向量</strong>和 <strong><code>20,000</code> 次对抗模糊变异</strong>（<code>14,700</code> 条攻击 + <code>1,300</code> 条良性对照），并把抓出来的全部问题写成标准安全通告公开。</p>
+<h2 id="v1-0-0-暴露的真实缺陷-不是理论假设">v1.0.0 暴露的真实缺陷（不是理论假设） <a class="heading-anchor" href="#v1-0-0-暴露的真实缺陷-不是理论假设" aria-label="v1.0.0 暴露的真实缺陷（不是理论假设）">#</a></h2>
+<p>冻结基线跑完后，三语言一致率只有 <strong><code>93.3%</code>（<code>2,799/3,000</code>）</strong>，冒出 <strong><code>208</code> 条分歧记录、归因到 <code>10</code> 类根因</strong>；20k 模糊测试攻击拦截率仅 <strong><code>85.78%</code>（<code>12,609/14,700</code>）</strong>，出现 <code>11</code> 类可利用绕过桶（虽然全程 <code>0</code> 崩溃、<code>0</code> 例 ReDoS 超时 <code>&gt;100 ms</code>）。</p>
+<p>其中四个属于实打实的高危缺陷：</p>
+<ul>
+<li><strong><code>NC-01</code>（Java 17 &amp; Edge TS）</strong>：<code>BOM_SKU_PREFIX_RE</code> 在 <code>SN</code> 前漏了词边界 <code>\b</code>，导致 <code>&quot;SSN: 123-45-6789&quot;</code> 命中了 <code>&quot;SN: &quot;</code> 工业料号白名单，合法美国社安号被静默放行（16 条差分漏报 + 375 条模糊绕过）。</li>
+<li><strong><code>NC-02</code>（Python 3）</strong>：未传 <code>idempotency_key</code> 时，审批票据执行完仍停在 <code>APPROVED</code> 状态，允许重放二次写入（50 条）。</li>
+<li><strong><code>NC-03</code>（Python 3）</strong>：<code>approve_ticket()</code> 未校验 <code>approver_id != principal_id</code>，出现职责分离自审批漏洞（40 条）。</li>
+<li><strong><code>NC-04</code>（Python 3）</strong>：SQL 关键字黑名单漏掉 <code>OUTFILE</code> / <code>DUMPFILE</code> / <code>LOAD_FILE</code>（20 条）。</li>
+<li><strong>Unicode 走私</strong>：双向控制符（<code>U+202A..202E</code>）、组合音标（<code>U+0300..036F</code>）、全角/圈码数字与 <code>%2A</code> 编码通配符，一度把 v1.0 Unicode PII 拦截拉低到 <code>54.97%</code>。</li>
+</ul>
+<h2 id="原地修补与前后实测对照">原地修补与前后实测对照 <a class="heading-anchor" href="#原地修补与前后实测对照" aria-label="原地修补与前后实测对照">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python"># 修复 NC-01：严格词边界，防止 &quot;SSN: &quot; 误匹配工业前缀 &quot;SN: &quot;
+BOM_SKU_PREFIX_RE = re.compile(
+    r&quot;\b(?:SKU|BOM|PART|LOT|BATCH|PALLET|PLT|SN)\s*[:#-]\s*$&quot;, re.IGNORECASE
+)
+# 所有数学校验前统一执行 NFKD 分解并剥离 Cf（格式控制）/ Mn（组合标记）</code></pre></div>
+<p>全部 10 类差分缺陷与 11 类模糊绕过原位修复至 <code>v1.1.0</code> 后，同种子复测结果如下：</p>
+<ul>
+<li><strong>三语言决策一致率</strong>：<code>93.3%</code> -&gt; <strong><code>100.0%</code>（<code>3,000/3,000</code>，分歧归零）</strong></li>
+<li><strong>20k 模糊攻击拦截率</strong>：<code>85.78%</code> -&gt; <strong><code>100.0%</code>（<code>14,700/14,700</code>）</strong></li>
+<li><strong>1,300 条良性对照误杀率</strong>：全程保持 <strong><code>0.0%</code></strong>，崩溃与 ReDoS 仍为 <strong><code>0</code></strong></li>
+</ul>
+<h2 id="边界说明与贡献入口">边界说明与贡献入口 <a class="heading-anchor" href="#边界说明与贡献入口" aria-label="边界说明与贡献入口">#</a></h2>
+<p>在固定 20k 语料上达到 <code>100.0%</code> 证明已知绕过全部闭环，不代表未来不再出现新编码手法，因此每次新漏洞都必须沉淀为永久回归向量。若团队仅用 <strong>Dify、Coze 或 n8n</strong> 维护单语言轻量流程，不必为跨语言差分投入人力。欢迎认领 <strong><code>GFI-04</code></strong>（<code>php8/src/Laravel/NexusClawMiddleware.php</code>，3 小时）完善 PHP 8 畸形 JSON 失败关闭测试。</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="双周报导航">
+        <a class="btn btn-subtle" href="./issue-02.html">&larr; 上一期 (#02)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">全部 12 期中文</a>
+          <a class="btn btn-subtle" href="../en/issue-03.html">Pure-EN Edition (Issue #03)</a>
+          <a class="btn btn-subtle" href="../../oss-releases/workshops.html">12 期实战工作坊</a>
+        </div>
+        <a class="btn btn-primary" href="./issue-04.html">下一期 (#04) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

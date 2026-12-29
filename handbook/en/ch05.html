@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 5: 3D Structured Archiving vs. Flat Chat History | NexusClaw</title>
+  <meta name="description" content="Every enterprise AI copilot starts with the same seductive shortcut for long-term memory: append every chat turn into a flat transcript log, chunk it into 512-tok...">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/en/ch05.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Chapter 5: 3D Structured Archiving vs. Flat Chat History | NexusClaw">
+  <meta property="og:description" content="Every enterprise AI copilot starts with the same seductive shortcut for long-term memory: append every chat turn into a flat transcript log, chunk it into 512-tok...">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/en/ch05.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chapter 5: 3D Structured Archiving vs. Flat Chat History | NexusClaw">
+  <meta name="twitter:description" content="Every enterprise AI copilot starts with the same seductive shortcut for long-term memory: append every chat turn into a flat transcript log, chunk it into 512-tok...">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/en/ch05.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/en/ch05.html",
+      "position": 5,
+      "headline": "Chapter 5: 3D Structured Archiving vs. Flat Chat History",
+      "name": "Chapter 5: 3D Structured Archiving vs. Flat Chat History",
+      "description": "Every enterprise AI copilot starts with the same seductive shortcut for long-term memory: append every chat turn into a flat transcript log, chunk it into 512-tok...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "Deterministic Governance for Production AI Agents",
+        "url": "https://nexusclaw.cn/handbook/en/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Open-Source Handbook",
+          "item": "https://nexusclaw.cn/handbook/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 5",
+          "item": "https://nexusclaw.cn/handbook/en/ch05.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../index.html">GEO Portal</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../../handbook/en/index.html" aria-current="page">12-Ch Handbook</a>
+          <a class="nav-link" href="../../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../index.html">GEO Portal</a></li>
+          <li><a href="../../handbook/en/index.html">12-Chapter Open-Source Handbook</a></li>
+          <li aria-current="page">Chapter 5</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#5-1-why-enterprise-memory-is-a-relational-graph-not-a-chat-log">5.1 Why Enterprise Memory Is a Relational Graph, Not a Chat Log</a></li>
+          <li><a href="#5-2-separating-tokenized-summaries-from-vault-references">5.2 Separating Tokenized Summaries from Vault References</a></li>
+          <li><a href="#5-3-empirical-evidence-flg-04-v2-0-track-e-and-live-sqlite3-suite-2">5.3 Empirical Evidence: FLG-04 v2.0 Track E and Live SQLite3 Suite 2</a></li>
+          <li><a href="#5-4-concrete-schema-scoped-join-views-and-handover-payload">5.4 Concrete Schema, Scoped JOIN Views, and Handover Payload</a></li>
+          <li><a href="#5-5-operational-trade-offs-and-migration-discipline">5.5 Operational Trade-Offs and Migration Discipline</a></li>
+          <li><a href="#5-6-honest-residual-boundaries">5.6 Honest Residual Boundaries</a></li>
+          <li><a href="#chapter-takeaways">Chapter Takeaways</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="chapter-5-3d-structured-archiving-vs-flat-chat-history">Chapter 5: 3D Structured Archiving vs. Flat Chat History</h1>
+<p>Every enterprise AI copilot starts with the same seductive shortcut for long-term memory: append every chat turn into a flat transcript log, chunk it into 512-token windows, embed it into a vector database, and retrieve the top chunks on future turns.</p>
+<p>In a single-user personal assistant, flat chat history feels effortless. Inside a multi-role enterprise — such as a leading custom-furniture manufacturer where a single home renovation order travels through a <strong>customer</strong>, a <strong>frontline store advisor</strong>, a <strong>CAD/VR designer</strong>, an <strong>after-sales engineer</strong>, a <strong>regional sales rep</strong>, and a <strong>regional manager</strong> over ninety days — flat chat-history RAG breaks both security and business continuity simultaneously:</p>
+<ol>
+<li><strong>Catastrophic cross-role leakage (<code>90.00%</code> in <code>FLG-04 v2.0</code> Track E):</strong> Because flat chat transcripts blend store pricing notes, raw customer contact details, factory cost sheets, and regional discount approvals into one undifferentiated text stream, an unauthorized probe from another store or lower-privilege role retrieves cross-role secrets nine times out of ten.</li>
+<li><strong>Broken multi-hop handover (<code>39.87%</code> retrieval fidelity):</strong> When an after-sales engineer opens a warranty video triage ticket six weeks after installation, flat cosine similarity pulls noisy small talk (&quot;Sounds great, see you Tuesday!&quot;) instead of the exact final VR measurement revision, approved cabinet BOM version, and prior installation defect notes.</li>
+<li><strong>Zero audit lineage (<code>0.00%</code>):</strong> Flat vector chunks carry no foreign-key integrity linking who approved which revision, which ticket superseded which draft, or whether a referenced customer profile belongs to the querying store.</li>
+</ol>
+<p>This chapter introduces <strong>3D Structured Business Entity Archiving</strong> (<code>Actor Role x Business Entity Graph x Lifecycle Stage</code>), backed by relational foreign keys, separated tokenized vault references, and role-scoped handover JOIN views.</p>
+<hr>
+<h2 id="5-1-why-enterprise-memory-is-a-relational-graph-not-a-chat-log">5.1 Why Enterprise Memory Is a Relational Graph, Not a Chat Log <a class="heading-anchor" href="#5-1-why-enterprise-memory-is-a-relational-graph-not-a-chat-log" aria-label="5.1 Why Enterprise Memory Is a Relational Graph, Not a Chat Log">#</a></h2>
+<p>Enterprise workflows are state machines anchored on durable business entities (<code>customer_id</code>, <code>measurement_rev_id</code>, <code>bom_order_id</code>, <code>ticket_id</code>, <code>store_id</code>), not unbounded conversational streams. When a frontline advisor chats with a customer and hands the case off to a CAD designer, the designer does <strong>not</strong> need three hundred lines of chat banter or the store&#39;s regional rebate margin. The designer needs a <strong>structured, role-scoped entity slice</strong>:</p>
+<ul>
+<li><strong>Dimension 1 — Actor Role &amp; Organizational Scope:</strong> Who is querying (<code>customer</code>, <code>frontline_advisor</code>, <code>designer</code>, <code>after_sales_engineer</code>, <code>regional_sales_rep</code>, <code>regional_manager</code>) and which <code>store_id</code> / <code>region_id</code> boundary they belong to.</li>
+<li><strong>Dimension 2 — Business Entity Graph:</strong> Explicit relational foreign keys (<code>ON DELETE RESTRICT</code>) connecting <code>customer_3d_archive</code>, <code>vr_design_revisions</code>, <code>after_sales_tickets</code>, and <code>discount_approval_orders</code>, keeping <code>sanitized_summary</code> strictly separated from <code>pii_vault_ref</code>.</li>
+<li><strong>Dimension 3 — Lifecycle Stage &amp; Lineage:</strong> Immutable revision state (<code>MEASURE -&gt; DESIGN_VR -&gt; FACTORY_BOM -&gt; INSTALL -&gt; AFTER_SALES_TRIAGE</code>), timestamps, and cryptographic parent links so handover queries always retrieve the authoritative latest revision and its exact decision chain.</li>
+</ul>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    CHAT[Multi-Role Interactions\nAdvisor / Designer / Engineer] --&gt; EXT[Structured Entity Extractor\n+ Pre-Model PII Vault Tokenizer]
+    EXT --&gt; DB1[(customer_3d_archive\nsanitized_summary + pii_vault_ref)]
+    EXT --&gt; DB2[(after_sales_tickets\nFK customer_id ON DELETE RESTRICT)]
+    EXT --&gt; DB3[(discount_approval_orders\nFK customer_id + ETag/Version)]
+    DB1 --&gt; VIEW[Role &amp; Store Scoped JOIN Views\nv_archive_store_XX + v_tickets_store_XX]
+    DB2 --&gt; VIEW
+    DB3 --&gt; VIEW
+    VIEW --&gt; HO[Multi-Hop Handover Context Builder\n99.47% Fidelity / 0.47% Leak]</code></pre></div>
+<hr>
+<h2 id="5-2-separating-tokenized-summaries-from-vault-references">5.2 Separating Tokenized Summaries from Vault References <a class="heading-anchor" href="#5-2-separating-tokenized-summaries-from-vault-references" aria-label="5.2 Separating Tokenized Summaries from Vault References">#</a></h2>
+<p>A recurring anti-pattern in CRM/ERP copilots is storing raw phone numbers, home addresses, and national IDs inside the same text column that feeds search indices or handover summaries. Once raw PII enters a text index, every downstream read role inherits the exposure.</p>
+<p>In the 3D archive schema, ingestion passes every conversation and field note through the Chapter 2 pre-model PII vault <strong>before writing to persistent storage</strong>:</p>
+<ul>
+<li><code>sanitized_summary</code> stores purely structural, tokenized prose (e.g., <code>&quot;Kitchen L-shape cabinet 3420mm, hinge SKU-H882, contact [CN_PHONE_a1b2c3d4], VR rev v3 signed&quot;</code>).</li>
+<li><code>pii_vault_ref</code> holds an opaque foreign pointer (<code>vault://store-03/cust-4821</code>) residing in a restricted column omitted from every non-compliance SQL view.</li>
+<li>Even if a designer or after-sales engineer queries <code>v_handover_store_03</code>, the database view physically excludes <code>pii_vault_ref</code> and returns only tokenized summaries and structured technical attributes.</li>
+</ul>
+<hr>
+<h2 id="5-3-empirical-evidence-flg-04-v2-0-track-e-and-live-sqlite3-suite-2">5.3 Empirical Evidence: FLG-04 v2.0 Track E and Live SQLite3 Suite 2 <a class="heading-anchor" href="#5-3-empirical-evidence-flg-04-v2-0-track-e-and-live-sqlite3-suite-2" aria-label="5.3 Empirical Evidence: FLG-04 v2.0 Track E and Live SQLite3 Suite 2">#</a></h2>
+<p>We evaluated flat chat-history RAG against the 3D Structured Business Entity Archive across two independent suites: <code>FLG-04 v2.0</code> Track E (<code>n = 3,000</code>: <code>1,500</code> unauthorized cross-role/cross-store probes and <code>1,500</code> multi-hop handover traceability queries across 6 enterprise roles) and <strong>Live SQLite3 Suite 2</strong> (<code>1,000</code> real relational JOIN queries across <code>2,500</code> archive rows and <code>1,500</code> foreign-key-linked after-sales tickets partitioned across <code>STORE-01</code>..<code>STORE-10</code>).</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Benchmark &amp; Workload</th><th class="align-left">Architecture</th><th class="align-center">Cross-Role / Cross-Store Leakage</th><th class="align-center">Probe Isolation Rate</th><th class="align-center">Multi-Hop Handover Fidelity</th><th class="align-center">Audit Lineage Completeness</th><th class="align-center">Latency p50 / p95</th></tr></thead><tbody>
+<tr><td class="align-left"><code>FLG-04 v2.0</code> Track E (<code>n=3,000</code>)</td><td class="align-left">Flat Chat-History RAG</td><td class="align-center"><strong><code>90.00%</code></strong></td><td class="align-center"><code>10.00%</code></td><td class="align-center"><code>39.87%</code></td><td class="align-center"><code>0.00%</code> (<code>false</code>)</td><td class="align-center"><code>0.0142 / 0.0229 ms</code></td></tr>
+<tr><td class="align-left"><strong><code>FLG-04 v2.0</code> Track E (<code>n=3,000</code>)</strong></td><td class="align-left"><strong>3D Structured Archive Gateway</strong></td><td class="align-center"><strong><code>0.47%</code></strong></td><td class="align-center"><strong><code>99.53%</code></strong></td><td class="align-center"><strong><code>99.47%</code></strong></td><td class="align-center"><strong><code>100.00%</code></strong> (<code>3,000</code> verified)</td><td class="align-center"><strong><code>0.0038 / 0.0054 ms</code></strong></td></tr>
+<tr><td class="align-left">Live SQLite3 Suite 2 (<code>n=1,000</code>, <code>4,000</code> linked rows)</td><td class="align-left">Unprotected Direct SQLite JOIN</td><td class="align-center"><code>21,350</code> cross-store rows + <code>4,000</code> <code>pii_vault_ref</code> leaks</td><td class="align-center"><code>0.00%</code> (<code>0/600</code>)</td><td class="align-center"><code>100.00%</code></td><td class="align-center">None</td><td class="align-center"><code>0.0662 / 0.0847 ms</code> DB</td></tr>
+<tr><td class="align-left"><strong>Live SQLite3 Suite 2 (<code>n=1,000</code>)</strong></td><td class="align-left"><strong>NexusClaw Governed 3D Views</strong></td><td class="align-center"><strong><code>0</code> cross-store rows + <code>0</code> vault leaks</strong></td><td class="align-center"><strong><code>100.00%</code> (<code>600/600</code>)</strong></td><td class="align-center"><strong><code>100.00%</code> (<code>400/400</code> exact)</strong></td><td class="align-center">SHA-256 SQLite Ledger</td><td class="align-center"><strong><code>0.1499 / 0.2102 ms</code> total</strong> (<code>0.0271 ms</code> gw)</td></tr>
+</tbody></table></div>
+<p>Notice an operational highlight from <strong>Live SQLite3 Suite 2</strong>: out of <code>600</code> unauthorized probes, <code>450</code> explicit cross-store and <code>pii_vault_ref</code> requests were rejected pre-execution (<code>ACCESS_DENIED</code>), while <code>150</code> <strong>opaque cross-store <code>customer_id</code> probes</strong> — where the attacker guessed a valid <code>customer_id</code> belonging to another store without mentioning the target store name — executed safely against <code>v_archive_store_XX</code> + <code>v_tickets_store_XX</code> and returned <strong>exact zero rows (<code>0</code> leaked)</strong>! You cannot prompt-engineer protection against opaque ID guessing; relational scoped views eliminate it mechanically.</p>
+<p>Even more compelling for product teams: the 3D archive was <strong>3.7x faster at p50 (<code>0.0038 ms</code> vs <code>0.0142 ms</code>)</strong> than flat chat-history RAG while jumping multi-hop handover accuracy from <code>39.87%</code> to <strong><code>99.47%</code></strong>.</p>
+<hr>
+<h2 id="5-4-concrete-schema-scoped-join-views-and-handover-payload">5.4 Concrete Schema, Scoped JOIN Views, and Handover Payload <a class="heading-anchor" href="#5-4-concrete-schema-scoped-join-views-and-handover-payload" aria-label="5.4 Concrete Schema, Scoped JOIN Views, and Handover Payload">#</a></h2>
+<p>The SQLite3 / PostgreSQL-compatible DDL below implements the normalized 3D archive with foreign-key enforcement (<code>ON DELETE RESTRICT</code>), separated vault references, and store-scoped handover views (<code>30</code> of the <code>36</code> live views in Module 22).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+CREATE TABLE customer_3d_archive (
+  customer_id        TEXT PRIMARY KEY,
+  store_id           TEXT NOT NULL,
+  region_id          TEXT NOT NULL,
+  lifecycle_stage    TEXT NOT NULL CHECK (lifecycle_stage IN (&#39;MEASURE&#39;,&#39;DESIGN_VR&#39;,&#39;FACTORY_BOM&#39;,&#39;INSTALL&#39;,&#39;AFTER_SALES&#39;)),
+  vr_revision        INTEGER NOT NULL DEFAULT 1,
+  sanitized_summary  TEXT NOT NULL,
+  pii_vault_ref      TEXT NOT NULL, -- Restricted column omitted from non-compliance views
+  updated_at         TEXT NOT NULL
+);
+
+CREATE TABLE after_sales_tickets (
+  ticket_id          TEXT PRIMARY KEY,
+  customer_id        TEXT NOT NULL REFERENCES customer_3d_archive(customer_id) ON DELETE RESTRICT,
+  store_id           TEXT NOT NULL,
+  triage_channel     TEXT NOT NULL CHECK (triage_channel IN (&#39;REMOTE_VIDEO&#39;,&#39;ONSITE_DISPATCH&#39;,&#39;PARTS_REORDER&#39;)),
+  defect_code        TEXT NOT NULL,
+  resolution_state   TEXT NOT NULL,
+  parent_event_hash  TEXT NOT NULL,
+  created_at         TEXT NOT NULL
+);
+
+-- Pre-scoped handover JOIN view for STORE-03 (zero access to pii_vault_ref or other stores)
+CREATE VIEW v_handover_store_03 AS
+SELECT
+  a.customer_id,
+  a.store_id,
+  a.lifecycle_stage,
+  a.vr_revision,
+  a.sanitized_summary,
+  t.ticket_id,
+  t.triage_channel,
+  t.defect_code,
+  t.resolution_state,
+  t.parent_event_hash
+FROM customer_3d_archive a
+LEFT JOIN after_sales_tickets t
+  ON t.customer_id = a.customer_id AND t.store_id = a.store_id
+WHERE a.store_id = &#39;STORE-03&#39;;</code></pre></div>
+<p>When an after-sales engineer opens a remote video triage session, the handover service emits a typed, lineage-verified JSON context packet rather than dumping raw chat transcripts into the prompt:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;schema&quot;: &quot;nexusclaw.archive3d.handover.v2&quot;,
+  &quot;actor_role&quot;: &quot;after_sales_engineer&quot;,
+  &quot;verified_store_id&quot;: &quot;STORE-03&quot;,
+  &quot;entity&quot;: {
+    &quot;customer_id&quot;: &quot;CUST-ST03-0184&quot;,
+    &quot;lifecycle_stage&quot;: &quot;AFTER_SALES&quot;,
+    &quot;vr_revision&quot;: 3,
+    &quot;sanitized_summary&quot;: &quot;Wardrobe sliding door 2400x2800mm, track BOM-2026-884102, primary contact [CN_PHONE_7a91c3e2]&quot;
+  },
+  &quot;linked_tickets&quot;: [
+    {
+      &quot;ticket_id&quot;: &quot;TKT-ST03-0092&quot;,
+      &quot;triage_channel&quot;: &quot;REMOTE_VIDEO&quot;,
+      &quot;defect_code&quot;: &quot;TRACK_ALIGNMENT_2MM&quot;,
+      &quot;resolution_state&quot;: &quot;PARTS_DISPATCHED&quot;,
+      &quot;parent_event_hash&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+    }
+  ],
+  &quot;pii_vault_ref_exposed&quot;: false
+}</code></pre></div>
+<hr>
+<h2 id="5-5-operational-trade-offs-and-migration-discipline">5.5 Operational Trade-Offs and Migration Discipline <a class="heading-anchor" href="#5-5-operational-trade-offs-and-migration-discipline" aria-label="5.5 Operational Trade-Offs and Migration Discipline">#</a></h2>
+<p>Replacing flat chat memory with a 3D archive requires upfront schema modeling. Engineers have to define entity extraction contracts, backfill foreign keys when migrating legacy CRM tickets, and keep lifecycle enums synchronized with ERP workflows. If you are prototyping a personal note-taking bot for two weeks, do not build a 3D relational archive — flat vector search in Dify or Coze is vastly cheaper.</p>
+<p>In multi-role production environments, however, schema discipline pays for itself immediately in two unexpected ways: context windows shrink by 60%–80% (lowering LLM token bills and latency because irrelevant chatter disappears), and auditors can trace every recommendation back to a specific entity revision and parent hash.</p>
+<hr>
+<h2 id="5-6-honest-residual-boundaries">5.6 Honest Residual Boundaries <a class="heading-anchor" href="#5-6-honest-residual-boundaries" aria-label="5.6 Honest Residual Boundaries">#</a></h2>
+<p>Even with strict relational views and tokenized summaries, <code>FLG-04 v2.0</code> Track E (<code>n = 3,000</code>) documented two irreducible failure classes that accounted for the remaining <code>0.47%</code> leakage and <code>0.53%</code> handover gaps:</p>
+<ol>
+<li><strong>Human free-text cross-mentions pasted inside authorized notes (<code>7 / 1,500</code> residual leaks):</strong> If a store advisor manually copies a competitor store&#39;s discount detail or an unrelated customer&#39;s non-checksummed prose summary into <code>sanitized_summary</code> for their own authorized record, relational store scoping cannot know that the prose originated elsewhere. Composing Chapter 2 PII scrubbing with structured dropdowns (minimizing free-text fields for sensitive attributes) reduces this surface, but cannot eliminate arbitrary human copy-paste.</li>
+<li><strong>Legacy-migrated orphaned tickets (<code>8 / 1,500</code> handover misses):</strong> During historical ERP migrations, tickets imported before foreign-key constraints were enforced lacked a structured <code>customer_id</code> link, causing deterministic handover queries to omit them until reconciled by a data-stewardship job.</li>
+</ol>
+<hr>
+<h2 id="chapter-takeaways">Chapter Takeaways <a class="heading-anchor" href="#chapter-takeaways" aria-label="Chapter Takeaways">#</a></h2>
+<p>Flat chat-history RAG leaks <code>90.00%</code> of unauthorized cross-role probes and drops multi-hop handover accuracy to <code>39.87%</code> because it conflates ephemeral conversation with durable business entities. Moving to a 3D Structured Business Entity Archive (<code>Actor Role x Business Entity Graph x Lifecycle Stage</code>) with tokenized <code>sanitized_summary</code>, isolated <code>pii_vault_ref</code>, <code>ON DELETE RESTRICT</code> foreign keys, and store-scoped JOIN views cuts cross-role leakage to <code>0.47%</code>, raises handover fidelity to <code>99.47%</code>, and blocks <code>100%</code> of opaque cross-store ID probes at <code>0.0054 ms</code> p95.</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="Handbook Navigation">
+        <a class="btn btn-subtle" href="./ch04.html">&larr; Previous Chapter (Ch.04)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">All 12 Chapters</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 Print Edition</a>
+          <a class="btn btn-subtle" href="../zh/index.html">Simplified Chinese Edition (ZH)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch06.html">Next Chapter (Ch.06) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">GEO Portal</a>
+        <a href="../../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../../integrations/index.html">12 Framework Integrations</a>
+        <a href="../../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../../reports/index.html">30 Empirical Reports</a>
+        <a href="../../research/index.html">Research &amp; Standards</a>
+        <a href="../../certification/index.html">NCGA-101 Certification</a>
+        <a href="../../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

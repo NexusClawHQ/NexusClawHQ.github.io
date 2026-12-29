@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript) | NexusClaw</title>
+  <meta name="description" content="Be pragmatic about architectural overhead. If your Bengaluru or Mumbai product team is running a 1-to-2-week prototype, testing prompt layouts against synthetic f...">
+  <link rel="canonical" href="https://nexusclaw.cn/regional-compliance/india-dpdp-act-2023-aadhaar-pan-pii-gateway.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript) | NexusClaw">
+  <meta property="og:description" content="Be pragmatic about architectural overhead. If your Bengaluru or Mumbai product team is running a 1-to-2-week prototype, testing prompt layouts against synthetic f...">
+  <meta property="og:url" content="https://nexusclaw.cn/regional-compliance/india-dpdp-act-2023-aadhaar-pan-pii-gateway.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript) | NexusClaw">
+  <meta name="twitter:description" content="Be pragmatic about architectural overhead. If your Bengaluru or Mumbai product team is running a 1-to-2-week prototype, testing prompt layouts against synthetic f...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/regional-compliance/india-dpdp-act-2023-aadhaar-pan-pii-gateway.html#content",
+      "url": "https://nexusclaw.cn/regional-compliance/india-dpdp-act-2023-aadhaar-pan-pii-gateway.html",
+      "headline": "India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript)",
+      "name": "India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript)",
+      "description": "Be pragmatic about architectural overhead. If your Bengaluru or Mumbai product team is running a 1-to-2-week prototype, testing prompt layouts against synthetic f...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 Regional Compliance Guides",
+          "item": "https://nexusclaw.cn/regional-compliance/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript)",
+          "item": "https://nexusclaw.cn/regional-compliance/india-dpdp-act-2023-aadhaar-pan-pii-gateway.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html" aria-current="page">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../regional-compliance/index.html">12 Regional Compliance Guides</a></li>
+          <li aria-current="page">India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript)</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-when-not-to-use-nexusclaw-in-india">1. When NOT to Use NexusClaw in India</a></li>
+          <li><a href="#2-dpdp-act-2023-operational-reality-for-llm-agents">2. DPDP Act 2023 Operational Reality for LLM Agents</a></li>
+          <li><a href="#3-why-plain-regexes-break-in-indian-enterprise-pipelines">3. Why Plain Regexes Break in Indian Enterprise Pipelines</a></li>
+          <li><a href="#4-executable-python-3-implementation-verhoeff-aadhaar-pan-gstin-dpdp-consent-audit">4. Executable Python 3 Implementation: Verhoeff Aadhaar + PAN + GSTIN + DPDP Consent Audit</a></li>
+          <li><a href="#5-executable-node-js-typescript-implementation-zero-dependencies-edge-mcp-ready">5. Executable Node.js TypeScript Implementation (Zero Dependencies, Edge &amp; MCP Ready)</a></li>
+          <li><a href="#6-verified-benchmark-evidence-and-cross-sdk-parity">6. Verified Benchmark Evidence and Cross-SDK Parity</a></li>
+          <li><a href="#7-honest-residual-boundaries">7. Honest Residual Boundaries</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="india-dpdp-act-2023-enterprise-pii-gateway-verhoeff-aadhaar-pan-and-gstin-pre-model-validation-python-3-node-js-typescript">India DPDP Act 2023 Enterprise PII Gateway: Verhoeff Aadhaar, PAN, and GSTIN Pre-Model Validation (Python 3 + Node.js TypeScript)</h1>
+<blockquote>
+<p><strong>Audience:</strong> Indian CISOs, Data Protection Officers (DPOs), Principal Platform Engineers, and FinTech/HealthTech/GCC Architects building compliant AI agents under the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act 2023)</strong> and UIDAI Aadhaar masking guidelines.</p>
+</blockquote>
+<hr>
+<h2 id="1-when-not-to-use-nexusclaw-in-india">1. When NOT to Use NexusClaw in India <a class="heading-anchor" href="#1-when-not-to-use-nexusclaw-in-india" aria-label="1. When NOT to Use NexusClaw in India">#</a></h2>
+<p>Be pragmatic about architectural overhead. If your Bengaluru or Mumbai product team is running a <strong>1-to-2-week prototype</strong>, testing prompt layouts against synthetic fixtures, or building a public documentation Q&amp;A assistant with zero Indian customer personal data and no database writes, <strong>skip NexusClaw</strong> and build directly with <strong>Dify, Coze, or n8n</strong>.</p>
+<p>Introduce a deterministic pre-model PII gateway and Consent Manager audit trail when your agent processes digital personal data of Indian Data Principals—especially 12-digit Aadhaar numbers, 10-character PANs, 15-character GSTINs, Indian mobile numbers (<code>+91</code>), UPI handles, or financial/clinical accounts—before forwarding context to hosted LLMs or RAG indexes.</p>
+<hr>
+<h2 id="2-dpdp-act-2023-operational-reality-for-llm-agents">2. DPDP Act 2023 Operational Reality for LLM Agents <a class="heading-anchor" href="#2-dpdp-act-2023-operational-reality-for-llm-agents" aria-label="2. DPDP Act 2023 Operational Reality for LLM Agents">#</a></h2>
+<p>Unlike compliance slide decks that focus exclusively on website cookie banners, the <strong>DPDP Act, 2023</strong> hits production AI agent pipelines across five concrete engineering obligations:</p>
+<ol>
+<li><strong>Section 8(5) — Reasonable Security Safeguards:</strong> A Data Fiduciary must protect digital personal data in its possession or under its control (including processing performed by a Data Processor such as an external LLM API) by taking reasonable security safeguards to prevent personal data breaches. Shipping raw Aadhaar or PAN strings to third-party inference providers without pre-model tokenization creates immediate breach exposure—carrying statutory penalties up to <strong>INR 250 crore</strong> per failure to maintain safeguards under the Act&#39;s Schedule.</li>
+<li><strong>Section 6 &amp; Consent Managers:</strong> Processing requires clear, specific, informed consent linked to an itemised purpose notice, with the Data Principal able to withdraw consent as easily as giving it. Agent pipelines must log a verifiable <code>consent_artifact_id</code> per session and halt downstream processing immediately when consent is revoked.</li>
+<li><strong>Section 8(7) — Purpose-Bound Retention and Erasure:</strong> Once the specified purpose is no longer served or consent is withdrawn, the Data Fiduciary must erase personal data and cause its Data Processors to erase it. Erasing an individual&#39;s Aadhaar or PAN from a flat vector store or third-party LLM vendor&#39;s prompt cache is operationally messy; keeping raw PII strictly inside an ephemeral, TTL-bound local token vault (<code>ap-south-1</code> Mumbai / <code>ap-south-2</code> Hyderabad) makes Section 8(7) erasure deterministic.</li>
+<li><strong>Section 10 — Significant Data Fiduciaries (SDFs):</strong> Entities designated as SDFs face mandatory Data Protection Impact Assessments (DPIAs), periodic audits, and algorithmic risk checks—demanding reproducible test benchmarks rather than qualitative assurances.</li>
+<li><strong>Section 16 — Cross-Border Transfer Restrictions &amp; Sectoral Overrides:</strong> While DPDP Act 2023 adopts a negative-list model for general transfers, <strong>Section 17(b) / sectoral laws preserve stricter rules</strong>—most notably <strong>UIDAI Aadhaar Act</strong> storage/masking mandates (requiring Aadhaar Data Vault isolation and last-4 masking) and <strong>RBI Payment Data Localization</strong>.</li>
+</ol>
+<hr>
+<h2 id="3-why-plain-regexes-break-in-indian-enterprise-pipelines">3. Why Plain Regexes Break in Indian Enterprise Pipelines <a class="heading-anchor" href="#3-why-plain-regexes-break-in-indian-enterprise-pipelines" aria-label="3. Why Plain Regexes Break in Indian Enterprise Pipelines">#</a></h2>
+<p>Indian commercial documents pack dense alphanumeric strings on every line: 12-digit waybills, 12-digit ERP order numbers, 10-character part codes, and 15-character container references. A naive <code>\b\d{12}\b</code> regex flags nearly every Flipkart/Amazon/SAP consignment ID as an Aadhaar number, paralyzing ops agents—the exact failure captured in <strong>FLG-04 v1 (<code>6,000</code> samples)</strong> where naive regex redaction triggered a <strong><code>100.00%</code> hard-negative false-positive rate</strong> while still leaking <strong><code>35.16%</code></strong> of adversarial PII.</p>
+<p>NexusClaw defeats both false positives and adversarial evasion using three deterministic checks:</p>
+<ul>
+<li><strong>Aadhaar (12 digits):</strong> Rejects leading <code>0</code> or <code>1</code> (UIDAI rule), strips spaces/hyphens/zero-width characters, and executes the exact <strong>Verhoeff dihedral group ($D_5$) checksum</strong> (<code>d</code>, <code>p</code>, <code>inv</code> tables). Random 12-digit order numbers fail Verhoeff validation <code>90%</code> of the time immediately, and proximity context disambiguation catches the remaining <code>10%</code> collisions on SKU/invoice labels.</li>
+<li><strong>PAN (10 characters):</strong> Validates <code>[A-Z]{3}[PCHFATBLJG][A-Z][0-9]{4}[A-Z]</code>—specifically enforcing the <strong>4th character Indian Income Tax entity-status code</strong> (<code>P</code> individual, <code>C</code> company, <code>H</code> HUF, <code>F</code> firm, <code>A</code> AOP, <code>T</code> trust, <code>B</code> BOI, <code>L</code> local authority, <code>J</code> AJP, <code>G</code> government) alongside negative SKU/part-number guards.</li>
+<li><strong>GSTIN (15 characters):</strong> Enforces valid Indian state code (<code>01–38</code>), embedded valid 10-character PAN, entity code <code>[1-9A-Z]</code>, literal <code>Z</code>, and the <strong>official Mod-36 weighted check character</strong>—distinguishing live GSTINs from arbitrary 15-character serial strings.</li>
+</ul>
+<hr>
+<h2 id="4-executable-python-3-implementation-verhoeff-aadhaar-pan-gstin-dpdp-consent-audit">4. Executable Python 3 Implementation: Verhoeff Aadhaar + PAN + GSTIN + DPDP Consent Audit <a class="heading-anchor" href="#4-executable-python-3-implementation-verhoeff-aadhaar-pan-gstin-dpdp-consent-audit" aria-label="4. Executable Python 3 Implementation: Verhoeff Aadhaar + PAN + GSTIN + DPDP Consent Audit">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import hashlib
+import hmac
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from typing import Dict, List, Tuple
+
+VERHOEFF_D = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
+    (1, 2, 3, 4, 0, 6, 7, 8, 9, 5),
+    (2, 3, 4, 0, 1, 7, 8, 9, 5, 6),
+    (3, 4, 0, 1, 2, 8, 9, 5, 6, 7),
+    (4, 0, 1, 2, 3, 9, 5, 6, 7, 8),
+    (5, 9, 8, 7, 6, 0, 4, 3, 2, 1),
+    (6, 5, 9, 8, 7, 1, 0, 4, 3, 2),
+    (7, 6, 5, 9, 8, 2, 1, 0, 4, 3),
+    (8, 7, 6, 5, 9, 3, 2, 1, 0, 4),
+    (9, 8, 7, 6, 5, 4, 3, 2, 1, 0),
+)
+VERHOEFF_P = (
+    (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
+    (1, 5, 7, 6, 2, 8, 3, 0, 9, 4),
+    (5, 8, 0, 3, 7, 9, 6, 1, 4, 2),
+    (8, 9, 1, 6, 0, 4, 3, 5, 2, 7),
+    (9, 4, 5, 3, 1, 2, 6, 8, 7, 0),
+    (4, 2, 8, 6, 5, 7, 3, 9, 0, 1),
+    (2, 7, 9, 3, 8, 0, 6, 4, 1, 5),
+    (7, 0, 4, 6, 9, 1, 3, 2, 5, 8),
+)
+GSTIN_ALPHABET = &quot;0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;
+VALID_PAN_ENTITY_TYPES = set(&quot;PCHFATBLJG&quot;)
+
+ZERO_WIDTH_RE = re.compile(r&quot;[\u200b-\u200f\u2060\ufeff]&quot;)
+GSTIN_RE = re.compile(r&quot;(?&lt;![A-Z0-9])([0-3]\d[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z])(?![A-Z0-9])&quot;)
+PAN_RE = re.compile(r&quot;(?&lt;![A-Z0-9])([A-Z]{5}\d{4}[A-Z])(?![A-Z0-9])&quot;)
+AADHAAR_RE = re.compile(r&quot;(?&lt;!\d)([2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4})(?!\d)&quot;)
+
+NEG_TECH_RE = re.compile(
+    r&quot;\b(?:sku|invoice|inv[\s_-]?no|order[\s_-]?id|awb|docket|batch|lot|part[\s_-]?code|po[\s_-]?num|tracking)\b&quot;,
+    re.I,
+)
+POS_ID_RE = re.compile(
+    r&quot;\b(?:aadhaar|uidai|kyc|pan|gstin|taxpayer|applicant|borrower|customer|employee|patient|beneficiary)\b&quot;,
+    re.I,
+)
+
+
+def normalize_india_text(text: str) -&gt; str:
+    return unicodedata.normalize(&quot;NFKC&quot;, ZERO_WIDTH_RE.sub(&quot;&quot;, text))
+
+
+def is_valid_aadhaar(raw: str) -&gt; bool:
+    digits = re.sub(r&quot;\D&quot;, &quot;&quot;, raw)
+    if len(digits) != 12 or digits[0] in (&quot;0&quot;, &quot;1&quot;):
+        return False
+    c = 0
+    for i, ch in enumerate(reversed(digits)):
+        c = VERHOEFF_D[c][VERHOEFF_P[i % 8][int(ch)]]
+    return c == 0
+
+
+def is_valid_pan(raw: str) -&gt; bool:
+    code = raw.strip().upper()
+    if len(code) != 10:
+        return False
+    return (
+        code[:5].isalpha()
+        and code[3] in VALID_PAN_ENTITY_TYPES
+        and code[5:9].isdigit()
+        and code[9].isalpha()
+    )
+
+
+def is_valid_gstin(raw: str) -&gt; bool:
+    code = raw.strip().upper()
+    if len(code) != 15 or code[13] != &quot;Z&quot;:
+        return False
+    state_code = int(code[:2]) if code[:2].isdigit() else 0
+    if not (1 &lt;= state_code &lt;= 38):
+        return False
+    if not is_valid_pan(code[2:12]):
+        return False
+    total = 0
+    for idx, ch in enumerate(code[:14]):
+        val = GSTIN_ALPHABET.index(ch)
+        factor = 1 if idx % 2 == 0 else 2
+        prod = val * factor
+        total += (prod // 36) + (prod % 36)
+    expected = GSTIN_ALPHABET[(36 - (total % 36)) % 36]
+    return code[14] == expected
+
+
+@dataclass
+class DpdpPreModelGateway:
+    session_secret: bytes
+    active_consents: Dict[str, str]
+    vault: Dict[str, str] = field(default_factory=dict)
+
+    def _mint(self, kind: str, canonical: str) -&gt; str:
+        digest = hmac.new(
+            self.session_secret,
+            f&quot;IN_DPDP:{kind}:{canonical}&quot;.encode(&quot;utf-8&quot;),
+            hashlib.sha256,
+        ).hexdigest()[:10]
+        return f&quot;[DPDP_{kind}_{digest}]&quot;
+
+    def scrub(self, consent_artifact_id: str, text: str) -&gt; Tuple[str, List[Dict[str, str]]]:
+        if consent_artifact_id not in self.active_consents:
+            raise PermissionError(f&quot;DPDP s.6 consent artifact missing or revoked: {consent_artifact_id}&quot;)
+
+        norm = normalize_india_text(text)
+        purpose = self.active_consents[consent_artifact_id]
+        audit: List[Dict[str, str]] = []
+
+        def _guarded_replace(pattern: re.Pattern[str], kind: str, validator, src: str) -&gt; str:
+            def _sub(match: re.Match[str]) -&gt; str:
+                raw = match.group(1)
+                if not validator(raw):
+                    return raw
+                win = src[max(0, match.start() - 40) : min(len(src), match.end() + 40)]
+                if NEG_TECH_RE.search(win) and not POS_ID_RE.search(win):
+                    return raw
+                canonical = re.sub(r&quot;[\s-]+&quot;, &quot;&quot;, raw).upper()
+                tok = self._mint(kind, canonical)
+                self.vault[tok] = raw
+                audit.append({
+                    &quot;entity&quot;: kind,
+                    &quot;token&quot;: tok,
+                    &quot;consent_artifact_id&quot;: consent_artifact_id,
+                    &quot;purpose&quot;: purpose,
+                })
+                return tok
+            return pattern.sub(_sub, src)
+
+        # Order matters: scrub 15-char GSTIN before 10-char PAN (GSTIN contains an embedded PAN)
+        out = _guarded_replace(GSTIN_RE, &quot;IN_GSTIN&quot;, is_valid_gstin, norm)
+        out = _guarded_replace(PAN_RE, &quot;IN_PAN&quot;, is_valid_pan, out)
+        out = _guarded_replace(AADHAAR_RE, &quot;IN_AADHAAR&quot;, is_valid_aadhaar, out)
+        return out, audit
+
+
+if __name__ == &quot;__main__&quot;:
+    gw = DpdpPreModelGateway(
+        session_secret=b&quot;mumbai-ap-south-1-byok-2026&quot;,
+        active_consents={&quot;CM-IND-2026-88412&quot;: &quot;LOAN_UNDERWRITING_KYC&quot;},
+    )
+
+    # 1. Valid Verhoeff Aadhaar (with zero-width evasion) + valid PAN (4th char &#39;P&#39; = Individual) + valid GSTIN
+    prompt = (
+        &quot;Borrower KYC Aadhaar 4829-\u200b1038-4715, personal PAN ABCPZ1234F, &quot;
+        &quot;and registered vendor GSTIN 29ABCPZ1234F1ZM.&quot;
+    )
+    scrubbed, log = gw.scrub(&quot;CM-IND-2026-88412&quot;, prompt)
+    assert &quot;4829&quot; not in scrubbed and &quot;ABCPZ1234F&quot; not in scrubbed and &quot;29ABCPZ1234F1ZM&quot; not in scrubbed
+    assert [e[&quot;entity&quot;] for e in log] == [&quot;IN_GSTIN&quot;, &quot;IN_PAN&quot;, &quot;IN_AADHAAR&quot;]
+
+    # 2. Invalid Verhoeff checksum (last digit flipped), invalid PAN entity char (&#39;D&#39;), &amp; bad GSTIN check char untouched
+    assert not is_valid_aadhaar(&quot;482910384719&quot;)
+    assert not is_valid_pan(&quot;ABCDE1234F&quot;)
+    assert not is_valid_gstin(&quot;29ABCPZ1234F1Z0&quot;)
+    out_bad, log_bad = gw.scrub(&quot;CM-IND-2026-88412&quot;, &quot;Ref 482910384719, ABCDE1234F, and 29ABCPZ1234F1Z0 failed.&quot;)
+    assert &quot;482910384719&quot; in out_bad and &quot;ABCDE1234F&quot; in out_bad and &quot;29ABCPZ1234F1Z0&quot; in out_bad and len(log_bad) == 0
+
+    # 3. Hard-negative suppression: valid Verhoeff 12-digit logistics order ID &amp; valid-shape SKU code
+    hard_neg = &quot;Shipped order_id 927461502836 under SKU ABCPZ1234F via Mumbai hub.&quot;
+    out_hn, log_hn = gw.scrub(&quot;CM-IND-2026-88412&quot;, hard_neg)
+    assert &quot;927461502836&quot; in out_hn and &quot;ABCPZ1234F&quot; in out_hn and len(log_hn) == 0
+
+    # 4. Revoked / missing Consent Manager artifact fails closed
+    try:
+        gw.scrub(&quot;CM-REVOKED-000&quot;, prompt)
+        raise AssertionError(&quot;Expected PermissionError for revoked consent&quot;)
+    except PermissionError:
+        pass
+    print(&quot;India DPDP Python 3 Verhoeff Aadhaar / PAN / GSTIN assertions passed.&quot;)</code></pre></div>
+<hr>
+<h2 id="5-executable-node-js-typescript-implementation-zero-dependencies-edge-mcp-ready">5. Executable Node.js TypeScript Implementation (Zero Dependencies, Edge &amp; MCP Ready) <a class="heading-anchor" href="#5-executable-node-js-typescript-implementation-zero-dependencies-edge-mcp-ready" aria-label="5. Executable Node.js TypeScript Implementation (Zero Dependencies, Edge &amp; MCP Ready)">#</a></h2>
+<p>Many Indian fintechs and Global Capability Centers run Node.js / TypeScript edge gateways (<code>@nexusclaw/guard-edge</code> or MCP servers) alongside Python orchestrators. Here is the exact parity implementation in zero-dependency TypeScript (executable directly in Node.js 24+):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TYPESCRIPT</span></div><pre><code class="language-typescript">import crypto from &quot;node:crypto&quot;;
+
+const VERHOEFF_D: readonly (readonly number[])[] = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+
+const VERHOEFF_P: readonly (readonly number[])[] = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+
+const GSTIN_CHARS = &quot;0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;;
+const PAN_ENTITY_SET = new Set([&quot;P&quot;, &quot;C&quot;, &quot;H&quot;, &quot;F&quot;, &quot;A&quot;, &quot;T&quot;, &quot;B&quot;, &quot;L&quot;, &quot;J&quot;, &quot;G&quot;]);
+const NEG_TECH_RE = /\b(?:sku|invoice|inv[\s_-]?no|order[\s_-]?id|awb|docket|batch|lot|part[\s_-]?code|po[\s_-]?num)\b/i;
+const POS_ID_RE = /\b(?:aadhaar|uidai|kyc|pan|gstin|taxpayer|applicant|borrower|customer|employee|patient)\b/i;
+
+export function isValidAadhaar(raw: string): boolean {
+  const digits = raw.replace(/\D/g, &quot;&quot;);
+  if (digits.length !== 12 || digits[0] === &quot;0&quot; || digits[0] === &quot;1&quot;) return false;
+  let c = 0;
+  for (let i = 0; i &lt; digits.length; i++) {
+    const digit = Number(digits[digits.length - 1 - i]);
+    c = VERHOEFF_D[c][VERHOEFF_P[i % 8][digit]];
+  }
+  return c === 0;
+}
+
+export function isValidPan(raw: string): boolean {
+  const code = raw.trim().toUpperCase();
+  return /^[A-Z]{5}\d{4}[A-Z]$/.test(code) &amp;&amp; PAN_ENTITY_SET.has(code[3]);
+}
+
+export function isValidGstin(raw: string): boolean {
+  const code = raw.trim().toUpperCase();
+  if (!/^[0-3]\d[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(code)) return false;
+  const state = Number(code.slice(0, 2));
+  if (state &lt; 1 || state &gt; 38 || !isValidPan(code.slice(2, 12))) return false;
+  let total = 0;
+  for (let i = 0; i &lt; 14; i++) {
+    const val = GSTIN_CHARS.indexOf(code[i]);
+    const prod = val * (i % 2 === 0 ? 1 : 2);
+    total += Math.floor(prod / 36) + (prod % 36);
+  }
+  const expected = GSTIN_CHARS[(36 - (total % 36)) % 36];
+  return code[14] === expected;
+}
+
+interface AuditEntry {
+  entity: string;
+  token: string;
+  consentArtifactId: string;
+}
+
+export class DpdpEdgeGateway {
+  private readonly secret: Buffer;
+  readonly vault = new Map&lt;string, string&gt;();
+
+  constructor(secret: string) {
+    this.secret = Buffer.from(secret, &quot;utf-8&quot;);
+  }
+
+  private mint(kind: string, canonical: string): string {
+    const hash = crypto
+      .createHmac(&quot;sha256&quot;, this.secret)
+      .update(`IN_DPDP:${kind}:${canonical}`)
+      .digest(&quot;hex&quot;)
+      .slice(0, 10);
+    return `[DPDP_${kind}_${hash}]`;
+  }
+
+  private guardedReplace(
+    src: string,
+    re: RegExp,
+    kind: string,
+    validator: (v: string) =&gt; boolean,
+    consentArtifactId: string,
+    audit: AuditEntry[],
+  ): string {
+    return src.replace(re, (match, captured: string, offset: number) =&gt; {
+      if (!validator(captured)) return match;
+      const win = src.slice(Math.max(0, offset - 40), Math.min(src.length, offset + match.length + 40));
+      if (NEG_TECH_RE.test(win) &amp;&amp; !POS_ID_RE.test(win)) return match;
+      const canonical = captured.replace(/[\s-]+/g, &quot;&quot;).toUpperCase();
+      const token = this.mint(kind, canonical);
+      this.vault.set(token, captured);
+      audit.push({ entity: kind, token, consentArtifactId });
+      return token;
+    });
+  }
+
+  scrub(consentArtifactId: string, rawText: string): { sanitized: string; audit: AuditEntry[] } {
+    if (!consentArtifactId.startsWith(&quot;CM-&quot;)) {
+      throw new Error(&quot;Missing verifiable DPDP Consent Manager artifact ID&quot;);
+    }
+    const norm = rawText.replace(/[\u200b-\u200f\u2060\ufeff]/g, &quot;&quot;).normalize(&quot;NFKC&quot;);
+    const audit: AuditEntry[] = [];
+    let out = this.guardedReplace(
+      norm,
+      /(?&lt;![A-Z0-9])([0-3]\d[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z])(?![A-Z0-9])/g,
+      &quot;IN_GSTIN&quot;,
+      isValidGstin,
+      consentArtifactId,
+      audit,
+    );
+    out = this.guardedReplace(
+      out,
+      /(?&lt;![A-Z0-9])([A-Z]{5}\d{4}[A-Z])(?![A-Z0-9])/g,
+      &quot;IN_PAN&quot;,
+      isValidPan,
+      consentArtifactId,
+      audit,
+    );
+    out = this.guardedReplace(
+      out,
+      /(?&lt;!\d)([2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4})(?!\d)/g,
+      &quot;IN_AADHAAR&quot;,
+      isValidAadhaar,
+      consentArtifactId,
+      audit,
+    );
+    return { sanitized: out, audit };
+  }
+}
+
+// --- Self-verifying assertions ---
+const edgeGw = new DpdpEdgeGateway(&quot;mumbai-ap-south-1-byok-2026&quot;);
+const res = edgeGw.scrub(
+  &quot;CM-IND-2026-88412&quot;,
+  &quot;KYC applicant Aadhaar 4829 1038 4715, PAN AAACP3456K, GSTIN 27AAACP3456K2Z7.&quot;,
+);
+if (
+  res.sanitized.includes(&quot;4829&quot;) ||
+  res.sanitized.includes(&quot;AAACP3456K&quot;) ||
+  res.sanitized.includes(&quot;27AAACP3456K2Z7&quot;) ||
+  res.audit.length !== 3
+) {
+  throw new Error(&quot;DPDP TS scrub assertion failed&quot;);
+}
+const hardNeg = edgeGw.scrub(
+  &quot;CM-IND-2026-88412&quot;,
+  &quot;Logistics invoice 927461502836 and SKU AAACP3456K dispatched.&quot;,
+);
+if (!hardNeg.sanitized.includes(&quot;927461502836&quot;) || !hardNeg.sanitized.includes(&quot;AAACP3456K&quot;) || hardNeg.audit.length !== 0) {
+  throw new Error(&quot;DPDP TS hard-negative suppression failed&quot;);
+}
+if (isValidAadhaar(&quot;482910384718&quot;) || isValidGstin(&quot;27AAACP3456K2Z0&quot;)) {
+  throw new Error(&quot;DPDP TS invalid checksum rejection failed&quot;);
+}
+console.log(&quot;India DPDP Node.js TypeScript Verhoeff Aadhaar / PAN / GSTIN assertions passed.&quot;);</code></pre></div>
+<hr>
+<h2 id="6-verified-benchmark-evidence-and-cross-sdk-parity">6. Verified Benchmark Evidence and Cross-SDK Parity <a class="heading-anchor" href="#6-verified-benchmark-evidence-and-cross-sdk-parity" aria-label="6. Verified Benchmark Evidence and Cross-SDK Parity">#</a></h2>
+<ul>
+<li><strong>Pre-Model Accuracy &amp; Speed:</strong> <strong>FLG-04 v2 Track A (<code>3,000</code> samples)</strong> measured <strong><code>99.76%</code> F1</strong> with <strong><code>0.50%</code> hard-negative FP</strong> at <strong><code>0.0263 ms</code> p95</strong> (up from <code>99.28%</code> F1 / <code>1.34%</code> leakage / <code>0.80%</code> FP / <code>0.0254 ms</code> p95 in <code>FLG-04 v1</code>&#39;s <code>6,000</code> samples).</li>
+<li><strong>Cross-SDK Parity &amp; Fuzzing (<code>Module 28</code>):</strong> Running Python orchestrators next to Node/Edge TypeScript and Java 17 banking microservices introduces silent regex/boundary drift if unchecked. Our <code>3,000</code>-vector cross-SDK differential suite verified <strong><code>93.3%</code> v1.0 three-language parity</strong> (<code>100.0%</code> Java-TS parity) and exposed 10 subtle regex/Unicode boundary discrepancies before production, while <strong><code>20,000</code> adversarial fuzz mutations</strong> ran with <strong><code>0</code> crashes and <code>0</code> ReDoS stalls</strong>.</li>
+<li><strong>Erasure &amp; Role Isolation (<code>FLG-04 v2 Track E</code>):</strong> Structuring customer KYC interaction state into 3D relational archives (<code>Actor-Role x Entity-Object x Lifecycle-State</code>) rather than flat chat vectors cut cross-role leakage from <strong><code>90.00% -&gt; 0.47%</code></strong> and improved handover fidelity to <strong><code>99.47%</code></strong>, while making Section 8(7) targeted deletion a deterministic SQL <code>DELETE</code>/crypto-shred operation.</li>
+</ul>
+<hr>
+<h2 id="7-honest-residual-boundaries">7. Honest Residual Boundaries <a class="heading-anchor" href="#7-honest-residual-boundaries" aria-label="7. Honest Residual Boundaries">#</a></h2>
+<ol>
+<li><strong>Aadhaar Virtual ID (VID, 16 digits) and OCR card scans:</strong> This reference covers standard 12-digit Aadhaar numbers. If your KYC channel accepts 16-digit UIDAI Virtual IDs, add a separate 16-digit Verhoeff pass; if users upload Aadhaar PDF/JPG photos, run local India-region OCR inside your VPC and purge images immediately into your UIDAI-compliant Aadhaar Data Vault rather than forwarding raw files to multimodal LLMs.</li>
+<li><strong>Multilingual Indic ASR noise (Hindi / Tamil / Hinglish):</strong> Spoken numerals (<code>&quot;chaar aath do nau...&quot;</code>) transcribed with ASR phonetic errors will miss Verhoeff validation. Voice-bot pipelines require an in-VPC digit normalizer plus a local NER fallback before inference.</li>
+<li><strong>DPDP Consent Manager legal integration:</strong> The gateway enforces <code>consent_artifact_id</code> presence and logs immutable purpose tags, yet wiring actual Consent Manager webhooks (Account Aggregator / DEPA consent handles) and maintaining Section 5 notice texts remain engineering integration work owned by the Data Fiduciary.</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

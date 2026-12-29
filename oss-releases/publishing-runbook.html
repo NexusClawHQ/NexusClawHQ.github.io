@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — 1.4.0)</title>
+  <meta name="description" content="Run from deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory/:">
+  <link rel="canonical" href="https://nexusclaw.cn/oss-releases/publishing-runbook.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — 1.4.0)">
+  <meta property="og:description" content="Run from deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory/:">
+  <meta property="og:url" content="https://nexusclaw.cn/oss-releases/publishing-runbook.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — 1.4.0)">
+  <meta name="twitter:description" content="Run from deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory/:">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/oss-releases/publishing-runbook.html#content",
+      "url": "https://nexusclaw.cn/oss-releases/publishing-runbook.html",
+      "headline": "NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — 1.4.0)",
+      "name": "NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — 1.4.0)",
+      "description": "Run from deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory/:",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "6 Standalone OSS Releases & Dev Reference Hub (v4)",
+          "item": "https://nexusclaw.cn/oss-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Publishing Runbook",
+          "item": "https://nexusclaw.cn/oss-releases/publishing-runbook.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html" aria-current="page">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../oss-releases/index.html">6 Standalone OSS Releases &amp; Dev Reference Hub (v4)</a></li>
+          <li aria-current="page">Publishing Runbook</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (4)</div>
+      <ol class="toc-list">
+        <li><a href="#prerequisites">Prerequisites</a></li>
+          <li><a href="#step-1-initialize-and-push-all-6-standalone-github-repositories">Step 1: Initialize and Push All 6 Standalone GitHub Repositories</a></li>
+          <li><a href="#step-2-package-registry-publishing-commands">Step 2: Package Registry Publishing Commands</a></li>
+          <li><a href="#step-3-post-publish-verification-checklist">Step 3: Post-Publish Verification Checklist</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-6-repo-standalone-oss-publishing-runbook-grand-finale-v4-1-4-0">NexusClaw 6-Repo Standalone OSS Publishing Runbook (Grand Finale v4 — <code>1.4.0</code>)</h1>
+<blockquote>
+<p><strong>Scope Notice</strong>: This runbook covers publishing the 6 clean-room verified Apache-2.0 repositories generated under <code>repos/</code> and archived in <code>dist-tarballs/</code>. Before executing public pushes, confirm <code>npm run all</code> exits with code <code>0</code> and <code>results/clean-room-verification.json</code> reports <code>6/6</code> PASS. For lightweight 1-2 week prototypes or single-user automations, teams should evaluate Dify, Coze, or n8n rather than deploying the full multi-repository governance stack.</p>
+</blockquote>
+<h2 id="prerequisites">Prerequisites <a class="heading-anchor" href="#prerequisites" aria-label="Prerequisites">#</a></h2>
+<ol>
+<li>Verify local build, checksum verification, clean-room verification, and compliance tests pass:</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">   cd deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory
+   npm run all
+   (cd dist-tarballs &amp;&amp; shasum -a 256 -c SHA256SUMS.txt)</code></pre></div>
+<ol>
+<li>Ensure GitHub account <code>NexusClawHQ</code> (or target organization) is configured with SSH or authenticated <code>gh</code> CLI (<code>gh auth status</code>).</li>
+<li>Verify trusted publishing (OIDC) or credentials are configured for npm (<code>@nexusclaw/*</code>), PyPI (<code>nexusclaw-guard</code>), Sonatype Central Portal (<code>cn.nexusclaw</code>), Packagist (<code>nexusclaw/guard-php</code>), RubyGems (<code>nexusclaw-guard</code>), Swift Package Index (<code>NexusClawSwift</code>), PAUSE / CPAN (<code>NexusClaw::Guard</code>), Official MCP Registry (<code>mcp-publisher</code>), and Zenodo GitHub integration.</li>
+</ol>
+<hr>
+<h2 id="step-1-initialize-and-push-all-6-standalone-github-repositories">Step 1: Initialize and Push All 6 Standalone GitHub Repositories <a class="heading-anchor" href="#step-1-initialize-and-push-all-6-standalone-github-repositories" aria-label="Step 1: Initialize and Push All 6 Standalone GitHub Repositories">#</a></h2>
+<p>Run from <code>deliverables/geo-expansion-20261229/43-six-standalone-github-repos-release-factory/</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">ORG=&quot;NexusClawHQ&quot;
+
+publish_repo() {
+  local REPO=&quot;$1&quot;
+  local TAG=&quot;$2&quot;
+  local DESC=&quot;$3&quot;
+  local WORKDIR
+  WORKDIR=&quot;$(mktemp -d &quot;/tmp/push-${REPO}-XXXXXX&quot;)&quot;
+
+  tar -xzf &quot;dist-tarballs/${REPO}-${TAG}.tar.gz&quot; -C &quot;${WORKDIR}&quot;
+  (
+    cd &quot;${WORKDIR}/${REPO}&quot;
+    git init -b main
+    git add -A
+    git commit -m &quot;chore(release): standalone release ${TAG}&quot;
+    git tag -a &quot;${TAG}&quot; -m &quot;${REPO} ${TAG}&quot;
+    gh repo create &quot;${ORG}/${REPO}&quot; --public --description &quot;${DESC}&quot; --source=. --remote=origin --push
+    git push origin &quot;${TAG}&quot;
+    gh release create &quot;${TAG}&quot; \
+      &quot;../../../dist-tarballs/${REPO}-${TAG}.tar.gz&quot; \
+      &quot;../../../dist-tarballs/SHA256SUMS.txt&quot; \
+      --title &quot;${REPO} ${TAG}&quot; \
+      --notes &quot;Clean-room verified standalone Apache-2.0 release. See CHANGELOG.md and SHA256SUMS.txt.&quot;
+  )
+  rm -rf &quot;${WORKDIR}&quot;
+}
+
+publish_repo &quot;nexusclaw-guard-sdks&quot; &quot;v1.4.0&quot; \
+  &quot;10-runtime zero-dependency AI agent governance SDKs (C++20, C11, Objective-C ARC, Swift 6.2, PHP 8, Java 17, Edge TS, Ruby, Python 3, Perl 5) + Python ctypes (13.12x) &amp; Ruby Fiddle (8.80x) C11 accelerators with 100% 30,000-eval parity&quot;
+
+publish_repo &quot;nexusclaw-mcp-suite&quot; &quot;v1.2.0&quot; \
+  &quot;7 zero-dependency Apache-2.0 MCP servers (incl. @nexusclaw/mcp-shell-sandbox-guard + hooks &amp; @nexusclaw/mcp-browser-action-guard) for enterprise AI governance&quot;
+
+publish_repo &quot;nexusclaw-security-benchmarks&quot; &quot;v1.4.0&quot; \
+  &quot;9 reproducible zero-dependency enterprise AI security benchmark suites (186 tests): FLG-04, FLG-02, FLG-11, FLG-13, SQLite Live DW, FLG-15 Multimodal, FLG-17 Shell Sandbox, FLG-18 FinOps/DoW Breaker, and FLG-19 Browser/Computer-Use Sandbox&quot;
+
+publish_repo &quot;nexusclaw-gateway-proxy&quot; &quot;v1.0.0&quot; \
+  &quot;Zero-dependency multi-protocol AI governance reverse proxy (OpenAI, DashScope, Anthropic) with chunk-safe SSE PII restorer and SQLite3 SHA-256 audit ledger&quot;
+
+publish_repo &quot;nexusclaw-cookbooks&quot; &quot;v1.1.0&quot; \
+  &quot;5 standalone end-to-end enterprise AI governance cookbooks across Python, Node.js 24 MCP, Java 17 Spring AI, and Edge Workers&quot;
+
+publish_repo &quot;nexusclaw-ai-security-ctf&quot; &quot;v1.3.0&quot; \
+  &quot;12-level bilingual AI security CTF, 5-Act offline Executive Boardroom Live Demo (EN/ZH), 6 printable CxO Industry Pitch Decks, and zero-CDN Tools v5-v9 Studio (#11-#20, 26 strict-CSP HTML pages)&quot;</code></pre></div>
+<hr>
+<h2 id="step-2-package-registry-publishing-commands">Step 2: Package Registry Publishing Commands <a class="heading-anchor" href="#step-2-package-registry-publishing-commands" aria-label="Step 2: Package Registry Publishing Commands">#</a></h2>
+<h3 id="2-1-npm-oidc-publishing-nexusclaw-mcp-suite-v1-2-0-nexusclaw-guard-edge-nexusclaw-gateway-proxy">2.1 npm OIDC Publishing (<code>nexusclaw-mcp-suite</code> v1.2.0, <code>@nexusclaw/guard-edge</code>, <code>nexusclaw-gateway-proxy</code>) <a class="heading-anchor" href="#2-1-npm-oidc-publishing-nexusclaw-mcp-suite-v1-2-0-nexusclaw-guard-edge-nexusclaw-gateway-proxy" aria-label="2.1 npm OIDC Publishing (nexusclaw-mcp-suite v1.2.0, @nexusclaw/guard-edge, nexusclaw-gateway-proxy)">#</a></h3>
+<p>Recommended path: trigger GitHub Actions OIDC trusted publishing automatically by pushing tags (<code>v1.0.0</code> / <code>v1.2.0</code> / <code>v1.4.0</code>). For manual dry-run validation before pushing tags:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># Dry-run all 7 MCP server packages (including MCP #6 shell sandbox &amp; MCP #7 browser action guard)
+for pkg in repos/nexusclaw-mcp-suite/packages/*; do
+  (cd &quot;${pkg}&quot; &amp;&amp; npm publish --access public --dry-run)
+done
+
+# Dry-run Edge TypeScript SDK
+(cd repos/nexusclaw-guard-sdks/edge-ts &amp;&amp; npm publish --access public --dry-run)
+
+# Dry-run AI Governance Gateway Proxy
+(cd repos/nexusclaw-gateway-proxy &amp;&amp; npm publish --access public --dry-run)</code></pre></div>
+<h3 id="2-2-official-mcp-registry-smithery-nexusclaw-mcp-suite-all-7-servers-incl-mcp-6-7">2.2 Official MCP Registry &amp; Smithery (<code>nexusclaw-mcp-suite</code> — All 7 Servers incl. MCP #6 &amp; #7) <a class="heading-anchor" href="#2-2-official-mcp-registry-smithery-nexusclaw-mcp-suite-all-7-servers-incl-mcp-6-7" aria-label="2.2 Official MCP Registry &amp; Smithery (nexusclaw-mcp-suite — All 7 Servers incl. MCP #6 &amp; #7)">#</a></h3>
+<p>Publish after all 7 <code>@nexusclaw/mcp-*</code> npm packages (including <code>@nexusclaw/mcp-shell-sandbox-guard</code> and <code>@nexusclaw/mcp-browser-action-guard</code>) are live on <code>registry.npmjs.org</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-mcp-suite
+
+# Official MCP Registry (all 7 server.json files verified &lt;= 100 char descriptions and matching mcpName)
+for manifest in official-mcp-registry/*.server.json; do
+  mcp-publisher publish --manifest &quot;${manifest}&quot;
+done
+
+# Verify MCP Server #6 (@nexusclaw/mcp-shell-sandbox-guard) &amp; Claude Code PreToolUse hook
+cat official-mcp-registry/mcp-shell-sandbox-guard.server.json
+echo &#39;{&quot;tool_name&quot;:&quot;Bash&quot;,&quot;tool_input&quot;:{&quot;command&quot;:&quot;rm -rf ./dist &amp;&amp; npm test&quot;},&quot;cwd&quot;:&quot;/workspace/app&quot;}&#39; \
+  | node packages/mcp-shell-sandbox-guard/hooks/claude-code-pretooluse-hook.mjs
+
+# Verify MCP Server #7 (@nexusclaw/mcp-browser-action-guard) CLI &amp; descriptor
+cat official-mcp-registry/mcp-browser-action-guard.server.json
+node packages/mcp-browser-action-guard/bin/mcp-browser-action-guard.mjs --version
+
+# Smithery catalog submission
+for cfg in smithery/smithery-*.yaml; do
+  smithery mcp publish --config &quot;${cfg}&quot;
+done</code></pre></div>
+<h3 id="2-3-pypi-publishing-nexusclaw-guard-v1-4-0-optional-ctypes-c11-accelerator">2.3 PyPI Publishing (<code>nexusclaw-guard</code> v1.4.0 &amp; Optional <code>ctypes -&gt; C11</code> Accelerator) <a class="heading-anchor" href="#2-3-pypi-publishing-nexusclaw-guard-v1-4-0-optional-ctypes-c11-accelerator" aria-label="2.3 PyPI Publishing (nexusclaw-guard v1.4.0 &amp; Optional ctypes -&gt; C11 Accelerator)">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-guard-sdks/python
+python3 -m build
+python3 -m twine check dist/*
+# Prefer GitHub Actions PyPI Trusted Publisher (OIDC); fallback manual upload:
+# python3 -m twine upload dist/*
+
+# Verify optional in-process Python ctypes -&gt; C11 (.dylib / .so) 13.12x accelerator against compiled C11 kernel:
+(cd ../c11 &amp;&amp; make clean &amp;&amp; make all &amp;&amp; make test)
+(cd ../python-ctypes-c11 &amp;&amp; python3 -m unittest test_ctypes_ffi.py -v &amp;&amp; python3 bench_ctypes_speedup.py --ops 9000)</code></pre></div>
+<h3 id="2-4-iso-c11-iso-c-20-objective-c-arc-release-builds-c11-cpp20-objc-v1-4-0">2.4 ISO C11, ISO C++20 &amp; Objective-C ARC Release Builds (<code>c11/</code>, <code>cpp20/</code>, <code>objc/</code> v1.4.0) <a class="heading-anchor" href="#2-4-iso-c11-iso-c-20-objective-c-arc-release-builds-c11-cpp20-objc-v1-4-0" aria-label="2.4 ISO C11, ISO C++20 &amp; Objective-C ARC Release Builds (c11/, cpp20/, objc/ v1.4.0)">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># ISO C11 Native Kernel (static + shared libnexusclaw_guard for Go/Rust/Swift/Python ctypes/Ruby Fiddle FFI)
+cd repos/nexusclaw-guard-sdks/c11
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+
+# ISO C++20 Multi-Threaded RAII SDK (libnexusclaw_guard_cpp20 + 29 tests incl. 8-thread 100k stress)
+cd ../cpp20
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+
+# Objective-C ARC Apple Foundation SDK (-fobjc-arc -framework Foundation -Werror, 28 unit tests + --self-test)
+cd ../objc
+bash scripts/build-and-test.sh</code></pre></div>
+<p>Attach <code>c11/include/nexusclaw_guard.h</code>, <code>cpp20/include/nexusclaw/guard.hpp</code>, <code>objc/include/NCNexusClawGuard.h</code>, and checksummed source tarballs to the <code>nexusclaw-guard-sdks</code> <code>v1.4.0</code> GitHub Release.</p>
+<h3 id="2-5-maven-central-publishing-cn-nexusclaw-nexusclaw-guard-1-4-0">2.5 Maven Central Publishing (<code>cn.nexusclaw:nexusclaw-guard</code> 1.4.0) <a class="heading-anchor" href="#2-5-maven-central-publishing-cn-nexusclaw-nexusclaw-guard-1-4-0" aria-label="2.5 Maven Central Publishing (cn.nexusclaw:nexusclaw-guard 1.4.0)">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-guard-sdks/java17
+bash scripts/compile-and-test.sh
+# Sign sources/javadoc/jar via GPG and deploy to Sonatype Central Portal:
+mvn -B clean deploy -Prelease</code></pre></div>
+<h3 id="2-6-packagist-publishing-nexusclaw-guard-php-v1-4-0">2.6 Packagist Publishing (<code>nexusclaw/guard-php</code> v1.4.0) <a class="heading-anchor" href="#2-6-packagist-publishing-nexusclaw-guard-php-v1-4-0" aria-label="2.6 Packagist Publishing (nexusclaw/guard-php v1.4.0)">#</a></h3>
+<ol>
+<li>Verify <code>composer validate --strict</code> inside <code>repos/nexusclaw-guard-sdks/php8</code>.</li>
+<li>Submit the standalone package or subtree split URL (<code>https://github.com/NexusClawHQ/nexusclaw-guard-sdks</code> or dedicated mirror <code>nexusclaw/guard-php</code>) at <code>https://packagist.org/packages/submit</code>.</li>
+<li>Enable the GitHub Packagist webhook so tagged releases (<code>v1.4.0+</code>) index automatically.</li>
+</ol>
+<h3 id="2-7-swift-package-manager-spm-release-tagging-nexusclawswift-v1-4-0">2.7 Swift Package Manager (SPM) Release Tagging (<code>NexusClawSwift</code> <code>v1.4.0</code>) <a class="heading-anchor" href="#2-7-swift-package-manager-spm-release-tagging-nexusclawswift-v1-4-0" aria-label="2.7 Swift Package Manager (SPM) Release Tagging (NexusClawSwift v1.4.0)">#</a></h3>
+<p>Swift Package Manager requires <code>Package.swift</code> at the root of the tagged repository (or a dedicated subtree mirror repository such as <code>https://github.com/NexusClawHQ/nexusclaw-guard-swift</code>).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-guard-sdks/swift6
+
+# 1. Compile with swiftc -O and run self-test + 26 unit tests
+bash scripts/build-and-test.sh
+
+# 2. Validate SwiftPM manifest resolution
+swift package dump-package &gt;/dev/null
+
+# 3. Publish via dedicated SPM mirror repo with semver tag
+# git subtree split --prefix=swift6 -b spm-release
+# git push git@github.com:NexusClawHQ/nexusclaw-guard-swift.git spm-release:main
+# git tag -a 1.4.0 -m &quot;NexusClawSwift 1.4.0&quot; spm-release
+# git push git@github.com:NexusClawHQ/nexusclaw-guard-swift.git 1.4.0</code></pre></div>
+<p>After tagging <code>1.4.0</code>, submit <code>https://github.com/NexusClawHQ/nexusclaw-guard-swift</code> to the Swift Package Index (<code>https://swiftpackageindex.com/add-a-package</code>).</p>
+<h3 id="2-8-rubygems-publishing-nexusclaw-guard-rubygem-optional-ruby-fiddle-c11-accelerator">2.8 RubyGems Publishing (<code>nexusclaw-guard</code> RubyGem) &amp; Optional Ruby <code>Fiddle -&gt; C11</code> Accelerator <a class="heading-anchor" href="#2-8-rubygems-publishing-nexusclaw-guard-rubygem-optional-ruby-fiddle-c11-accelerator" aria-label="2.8 RubyGems Publishing (nexusclaw-guard RubyGem) &amp; Optional Ruby Fiddle -&gt; C11 Accelerator">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-guard-sdks/ruby
+
+# 1. Run self-test and all 24 unit + RackMiddleware + SidekiqGuard tests
+ruby bin/ruby-diff-runner.rb --self-test
+ruby test/run_ruby_tests.rb
+
+# 2. Verify optional zero-gem Ruby stdlib Fiddle -&gt; C11 8.80x accelerator (16/16 tests incl. 150-vector parity)
+(cd ../ruby-fiddle-c11 &amp;&amp; ruby test_fiddle_ffi.rb &amp;&amp; ruby bench_fiddle_speedup.rb --ops 9000)
+
+# 3. Build deterministic zero-dependency .gem package
+gem build nexusclaw-guard.gemspec
+
+# 4. Inspect gem metadata and file list before publishing
+gem specification nexusclaw-guard-*.gem --ruby
+
+# 5. Publish to RubyGems.org (prefer GitHub Actions RubyGems Trusted Publishing OIDC; manual fallback):
+gem push nexusclaw-guard-*.gem</code></pre></div>
+<h3 id="2-9-perl-5-core-only-distribution-cpan-upload-nexusclaw-guard">2.9 Perl 5 Core-Only Distribution / CPAN Upload (<code>NexusClaw::Guard</code>) <a class="heading-anchor" href="#2-9-perl-5-core-only-distribution-cpan-upload-nexusclaw-guard" aria-label="2.9 Perl 5 Core-Only Distribution / CPAN Upload (NexusClaw::Guard)">#</a></h3>
+<p><code>repos/nexusclaw-guard-sdks/perl5/</code> uses strictly Perl 5 core modules (<code>Digest::SHA</code>, <code>JSON::PP</code>, <code>Encode</code>, <code>Time::HiRes</code>, <code>B</code>, <code>POSIX</code>) with <strong>zero CPAN runtime dependencies</strong>, so regulated Unix hosts can vendor <code>lib/NexusClaw/Guard.pm</code> directly or install from a CPAN tarball:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd repos/nexusclaw-guard-sdks/perl5
+
+# 1. Run self-test and all 26 unit tests (0 CPAN dependencies)
+perl bin/perl-diff-runner.pl --self-test
+perl t/run_perl_tests.pl
+
+# 2. Optional CPAN / PAUSE distribution packaging (when publishing to MetaCPAN):
+# Add a minimal ExtUtils::MakeMaker Makefile.PL specifying PREREQ_PM =&gt; {} and LICENSE =&gt; &#39;apache_2_0&#39;,
+# then build and verify with:
+# perl Makefile.PL &amp;&amp; make test &amp;&amp; make disttest &amp;&amp; make dist
+# Upload the resulting NexusClaw-Guard-1.4.0.tar.gz via PAUSE (https://pause.perl.org) or cpan-upload.</code></pre></div>
+<h3 id="2-10-github-pages-deployment-nexusclaw-ai-security-ctf-v1-3-0">2.10 GitHub Pages Deployment (<code>nexusclaw-ai-security-ctf</code> <code>v1.3.0</code>) <a class="heading-anchor" href="#2-10-github-pages-deployment-nexusclaw-ai-security-ctf-v1-3-0" aria-label="2.10 GitHub Pages Deployment (nexusclaw-ai-security-ctf v1.3.0)">#</a></h3>
+<ol>
+<li>In GitHub repository settings for <code>NexusClawHQ/nexusclaw-ai-security-ctf</code>, set <strong>Pages -&gt; Build and deployment -&gt; Source</strong> to <strong>GitHub Actions</strong>.</li>
+<li>Push to <code>main</code> (or trigger <code>.github/workflows/deploy-pages.yml</code> via <code>workflow_dispatch</code>).</li>
+<li>Verify <code>https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/</code> serves <code>index.html</code>, <code>boardroom-demo-en/</code>, <code>boardroom-demo/</code>, <code>ctf-en/</code>, <code>ctf/</code>, <code>decks/</code> (6 printable A4-landscape CxO pitch decks), and <code>tools-v5/</code>..<code>tools-v9/</code> (26 strict-CSP HTML pages covering Tools #11-#20) with zero console CSP violations.</li>
+</ol>
+<h3 id="2-11-zenodo-doi-archival-nexusclaw-security-benchmarks-v1-4-0-nexusclaw-guard-sdks-v1-4-0">2.11 Zenodo DOI Archival (<code>nexusclaw-security-benchmarks</code> <code>v1.4.0</code> &amp; <code>nexusclaw-guard-sdks</code> <code>v1.4.0</code>) <a class="heading-anchor" href="#2-11-zenodo-doi-archival-nexusclaw-security-benchmarks-v1-4-0-nexusclaw-guard-sdks-v1-4-0" aria-label="2.11 Zenodo DOI Archival (nexusclaw-security-benchmarks v1.4.0 &amp; nexusclaw-guard-sdks v1.4.0)">#</a></h3>
+<ol>
+<li>Link the GitHub organization in Zenodo (<code>https://zenodo.org/account/settings/github/</code>).</li>
+<li>Flip the webhook toggle ON for <code>NexusClawHQ/nexusclaw-security-benchmarks</code> and <code>NexusClawHQ/nexusclaw-guard-sdks</code> <strong>before</strong> creating the GitHub Release tags (<code>v1.4.0</code>).</li>
+<li>Confirm Zenodo mints versioned and concept DOIs covering all 9 benchmark suites (including <code>FLG-15</code> Multimodal Doc/XLSX, <code>FLG-17</code> Coding-Agent Shell Sandbox, <code>FLG-18</code> FinOps/DoW Loop Breaker, and <code>FLG-19</code> Browser/Computer-Use Hidden-DOM Sandbox) and 10-runtime 30,000-eval SDK parity; attach <code>dist-tarballs/SHA256SUMS.txt</code> and <code>release-manifest.json</code> as release verification assets.</li>
+</ol>
+<hr>
+<h2 id="step-3-post-publish-verification-checklist">Step 3: Post-Publish Verification Checklist <a class="heading-anchor" href="#step-3-post-publish-verification-checklist" aria-label="Step 3: Post-Publish Verification Checklist">#</a></h2>
+<ul>
+<li>[ ] <code>(cd dist-tarballs &amp;&amp; shasum -a 256 -c SHA256SUMS.txt)</code> passes 6/6.</li>
+<li>[ ] All 6 GitHub Actions CI workflows turn green on <code>main</code> and release tags (including 12-job 10-runtime + <code>ctypes</code> + <code>Fiddle</code> SDK matrix, 7-server MCP suite, and 9-suite 186-test benchmark matrix).</li>
+<li>[ ] All 7 <code>@nexusclaw/mcp-*</code> packages (including <code>@nexusclaw/mcp-shell-sandbox-guard</code> and <code>@nexusclaw/mcp-browser-action-guard</code>) appear in <code>registry.npmjs.org</code> with OIDC provenance badges and register cleanly in the Official MCP Registry.</li>
+<li>[ ] <code>nexusclaw-guard</code> installs cleanly on PyPI and RubyGems, <code>c11/</code> &amp; <code>cpp20/</code> build cleanly via CMake with <code>-Werror</code>, <code>objc/</code> compiles cleanly with <code>-fobjc-arc -framework Foundation -Werror</code>, <code>perl5/</code> passes with 0 CPAN deps, and <code>NexusClawSwift</code> resolves cleanly via Swift Package Manager.</li>
+<li>[ ] <code>nexusclaw-ai-security-ctf</code> renders all 12 CTF levels, 5-Act Executive Boardroom Live Demo (EN/ZH), 6 printable CxO Industry Pitch Decks, and Tools #11-#20 (26 strict-CSP HTML pages) over GitHub Pages with strict CSP (<code>default-src &#39;self&#39;</code>).</li>
+<li>[ ] Zenodo DOI records resolve and list Apache-2.0 metadata and exact corpus SHA-256 digests (including <code>FLG-15</code>, <code>FLG-17</code>, <code>FLG-18</code>, and <code>FLG-19</code>).</li>
+</ul>
+      </div>
+    </article>
+    <div class="card">
+      <div class="endpoint-list">
+        <a class="btn btn-subtle" href="./index.html">&larr; Back to 6-Repo Release Center</a>
+        <a class="btn btn-subtle" href="./release-manifest.json">release-manifest.json</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

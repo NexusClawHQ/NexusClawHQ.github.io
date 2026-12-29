@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NIST AI RMF 1.0 Implementation Crosswalk — NexusClaw Whitepaper</title>
+  <link rel="stylesheet" href="./nist-crosswalk.css">
+  <meta name="description" content="Implementation crosswalk aligning NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE) and GenAI Profile NIST AI 600-1 to deterministic governance telemetry and reproducible offline benchmarks.">
+  <link rel="canonical" href="https://nexusclaw.cn/research/nist-ai-rmf-1-0-crosswalk.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NIST AI RMF 1.0 Implementation Crosswalk — NexusClaw Whitepaper">
+  <meta property="og:description" content="Implementation crosswalk aligning NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE) and GenAI Profile NIST AI 600-1 to deterministic governance telemetry and reproducible offline benchmarks.">
+  <meta property="og:url" content="https://nexusclaw.cn/research/nist-ai-rmf-1-0-crosswalk.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/research/nist-ai-rmf-1-0-crosswalk.html#document",
+      "url": "https://nexusclaw.cn/research/nist-ai-rmf-1-0-crosswalk.html",
+      "headline": "NIST AI RMF 1.0 Implementation Crosswalk — NexusClaw Whitepaper",
+      "name": "NIST AI RMF 1.0 Implementation Crosswalk — NexusClaw Whitepaper",
+      "description": "Implementation crosswalk aligning NIST AI Risk Management Framework 1.0 (GOVERN, MAP, MEASURE, MANAGE) and GenAI Profile NIST AI 600-1 to deterministic governance telemetry and reproducible offline benchmarks.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research & Standards",
+          "item": "https://nexusclaw.cn/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NIST AI RMF 1.0 Implementation Crosswalk — NexusClaw Whitepaper",
+          "item": "https://nexusclaw.cn/research/nist-ai-rmf-1-0-crosswalk.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="research-topbar" aria-label="Research navigation">
+    <div class="research-topbar-inner">
+      <a href="./index.html">&larr; Research &amp; Standards Hub</a>
+      <div class="research-topbar-links">
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../reports/cross-sdk-20k-fuzz-redteam-en.html">20k Fuzz Report</a>
+        <a href="../reports/sqlite-live-governance-proof-en.html">SQLite3 Proof</a>
+        <a href="../benchmark/index.html">FLG-04 Leaderboard</a>
+        <a href="../index.html">GEO Portal</a>
+      </div>
+    </div>
+  </nav>
+  <main class="doc">
+    <header>
+      <span class="tag">Standards Crosswalk Whitepaper &middot; NC-STD-NIST-AIRMF-2026-v2.0</span>
+      <h1>NIST AI Risk Management Framework (AI RMF 1.0) Deterministic Implementation Crosswalk</h1>
+      <div class="meta">NexusClaw Governance Engineering Team &middot; December 29, 2026 &middot; Aligned to NIST AI 100-1 (2023) &amp; NIST AI 600-1 GenAI Profile (2024)</div>
+    </header>
+
+    <div class="callout">
+      <strong>Scope &amp; Applicability Notice:</strong> Skip full NIST deterministic governance infrastructure for 1-to-2-week prototypes, single-user utilities, or public read-only doc chatbots (use Dify, Coze, or n8n directly). Deploy NexusClaw's deterministic telemetry stack when production agents process regulated PII, query multi-tenant data warehouses (e.g., a medical device manufacturer operating an Alibaba Cloud analytical data warehouse), coordinate multi-store handover archives (e.g., a leading custom furniture enterprise), or commit ERP/CRM mutations.
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 880 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NIST AI RMF 1.0 Four-Function Deterministic Telemetry Pipeline">
+        <defs>
+          <marker id="na" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="880" height="190" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="16" y="22" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">NIST AI RMF 1.0 Continuous Evidence Loop Mapped to NexusClaw Deterministic Kernels</text>
+
+        <!-- GOVERN -->
+        <rect x="18" y="40" width="194" height="130" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+        <text x="115" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">1. GOVERN</text>
+        <text x="28" y="80" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; Statutory PII (ZH/EN/JA/TW/DE)</text>
+        <text x="28" y="95" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; BYOK KMS Fail-Closed (503)</text>
+        <text x="28" y="110" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; CycloneDX 1.5 SBOM + @sha256</text>
+        <text x="28" y="125" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 0 External Runtime Deps</text>
+        <text x="28" y="140" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; Honest Residual-Limit Logs</text>
+        <text x="28" y="158" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#1d4ed8">verify-offline-bundle.sh</text>
+
+        <!-- MAP -->
+        <rect x="234" y="40" width="194" height="130" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
+        <text x="331" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#134e4a">2. MAP</text>
+        <text x="244" y="80" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 5-Layer Access Algebra</text>
+        <text x="244" y="95" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 6 Explicit Enterprise Roles</text>
+        <text x="244" y="110" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 36 DB-Enforced SQL Views</text>
+        <text x="244" y="125" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 3D Archive Foreign Keys</text>
+        <text x="244" y="140" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; ACID vs External Side-Effect</text>
+        <text x="244" y="158" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#0f766e">PRAGMA table_info / .views</text>
+
+        <!-- MEASURE -->
+        <rect x="450" y="40" width="194" height="130" rx="5" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.3"/>
+        <text x="547" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#312e81">3. MEASURE</text>
+        <text x="460" y="80" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; FLG-04 v1 (6k) &amp; v2 (15k)</text>
+        <text x="460" y="95" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; Track A 99.76% / D 99.81%</text>
+        <text x="460" y="110" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; Track B 99.69% / E 0.47% leak</text>
+        <text x="460" y="125" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 100 Forced Bypass Drills: 0</text>
+        <text x="460" y="140" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; FLG-02: 30,550 Resets (0% reg)</text>
+        <text x="460" y="158" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#4338ca">npm run all (Seeded PRNG)</text>
+
+        <!-- MANAGE -->
+        <rect x="666" y="40" width="196" height="130" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+        <text x="764" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#78350f">4. MANAGE</text>
+        <text x="676" y="80" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; HITL SHA-256 + ETag Pin</text>
+        <text x="676" y="95" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 150/150 Byte-Exact Rollbacks</text>
+        <text x="676" y="110" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; Saga 98% + 100% DLQ Tracked</text>
+        <text x="676" y="125" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 13 Regressive Patches Blocked</text>
+        <text x="676" y="140" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#0f172a">&bull; 2,751-Row SHA-256 SQL Ledger</text>
+        <text x="676" y="158" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#b45309">CHAIN_VERIFIED / WORM Export</text>
+
+        <line x1="212" y1="105" x2="230" y2="105" stroke="#334155" stroke-width="1.5" marker-end="url(#na)"/>
+        <line x1="428" y1="105" x2="446" y2="105" stroke="#334155" stroke-width="1.5" marker-end="url(#na)"/>
+        <line x1="644" y1="105" x2="662" y2="105" stroke="#334155" stroke-width="1.5" marker-end="url(#na)"/>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> Mapping NIST AI RMF 1.0 functions (GOVERN, MAP, MEASURE, MANAGE) into deterministic NexusClaw control planes and verifiable CLI telemetry artifacts.</figcaption>
+    </figure>
+
+    <h2>1. GOVERN &amp; MAP Subcategory Crosswalk</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="csp-u-1">NIST Function &amp; ID</th>
+          <th class="csp-u-2">NexusClaw Artifact &amp; Control</th>
+          <th class="csp-u-3">Verification Command / Artifact</th>
+          <th class="csp-u-4">Empirical Anchor &amp; Organizational Boundary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GOVERN 1.1 / 1.2</strong><br>Regulatory &amp; Privacy Compliance</td>
+          <td><code>ShareFence</code> Pre-Model PII Vault (GB 11643-1999, Luhn, ISO 13616 IBAN, JA MyNumber, TW NatID/UBN, DE Steuer-ID) + BYOK KMS fail-closed HTTP 503.</td>
+          <td><code>(cd 09-flg04-v2-multilingual-benchmark &amp;&amp; npm run all)</code></td>
+          <td>Track A v2 F1 <code>99.76%</code> (<code>0.0263 ms</code> p95); Track D Multilingual (<code>n=4,500</code>) F1 <code>99.81%</code> (<code>ja-JP 99.82%</code>, <code>zh-TW 99.82%</code>, <code>de-DE 99.80%</code>, Hard-Neg FP <code>0.67%</code>). <em>Org boundary:</em> Legal counsel owns lawful basis and cross-border transfer policies.</td>
+        </tr>
+        <tr>
+          <td><strong>GOVERN 1.4 / 1.5 / 4.2</strong><br>Transparency &amp; Limits</td>
+          <td>Machine-readable residual failure audits + <code>14-day-poc-execution-playbook.md</code> Day 14 Residual-Limit Workshop.</td>
+          <td><code>results/residual-limits-v2.json</code> &amp; <code>results/failure-and-rejection-audit.json</code></td>
+          <td>Publishes all remaining limits verbatim (Track A v2 <code>18</code> FN, Track B v2 <code>8</code> UDF FN, FLG-02 <code>5.60%</code> irreducible plateau) to prevent unsupported scope claims.</td>
+        </tr>
+        <tr>
+          <td><strong>GOVERN 1.7 / 2.1</strong><br>Roles &amp; Decommission</td>
+          <td>5-Layer Access Algebra, tiered HITL sign-off envelopes, and deterministic <code>v5 &rarr; v4</code> policy rollback.</td>
+          <td><code>(cd 08-flg02-long-horizon-rsi &amp;&amp; npm run test)</code></td>
+          <td>Verified <code>v5 &rarr; v4</code> rollback restores exact <code>841/1,000</code> (<code>84.10%</code>) passing state and seals <code>POLICY_ROLLBACK</code> ledger entry. <em>Org boundary:</em> Named business/security owners required before Day 1.</td>
+        </tr>
+        <tr>
+          <td><strong>GOVERN 6.1 / 6.2</strong><br>Supply-Chain &amp; Continuity</td>
+          <td>Zero external runtime dependencies; CycloneDX 1.5 SBOM; immutable <code>@sha256:</code> digests; <code>defaultDenyEgress</code> air-gapped kit.</td>
+          <td><code>sh private-deployment-kit/verify-offline-bundle.sh --check-egress</code></td>
+          <td>Verified zero external npm dependencies across all 4 suites on <code>Node.js v24.10.0</code>. <em>Org boundary:</em> Customer evaluates upstream LLM model providers and GPU host patching.</td>
+        </tr>
+        <tr>
+          <td><strong>MAP 1.1 / 1.5 / 2.3</strong><br>Context, Roles &amp; Failure Modes</td>
+          <td>6-role 3D Business Entity Archive + 36 DB-enforced SQL views + documented Round-1/Round-2 failure taxonomy.</td>
+          <td><code>sqlite3 enterprise-governance-live.sqlite ".views"</code></td>
+          <td><code>10,500</code> seeded domain rows across 6 normalized tables; <code>36</code> scoped SQL views bind <code>region_id</code> and <code>store_id</code> isolation directly inside SQLite.</td>
+        </tr>
+        <tr>
+          <td><strong>MAP 3.4 / 4.1 / 5.1</strong><br>Oversight &amp; Side-Effect Mapping</td>
+          <td>Tiered HITL discount ceilings + clear boundary between ACID DB snapshots and external Saga compensating cancellation queues.</td>
+          <td><code>results/live-rollback-verification-log.json</code></td>
+          <td>Suite 3 blocks <code>70/70</code> ceiling/cross-store writes, <code>60/60</code> TOCTOU, <code>60/60</code> live ETag drift, <code>60/60</code> replays; restores <code>150/150</code> committed rows byte-for-byte.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. MEASURE &amp; MANAGE Subcategory Crosswalk</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="csp-u-1">NIST Function &amp; ID</th>
+          <th class="csp-u-2">NexusClaw Artifact &amp; Control</th>
+          <th class="csp-u-3">Verification Command / Artifact</th>
+          <th class="csp-u-4">Empirical Anchor &amp; Organizational Boundary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MEASURE 1.1 / 1.3</strong><br>Reproducible Metrics</td>
+          <td>Seeded Mulberry32 deterministic suites emitting confusion matrices, leakage rates, F1, and p50/p95/p99 latency.</td>
+          <td><code>npm run all</code> across <code>01-flg04</code> &amp; <code>09-flg04-v2</code></td>
+          <td><code>FLG-04 v1.0</code> (<code>n=6,000</code>, <code>seed=20261229</code>): Track A F1 <code>99.28%</code> / Leak <code>1.34%</code> / FP <code>0.80%</code> (<code>0.0254 ms</code> p95); Track B Block <code>98.33%</code> / FP <code>2.00%</code> (<code>0.0137 ms</code> p95); Track C Block <code>98.93%</code> / TOCTOU <code>97.33%</code> (<code>0.4397 ms</code> p95). <code>FLG-04 v2.0</code> (<code>n=15,000</code>): Track A <code>99.76%</code>, Track B <code>99.69%</code>, Track C <code>99.60%</code>, Track D <code>99.81%</code>, Track E leakage <code>90.00% &rarr; 0.47%</code> &amp; handover <code>39.87% &rarr; 99.47%</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>MEASURE 2.5 / 2.6</strong><br>Adversarial Stress &amp; Bypass Proof</td>
+          <td>Live 10,500-row SQLite3 benchmark + 100 forced parser-bypass drills (<code>simulateParserBypass: true</code>).</td>
+          <td><code>(cd 22-real-sqlite-live-governance-engine &amp;&amp; npm run all)</code></td>
+          <td>Direct SQLite leaked <code>983,814</code> DW &amp; <code>21,350</code> archive rows vs Governed SQLite <code>100.00%</code> blocked / <code>0</code> leaks (<code>+0.1119 ms</code> DW p50 delta); <code>100</code> forced bypass drills yielded <code>0</code> cross-region leaks &amp; <code>40/40</code> DB-level rejections.</td>
+        </tr>
+        <tr>
+          <td><strong>MEASURE 2.7 / 2.10</strong><br>Multilingual Privacy &amp; Ablation</td>
+          <td>Track A v2 (ASR spoken/homophone &amp; split PII) + Track D (<code>ja-JP</code>, <code>zh-TW</code>, <code>de-DE</code>) apples-to-apples v1 vs v2 ablation.</td>
+          <td><code>results/ablation-v1-vs-v2.csv</code></td>
+          <td>ASR catch <code>96.15%</code>, split PII <code>96.67%</code>, hard-neg pallet FP <code>20.00% &rarr; 0.50%</code>, scalar tautology <code>100.00%</code>, derived-table benign pass <code>100.00%</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>MEASURE 3.1 / 3.3</strong><br>Long-Horizon Drift Tracking</td>
+          <td><code>FLG-02</code> 1,000-reset Digital Twin RSI sandbox comparing Ungoverned, 50-Case Sliding Window, and Anti-Regression Gate (<code>v0 &rarr; v5</code>).</td>
+          <td><code>(cd 08-flg02-long-horizon-rsi &amp;&amp; npm run all)</code></td>
+          <td><code>30,550</code> resets (<code>70.17 ms</code>): Ungoverned <code>63.90%</code> (<code>32.41%</code> legacy reg); Sliding Window <code>81.70%</code> (<code>14.02%</code> reg); Anti-Regression Gate <code>94.40%</code> (<code>+50.90 pp</code>, <code>0.00%</code> legacy reg, <code>98.80%</code> sec inv, <code>13</code> blocked patches, <code>5.60%</code> plateau).</td>
+        </tr>
+        <tr>
+          <td><strong>MANAGE 1.1 / 2.2 / 2.4</strong><br>Containment &amp; 1-Click Recovery</td>
+          <td>Fail-closed gates + <code>BEGIN IMMEDIATE</code> pre-image snapshots + 1-click inverse restore + Saga DLQ worker.</td>
+          <td><code>SELECT status, COUNT(*) FROM rollback_snapshots GROUP BY status;</code></td>
+          <td><code>150/150</code> post-commit SQLite rollbacks byte-identical (<code>0.1042 ms</code> p50); Track C v2 Saga <code>98.00%</code> immediate + <code>100.00%</code> DLQ tracked.</td>
+        </tr>
+        <tr>
+          <td><strong>MANAGE 3.1 / 4.1 / 4.2</strong><br>Drift Detection &amp; Forensic Audit</td>
+          <td>Mandatory ETag/<code>template_ref</code> pinning + persistent SHA-256 hash-chained relational audit ledgers.</td>
+          <td><code>SELECT COUNT(*) FROM governance_audit_ledger;</code></td>
+          <td><code>100.00%</code> ETag drift block; <code>2,751</code>-row SQL ledger verified <code>CHAIN_VERIFIED</code> (<code>6330c73a...71d2</code>); <code>19</code>-entry RSI ledger (<code>03ecba40...42ee</code>). <em>Org boundary:</em> Anchor daily tip hashes to external WORM/SIEM.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <span>NexusClaw Governance Engineering Team &middot; NC-STD-NIST-AIRMF-2026-v2.0</span>
+      <span>Strict CSP A4 Printable Edition &middot; Companion: crosswalks-master.json</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>企业 AI Agent 生产治理诊断工具箱 v2 &amp; 1 页验证包入口 — NexusClaw</title>
+  <meta name="description" content="NexusClaw 工具箱 v2 统一入口：含旗舰 1 页生产落地验证包、Tool 5 企业 Agent 结构化业务归档建模器、Tool 6 数字孪生 Prompt 防回归沙箱回放器，并直连 v1 诊断工具 1–4。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v2/">
+  <link rel="stylesheet" href="./shared/tools-v2.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "NexusClaw 企业 AI Agent 治理诊断工具箱 v2",
+    "url": "https://nexusclaw.cn/tools-v2/",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "description": "零依赖、免登录、本地浏览器运行的企业 AI Agent 工程诊断工具集合：覆盖 3D 结构化业务归档建模、数字孪生 Prompt 防回归沙箱回放、1 页生产落地验证包以及 PII / TCO / 安全验收 / 五层 RBAC 工具。",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "NexusClaw 1 页生产落地验证包（30 人证伪探针落地页）",
+            "url": "https://nexusclaw.cn/verify-pack/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Tool 5：企业 Agent 结构化业务归档建模器",
+            "url": "https://nexusclaw.cn/tools-v2/archive-schema-designer.html",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "name": "Tool 6：数字孪生 Prompt 防回归沙箱回放器",
+            "url": "https://nexusclaw.cn/tools-v2/prompt-regression-diff-lab.html",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          }
+        }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">工程诊断工具箱 v2</span>
+      </a>
+      <nav class="site-nav" aria-label="工具导航">
+        <a class="nav-link" href="../index.html">← GEO 门户</a>
+        <a class="nav-link" href="./index.html" aria-current="page">v2 总览入口</a>
+        <a class="nav-link" href="../verify-pack/index.html">1 页验证包</a>
+        <a class="nav-link" href="./archive-schema-designer.html">Tool 5 归档建模器</a>
+        <a class="nav-link" href="./prompt-regression-diff-lab.html">Tool 6 防回归回放器</a>
+        <a class="nav-link" href="../tools/index.html">v1 工具 1–4 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">企业 AI Agent 治理诊断工具箱 v2 &amp; 验证包启动台</h1>
+          <p class="page-lead">
+            全部工具采用纯原生 ES Modules 与零外部依赖构建，免登录、离线/内网可用，所有计算与导出在本地浏览器完成，绝不上传企业业务数据。
+          </p>
+        </div>
+        <div class="flex-row">
+          <span class="badge badge-ok">纯本地运行 · 零数据上传</span>
+          <span class="badge badge-accent">对齐 FLG-04 v2 &amp; FLG-02 实测基准</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界说明">
+      <strong>先明确适用边界：</strong>如果您当前只需交付 <strong>1–2 周验证型 Demo、个人提效脚本或低风险内部 FAQ 机器人</strong>，直接使用 <strong>Dify / Coze / n8n</strong> 等轻量开源编排工具更高效。本工具箱面向准备进入正式生产、需要解决<strong>结构化业务归档隔离、多区域数仓权限、门外 PII 脱敏、HITL 写回回滚与 Prompt 防回归门禁</strong>的工程与安全团队。
+    </aside>
+
+    <!-- Flagship Verify Pack + 2 New v2 Tools -->
+    <section aria-labelledby="v2-heading">
+      <h2 id="v2-heading" class="panel-title">v2 新增旗舰资产与 2 个交互工程工具</h2>
+      <div class="grid-3 section-gap">
+        <article class="tool-card tool-card-featured">
+          <div>
+            <div class="flex-row">
+              <span class="badge badge-accent">旗舰落地页</span>
+              <span class="badge badge-ok">支持 ?src=gh|wx|offline</span>
+            </div>
+            <h3>1 页生产落地验证包（Verify-Pack）</h3>
+            <p>
+              60 秒讲清企业 AI 上生产的 3 道真门槛：内置某头部定制家居企业（全链结构化归档 + AI 视频远程售后）与某医疗设备企业（阿里云数仓分区域权限 + 一线商业分析）2 个真实脱敏案例、15 秒免登录 PII/RBAC 迷你实测、B 站 <code>BILI-P1</code> 录屏入口、两档低摩擦工单生成及创始人 30 人探针台账。
+            </p>
+          </div>
+          <div class="flex-row">
+            <a class="btn btn-primary" href="../verify-pack/index.html">打开 1 页验证包</a>
+            <a class="btn btn-sm" href="../verify-pack/index.html?src=gh">带 ?src=gh 预览</a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div>
+            <div class="flex-row">
+              <span class="badge badge-accent">Tool 5 · 新增</span>
+              <span class="badge badge-neutral">Track E 90.00% → 0.47%</span>
+            </div>
+            <h3>企业 Agent 结构化业务归档建模器</h3>
+            <p>
+              可视化构建 3D 业务实体归档模型（客户 / 导购 / 设计师 / 售后工程师 / 区域销售 × 5 个生命周期阶段），实时配置角色可见性矩阵、模拟跨角色交接保真与跨门店串数拦截，一键导出 <strong>PostgreSQL / MySQL DDL</strong>、<strong>JSON Schema (Draft 2020-12)</strong> 与 <strong>NexusClaw 3D YAML</strong>。
+            </p>
+          </div>
+          <div class="flex-row">
+            <a class="btn btn-primary" href="./archive-schema-designer.html">启动归档建模器</a>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div>
+            <div class="flex-row">
+              <span class="badge badge-accent">Tool 6 · 新增</span>
+              <span class="badge badge-neutral">FLG-02 0.00% 回归</span>
+            </div>
+            <h3>数字孪生 Prompt 防回归沙箱回放器</h3>
+            <p>
+              内置 5 大类 × 20 条真实脱敏企业回归用例（PII / 多区域 SQL / 结构化归档 / HITL 折扣审批 / 售后视频分诊）。自由开关 <code>v2 候选策略</code> 规则，点击「运行沙箱回放」即可实时看到 SVG 通过率对比图、老用例退化明细与确定性 <code>PROMOTE_ALLOWED / PROMOTE_BLOCKED</code> 发布裁决。
+            </p>
+          </div>
+          <div class="flex-row">
+            <a class="btn btn-primary" href="./prompt-regression-diff-lab.html">启动防回归回放器</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cross-links to v1 Tools 1-4 -->
+    <section class="section-gap" aria-labelledby="v1-heading">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="v1-heading" class="panel-title">联动 v1 诊断工具箱（Tools 1–4 交叉入口）</h2>
+          <a class="btn btn-sm" href="../tools/index.html">查看 v1 完整总览 ↗</a>
+        </div>
+        <div class="grid-4">
+          <div class="kpi-card">
+            <div class="badge badge-neutral">Tool 1</div>
+            <h3>PII 脱敏漏检对照器</h3>
+            <p class="kpi-sub">正则 vs 门外网关：GB11643 / Luhn / IBAN + 业务键抑制 + 分级还原。</p>
+            <a class="btn btn-sm section-gap" href="../tools/pii-redaction-tester.html">打开 Tool 1</a>
+          </div>
+          <div class="kpi-card">
+            <div class="badge badge-neutral">Tool 2</div>
+            <h3>6/12 个月 TCO 算账器</h3>
+            <p class="kpi-sub">对比自建 Multi-Agent、轻量工具与受控平台的真实工程维护成本。</p>
+            <a class="btn btn-sm section-gap" href="../tools/agent-tco-calculator.html">打开 Tool 2</a>
+          </div>
+          <div class="kpi-card">
+            <div class="badge badge-neutral">Tool 3</div>
+            <h3>30 项上线安全验收</h3>
+            <p class="kpi-sub">覆盖六大治理支柱的上线前加权自检打分与整改优先级清单。</p>
+            <a class="btn btn-sm section-gap" href="../tools/security-readiness-audit.html">打开 Tool 3</a>
+          </div>
+          <div class="kpi-card">
+            <div class="badge badge-neutral">Tool 4</div>
+            <h3>五层 RBAC 数仓生成器</h3>
+            <p class="kpi-sub">可视化配置行级区域隔离、列级剪裁并导出多方言隔离视图 SQL。</p>
+            <a class="btn btn-sm section-gap" href="../tools/rbac-warehouse-builder.html">打开 Tool 4</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>NexusClaw · 企业 AI Agent 治理工程诊断工具箱 v2（更新日期：2026-12-29）</div>
+      <div>
+        <a href="../verify-pack/index.html">1 页验证包</a> ·
+        <a href="./archive-schema-designer.html">Tool 5 归档建模器</a> ·
+        <a href="./prompt-regression-diff-lab.html">Tool 6 防回归回放器</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

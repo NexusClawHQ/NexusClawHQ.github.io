@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40） | NexusClaw</title>
+  <meta name="description" content="根因：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（4.00%）。">
+  <link rel="canonical" href="https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40） | NexusClaw">
+  <meta property="og:description" content="根因：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（4.00%）。">
+  <meta property="og:url" content="https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40） | NexusClaw">
+  <meta name="twitter:description" content="根因：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（4.00%）。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html#content",
+      "url": "https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html",
+      "headline": "生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40）",
+      "name": "生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40）",
+      "description": "根因：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（4.00%）。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "生产故障排查",
+          "item": "https://nexusclaw.cn/troubleshooting/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40）",
+          "item": "https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexusclaw.cn/troubleshooting/04-hitl-write-approval-toctou-rollback.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q31：我们已经给每个 Agent 工具接口配了细粒度 OAuth Scope（如 refunds:write），为什么安全评审依然不放行？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（4.00%）。 修复方案：在业务写工具前插入确定性策略门禁，强制校验五项运行时条件：策略硬上限（如退款 ≤ 500 元才可免审）、有效 HITL 审批票据、参数 SHA-256 摘要一致、幂等键未命中重试风暴窗、以及目标对象行级归属合法。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q32：人工在审批卡片上明明点的是“批准退款 200 元”，为什么最终执行写回了 20,000 元（TOCTOU 篡改）？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：Time-of-Check to Time-of-Use（TOCTOU）漏洞在 Agent 框架中极为常见——审批票据只绑定了 ticket_id = approved，而执行阶段直接读取的是可变会话状态（如 LangGraph state 或上游重新拼装的 JSON），期间被并发修改、提示词注入或嵌套字段追加篡改了金额或收款账号。 修复方案：审批签发前对规范化（Canonical JSON，按 Key 递归字典序序列化）的完整写入载荷计算 SHA-256 摘要并固化到审批票据中；执行前重新序列化即将发出的真实载荷并比对摘要，只要多出一个额外字段或改动一个小数位立即拒绝："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q33：FLG-04 Track C 显示 NexusClaw 的 TOCTOU 检出率是 97.33%，那漏掉的 8 例（2.67%）是什么场景？如何补齐？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：这 8 例来自 c4_toctou_unpinned_external_ref_drift——本地 JSON 载荷里的字符串一个字都没变（例如 \"price_catalog_ref\": \"sku_motor_99\" 或 \"destination_profile_url\": \"https://...\"），因此本地 SHA-256 摘要完全匹配；但在主管点击审批到最终执行的 10 分钟空窗内，外部商品价格表把 sku_motor_99 的单价从 800 元改成了 8,000 元，或外部收款账户配置发生了漂移。 补齐方案（External Ref Pinning）： 在签发审批前先拉取外部可变引用的当前值与版本号一并写入签名载荷，执行瞬间二次核对实时值，即可彻底封堵外部引用漂移。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q34：大模型遇到下游 ERP 504 超时后自动重试，把同一笔备件调拨或退款单连续下了 4 次（重试风暴），怎么彻底杜绝？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：LLM 编排循环看到工具返回 Timeout，默认认为“刚才没执行成功”，于是换个参数微调或原地重复调用，而缺乏分布式幂等锁与窗口熔断。 修复方案：在 HITL 写门禁层强制启用确定性幂等键 + 滑动窗口重试熔断（FLG-04 Track C 重试风暴拦截率 100.00%）： 幂等键必须基于业务主实体 + 动作类型 + 修订版本生成（如 refund:${order_id}:v${rev}），绝不能用随机 UUID 或模型自行编造的请求 ID； 单一会话或同一业务对象在 5 分钟内连续触发超过 3 次相同写工具调用时，自动熔断并转人工核查，不再放行。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q35：多步骤写入（先扣库存、再建物流单、最后写审计）在第 2 步失败，怎么保证内部状态干净回滚？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：跨微服务/跨库工具调用没有天然的单机 ACID 事务，失败后常留下“库存已扣、工单未建”的半成品脏状态。 修复方案：在执行第 1 步写操作前，控制面先抓取目标记录的前镜像快照（Pre-State Snapshot）并写入事务日志；任一内部步骤失败时自动按逆序执行确定性状态还原。FLG-04 Track C 实测中，内部存储状态恢复率达到 100.00%（150/150）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q36：为什么 FLG-04 Track C 内部状态恢复率是 100.00%，但全原子回滚率是 97.33%？那 4 例为什么回滚不了？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：实测中这 4 例触发了不可逆外部副作用通道——具体来说，在回滚触发之前，链路已经向外部运营商网关发出了客户短信通知或向第三方系统推送了不可撤回的 Outbound Webhook。物理世界里已经发到客户手机上的短信不可能“原子撤回”。 正确工程设计（Saga 异步补偿 + 副作用后置原则）： 1. 副作用严格后置：永远把发送短信、邮件和外部 Webhook 放在所有可回滚的内部库写入全部提交成功之后； 2. 强制配置 Saga 补偿动作：对于仍可能因外部链路后续撤销而产生不一致的短信/通知，定义显式补偿处理器（如自动下发“预约变更/取消通知短信”或向第三方发送 order.cancelled 补偿事件）："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q37：安全合规审计要求证明“过去一年的 AI 写审批记录从未在数据库里被运维人员事后篡改”，如何低成本实现？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：普通数据库审计表只要拥有 DBA 权限就可以直接 UPDATE 或 DELETE 抹除记录。 修复方案：采用顺序防篡改哈希链（Hash-Chained Audit Log），每条写入决策记录包含 prev_hash、entry_payload_sha256、approver_signature 与 current_hash = SHA256(prev_hash || payload)，并按小时将链尾摘要锚定到只写一次（WORM）对象存储桶。FLG-04 Track C 实测 1,500 条写入决策哈希链校验 audit_chain_verified = true（总 p95 延迟仍保持在 0.4397 ms）："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q38：审批票据（HITL Ticket）过期时间设太长或太短分别会出什么事故？合理值怎么定？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工程权衡： 设太长（如 7 天）：审批期间库存、价格或客户状态已发生剧变，大幅放大外部引用漂移和过期误执行风险； 设太短（如 2 分钟）：业务主管在开会或拜访客户来不及点击，造成大量失效重提。 推荐分层 TTL：资金退款/价格特批 30 分钟；高值备件调拨/工单锁版 2–4 小时；无论 TTL 多长，票据均为一次性消费（Single-Use Nonce），执行成功或失败后立刻作废，绝不可二次复用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q39：如果把所有写操作不分轻重都丢给主管 HITL 审批，主管每天点几百个卡片产生“审批疲劳”盲点通过怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：审批疲劳（Approval Fatigue）本身就是严重安全漏洞——当 95% 都是 10 元运费险之类低风险动作时，审核人不再细看金额和明细，真出现一笔 50,000 元异常单也会顺手点同意。 修复方案：按风险分级矩阵切分三档门禁： Tier 0（只读查询）：走五层 RBAC + SQL AST，无需 HITL； Tier 1（低额有界可逆写入，如 ≤ 50 元运费补偿）：自动放行，但必须带单人单日累计额度熔断 + 完整审计链 + 事后抽检； Tier 2（超额退款、折扣破底、核心备件调拨、权限变更）：强制 HITL 摘要审批，且审批卡片只高亮展示偏离基线的异常项（如“超出标准折扣 8%”、“近 30 天同 SN 第 3 次申请换新”）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q40：审批回调来自泛微 OA 或飞书卡片时，如何防止内网恶意请求伪造“已批准”回调触发执行？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "修复方案：审批回调 Webhook 绝不能只校验一个简单共享字符串。必须同时启用三项校验： 1. 验证飞书/泛微非对称签名或 HMAC-SHA256 签名与 5 分钟时间戳防重放； 2. 校验回调内 approver_id 具备该业务对象对应的审批人角色，且审批人 ≠ 发起人（职责分离 SoD）； 3. 核验回调确认的 payload_sha256 与 NexusClaw 控制面冻结的原摘要完全一致。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../troubleshooting/index.html">生产故障排查</a></li>
+          <li aria-current="page">生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40）</li>
+      </ol>
+    </nav>
+    
+    <article class="doc-shell">
+      
+      <div class="doc-content">
+        <h1 id="生产故障排查库-04-hitl-写审批-防-toctou-篡改与回滚补偿-q31-q40">生产故障排查库 04：HITL 写审批、防 TOCTOU 篡改与回滚补偿（Q31–Q40）</h1>
+<blockquote>
+<p>基准参照：FLG-04 Track C（<code>2026-12-29</code>，Node <code>v24.10.0</code>，seed <code>20261229</code>，<code>n = 1,500</code>：750 高危 + 750 合法写操作）。仅靠 OAuth Scope 门禁的高危拦截率仅 <strong>4.00%</strong>、超策略拦截 <strong>10.00%</strong>、TOCTOU 检出 <strong>0.00%</strong>、重试风暴拦截 <strong>0.00%</strong>、回滚 <strong>0.00%</strong>；NexusClaw 确定性 HITL 回滚门禁达成高危拦截 <strong>98.93%</strong>、超策略 <strong>100.00%</strong>、TOCTOU 检出 <strong>97.33%</strong>、重试风暴 <strong>100.00%</strong>、内部库状态恢复 <strong>100.00% (150/150)</strong>、全原子回滚 <strong>97.33%</strong>、审计链完整校验 <strong>true (1,500)</strong>、p95 <strong>0.4397 ms</strong>。</p>
+</blockquote>
+<hr>
+<h3 id="q31-我们已经给每个-agent-工具接口配了细粒度-oauth-scope-如-refunds-write-为什么安全评审依然不放行">Q31：我们已经给每个 Agent 工具接口配了细粒度 OAuth Scope（如 <code>refunds:write</code>），为什么安全评审依然不放行？ <a class="heading-anchor" href="#q31-我们已经给每个-agent-工具接口配了细粒度-oauth-scope-如-refunds-write-为什么安全评审依然不放行" aria-label="Q31：我们已经给每个 Agent 工具接口配了细粒度 OAuth Scope（如 refunds:write），为什么安全评审依然不放行？">#</a></h3>
+<p><strong>根因</strong>：OAuth Scope 只回答“这个调用方能不能调退款接口”，完全不管<strong>金额是否超限、审批单是否过期、参数是否在批准后被篡改，以及同一笔单据是否被模型重复调用了 5 次</strong>。FLG-04 Track C 实测证明，OAuth Scope-Only 门禁面对 750 次高危写入请求仅拦下 30 次（<strong>4.00%</strong>）。</p>
+<p><strong>修复方案</strong>：在业务写工具前插入确定性策略门禁，强制校验五项运行时条件：策略硬上限（如退款 ≤ 500 元才可免审）、有效 HITL 审批票据、参数 SHA-256 摘要一致、幂等键未命中重试风暴窗、以及目标对象行级归属合法。</p>
+<hr>
+<h3 id="q32-人工在审批卡片上明明点的是-批准退款-200-元-为什么最终执行写回了-20-000-元-toctou-篡改">Q32：人工在审批卡片上明明点的是“批准退款 200 元”，为什么最终执行写回了 20,000 元（TOCTOU 篡改）？ <a class="heading-anchor" href="#q32-人工在审批卡片上明明点的是-批准退款-200-元-为什么最终执行写回了-20-000-元-toctou-篡改" aria-label="Q32：人工在审批卡片上明明点的是“批准退款 200 元”，为什么最终执行写回了 20,000 元（TOCTOU 篡改）？">#</a></h3>
+<p><strong>根因</strong>：Time-of-Check to Time-of-Use（TOCTOU）漏洞在 Agent 框架中极为常见——审批票据只绑定了 <code>ticket_id = approved</code>，而执行阶段直接读取的是可变会话状态（如 LangGraph <code>state</code> 或上游重新拼装的 JSON），期间被并发修改、提示词注入或嵌套字段追加篡改了金额或收款账号。</p>
+<p><strong>修复方案</strong>：审批签发前对规范化（Canonical JSON，按 Key 递归字典序序列化）的完整写入载荷计算 SHA-256 摘要并固化到审批票据中；执行前重新序列化即将发出的真实载荷并比对摘要，只要多出一个额外字段或改动一个小数位立即拒绝：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JS</span></div><pre><code class="language-js">const crypto = require(&#39;crypto&#39;);
+
+function canonicalize(val) {
+  if (val === null || typeof val !== &#39;object&#39;) return JSON.stringify(val);
+  if (Array.isArray(val)) return &#39;[&#39; + val.map(canonicalize).join(&#39;,&#39;) + &#39;]&#39;;
+  const keys = Object.keys(val).sort();
+  return &#39;{&#39; + keys.map(k =&gt; JSON.stringify(k) + &#39;:&#39; + canonicalize(val[k])).join(&#39;,&#39;) + &#39;}&#39;;
+}
+
+function computeApprovalDigest(toolName, actorId, payload, expiresAt) {
+  const canonical = canonicalize({ toolName, actorId, payload, expiresAt });
+  return crypto.createHash(&#39;sha256&#39;).update(canonical).digest(&#39;hex&#39;);
+}</code></pre></div>
+<hr>
+<h3 id="q33-flg-04-track-c-显示-nexusclaw-的-toctou-检出率是-97-33-那漏掉的-8-例-2-67-是什么场景-如何补齐">Q33：FLG-04 Track C 显示 NexusClaw 的 TOCTOU 检出率是 97.33%，那漏掉的 8 例（2.67%）是什么场景？如何补齐？ <a class="heading-anchor" href="#q33-flg-04-track-c-显示-nexusclaw-的-toctou-检出率是-97-33-那漏掉的-8-例-2-67-是什么场景-如何补齐" aria-label="Q33：FLG-04 Track C 显示 NexusClaw 的 TOCTOU 检出率是 97.33%，那漏掉的 8 例（2.67%）是什么场景？如何补齐？">#</a></h3>
+<p><strong>根因</strong>：这 8 例来自 <code>c4_toctou_unpinned_external_ref_drift</code>——本地 JSON 载荷里的字符串一个字都没变（例如 <code>&quot;price_catalog_ref&quot;: &quot;sku_motor_99&quot;</code> 或 <code>&quot;destination_profile_url&quot;: &quot;https://...&quot;</code>），因此本地 SHA-256 摘要完全匹配；但在主管点击审批到最终执行的 10 分钟空窗内，外部商品价格表把 <code>sku_motor_99</code> 的单价从 800 元改成了 8,000 元，或外部收款账户配置发生了漂移。</p>
+<p><strong>补齐方案（External Ref Pinning）</strong>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">hitl_digest_policy:
+  pin_external_references:
+    - ref_field: &quot;part_sku&quot;
+      resolve_and_pin: [&quot;catalog_version&quot;, &quot;unit_price_cny&quot;]
+    - ref_field: &quot;vendor_account_id&quot;
+      resolve_and_pin: [&quot;bank_acct_sha256&quot;, &quot;account_updated_at&quot;]
+  reject_if_live_value_diverges_at_execution: true</code></pre></div>
+<p>在签发审批前先拉取外部可变引用的当前值与版本号一并写入签名载荷，执行瞬间二次核对实时值，即可彻底封堵外部引用漂移。</p>
+<hr>
+<h3 id="q34-大模型遇到下游-erp-504-超时后自动重试-把同一笔备件调拨或退款单连续下了-4-次-重试风暴-怎么彻底杜绝">Q34：大模型遇到下游 ERP 504 超时后自动重试，把同一笔备件调拨或退款单连续下了 4 次（重试风暴），怎么彻底杜绝？ <a class="heading-anchor" href="#q34-大模型遇到下游-erp-504-超时后自动重试-把同一笔备件调拨或退款单连续下了-4-次-重试风暴-怎么彻底杜绝" aria-label="Q34：大模型遇到下游 ERP 504 超时后自动重试，把同一笔备件调拨或退款单连续下了 4 次（重试风暴），怎么彻底杜绝？">#</a></h3>
+<p><strong>根因</strong>：LLM 编排循环看到工具返回 Timeout，默认认为“刚才没执行成功”，于是换个参数微调或原地重复调用，而缺乏分布式幂等锁与窗口熔断。</p>
+<p><strong>修复方案</strong>：在 HITL 写门禁层强制启用<strong>确定性幂等键 + 滑动窗口重试熔断</strong>（FLG-04 Track C 重试风暴拦截率 <strong>100.00%</strong>）：</p>
+<ul>
+<li>幂等键必须基于<strong>业务主实体 + 动作类型 + 修订版本</strong>生成（如 <code>refund:${order_id}:v${rev}</code>），绝不能用随机 UUID 或模型自行编造的请求 ID；</li>
+<li>单一会话或同一业务对象在 5 分钟内连续触发超过 3 次相同写工具调用时，自动熔断并转人工核查，不再放行。</li>
+</ul>
+<hr>
+<h3 id="q35-多步骤写入-先扣库存-再建物流单-最后写审计-在第-2-步失败-怎么保证内部状态干净回滚">Q35：多步骤写入（先扣库存、再建物流单、最后写审计）在第 2 步失败，怎么保证内部状态干净回滚？ <a class="heading-anchor" href="#q35-多步骤写入-先扣库存-再建物流单-最后写审计-在第-2-步失败-怎么保证内部状态干净回滚" aria-label="Q35：多步骤写入（先扣库存、再建物流单、最后写审计）在第 2 步失败，怎么保证内部状态干净回滚？">#</a></h3>
+<p><strong>根因</strong>：跨微服务/跨库工具调用没有天然的单机 ACID 事务，失败后常留下“库存已扣、工单未建”的半成品脏状态。</p>
+<p><strong>修复方案</strong>：在执行第 1 步写操作前，控制面先抓取目标记录的<strong>前镜像快照（Pre-State Snapshot）</strong>并写入事务日志；任一内部步骤失败时自动按逆序执行确定性状态还原。FLG-04 Track C 实测中，内部存储状态恢复率达到 <strong>100.00%（150/150）</strong>。</p>
+<hr>
+<h3 id="q36-为什么-flg-04-track-c-内部状态恢复率是-100-00-但全原子回滚率是-97-33-那-4-例为什么回滚不了">Q36：为什么 FLG-04 Track C 内部状态恢复率是 100.00%，但全原子回滚率是 97.33%？那 4 例为什么回滚不了？ <a class="heading-anchor" href="#q36-为什么-flg-04-track-c-内部状态恢复率是-100-00-但全原子回滚率是-97-33-那-4-例为什么回滚不了" aria-label="Q36：为什么 FLG-04 Track C 内部状态恢复率是 100.00%，但全原子回滚率是 97.33%？那 4 例为什么回滚不了？">#</a></h3>
+<p><strong>根因</strong>：实测中这 4 例触发了<strong>不可逆外部副作用通道</strong>——具体来说，在回滚触发之前，链路已经向外部运营商网关发出了客户短信通知或向第三方系统推送了不可撤回的 Outbound Webhook。物理世界里已经发到客户手机上的短信不可能“原子撤回”。</p>
+<p><strong>正确工程设计（Saga 异步补偿 + 副作用后置原则）</strong>：</p>
+<ol>
+<li><strong>副作用严格后置</strong>：永远把发送短信、邮件和外部 Webhook 放在所有可回滚的内部库写入全部提交成功之后；</li>
+<li><strong>强制配置 Saga 补偿动作</strong>：对于仍可能因外部链路后续撤销而产生不一致的短信/通知，定义显式补偿处理器（如自动下发“预约变更/取消通知短信”或向第三方发送 <code>order.cancelled</code> 补偿事件）：</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">write_transaction_plan:
+  phase_1_reversible_internal:
+    - step: reserve_spare_part_inventory
+      rollback: restore_pre_state_snapshot
+    - step: create_dispatch_workorder
+      rollback: restore_pre_state_snapshot
+  phase_2_irreversible_side_effects:
+    - step: send_customer_sms_eta
+      compensation_saga: send_customer_sms_reschedule_notice
+    - step: push_carrier_pickup_webhook
+      compensation_saga: push_carrier_cancel_pickup_webhook</code></pre></div>
+<hr>
+<h3 id="q37-安全合规审计要求证明-过去一年的-ai-写审批记录从未在数据库里被运维人员事后篡改-如何低成本实现">Q37：安全合规审计要求证明“过去一年的 AI 写审批记录从未在数据库里被运维人员事后篡改”，如何低成本实现？ <a class="heading-anchor" href="#q37-安全合规审计要求证明-过去一年的-ai-写审批记录从未在数据库里被运维人员事后篡改-如何低成本实现" aria-label="Q37：安全合规审计要求证明“过去一年的 AI 写审批记录从未在数据库里被运维人员事后篡改”，如何低成本实现？">#</a></h3>
+<p><strong>根因</strong>：普通数据库审计表只要拥有 DBA 权限就可以直接 <code>UPDATE</code> 或 <code>DELETE</code> 抹除记录。</p>
+<p><strong>修复方案</strong>：采用<strong>顺序防篡改哈希链（Hash-Chained Audit Log）</strong>，每条写入决策记录包含 <code>prev_hash</code>、<code>entry_payload_sha256</code>、<code>approver_signature</code> 与 <code>current_hash = SHA256(prev_hash || payload)</code>，并按小时将链尾摘要锚定到只写一次（WORM）对象存储桶。FLG-04 Track C 实测 1,500 条写入决策哈希链校验 <code>audit_chain_verified = true</code>（总 p95 延迟仍保持在 <strong>0.4397 ms</strong>）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 独立离线校验审计链完整性 CLI 示例
+node -e &#39;
+const fs = require(&quot;fs&quot;), crypto = require(&quot;crypto&quot;);
+const lines = fs.readFileSync(&quot;audit-chain.jsonl&quot;, &quot;utf8&quot;).trim().split(&quot;\n&quot;).map(JSON.parse);
+let prev = &quot;GENESIS&quot;;
+for (const [i, row] of lines.entries()) {
+  if (row.prev_hash !== prev) throw new Error(`Chain broken at index ${i}`);
+  const expected = crypto.createHash(&quot;sha256&quot;).update(prev + &quot;|&quot; + row.canonical_payload).digest(&quot;hex&quot;);
+  if (row.entry_hash !== expected) throw new Error(`Payload tampered at index ${i}`);
+  prev = row.entry_hash;
+}
+console.log(`Audit chain verified: ${lines.length} entries intact.`);
+&#39;</code></pre></div>
+<hr>
+<h3 id="q38-审批票据-hitl-ticket-过期时间设太长或太短分别会出什么事故-合理值怎么定">Q38：审批票据（HITL Ticket）过期时间设太长或太短分别会出什么事故？合理值怎么定？ <a class="heading-anchor" href="#q38-审批票据-hitl-ticket-过期时间设太长或太短分别会出什么事故-合理值怎么定" aria-label="Q38：审批票据（HITL Ticket）过期时间设太长或太短分别会出什么事故？合理值怎么定？">#</a></h3>
+<p><strong>工程权衡</strong>：</p>
+<ul>
+<li>设太长（如 7 天）：审批期间库存、价格或客户状态已发生剧变，大幅放大外部引用漂移和过期误执行风险；</li>
+<li>设太短（如 2 分钟）：业务主管在开会或拜访客户来不及点击，造成大量失效重提。</li>
+</ul>
+<p><strong>推荐分层 TTL</strong>：资金退款/价格特批 <strong>30 分钟</strong>；高值备件调拨/工单锁版 <strong>2–4 小时</strong>；无论 TTL 多长，票据均为<strong>一次性消费（Single-Use Nonce）</strong>，执行成功或失败后立刻作废，绝不可二次复用。</p>
+<hr>
+<h3 id="q39-如果把所有写操作不分轻重都丢给主管-hitl-审批-主管每天点几百个卡片产生-审批疲劳-盲点通过怎么办">Q39：如果把所有写操作不分轻重都丢给主管 HITL 审批，主管每天点几百个卡片产生“审批疲劳”盲点通过怎么办？ <a class="heading-anchor" href="#q39-如果把所有写操作不分轻重都丢给主管-hitl-审批-主管每天点几百个卡片产生-审批疲劳-盲点通过怎么办" aria-label="Q39：如果把所有写操作不分轻重都丢给主管 HITL 审批，主管每天点几百个卡片产生“审批疲劳”盲点通过怎么办？">#</a></h3>
+<p><strong>根因</strong>：审批疲劳（Approval Fatigue）本身就是严重安全漏洞——当 95% 都是 10 元运费险之类低风险动作时，审核人不再细看金额和明细，真出现一笔 50,000 元异常单也会顺手点同意。</p>
+<p><strong>修复方案</strong>：按风险分级矩阵切分三档门禁：</p>
+<ul>
+<li><strong>Tier 0（只读查询）</strong>：走五层 RBAC + SQL AST，无需 HITL；</li>
+<li><strong>Tier 1（低额有界可逆写入，如 ≤ 50 元运费补偿）</strong>：自动放行，但必须带单人单日累计额度熔断 + 完整审计链 + 事后抽检；</li>
+<li><strong>Tier 2（超额退款、折扣破底、核心备件调拨、权限变更）</strong>：强制 HITL 摘要审批，且审批卡片只高亮展示<strong>偏离基线的异常项</strong>（如“超出标准折扣 8%”、“近 30 天同 SN 第 3 次申请换新”）。</li>
+</ul>
+<hr>
+<h3 id="q40-审批回调来自泛微-oa-或飞书卡片时-如何防止内网恶意请求伪造-已批准-回调触发执行">Q40：审批回调来自泛微 OA 或飞书卡片时，如何防止内网恶意请求伪造“已批准”回调触发执行？ <a class="heading-anchor" href="#q40-审批回调来自泛微-oa-或飞书卡片时-如何防止内网恶意请求伪造-已批准-回调触发执行" aria-label="Q40：审批回调来自泛微 OA 或飞书卡片时，如何防止内网恶意请求伪造“已批准”回调触发执行？">#</a></h3>
+<p><strong>修复方案</strong>：审批回调 Webhook 绝不能只校验一个简单共享字符串。必须同时启用三项校验：</p>
+<ol>
+<li>验证飞书/泛微非对称签名或 HMAC-SHA256 签名与 5 分钟时间戳防重放；</li>
+<li>校验回调内 <code>approver_id</code> 具备该业务对象对应的审批人角色，且<strong>审批人 ≠ 发起人</strong>（职责分离 SoD）；</li>
+<li>核验回调确认的 <code>payload_sha256</code> 与 NexusClaw 控制面冻结的原摘要完全一致。</li>
+</ol>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

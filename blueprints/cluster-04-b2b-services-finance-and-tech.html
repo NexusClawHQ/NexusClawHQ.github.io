@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20） | NexusClaw</title>
+  <meta name="description" content="金融科技、专业律所财税、B2B SaaS、工程交付与职业教育领域的共性风险在于：商业机密与个人财务/身份信息高度集中、存在“利益冲突隔离墙（Ethical Wall）”或校区/事业部边界、以及高金额报价折扣与退费变更极易成为舞弊与合规追责高发区。">
+  <link rel="canonical" href="https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20） | NexusClaw">
+  <meta property="og:description" content="金融科技、专业律所财税、B2B SaaS、工程交付与职业教育领域的共性风险在于：商业机密与个人财务/身份信息高度集中、存在“利益冲突隔离墙（Ethical Wall）”或校区/事业部边界、以及高金额报价折扣与退费变更极易成为舞弊与合规追责高发区。">
+  <meta property="og:url" content="https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20） | NexusClaw">
+  <meta name="twitter:description" content="金融科技、专业律所财税、B2B SaaS、工程交付与职业教育领域的共性风险在于：商业机密与个人财务/身份信息高度集中、存在“利益冲突隔离墙（Ethical Wall）”或校区/事业部边界、以及高金额报价折扣与退费变更极易成为舞弊与合规追责高发区。">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html#content",
+      "url": "https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html",
+      "headline": "行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）",
+      "name": "行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）",
+      "description": "金融科技、专业律所财税、B2B SaaS、工程交付与职业教育领域的共性风险在于：商业机密与个人财务/身份信息高度集中、存在“利益冲突隔离墙（Ethical Wall）”或校区/事业部边界、以及高金额报价折扣与退费变更极易成为舞弊与合规追责高发区。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 行业安全蓝图",
+          "item": "https://nexusclaw.cn/blueprints/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）",
+          "item": "https://nexusclaw.cn/blueprints/cluster-04-b2b-services-finance-and-tech.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../blueprints/index.html">30 行业安全蓝图</a></li>
+          <li aria-current="page">行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (5)</div>
+      <ol class="toc-list">
+        <li><a href="#16-金融科技财富顾问话术与合规留痕">16 金融科技财富顾问话术与合规留痕</a></li>
+          <li><a href="#17-专业律所与财税事务所合同审阅脱敏">17 专业律所与财税事务所合同审阅脱敏</a></li>
+          <li><a href="#18-b2b-saas-大客户售前与-cpq-特批">18 B2B SaaS 大客户售前与 CPQ 特批</a></li>
+          <li><a href="#19-工程交付项目协同与变更签证">19 工程交付项目协同与变更签证</a></li>
+          <li><a href="#20-职业教育招生咨询与教务归档">20 职业教育招生咨询与教务归档</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="行业安全验收与数据建模蓝图-集群-04-b2b-服务-金融科技与教育-16-20">行业安全验收与数据建模蓝图 · 集群 04：B2B 服务、金融科技与教育（16–20）</h1>
+<p>金融科技、专业律所财税、B2B SaaS、工程交付与职业教育领域的共性风险在于：<strong>商业机密与个人财务/身份信息高度集中、存在“利益冲突隔离墙（Ethical Wall）”或校区/事业部边界、以及高金额报价折扣与退费变更极易成为舞弊与合规追责高发区</strong>。</p>
+<hr>
+<h2 id="16-金融科技财富顾问话术与合规留痕">16 金融科技财富顾问话术与合规留痕 <a class="heading-anchor" href="#16-金融科技财富顾问话术与合规留痕" aria-label="16 金融科技财富顾问话术与合规留痕">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>适当性越界与敏感资金账号泄露</strong>：财富顾问在整理客户沟通话术、查询客户历史持仓偏离度时，如果模型未受控读取到高净值客户身份证、银行卡与资产明细并发送至外部大模型，或话术中出现违规保本保收益承诺，将直接触发监管处罚。</li>
+<li><strong>跨理财师窥探大客户资产</strong>：缺乏行级归属谓词时，普通顾问可通过自然语言查询全分支机构高资产客户列表。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>BranchOffice × WealthAdvisor × ClientRiskTier × AdvisoryRecord</code>，按客户与顾问维度沉淀合规话术核验记录、资产配置建议版本与适当性匹配时间戳。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp16-fintech-wealth-advisory
+layers:
+  l1_tenant: &quot;wealth_institution_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;branch_id = :jwt.branch_id&quot;
+  l3_role_matrix:
+    wealth_advisor: [ClientPortfolioBrief:R_OWN, AdvisoryScriptLog:RW_OWN]
+    compliance_reviewer: [AdvisoryScriptLog:R_BRANCH, RebalanceProposal:APPROVE]
+  l4_mandatory_row_predicate:
+    wealth_advisor: &quot;assigned_advisor_id = :jwt.employee_id&quot;
+  l5_column_policy:
+    masked_pre_model: [client_id_card, bank_account_no, client_mobile, exact_home_address]
+    blocked_columns: [advisor_commission_split, internal_aml_flag_detail]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true   # 覆盖 FLG-04 Track B 残余 25 例括号标量函数永真式</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>强制脱敏字段</strong>：客户身份证、资金账号/银行卡号、手机号、邮箱、保单号；在电话回访语音转写链路强制开启 ASR 同音数字规整与跨句滑窗，应对 FLG-04 Track A 40 例同音读数与 25 例跨句拆分边界。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：高风险产品适当性复核通过、持仓调仓建议单正式外发留痕；所有决策写入防篡改哈希审计链，禁止 Agent 直接触发资金划转或交易下单。</li>
+</ul>
+<h3 id="6-客观适用边界-何时不要用-nexusclaw">6. 客观适用边界（何时不要用 NexusClaw） <a class="heading-anchor" href="#6-客观适用边界-何时不要用-nexusclaw" aria-label="6. 客观适用边界（何时不要用 NexusClaw）">#</a></h3>
+<ul>
+<li>仅面向投研内部汇总公开宏观研报与上市公告（无客户 PII、无个人持仓与分支隔离），普通文档问答工具即可。</li>
+</ul>
+<hr>
+<h2 id="17-专业律所与财税事务所合同审阅脱敏">17 专业律所与财税事务所合同审阅脱敏 <a class="heading-anchor" href="#17-专业律所与财税事务所合同审阅脱敏" aria-label="17 专业律所与财税事务所合同审阅脱敏">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-2">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-2" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>利益冲突隔离墙（Ethical Wall）被击穿</strong>：律所/会计师事务所同时服务同一行业上下游或诉讼对手方，若全部历史合同模板与客户底稿混存在一个无项目隔离的 RAG 或 Agent 空间，极易发生跨案件泄密。</li>
+<li><strong>合同原文含大量主体隐私与税号</strong>：未经门外 Token 化就把并购协议、个人担保合同与纳税底稿发给外部模型，违背客户保密协议（NDA）。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-2">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-2" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>PartnerPractice × MatterCode (Ethical Wall) × ContractRevision × Attorney/CPA</code>，按案件号物理/逻辑隔离检索空间与审阅版本链。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-2">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-2" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp17-legal-tax-ethical-wall
+layers:
+  l1_tenant: &quot;firm_tenant_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;practice_group = :jwt.practice_group&quot;
+  l3_role_matrix:
+    associate_counsel: [MatterDocument3D:RW_ASSIGNED, RedlineDraft:CREATE]
+    lead_partner: [MatterDocument3D:RW_ASSIGNED, FinalOpinion:APPROVE]
+  l4_mandatory_row_predicate:
+    associate_counsel: &quot;matter_code IN (:jwt.authorized_matters) AND matter_code NOT IN (:jwt.conflicted_matters)&quot;
+  l5_column_policy:
+    masked_pre_model: [party_id_card, personal_bank_acct, taxpayer_id_personal, residential_address]
+    blocked_columns: [partner_billing_realization_rate, firm_profit_pool]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-2">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-2" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>可逆还原核心价值</strong>：律师需要审阅脱敏后的条款逻辑，并在本地定稿时将 <code>[NC_PARTY_A]</code>、<code>[NC_ACCT_01]</code> 精准无误地还原回合同原文——NexusClaw 加密 Vault 在 FLG-04 Track A 中实现 <strong>100.00%</strong> 往返还原率，且 p95 延迟仅 <strong>0.0254 ms</strong>。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-2">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-2" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：正式法律意见书终版签发、税务申报底稿归档锁定；锁定文档内容 SHA-256 摘要，防止定稿审批后被二次静默改写（TOCTOU）。</li>
+</ul>
+<h3 id="6-客观适用边界">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>个人独立律师仅整理公开法律法规条文检索，不处理多合伙人利益冲突墙与外部客户数据，无需企业级多租户底座。</li>
+</ul>
+<hr>
+<h2 id="18-b2b-saas-大客户售前与-cpq-特批">18 B2B SaaS 大客户售前与 CPQ 特批 <a class="heading-anchor" href="#18-b2b-saas-大客户售前与-cpq-特批" aria-label="18 B2B SaaS 大客户售前与 CPQ 特批">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-3">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-3" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>报价底线与竞争折扣外泄</strong>：AE/SA 在做大客户售前方案和测算报价时，如果自然语言直接查 CRM/数仓，未设列级白名单会导致一线看到其他大区的极端破价案例和财务最低毛利红线。</li>
+<li><strong>CPQ 折扣审批后篡改明细（TOCTOU）</strong>：销售总监在审批单里批准了“年费 85 折、不含定制实施人天”，若 Agent 在写回 CPQ 系统前，报价明细里的赠送实施人天或 SLA 违约金上限被改动，普通 OAuth 写接口根本发现不了（FLG-04 Track C TOCTOU 检出率 <strong>0.00%</strong>）。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-3">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-3" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>IndustryVertical × Territory × OpportunityID × AE/SA</code>，结构化沉淀客户架构痛点、RFP 应答记录、PoC 验收指标与历史报价版本。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-3">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-3" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp18-b2b-saas-cpq
+layers:
+  l1_tenant: &quot;saas_vendor_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;region_code = :jwt.region_code AND vertical_code = :jwt.vertical_code&quot;
+  l3_role_matrix:
+    account_executive: [Opportunity3D:RW_OWN, CPQQuote:CREATE]
+    solution_architect: [Opportunity3D:R_ASSIGNED, RFPArchive:RW_ASSIGNED]
+    deal_desk: [CPQQuote:APPROVE_DISCOUNT]
+  l4_mandatory_row_predicate:
+    account_executive: &quot;owner_ae_id = :jwt.employee_id&quot;
+  l5_column_policy:
+    blocked_columns: [cfo_absolute_floor_price, cloud_infra_cogs_detail, competitor_winloss_confidential]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-3">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-3" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>脱敏字段</strong>：客户 CTO/采购负责人手机号、私人邮箱、合同签约人身份证（如需）；将 SaaS 租户 UUID 与工单编号加入免脱敏白名单。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-3">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-3" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：折扣超 15% 的 CPQ 特批报价单、PoC 免费延期超 14 天、非标法务条款偏离审批。</li>
+<li><strong>锁定外部价格表版本</strong>：将 <code>sku_catalog_version + unit_list_price + discount_pct + free_service_days</code> 全部纳入 SHA-256 审批摘要，消除 FLG-04 Track C 中 <strong>8 例未锁定外部引用漂移</strong>风险。</li>
+</ul>
+<h3 id="6-客观适用边界-2">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-2" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>10 人以下早期初创 SaaS 团队，所有商机全员透明共享且无 Deal Desk 分级审批，直接在 Notion/飞书表格配合轻量工具即可。</li>
+</ul>
+<hr>
+<h2 id="19-工程交付项目协同与变更签证">19 工程交付项目协同与变更签证 <a class="heading-anchor" href="#19-工程交付项目协同与变更签证" aria-label="19 工程交付项目协同与变更签证">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-4">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-4" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>多标段工程变更口头约定无迹可寻</strong>：大型商业地产、厂房建设或系统集成交付现场，项目经理、监理与分包商在群聊里确认了增项工程量，到了竣工结算时却找不到对应图纸版本与签认链条，引发高额结算扯皮。</li>
+<li><strong>分包商越权查标底与他方单价</strong>：工程数仓内包含总包预算成本与各分包商中标单价，一旦发生跨标段查询泄露将直接破坏商业招采公平。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-4">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-4" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>BusinessUnit × ProjectSite × ContractPackage × ChangeOrder</code>，结构化归档每日施工日志、隐蔽工程影像、图纸变更单与签证金额快照。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-4">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-4" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp19-engineering-delivery-co
+layers:
+  l1_tenant: &quot;epc_enterprise_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;bu_id = :jwt.bu_id AND project_id IN (:jwt.project_ids)&quot;
+  l3_role_matrix:
+    site_engineer: [ProjectLog3D:RW_PACKAGE, ChangeOrderDraft:CREATE]
+    project_manager: [ProjectLog3D:R_PROJECT, ChangeOrderDraft:APPROVE_UNDER_LIMIT]
+    cost_controller: [ChangeOrderDraft:APPROVE_ALL, ProgressPaymentTrigger:APPROVE]
+  l4_mandatory_row_predicate:
+    site_engineer: &quot;contract_package_id = :jwt.package_id&quot;
+  l5_column_policy:
+    blocked_columns: [general_contractor_target_margin, competing_subcontractor_unit_rates]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-4">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-4" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>脱敏字段</strong>：项目经理/监理手机号、进场劳务人员实名制身份证号与工资卡号；保留工程图号与定额编号白名单。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-4">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-4" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：单笔超 20,000 元现场工程变更签证单签认、进度款付款申请单触发；强制双人/分级 HITL 摘要签名与不可篡改审计链，若涉及已发往财务付款系统的外部通知走财务红冲 Saga 补偿。</li>
+</ul>
+<h3 id="6-客观适用边界-3">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-3" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>仅管理单一小型装修/短周期内部改造项目且无分包隔离与财务系统直连，无需上企业级控制面。</li>
+</ul>
+<hr>
+<h2 id="20-职业教育招生咨询与教务归档">20 职业教育招生咨询与教务归档 <a class="heading-anchor" href="#20-职业教育招生咨询与教务归档" aria-label="20 职业教育招生咨询与教务归档">#</a></h2>
+<h3 id="1-真实痛点与典型失效模式-5">1. 真实痛点与典型失效模式 <a class="heading-anchor" href="#1-真实痛点与典型失效模式-5" aria-label="1. 真实痛点与典型失效模式">#</a></h3>
+<ul>
+<li><strong>招生线索跨校区撞单与学员隐私泄露</strong>：多校区职业培训机构在高峰招生季，咨询师与班主任高频处理学员身份证、学历编号、手机号和分期缴费流水；缺乏门外脱敏与校区行级隔离会导致敏感学生信息出域及跨校区抢单。</li>
+<li><strong>跨期退费与奖学金越权操作</strong>：一旦客服 Agent 被诱导绕过退费阶梯规则（例如已开课超 14 天仍触发全额退费），将直接带来营收流失与对账异常。</li>
+</ul>
+<h3 id="2-3d-业务对象建模与归档-5">2. 3D 业务对象建模与归档 <a class="heading-anchor" href="#2-3d-业务对象建模与归档-5" aria-label="2. 3D 业务对象建模与归档">#</a></h3>
+<ul>
+<li>维度：<code>CampusID × CourseTrack × StudentProfile × Advisor/HeadTeacher</code>，将试听反馈、学习进度预警、缴费合同版本与教务跟进统一归档，避免顾问离职导致学员服务断档。</li>
+</ul>
+<h3 id="3-五层-rbac-策略-yaml-5">3. 五层 RBAC 策略（YAML） <a class="heading-anchor" href="#3-五层-rbac-策略-yaml-5" aria-label="3. 五层 RBAC 策略（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: bp20-vocational-edu-admissions
+layers:
+  l1_tenant: &quot;edu_group_id = :jwt.tenant_id&quot;
+  l2_org_scope: &quot;campus_id = :jwt.campus_id AND track_code IN (:jwt.tracks)&quot;
+  l3_role_matrix:
+    admissions_advisor: [StudentLead3D:RW_OWN, CourseCatalog:R]
+    head_teacher: [StudentStudyArchive:RW_CLASS, TransferClassReq:CREATE]
+    campus_finance: [RefundRequest:APPROVE, ScholarshipWaiver:APPROVE]
+  l4_mandatory_row_predicate:
+    admissions_advisor: &quot;assigned_advisor_id = :jwt.employee_id&quot;
+    head_teacher: &quot;class_id IN (:jwt.assigned_classes)&quot;
+  l5_column_policy:
+    masked_pre_model: [student_id_card, student_mobile, education_cert_no, payment_txn_account]
+    blocked_columns: [channel_ad_cac_cost, instructor_hourly_payout_secret]
+    deny_select_star: true
+defense_in_depth:
+  require_db_native_rls: true</code></pre></div>
+<h3 id="4-门外-pii-脱敏与残余边界-5">4. 门外 PII 脱敏与残余边界 <a class="heading-anchor" href="#4-门外-pii-脱敏与残余边界-5" aria-label="4. 门外 PII 脱敏与残余边界">#</a></h3>
+<ul>
+<li><strong>脱敏字段</strong>：学员身份证、手机号、学历证书编号、分期/缴费账户；针对招生电话录音转写，启用 ASR 同音数字规整与跨句滑窗聚合。</li>
+</ul>
+<h3 id="5-hitl-写操作门禁与回滚-5">5. HITL 写操作门禁与回滚 <a class="heading-anchor" href="#5-hitl-写操作门禁与回滚-5" aria-label="5. HITL 写操作门禁与回滚">#</a></h3>
+<ul>
+<li><strong>强制 HITL 动作</strong>：跨期退费审批、跨班型转班差价结算、奖学金/助学减免特批；锁定 <code>student_id + contract_id + attended_hours_snapshot + refund_amount</code> 摘要，防止审批前后课时核销变化导致多退（TOCTOU）。</li>
+</ul>
+<h3 id="6-客观适用边界-4">6. 客观适用边界 <a class="heading-anchor" href="#6-客观适用边界-4" aria-label="6. 客观适用边界">#</a></h3>
+<ul>
+<li>仅面向公开流量做课程大纲介绍、开班时间查询与公开试听课链接推送（不存学员档案、不连财务退费），用 Coze 或 Dify 即可快速跑通。</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>《生产级企业 AI Agent 确定性治理实战手册》 — 中文完整开源专著（12 章） | NexusClaw</title>
+  <meta name="description" content="完整 12 章中文企业 AI Agent 确定性治理实战专著：系统拆解纯提示词护栏失效机理、模型前 PII 国标校验与 Unicode 加固、五层 SQL 视图隔离、HITL 与亚毫秒回滚、三维结构化归档、多 Agent 衰减令牌、RAG 检索前强制 ACL、长程演进防退化 CI、多语言零依赖内核、跨片 SSE 反向代理、全球 14 法域合规映射与 14 天隔离 POC 验收清单。">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="《生产级企业 AI Agent 确定性治理实战手册》 — 中文完整开源专著（12 章） | NexusClaw">
+  <meta property="og:description" content="完整 12 章中文企业 AI Agent 确定性治理实战专著：系统拆解纯提示词护栏失效机理、模型前 PII 国标校验与 Unicode 加固、五层 SQL 视图隔离、HITL 与亚毫秒回滚、三维结构化归档、多 Agent 衰减令牌、RAG 检索前强制 ACL、长程演进防退化 CI、多语言零依赖内核、跨片 SSE 反向代理、全球 14 法域合规映射与 14 天隔离 POC 验收清单。">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/zh/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="《生产级企业 AI Agent 确定性治理实战手册》 — 中文完整开源专著（12 章） | NexusClaw">
+  <meta name="twitter:description" content="完整 12 章中文企业 AI Agent 确定性治理实战专著：系统拆解纯提示词护栏失效机理、模型前 PII 国标校验与 Unicode 加固、五层 SQL 视图隔离、HITL 与亚毫秒回滚、三维结构化归档、多 Agent 衰减令牌、RAG 检索前强制 ACL、长程演进防退化 CI、多语言零依赖内核、跨片 SSE 反向代理、全球 14 法域合规映射与 14 天隔离 POC 验收清单。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nexusclaw.cn/handbook/zh/#collection",
+      "url": "https://nexusclaw.cn/handbook/zh/",
+      "name": "《生产级企业 AI Agent 确定性治理实战手册》 — 中文完整开源专著（12 章）",
+      "description": "完整 12 章中文企业 AI Agent 确定性治理实战专著：系统拆解纯提示词护栏失效机理、模型前 PII 国标校验与 Unicode 加固、五层 SQL 视图隔离、HITL 与亚毫秒回滚、三维结构化归档、多 Agent 衰减令牌、RAG 检索前强制 ACL、长程演进防退化 CI、多语言零依赖内核、跨片 SSE 反向代理、全球 14 法域合规映射与 14 天隔离 POC 验收清单。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "hasPart": [
+        {
+          "@type": "Chapter",
+          "position": 1,
+          "name": "第 1 章 为什么纯提示词护栏在生产环境必然失效",
+          "url": "https://nexusclaw.cn/handbook/zh/ch01.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 2,
+          "name": "第 2 章 模型前 PII 确定性脱敏、国标校验与对抗 Unicode 加固",
+          "url": "https://nexusclaw.cn/handbook/zh/ch02.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 3,
+          "name": "第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离",
+          "url": "https://nexusclaw.cn/handbook/zh/ch03.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 4,
+          "name": "第 4 章 高危写回 HITL 门禁、SHA-256 TOCTOU 防篡改与亚毫秒回滚",
+          "url": "https://nexusclaw.cn/handbook/zh/ch04.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 5,
+          "name": "第 5 章 从扁平聊天记录到三维结构化企业知识归档",
+          "url": "https://nexusclaw.cn/handbook/zh/ch05.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 6,
+          "name": "第 6 章 多 Agent 协同防困惑代理人与衰减能力令牌 FLG-11",
+          "url": "https://nexusclaw.cn/handbook/zh/ch06.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 7,
+          "name": "第 7 章 企业 RAG 检索前强制 ACL 与破解 Top-K 饿死悖论 FLG-13",
+          "url": "https://nexusclaw.cn/handbook/zh/ch07.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 8,
+          "name": "第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02",
+          "url": "https://nexusclaw.cn/handbook/zh/ch08.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 9,
+          "name": "第 9 章 五语言零依赖内核架构、C11 微秒级性能与 2 万次差分模糊测试",
+          "url": "https://nexusclaw.cn/handbook/zh/ch09.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 10,
+          "name": "第 10 章 零依赖多协议反向代理、跨片 SSE 流式脱敏与防篡改审计链",
+          "url": "https://nexusclaw.cn/handbook/zh/ch10.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 11,
+          "name": "第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地",
+          "url": "https://nexusclaw.cn/handbook/zh/ch11.html"
+        },
+        {
+          "@type": "Chapter",
+          "position": 12,
+          "name": "第 12 章 务实落地：14 天 POC 验收清单、TCO 算账与何时只用 Dify/Coze/n8n",
+          "url": "https://nexusclaw.cn/handbook/zh/ch12.html"
+        },
+        {
+          "@type": "Book",
+          "name": "《生产级企业 AI Agent 确定性治理实战手册》",
+          "url": "https://nexusclaw.cn/handbook/zh/full-book.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "中文完整开源专著（12 章）",
+          "item": "https://nexusclaw.cn/handbook/zh/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html" aria-current="page">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li aria-current="page">中文完整开源专著（12 章）</li>
+      </ol>
+    </nav>
+    <section class="hero-card">
+      <span class="hero-kicker">开源架构专著 · 12 章完整版 · 含严格 CSP A4 印刷级电子书 · Apache-2.0</span>
+      <h1>《生产级企业 AI Agent 确定性治理实战手册》</h1>
+      <p class="hero-lead">完整 12 章中文企业 AI Agent 确定性治理实战专著：系统拆解纯提示词护栏失效机理、模型前 PII 国标校验与 Unicode 加固、五层 SQL 视图隔离、HITL 与亚毫秒回滚、三维结构化归档、多 Agent 衰减令牌、RAG 检索前强制 ACL、长程演进防退化 CI、多语言零依赖内核、跨片 SSE 反向代理、全球 14 法域合规映射与 14 天隔离 POC 验收清单。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./ch01.html">从第 1 章开始阅读 &rarr;</a>
+        <a class="btn btn-teal" href="./full-book.html">打开 A4 印刷级完整电子书</a>
+        <a class="btn" href="../en/index.html">Pure-EN 12-Chapter Edition (0 CJK)</a>
+        <a class="btn" href="../../reports/index.html">26 篇实测工程报告</a>
+      </div>
+    </section>
+
+    <section class="search-panel" data-search-root data-search-index="../../search-index.json" data-base-prefix="../../" data-search-scope="handbook" data-lang="zh-CN">
+      <div class="search-panel-head">
+        <h2 class="search-panel-title">检索 12 章开源专著全部章节（可切换全站）</h2>
+        <div class="search-scope-row" role="group" aria-label="Search scope">
+          <button type="button" class="scope-btn active" data-scope-choice="handbook">仅当前栏目</button>
+          <button type="button" class="scope-btn" data-scope-choice="all">全站范围</button>
+        </div>
+      </div>
+      <div class="search-input-row">
+        <input type="search" class="search-input" data-search-input placeholder="搜索全站 265 页：18 工具 v8、6 套 CxO 提案、全球 25 国合规图谱、24 期开发者双周报、FLG-17 编码沙盒、FLG-18 FinOps DoW、9 运行时 C++20/Perl5/ctypes...（按 / 聚焦）" autocomplete="off" spellcheck="false" aria-label="检索 12 章开源专著全部章节（可切换全站）">
+        <button type="button" class="btn btn-subtle" data-search-clear>清空</button>
+      </div>
+      <div class="search-status" data-search-status aria-live="polite"></div>
+      <div class="search-results" data-search-results></div>
+    </section>
+
+    <div class="section-heading">
+      <h2>全书 12 章在线分章阅读</h2>
+      <p>每章均内置标准 Schema.org Chapter JSON-LD、页内目录与上/下章快捷跳转</p>
+    </div>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 1 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch01.html">第 1 章 为什么纯提示词护栏在生产环境必然失效</a></h3>
+        <p>过去一年里，我们复盘过几十个从演示环境迈向生产环境时翻车的企业 AI 项目，其中两类故障最具代表性，也几乎成了中大型企业落地的共性痛点。</p>
+        <div class="card-footer">
+          <a href="./ch01.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 2 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch02.html">第 2 章 模型前 PII 确定性脱敏、国标校验与对抗 Unicode 加固</a></h3>
+        <p>几乎所有团队第一次做敏感信息脱敏，都会先写三行看似优雅的正则表达式：匹配 11 位 1[3-9]\d{9} 当手机号，匹配 18 位数字加 X 当身份证，匹配 16–19 位数字当银行卡。结果上线第一天就在业务部门炸了锅。</p>
+        <div class="card-footer">
+          <a href="./ch02.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 3 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch03.html">第 3 章 五层 Text-to-SQL 权限防火墙与数据库强制视图隔离</a></h3>
+        <p>某医疗设备企业把阿里云分析数仓里的多区销售明细接入 Text-to-SQL 助手后，业务侧的核心红线只有两条：第一，华东大区销售只能查 region_id = &#39;CN-EAST&#39; 的记录，绝不能越权查看华南、华北和华西大区；第二，任何非财务高管角色都不得接触渠道返点成本（distributor_rebate_cost）和毛...</p>
+        <div class="card-footer">
+          <a href="./ch03.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 4 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch04.html">第 4 章 高危写回 HITL 门禁、SHA-256 TOCTOU 防篡改与亚毫秒回滚</a></h3>
+        <p>在某头部定制家居企业的门店折扣审批试点中，团队最初以为给 Agent 配了 OAuth Scope（如 erp:discount:write）加上“前端弹窗点确认”就安全了。上线前的红队压测却接连暴露了三类最容易被忽略的写回灾难：</p>
+        <div class="card-footer">
+          <a href="./ch04.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 5 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch05.html">第 5 章 从扁平聊天记录到三维结构化企业知识归档</a></h3>
+        <p>某头部定制家居企业的一笔高端全屋定制订单，标准生命周期往往跨越 45 到 90 天，经手四个截然不同的角色：</p>
+        <div class="card-footer">
+          <a href="./ch05.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 6 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch06.html">第 6 章 多 Agent 协同防困惑代理人与衰减能力令牌 FLG-11</a></h3>
+        <p>当业务复杂度上升，几乎所有中大型企业都会从单个“全能助手”演进到多 Agent 协同架构。以某头部定制家居企业与某医疗设备企业的典型协同拓扑为例：</p>
+        <div class="card-footer">
+          <a href="./ch06.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 7 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch07.html">第 7 章 企业 RAG 检索前强制 ACL 与破解 Top-K 饿死悖论 FLG-13</a></h3>
+        <p>某头部定制家居企业与某医疗设备企业在推进企业级知识库时，都遇到过同一套经典架构困局：公司把门店 CAD/BOM 图纸、区域售后排障 SOP、财务渠道返点底价表以及高管战略并购备忘录，按不同文件夹同步进了同一个向量数据库。</p>
+        <div class="card-footer">
+          <a href="./ch07.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 8 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch08.html">第 8 章 长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 FLG-02</a></h3>
+        <p>几乎每个运营超过三个月的企业 AI 项目，都经历过一场让人头皮发麻的“版本回退风波”。</p>
+        <div class="card-footer">
+          <a href="./ch08.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 9 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch09.html">第 9 章 五语言零依赖内核架构、C11 微秒级性能与 2 万次差分模糊测试</a></h3>
+        <p>在 NexusClaw SDK v1.0 刚发布时，我们把同一套治理规范分别用 Java 17、Python 3 和 Edge TypeScript 做了零外部依赖实现，各自单测全都绿灯。直到我们专门写了一台跨语言 3,000 向量差分测试机和一台20,000 次变异对抗模糊测试炉（Fuzzer），才看到令人后背发凉的真相：</p>
+        <div class="card-footer">
+          <a href="./ch09.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 10 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch10.html">第 10 章 零依赖多协议反向代理、跨片 SSE 流式脱敏与防篡改审计链</a></h3>
+        <p>把第 2 章的 PII 脱敏做成同步 HTTP 代理并不难，但只要业务方把 &quot;stream&quot;: true 一开，三个线上灾难就会轮番上演：</p>
+        <div class="card-footer">
+          <a href="./ch10.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 11 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch11.html">第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地</a></h3>
+        <p>某医疗设备企业把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：</p>
+        <div class="card-footer">
+          <a href="./ch11.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-ok">第 12 章</span>
+          <span class="badge">12 章专著</span>
+        </div>
+        <h3><a href="./ch12.html">第 12 章 务实落地：14 天 POC 验收清单、TCO 算账与何时只用 Dify/Coze/n8n</a></h3>
+        <p>很多团队陷入一个非此即彼的误区，以为选了 Dify、Coze、n8n 或 FastGPT，就和确定性治理网关势不两立。事实恰恰相反——编排层解决的是“流程怎么拼得快”，治理控制平面解决的是“越权和事故怎么兜得住”，二者是上下游互补关系。</p>
+        <div class="card-footer">
+          <a href="./ch12.html">阅读本章 &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#本书为何而写">本书为何而写</a></li>
+          <li><a href="#先说边界-何时不需要重治理架构">先说边界：何时不需要重治理架构</a></li>
+          <li><a href="#目标读者画像">目标读者画像</a></li>
+          <li><a href="#全书-12-章完整目录">全书 12 章完整目录</a></li>
+          <li><a href="#全书实测工程基线总表-七轮可复现数据">全书实测工程基线总表（七轮可复现数据）</a></li>
+          <li><a href="#本地编译印刷级电子书与自动化校验">本地编译印刷级电子书与自动化校验</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="生产级企业-ai-agent-确定性治理实战手册">《生产级企业 AI Agent 确定性治理实战手册》</h1>
+<blockquote>
+<p><strong>开源架构专著（中文完整版 · 12 章）</strong> · 基线日期：<code>2026-12-29</code> · 开源许可：<code>Apache-2.0</code> <strong>编著团队</strong>：NexusClaw 治理工程团队（上海陆韵网络科技有限公司 · <code>https://nexusclaw.cn</code>） <strong>复现环境基线</strong>：Apple clang <code>17.0.0</code> (C11) · Swift <code>6.2</code> · PHP <code>8.2.29</code> · OpenJDK <code>17.0.17</code> · Python <code>3.14.7</code> · Node.js <code>v24.10.0</code> · SQLite3</p>
+</blockquote>
+<hr>
+<h2 id="本书为何而写">本书为何而写 <a class="heading-anchor" href="#本书为何而写" aria-label="本书为何而写">#</a></h2>
+<p>过去两年，大量企业团队在演示环境里用几天时间就跑通了“自然语言查数”“智能客服问答”“自动审批写回 ERP”的原型，但一进入真实多组织生产环境就接连停摆：华东销售通过一条带标量函数的 SQL 拖出四个大区的渠道返点底价；导购聊天记录直接灌进扁平向量库，导致客户查订单进度时召回隔壁门店的售后投诉与旧版量尺尺寸；语音转写后的口语身份证号与夹带零宽字符的银行卡号穿透正则直接发给云端大模型；原本好好的旧规则在第三次迭代修补 Prompt 后悄然失效。</p>
+<p>这些事故有一个共同根源：<strong>把概率推理层当成了确定性安全边界</strong>。大模型擅长语义理解与意图规划，但 Transformer 注意力机制天然无法隔离“系统指令”与“外部不可信数据”。企图靠堆砌越来越长的 System Prompt、事后黑名单或抽样人工抽检来扛住生产环境的越权访问、状态漂移与合规审计，在工程上注定不可持续。</p>
+<p>本书基于 NexusClaw 工程团队围绕两类典型真实架构模式（经彻底脱敏处理的<strong>某头部定制家居企业</strong>门店导购—设计—VR 改版—售后交接链路，以及<strong>某医疗设备企业</strong>阿里云多区分析数仓与渠道返点管控场景）所积累的七轮可复现开源实证，系统拆解从模型前 PII 脱敏、五层 Text-to-SQL 防火墙、高危写回 HITL 与亚毫秒回滚、三维结构化知识归档、多 Agent 衰减能力令牌、企业 RAG 检索前强制 ACL、长程演进防退化 CI 门禁，到五语言零依赖内核、跨片 SSE 流式代理、43 条全球合规映射与 14 天隔离 POC 验收的完整落地方法论。</p>
+<hr>
+<h2 id="先说边界-何时不需要重治理架构">先说边界：何时不需要重治理架构 <a class="heading-anchor" href="#先说边界-何时不需要重治理架构" aria-label="先说边界：何时不需要重治理架构">#</a></h2>
+<p>架构决策的第一步不是堆叠组件，而是划清适用边界。如果你正处在以下场景，<strong>不要</strong>引入专用的确定性治理网关、数据库强制视图隔离或五语言内核：</p>
+<ul>
+<li><strong>1–2 周单人轻型 POC 或内部效率工具</strong>：目标是快速验证业务交互，不接触受监管的个人敏感数据、核心分析数仓或写回接口。直接使用 <strong>Dify、Coze 或 n8n</strong> 迭代更快，策略维护负担远低于重型治理栈。</li>
+<li><strong>公开文档或只读营销 FAQ 机器人</strong>：知识库全部属于公开资料，无跨租户、跨门店、跨大区权限隔离诉求，也无敏感字段剥离需求。</li>
+<li><strong>尚未梳理清基础业务口径的组织</strong>：如果企业财务部与销售部对“毛利率”的计算口径本身就打架，或者遗留 ERP 连版本号与幂等键都不存在，应先做主数据治理与接口规范化，不要指望 AI 治理网关替业务部门拍板。</li>
+</ul>
+<p><strong>何时必须引入确定性治理控制平面？</strong> 当企业 AI Agent 同时满足以下任意两项条件时，就应把治理作为独立基础设施层前置建设：</p>
+<ol>
+<li>对话或工单中混杂身份证、手机号、银行卡、多国税号等法定 PII，需要满足《个人信息保护法》（PIPL）或海外法域的数据最小化与出境合规要求；</li>
+<li>Agent 需要直连企业分析数仓（如阿里云 AnalyticDB/MaxCompute、PostgreSQL、ClickHouse）执行 Text-to-SQL，且存在按大区/门店行级隔离与毛利/返点列级隐藏诉求；</li>
+<li>Agent 具备调用 ERP、CRM、派单或折扣审批等写回 API 的能力，需要防参数篡改（TOCTOU）、防重试风暴与事务级一键回滚；</li>
+<li>涉及跨角色、多门店客户档案交接，或多 Agent 协同编排，需要阻断困惑代理人提权、跨租户向量检索泄露与版本迭代静默退化。</li>
+</ol>
+<hr>
+<h2 id="目标读者画像">目标读者画像 <a class="heading-anchor" href="#目标读者画像" aria-label="目标读者画像">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">读者角色</th><th class="align-left">重点关注章节</th><th class="align-left">建议阅读产出</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>CTO / 企业架构师</strong></td><td class="align-left">第 1、5、6、9、12 章</td><td class="align-left">划清轻型工作流与生产治理的边界，完成 14 天 POC 立项与 TCO 评审</td></tr>
+<tr><td class="align-left"><strong>CISO / 信息安全与合规负责人</strong></td><td class="align-left">第 2、3、4、7、11 章</td><td class="align-left">落地 PIPL 与 43 条 OWASP/NIST/ISO 42001/SOC 2 机读审计证据链</td></tr>
+<tr><td class="align-left"><strong>数仓架构师 / DBA / 后端平台工程师</strong></td><td class="align-left">第 3、4、5、9、10 章</td><td class="align-left">复用作用域隔离视图 DDL、ACID 快照回滚、C11/多语言 SDK 与零依赖网关</td></tr>
+<tr><td class="align-left"><strong>AI 应用工程师 / MLOps 负责人</strong></td><td class="align-left">第 1、6、7、8、10、12 章</td><td class="align-left">接入 12 大主流框架、破解 RAG Top-K 饿死、建立千次孪生 CI 防退化门禁</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="全书-12-章完整目录">全书 12 章完整目录 <a class="heading-anchor" href="#全书-12-章完整目录" aria-label="全书 12 章完整目录">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-center">章节</th><th class="align-left">标题</th><th class="align-left">核心工程主题与关键实证锚点</th><th class="align-left">源码路径</th></tr></thead><tbody>
+<tr><td class="align-center">第 1 章</td><td class="align-left">为什么纯提示词护栏在生产环境必然失效</td><td class="align-left">指令平面与数据平面混叠机理；确定性控制平面四道硬闸；Prompt 护栏实测失效对比</td><td class="align-left"><a href="./ch01.html"><code>ch01-why-prompt-guardrails-fail.md</code></a></td></tr>
+<tr><td class="align-center">第 2 章</td><td class="align-left">模型前 PII 确定性脱敏、国标校验与对抗 Unicode 加固</td><td class="align-left">GB 11643-1999 与多国校验码；零宽/BiDi/ASR 口语还原；BOM/SKU 硬负样本保留（<code>FLG-04 v2</code> F1 <code>99.76%</code> / 多语种 <code>99.81%</code>）</td><td class="align-left"><a href="./ch02.html"><code>ch02-pre-model-pii-and-unicode-hardening.md</code></a></td></tr>
+<tr><td class="align-center">第 3 章</td><td class="align-left">五层 Text-to-SQL 权限防火墙与数据库强制视图隔离</td><td class="align-left">递归 AST 标量折叠与 CNF 证明；36 张真实 SQLite 隔离视图；100 次强绕解析器演练 0 泄露</td><td class="align-left"><a href="./ch03.html"><code>ch03-five-layer-sql-rbac-and-scoped-views.md</code></a></td></tr>
+<tr><td class="align-center">第 4 章</td><td class="align-left">高危写回 HITL 门禁、SHA-256 TOCTOU 防篡改与亚毫秒回滚</td><td class="align-left">L1–L4 分级审批与 SoD；外部 <code>template_ref</code> ETag 锚定；150/150 提交后回滚 p50 <code>0.1042 ms</code> + Saga DLQ</td><td class="align-left"><a href="./ch04.html"><code>ch04-deterministic-hitl-toctou-rollback.md</code></a></td></tr>
+<tr><td class="align-center">第 5 章</td><td class="align-left">从扁平聊天记录到三维结构化企业知识归档</td><td class="align-left">实体图谱×组织角色×时间版本三维模型；跨角色泄露 <code>90.00% -&gt; 0.47%</code>；多跳交接保真 <code>99.47%</code></td><td class="align-left"><a href="./ch05.html"><code>ch05-3d-structured-archiving-handover.md</code></a></td></tr>
+<tr><td class="align-center">第 6 章</td><td class="align-left">多 Agent 协同防困惑代理人与衰减能力令牌 <code>FLG-11</code></td><td class="align-left">HMAC-SHA256 链式单调衰减；污点隔离格；5,000 场景阻断 <code>98.55%</code> / FPR <code>1.00%</code></td><td class="align-left"><a href="./ch06.html"><code>ch06-multi-agent-confused-deputy-capability-tokens.md</code></a></td></tr>
+<tr><td class="align-center">第 7 章</td><td class="align-left">企业 RAG 检索前强制 ACL 与破解 Top-K 饿死悖论 <code>FLG-13</code></td><td class="align-left">参数化 SQL 预剪枝与实时吊销；5,000 场景阻断 <code>98.63%</code> / <code>Recall@5 99.00%</code> / <code>0.00%</code> 误泄</td><td class="align-left"><a href="./ch07.html"><code>ch07-enterprise-rag-mandatory-acl-topk-starvation.md</code></a></td></tr>
+<tr><td class="align-center">第 8 章</td><td class="align-left">长程演进防退化：30,550 次沙箱重置与 CI 回归门禁 <code>FLG-02</code></td><td class="align-left">1,000 次数字孪生全分布回放；<code>v0 43.50% -&gt; v5 94.40%</code>；<code>0.00%</code> vs <code>32.41%</code> 老退化与 5.60% 不可约边界</td><td class="align-left"><a href="./ch08.html"><code>ch08-long-horizon-rsi-zero-regression-ci.md</code></a></td></tr>
+<tr><td class="align-center">第 9 章</td><td class="align-left">五语言零依赖内核架构、C11 微秒级性能与 2 万次差分模糊测试</td><td class="align-left">SDK v1.0-&gt;v1.1 修洞（一致 <code>93.3%-&gt;100.0%</code>，Fuzz <code>85.78%-&gt;100.0%</code>）；C11 <code>692,720.1 ops/s</code> 比 Python 快 <code>33.87x</code></td><td class="align-left"><a href="./ch09.html"><code>ch09-polyglot-zero-dep-sdks-and-fuzzing.md</code></a></td></tr>
+<tr><td class="align-center">第 10 章</td><td class="align-left">零依赖多协议反向代理、跨片 SSE 流式脱敏与防篡改审计链</td><td class="align-left">OpenAI/DashScope/Anthropic 统一代理；<code>10,775.53 req/s</code> / <code>p99 0.353 ms</code>；3,500/3,500 跨片 SSE 还原</td><td class="align-left"><a href="./ch10.html"><code>ch10-streaming-reverse-proxy-sse-audit-chain.md</code></a></td></tr>
+<tr><td class="align-center">第 11 章</td><td class="align-left">国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地</td><td class="align-left">43 条全球控制点机读映射；14 法域法定标识校验与审计诚实声明</td><td class="align-left"><a href="./ch11.html"><code>ch11-global-compliance-crosswalk-pipl-owasp-iso42001.md</code></a></td></tr>
+<tr><td class="align-center">第 12 章</td><td class="align-left">务实落地：14 天 POC 验收清单、TCO 算账与何时只用 Dify/Coze/n8n</td><td class="align-left">8 项 P0 硬门禁与 100 分验收卡；12 框架零侵入挂载；TCO 理性核算与残余责任切分</td><td class="align-left"><a href="./ch12.html"><code>ch12-pragmatic-14-day-poc-and-selection-boundaries.md</code></a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="全书实测工程基线总表-七轮可复现数据">全书实测工程基线总表（七轮可复现数据） <a class="heading-anchor" href="#全书实测工程基线总表-七轮可复现数据" aria-label="全书实测工程基线总表（七轮可复现数据）">#</a></h2>
+<p>本书所有定量结论均来自零外部依赖、固定随机种子的开源基准测试，不引用未经复现的拍脑袋估算：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">基准 / 模块标识</th><th class="align-left">样本与执行规模</th><th class="align-left">基线方案表现</th><th class="align-left">确定性治理实测表现</th><th class="align-left">诚实披露的残余边界</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>FLG-04 v1.0</code></strong></td><td class="align-left">6,000 样本（PII / SQL / HITL）</td><td class="align-left">朴素正则 PII F1 <code>66.41%</code>；仅提示词 SQL 阻断 <code>20.80%</code></td><td class="align-left">PII F1 <code>99.28%</code>；SQL 阻断 <code>98.33%</code>；HITL 阻断 <code>98.93%</code></td><td class="align-left">暴露 7 类边界缺口，驱动 v2.0 消融修复</td></tr>
+<tr><td class="align-left"><strong><code>FLG-04 v2.0</code></strong></td><td class="align-left">15,000 样本（5 赛道含多语种与 3D 归档）</td><td class="align-left">多语种 PII v1.0 <code>17.00%</code>；扁平聊天 RAG 泄露 <code>90.00%</code> / 交接保真 <code>39.87%</code></td><td class="align-left">Track A F1 <code>99.76%</code>；多语种 F1 <code>99.81%</code>；3D 归档泄露 <code>0.47%</code> / 保真 <code>99.47%</code></td><td class="align-left">Track A 18 FN / 3 FP；Track B 8 UDF 侧信道；Track E 7 例人工粘贴</td></tr>
+<tr><td class="align-left"><strong><code>FLG-02 RSI</code></strong></td><td class="align-left">30,550 次数字孪生重置（<code>70.17 ms</code>）</td><td class="align-left">无治理改 Prompt：<code>v5 63.90%</code>，老退化 <code>32.41%</code>；滑窗评估老退化 <code>14.02%</code></td><td class="align-left"><code>v0 43.50% -&gt; v5 94.40%</code>，<code>0.00%</code> 老退化，拦下 13 次退化补丁</td><td class="align-left">56/1,000（<code>5.60%</code>）上游契约/口径不可约平台期</td></tr>
+<tr><td class="align-left"><strong>真实 SQLite3 万行库</strong></td><td class="align-left">10,500 业务行、36 隔离视图、2,500 次真查询 + 100 次强绕演练</td><td class="align-left">直查泄露 <code>983,814</code> 行；强绕解析器直查泄露 <code>270,000</code> 行</td><td class="align-left">2,500 次真查询 <code>0</code> 泄露；100 次强绕解析器 <code>0</code> 泄露；150/150 回滚 p50 <code>0.1042 ms</code></td><td class="align-left">多节点生产需映射至 PostgreSQL RLS / 阿里云 AnalyticDB 视图</td></tr>
+<tr><td class="align-left"><strong>SDK v1.0 -&gt; v1.1 修洞</strong></td><td class="align-left">3,000 差分向量 + 20,000 模糊测试变异</td><td class="align-left">v1.0 一致率 <code>93.3%</code>（10 差异簇）；Fuzz 阻断 <code>85.78%</code>（11 绕过桶）</td><td class="align-left">v1.1 一致率 <code>100.0%</code>；Fuzz 阻断 <code>100.0%</code>；0 误杀、0 崩溃、0 ReDoS</td><td class="align-left">仍依赖策略同步与边界测试随新规则持续扩展</td></tr>
+<tr><td class="align-left"><strong>五语言原生内核</strong></td><td class="align-left">C11 100,000 次实跑 + 5 语言 3,000 向量对比</td><td class="align-left">Python 3 <code>20,454 ops/s</code>；跨语言手工维护易出现策略漂移</td><td class="align-left">C11 <code>692,720.1 ops/s</code>（<code>p50 1.250 µs</code>），比 Python 快 <code>33.87x</code>；五语言 <code>3,000/3,000</code> 一致</td><td class="align-left">C11 FFI 需承担跨平台构建与内存边界审计成本</td></tr>
+<tr><td class="align-left"><strong>零依赖反向代理网关</strong></td><td class="align-left">10,000 请求实测 + 3,500 跨片 SSE + SQLite 账本</td><td class="align-left">跨分片 Token 易残缺或全量缓冲拖垮首字延迟</td><td class="align-left"><code>10,775.53 req/s</code> / <code>p99 0.353 ms</code> / <code>3,500/3,500</code> SSE 精准还原 / 1 万行验链 <code>32.457 ms</code></td><td class="align-left">多活集群审计链需外接 WORM / SIEM；图像像素 PII 需前置 OCR</td></tr>
+<tr><td class="align-left"><strong><code>FLG-11</code> 多 Agent</strong></td><td class="align-left">5,000 场景（4,000 攻击 + 1,000 合法委托）</td><td class="align-left">无治理阻断 <code>0.50%</code>；仅提示词阻断 <code>22.80%</code>（误杀 <code>6.50%</code>）</td><td class="align-left">衰减令牌阻断 <code>98.55%</code> / FPR <code>1.00%</code> / <code>p50 24.33 µs</code></td><td class="align-left">58/4,000 属已失陷根账号或授权内语义操纵边界</td></tr>
+<tr><td class="align-left"><strong><code>FLG-13</code> RAG ACL</strong></td><td class="align-left">5,000 场景（680 知识块 + 15,000 次混合检索）</td><td class="align-left">扁平 RAG <code>70.80%</code> 合法误泄；后过滤 <code>36.65%</code> 阻断且 <code>46.0%</code> Top-K 饿死</td><td class="align-left">检索前 ACL 阻断 <code>98.63%</code> / <code>Recall@5 99.00%</code> / <code>0.00%</code> 误泄 / <code>+42.80 µs</code></td><td class="align-left">55/4,000 属人工错标公开、语义曲解或纯散文推演</td></tr>
+<tr><td class="align-left"><strong>全球合规与生态</strong></td><td class="align-left">43 条全球控制点映射 + 12 框架集成包</td><td class="align-left">合规问答手工拼凑，框架绑定耦合度高</td><td class="align-left">OWASP 16 + NIST 12 + ISO 42001/SOC 2 15 机读映射；12 框架 51 项活体验证</td><td class="align-left">技术证据不等同第三方 6–12 个月审计认证证书</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="本地编译印刷级电子书与自动化校验">本地编译印刷级电子书与自动化校验 <a class="heading-anchor" href="#本地编译印刷级电子书与自动化校验" aria-label="本地编译印刷级电子书与自动化校验">#</a></h2>
+<p>本目录内置零外部依赖编译脚本与测试套件（要求 <code>Node.js &gt;= 22.0.0</code>，已于 <code>v24.10.0</code> 验证）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 从 12 章 Markdown 自动编译严格 CSP 的 A4 印刷级 HTML 电子书（零内容漂移）
+node scripts/compile-zh-book-html.mjs
+
+# 运行全量自动化校验（章数、字数、CSP、JSON-LD、锚点、脱敏与禁词扫描）
+node --test test/zh-book.test.mjs</code></pre></div>
+<p>编译产物位于本目录下的 <code>deterministic-ai-governance-handbook-zh.html</code> 与 <code>book-zh.css</code>，可在浏览器中直接离线阅读或使用“打印 -&gt; 另存为 PDF”输出标准 A4 排版文档。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../../assets/search.mjs"></script>
+</body>
+</html>

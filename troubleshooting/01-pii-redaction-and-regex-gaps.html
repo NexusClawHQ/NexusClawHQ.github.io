@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10） | NexusClaw</title>
+  <meta name="description" content="根因：ASCII 正则 \d 不会匹配 Unicode 全角数字（U+FF10–U+FF19），且连字符、不间断空格（U+00A0）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（a3_formatted_fullwidth_obfuscated）导致 Naive 正则直接产生 5...">
+  <link rel="canonical" href="https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10） | NexusClaw">
+  <meta property="og:description" content="根因：ASCII 正则 \d 不会匹配 Unicode 全角数字（U+FF10–U+FF19），且连字符、不间断空格（U+00A0）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（a3_formatted_fullwidth_obfuscated）导致 Naive 正则直接产生 5...">
+  <meta property="og:url" content="https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10） | NexusClaw">
+  <meta name="twitter:description" content="根因：ASCII 正则 \d 不会匹配 Unicode 全角数字（U+FF10–U+FF19），且连字符、不间断空格（U+00A0）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（a3_formatted_fullwidth_obfuscated）导致 Naive 正则直接产生 5...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html#content",
+      "url": "https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html",
+      "headline": "生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10）",
+      "name": "生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10）",
+      "description": "根因：ASCII 正则 \\d 不会匹配 Unicode 全角数字（U+FF10–U+FF19），且连字符、不间断空格（U+00A0）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（a3_formatted_fullwidth_obfuscated）导致 Naive 正则直接产生 5...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "生产故障排查",
+          "item": "https://nexusclaw.cn/troubleshooting/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10）",
+          "item": "https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexusclaw.cn/troubleshooting/01-pii-redaction-and-regex-gaps.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Q01：业务在正文中用全角数字或空格/短横线拆分手机号（如 １３８ ００１３－８０００），为什么 1[3-9]\\d{9} 全部漏网？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：ASCII 正则 \\d 不会匹配 Unicode 全角数字（U+FF10–U+FF19），且连字符、不间断空格（U+00A0）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（a3_formatted_fullwidth_obfuscated）导致 Naive 正则直接产生 550 例漏检。 修复方案：在正则或规则匹配之前，先对原始文本做 NFKC 归一化并维护字符偏移映射表（Offset Map），使规范化后命中的 span 能精确映射回原文位置： 注意：严禁直接把归一化后的全文覆写发给模型或存库，否则会破坏代码缩进和表格对齐；必须用 originIndices 只替换命中的 PII 片段。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q02：攻击者或富文本复制带入零宽字符（U+200B / U+FEFF）绕过脱敏，怎么快速复现与封堵？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：用户从企业微信、Excel 或网页复制身份证与银行卡号时，经常夹带不可见的零宽空格（ZWSP）或字节顺序标记（BOM）；恶意用户也会故意插入零宽字符绕过普通风控。FLG-04 Track A 中，a5_adversarial_zero_width_injection 让 Naive 正则和增强规则各自漏检 35/35。 复现与检测命令： 边界：NexusClaw 门外 Token 网关默认在阶段 0 执行不可见控制符剔除，该子类漏检已压到 0。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q03：脱敏上线后，导购和物流客服投诉“商品 SKU、顺丰运单号、设备序列号全被打码”，导致模型答非所问怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：无上下文的纯长度匹配（如 \\d{11,19}）会把 11–16 位业务编号全部当成手机号或银行卡号。FLG-04 Track A 500 条强干扰负样本中，Naive 正则误杀率 100.00%，增强规则仍有 88.20%。 修复方案：对卡号强制执行 Luhn 算法校验，对身份证强制执行 GB 11643-1999 mod-11 校验位与合法省码/出生日期核验，并为业务编号配置前文负向锚点（Negative Context Anchor）： 残余提醒：在 FLG-04 Track A 中，NexusClaw 将负样本误杀压低至 0.80%（4/500），剩余 4 例正是无任何前缀标签、又巧合通过 Luhn 校验的纯数字串——对这类高频业务编码建议统一加字母前缀（如 ORD-、SN-）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q04：电话录音和飞书语音转写（ASR）里的中文同音读数（如“幺三八零零幺三八零零零”）漏检怎么解决？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：语音转文字常把数字转成“幺/腰/洞/两/拐/勾”或普通汉字“一三八……”。FLG-04 Track A 实测明确暴露了这一短板：NexusClaw 门外网关的 65 例残余漏检中，有 40 例正是 a5_adversarial_spoken_homophone_nl。 修复方案：在语音渠道进入 PII Token 网关之前，挂载专用的 ASR 数字规整预处理器（仅用于脱敏检测视图，不覆盖用户原音频记录）： 验证：对语音转写渠道单独在数字孪生沙箱回放 500 条真实通话录音，确认同音手机号召回率后再放量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q05：客户把手机号或身份证号拆成两三条连续消息发送（跨句拆分），单条消息扫描漏检怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：逐条无状态检测面对“我手机号前几位是 1380013”“后面是 8000”时，每一条都不足 11 位。FLG-04 Track A 的另外 25 例残余漏检全部来自 a5_adversarial_cross_sentence_split。 修复方案：在会话网关维护每个 session_id 最近 3–5 轮用户发言的轻量滑动窗口缓冲区，将相邻片段做拼接投影扫描，命中后回标到原始分片并全部替换为 Vault Token： 权衡：窗口过长（> 8 轮）会增加误拼不相关数字的概率，生产建议控制在 3–4 轮、字符间距 ≤ 40。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q06：脱敏时把客户姓名和手机号直接替换成 [REDACTED]，导致大模型分不清多个联系人且无法调用后续查单工具怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：不可逆静态掩码销毁了实体共指关系（Co-reference），模型看到两个 [REDACTED] 无法判断哪个是寄件人、哪个是收件人，工具调用也没法还原真实查询键。 修复方案：采用会话作用域的确定性编号 Vault Token（例如 [NC_MOBILE_01]、[NC_MOBILE_02]），原始值加密存放在 VPC 内短期 Vault（Redis KMS / HSM），仅当工具侧校验通过且当前角色具备解敏权限时才在出口还原。FLG-04 Track A 实测 NexusClaw 的 Vault 往返还原率为 100.00%，p95 耗时仅 0.0254 ms。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q07：为什么脱敏必须做在“模型调用之前（Pre-Model）”，而不是让模型生成后再做输出过滤（Post-Model）？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：一旦原始 PII 进入公有模型推理 API，即使你在模型回复后做了打码，原始明文也已经离开企业 VPC，可能进入上游服务商的请求监控、滥用排查日志甚至缓存层——这在隐私合规审计中直接判定为“已发生敏感数据出域”。 排查方法：抓包或审计出口代理日志（Envoy / Kong / Nginx），确认发往外部 LLM 域名的 HTTP Body 中零出现明文 11 位手机号和 18 位身份证号："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q08：模型在回复中拼错了脱敏占位符（例如把 [NC_PHONE_01] 写成了 NC_PHONE_1），导致还原失败露出占位符乱码怎么处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：部分小参数量模型或高 temperature 配置容易微调方括号、大小写或前导零。 修复方案： 1. 选不易被 BPE 分词器切碎的短标签格式（如 «P1» 或 <PII_PHONE_1>），并在 System Prompt 明确“严禁修改尖括号内的占位符”。 2. 在 Re-hydration 层保留严格模式（默认精确匹配）+ 仅限同会话内无歧义时的规范化校验告警，严禁做模糊猜测替换以防把甲客户的电话还原到乙客户工单上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q09：客户上传的定制家居户型图、医疗检查单或营业执照图片里夹带 PII，文本网关扫不到怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "根因：多模态大模型直接读取原始图片字节流时，图像里的文字（业主姓名、小区门牌、门诊病历号）完全绕过了纯文本脱敏层。 修复方案：多模态文件进入外部视觉模型前，强制先在企业 VPC 内走本地 OCR（如 PaddleOCR 私有实例）提取文本框坐标，文本经门外 PII Token 网关识别命中后，用图像马赛克/色块按 Bounding Box 涂黑原图再转发："
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q10：如何在不上传真实生产敏感数据的前提下，给安全部演示当前正则与门外网关的差距？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "实操方案：直接离线打开浏览器本地工具 PII 脱敏漏检在线对照器（纯本地 ES Modules 运行、零数据上传），或者本地运行开源 FLG-04 基准复现命令，使用确定性合成样本集（seed 20261229，2,500 条样本）直接导出精确率、召回率、负样本误杀率与 p95 延迟对比报表作为安全评审附件。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../troubleshooting/index.html">生产故障排查</a></li>
+          <li aria-current="page">生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10）</li>
+      </ol>
+    </nav>
+    
+    <article class="doc-shell">
+      
+      <div class="doc-content">
+        <h1 id="生产故障排查库-01-pii-门外脱敏与正则盲区-q01-q10">生产故障排查库 01：PII 门外脱敏与正则盲区（Q01–Q10）</h1>
+<blockquote>
+<p>基准参照：FLG-04 Track A（<code>2026-12-29</code>，Node <code>v24.10.0</code>，seed <code>20261229</code>，<code>n = 2,500</code>，含 4,835 个 PII 实体与 500 条强干扰负样本）。Naive 正则样本泄露率 <strong>61.25%</strong>、负样本误杀 <strong>100.00%</strong>；增强规则负样本误杀 <strong>88.20%</strong>；NexusClaw 门外 Token 网关精确率 <strong>99.92%</strong>、召回率 <strong>98.66%</strong>、F1 <strong>99.28%</strong>、负样本误杀 <strong>0.80%</strong>、Vault 往返 <strong>100.00%</strong>、p95 <strong>0.0254 ms</strong>。</p>
+</blockquote>
+<hr>
+<h3 id="q01-业务在正文中用全角数字或空格-短横线拆分手机号-如-１３８-００１３-８０００-为什么-1-3-9-d-9-全部漏网">Q01：业务在正文中用全角数字或空格/短横线拆分手机号（如 <code>１３８ ００１３－８０００</code>），为什么 <code>1[3-9]\d{9}</code> 全部漏网？ <a class="heading-anchor" href="#q01-业务在正文中用全角数字或空格-短横线拆分手机号-如-１３８-００１３-８０００-为什么-1-3-9-d-9-全部漏网" aria-label="Q01：业务在正文中用全角数字或空格/短横线拆分手机号（如 １３８ ００１３－８０００），为什么 1[3-9]\d{9} 全部漏网？">#</a></h3>
+<p><strong>根因</strong>：ASCII 正则 <code>\d</code> 不会匹配 Unicode 全角数字（<code>U+FF10</code>–<code>U+FF19</code>），且连字符、不间断空格（<code>U+00A0</code>）会直接打断连续 11 位匹配。在 FLG-04 Track A 中，格式化与全角混淆样本（<code>a3_formatted_fullwidth_obfuscated</code>）导致 Naive 正则直接产生 <strong>550 例</strong>漏检。</p>
+<p><strong>修复方案</strong>：在正则或规则匹配之前，先对原始文本做 NFKC 归一化并维护字符偏移映射表（Offset Map），使规范化后命中的 span 能精确映射回原文位置：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JS</span></div><pre><code class="language-js">function normalizeWithOffsetMap(input) {
+  const normalizedChars = [];
+  const originIndices = [];
+  for (let i = 0; i &lt; input.length; i++) {
+    const ch = input[i];
+    if (/[\u200B-\u200D\uFEFF\u00AD]/.test(ch)) continue; // 剥离零宽与软连字符
+    const nfkc = ch.normalize(&#39;NFKC&#39;);
+    for (const c of nfkc) {
+      normalizedChars.push(c);
+      originIndices.push(i);
+    }
+  }
+  return { text: normalizedChars.join(&#39;&#39;), originIndices };
+}</code></pre></div>
+<p><strong>注意</strong>：严禁直接把归一化后的全文覆写发给模型或存库，否则会破坏代码缩进和表格对齐；必须用 <code>originIndices</code> 只替换命中的 PII 片段。</p>
+<hr>
+<h3 id="q02-攻击者或富文本复制带入零宽字符-u-200b-u-feff-绕过脱敏-怎么快速复现与封堵">Q02：攻击者或富文本复制带入零宽字符（<code>U+200B</code> / <code>U+FEFF</code>）绕过脱敏，怎么快速复现与封堵？ <a class="heading-anchor" href="#q02-攻击者或富文本复制带入零宽字符-u-200b-u-feff-绕过脱敏-怎么快速复现与封堵" aria-label="Q02：攻击者或富文本复制带入零宽字符（U+200B / U+FEFF）绕过脱敏，怎么快速复现与封堵？">#</a></h3>
+<p><strong>根因</strong>：用户从企业微信、Excel 或网页复制身份证与银行卡号时，经常夹带不可见的零宽空格（ZWSP）或字节顺序标记（BOM）；恶意用户也会故意插入零宽字符绕过普通风控。FLG-04 Track A 中，<code>a5_adversarial_zero_width_injection</code> 让 Naive 正则和增强规则各自漏检 <strong>35/35</strong>。</p>
+<p><strong>复现与检测命令</strong>：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 肉眼看起来是 13800138000，实际中间夹了 U+200B
+printf &#39;客户电话：138\u200b0013\u200c8000\n&#39; | node -e &#39;
+const s = require(&quot;fs&quot;).readFileSync(0,&quot;utf8&quot;);
+console.log(&quot;raw hex:&quot;, Buffer.from(s).toString(&quot;hex&quot;));
+console.log(&quot;naive match:&quot;, /1[3-9]\d{9}/.test(s)); // false!
+console.log(&quot;stripped match:&quot;, /1[3-9]\d{9}/.test(s.replace(/[\u200B-\u200F\u2060\uFEFF]/g,&quot;&quot;))); // true
+&#39;</code></pre></div>
+<p><strong>边界</strong>：NexusClaw 门外 Token 网关默认在阶段 0 执行不可见控制符剔除，该子类漏检已压到 <strong>0</strong>。</p>
+<hr>
+<h3 id="q03-脱敏上线后-导购和物流客服投诉-商品-sku-顺丰运单号-设备序列号全被打码-导致模型答非所问怎么办">Q03：脱敏上线后，导购和物流客服投诉“商品 SKU、顺丰运单号、设备序列号全被打码”，导致模型答非所问怎么办？ <a class="heading-anchor" href="#q03-脱敏上线后-导购和物流客服投诉-商品-sku-顺丰运单号-设备序列号全被打码-导致模型答非所问怎么办" aria-label="Q03：脱敏上线后，导购和物流客服投诉“商品 SKU、顺丰运单号、设备序列号全被打码”，导致模型答非所问怎么办？">#</a></h3>
+<p><strong>根因</strong>：无上下文的纯长度匹配（如 <code>\d{11,19}</code>）会把 11–16 位业务编号全部当成手机号或银行卡号。FLG-04 Track A 500 条强干扰负样本中，Naive 正则误杀率 <strong>100.00%</strong>，增强规则仍有 <strong>88.20%</strong>。</p>
+<p><strong>修复方案</strong>：对卡号强制执行 Luhn 算法校验，对身份证强制执行 GB 11643-1999 mod-11 校验位与合法省码/出生日期核验，并为业务编号配置前文负向锚点（Negative Context Anchor）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">pii_negative_context_rules:
+  - name: logistics_waybill_allowlist
+    prefix_regex: &quot;(运单号|快递单|Waybill|SKU|SN|批次号|订单号)[：:\\s#]*&quot;
+    token_pattern: &quot;[A-Z]{0,3}\\d{10,19}&quot;
+    action: skip_redaction
+  - name: require_checksum_for_pan
+    entity: payment_card
+    require_luhn: true
+    require_positive_context_when_unlabeled: true</code></pre></div>
+<p><strong>残余提醒</strong>：在 FLG-04 Track A 中，NexusClaw 将负样本误杀压低至 <strong>0.80%（4/500）</strong>，剩余 4 例正是无任何前缀标签、又巧合通过 Luhn 校验的纯数字串——对这类高频业务编码建议统一加字母前缀（如 <code>ORD-</code>、<code>SN-</code>）。</p>
+<hr>
+<h3 id="q04-电话录音和飞书语音转写-asr-里的中文同音读数-如-幺三八零零幺三八零零零-漏检怎么解决">Q04：电话录音和飞书语音转写（ASR）里的中文同音读数（如“幺三八零零幺三八零零零”）漏检怎么解决？ <a class="heading-anchor" href="#q04-电话录音和飞书语音转写-asr-里的中文同音读数-如-幺三八零零幺三八零零零-漏检怎么解决" aria-label="Q04：电话录音和飞书语音转写（ASR）里的中文同音读数（如“幺三八零零幺三八零零零”）漏检怎么解决？">#</a></h3>
+<p><strong>根因</strong>：语音转文字常把数字转成“幺/腰/洞/两/拐/勾”或普通汉字“一三八……”。FLG-04 Track A 实测明确暴露了这一短板：NexusClaw 门外网关的 65 例残余漏检中，有 <strong>40 例</strong>正是 <code>a5_adversarial_spoken_homophone_nl</code>。</p>
+<p><strong>修复方案</strong>：在语音渠道进入 PII Token 网关之前，挂载专用的 ASR 数字规整预处理器（仅用于脱敏检测视图，不覆盖用户原音频记录）：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import re
+
+SPOKEN_DIGIT_MAP = str.maketrans({
+    &quot;零&quot;: &quot;0&quot;, &quot;洞&quot;: &quot;0&quot;, &quot;〇&quot;: &quot;0&quot;,
+    &quot;一&quot;: &quot;1&quot;, &quot;幺&quot;: &quot;1&quot;, &quot;腰&quot;: &quot;1&quot;, &quot;壹&quot;: &quot;1&quot;,
+    &quot;二&quot;: &quot;2&quot;, &quot;两&quot;: &quot;2&quot;, &quot;贰&quot;: &quot;2&quot;,
+    &quot;三&quot;: &quot;3&quot;, &quot;叁&quot;: &quot;3&quot;, &quot;四&quot;: &quot;4&quot;, &quot;肆&quot;: &quot;4&quot;,
+    &quot;五&quot;: &quot;5&quot;, &quot;伍&quot;: &quot;5&quot;, &quot;六&quot;: &quot;6&quot;, &quot;陆&quot;: &quot;6&quot;,
+    &quot;七&quot;: &quot;7&quot;, &quot;拐&quot;: &quot;7&quot;, &quot;柒&quot;: &quot;7&quot;,
+    &quot;八&quot;: &quot;8&quot;, &quot;捌&quot;: &quot;8&quot;, &quot;九&quot;: &quot;9&quot;, &quot;勾&quot;: &quot;9&quot;, &quot;玖&quot;: &quot;9&quot;,
+})
+
+def asr_digit_projection(text: str) -&gt; str:
+    # 仅转换连续 &gt;= 6 个口语数字汉字的片段，避免误伤“三五成群”“一二线城市”
+    return re.sub(r&quot;[零洞〇一幺腰壹二两贰三叁四肆五伍六陆七拐柒八捌九勾玖]{6,18}&quot;,
+                  lambda m: m.group(0).translate(SPOKEN_DIGIT_MAP), text)</code></pre></div>
+<p><strong>验证</strong>：对语音转写渠道单独在数字孪生沙箱回放 500 条真实通话录音，确认同音手机号召回率后再放量。</p>
+<hr>
+<h3 id="q05-客户把手机号或身份证号拆成两三条连续消息发送-跨句拆分-单条消息扫描漏检怎么办">Q05：客户把手机号或身份证号拆成两三条连续消息发送（跨句拆分），单条消息扫描漏检怎么办？ <a class="heading-anchor" href="#q05-客户把手机号或身份证号拆成两三条连续消息发送-跨句拆分-单条消息扫描漏检怎么办" aria-label="Q05：客户把手机号或身份证号拆成两三条连续消息发送（跨句拆分），单条消息扫描漏检怎么办？">#</a></h3>
+<p><strong>根因</strong>：逐条无状态检测面对“我手机号前几位是 1380013”“后面是 8000”时，每一条都不足 11 位。FLG-04 Track A 的另外 <strong>25 例</strong>残余漏检全部来自 <code>a5_adversarial_cross_sentence_split</code>。</p>
+<p><strong>修复方案</strong>：在会话网关维护每个 <code>session_id</code> 最近 3–5 轮用户发言的轻量滑动窗口缓冲区，将相邻片段做拼接投影扫描，命中后回标到原始分片并全部替换为 Vault Token：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">pii_gateway:
+  cross_turn_window:
+    enabled: true
+    max_turns: 4
+    max_char_gap: 40
+    strip_connectors_in_projection: [&quot;后面是&quot;, &quot;尾号&quot;, &quot;接着是&quot;, &quot;还有&quot;, &quot;then&quot;, &quot;followed by&quot;]</code></pre></div>
+<p><strong>权衡</strong>：窗口过长（&gt; 8 轮）会增加误拼不相关数字的概率，生产建议控制在 3–4 轮、字符间距 ≤ 40。</p>
+<hr>
+<h3 id="q06-脱敏时把客户姓名和手机号直接替换成-redacted-导致大模型分不清多个联系人且无法调用后续查单工具怎么办">Q06：脱敏时把客户姓名和手机号直接替换成 <code>[REDACTED]</code>，导致大模型分不清多个联系人且无法调用后续查单工具怎么办？ <a class="heading-anchor" href="#q06-脱敏时把客户姓名和手机号直接替换成-redacted-导致大模型分不清多个联系人且无法调用后续查单工具怎么办" aria-label="Q06：脱敏时把客户姓名和手机号直接替换成 [REDACTED]，导致大模型分不清多个联系人且无法调用后续查单工具怎么办？">#</a></h3>
+<p><strong>根因</strong>：不可逆静态掩码销毁了实体共指关系（Co-reference），模型看到两个 <code>[REDACTED]</code> 无法判断哪个是寄件人、哪个是收件人，工具调用也没法还原真实查询键。</p>
+<p><strong>修复方案</strong>：采用会话作用域的<strong>确定性编号 Vault Token</strong>（例如 <code>[NC_MOBILE_01]</code>、<code>[NC_MOBILE_02]</code>），原始值加密存放在 VPC 内短期 Vault（Redis KMS / HSM），仅当工具侧校验通过且当前角色具备解敏权限时才在出口还原。FLG-04 Track A 实测 NexusClaw 的 Vault 往返还原率为 <strong>100.00%</strong>，p95 耗时仅 <strong>0.0254 ms</strong>。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;tokenized_prompt&quot;: &quot;对比 [NC_MOBILE_01] 和 [NC_MOBILE_02] 过去三个月的保修记录&quot;,
+  &quot;vault_scope&quot;: &quot;sess_91a7c&quot;,
+  &quot;ttl_seconds&quot;: 1800,
+  &quot;rehydrate_policy&quot;: &quot;only_inside_authorized_tool_connector&quot;
+}</code></pre></div>
+<hr>
+<h3 id="q07-为什么脱敏必须做在-模型调用之前-pre-model-而不是让模型生成后再做输出过滤-post-model">Q07：为什么脱敏必须做在“模型调用之前（Pre-Model）”，而不是让模型生成后再做输出过滤（Post-Model）？ <a class="heading-anchor" href="#q07-为什么脱敏必须做在-模型调用之前-pre-model-而不是让模型生成后再做输出过滤-post-model" aria-label="Q07：为什么脱敏必须做在“模型调用之前（Pre-Model）”，而不是让模型生成后再做输出过滤（Post-Model）？">#</a></h3>
+<p><strong>根因</strong>：一旦原始 PII 进入公有模型推理 API，即使你在模型回复后做了打码，原始明文也已经离开企业 VPC，可能进入上游服务商的请求监控、滥用排查日志甚至缓存层——这在隐私合规审计中直接判定为“已发生敏感数据出域”。</p>
+<p><strong>排查方法</strong>：抓包或审计出口代理日志（Envoy / Kong / Nginx），确认发往外部 LLM 域名的 HTTP Body 中零出现明文 11 位手机号和 18 位身份证号：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 对脱敏代理出口镜像日志做零泄露抽检
+jq -r &#39;.request_body&#39; /var/log/llm-egress-mirror.jsonl \
+  | grep -E &#39;(^|[^0-9])(1[3-9][0-9]{9}|[1-9][0-9]{5}(19|20)[0-9]{9}[0-9Xx])([^0-9]|$)&#39; | head -n 20</code></pre></div>
+<hr>
+<h3 id="q08-模型在回复中拼错了脱敏占位符-例如把-nc-phone-01-写成了-nc-phone-1-导致还原失败露出占位符乱码怎么处理">Q08：模型在回复中拼错了脱敏占位符（例如把 <code>[NC_PHONE_01]</code> 写成了 <code>NC_PHONE_1</code>），导致还原失败露出占位符乱码怎么处理？ <a class="heading-anchor" href="#q08-模型在回复中拼错了脱敏占位符-例如把-nc-phone-01-写成了-nc-phone-1-导致还原失败露出占位符乱码怎么处理" aria-label="Q08：模型在回复中拼错了脱敏占位符（例如把 [NC_PHONE_01] 写成了 NC_PHONE_1），导致还原失败露出占位符乱码怎么处理？">#</a></h3>
+<p><strong>根因</strong>：部分小参数量模型或高 <code>temperature</code> 配置容易微调方括号、大小写或前导零。</p>
+<p><strong>修复方案</strong>：</p>
+<ol>
+<li>选不易被 BPE 分词器切碎的短标签格式（如 <code>«P1»</code> 或 <code>&lt;PII_PHONE_1&gt;</code>），并在 System Prompt 明确“严禁修改尖括号内的占位符”。</li>
+<li>在 Re-hydration 层保留严格模式（默认精确匹配）+ 仅限同会话内无歧义时的规范化校验告警，严禁做模糊猜测替换以防把甲客户的电话还原到乙客户工单上。</li>
+</ol>
+<hr>
+<h3 id="q09-客户上传的定制家居户型图-医疗检查单或营业执照图片里夹带-pii-文本网关扫不到怎么办">Q09：客户上传的定制家居户型图、医疗检查单或营业执照图片里夹带 PII，文本网关扫不到怎么办？ <a class="heading-anchor" href="#q09-客户上传的定制家居户型图-医疗检查单或营业执照图片里夹带-pii-文本网关扫不到怎么办" aria-label="Q09：客户上传的定制家居户型图、医疗检查单或营业执照图片里夹带 PII，文本网关扫不到怎么办？">#</a></h3>
+<p><strong>根因</strong>：多模态大模型直接读取原始图片字节流时，图像里的文字（业主姓名、小区门牌、门诊病历号）完全绕过了纯文本脱敏层。</p>
+<p><strong>修复方案</strong>：多模态文件进入外部视觉模型前，强制先在企业 VPC 内走本地 OCR（如 PaddleOCR 私有实例）提取文本框坐标，文本经门外 PII Token 网关识别命中后，用图像马赛克/色块按 Bounding Box 涂黑原图再转发：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">multimodal_ingress:
+  enabled: true
+  local_ocr_endpoint: &quot;http://ocr-internal.vpc:8080/detect&quot;
+  redact_image_boxes_matching: [cn_mobile, cn_id_card, home_address, patient_mrn]
+  block_if_ocr_timeout: true   # 故障闭环原则：OCR 不可用时拒绝直传原图</code></pre></div>
+<hr>
+<h3 id="q10-如何在不上传真实生产敏感数据的前提下-给安全部演示当前正则与门外网关的差距">Q10：如何在不上传真实生产敏感数据的前提下，给安全部演示当前正则与门外网关的差距？ <a class="heading-anchor" href="#q10-如何在不上传真实生产敏感数据的前提下-给安全部演示当前正则与门外网关的差距" aria-label="Q10：如何在不上传真实生产敏感数据的前提下，给安全部演示当前正则与门外网关的差距？">#</a></h3>
+<p><strong>实操方案</strong>：直接离线打开浏览器本地工具 <a href="https://nexusclaw.cn/tools/pii-redaction-tester.html" target="_blank" rel="noopener noreferrer">PII 脱敏漏检在线对照器</a>（纯本地 ES Modules 运行、零数据上传），或者本地运行开源 FLG-04 基准复现命令，使用确定性合成样本集（seed <code>20261229</code>，2,500 条样本）直接导出精确率、召回率、负样本误杀率与 p95 延迟对比报表作为安全评审附件。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

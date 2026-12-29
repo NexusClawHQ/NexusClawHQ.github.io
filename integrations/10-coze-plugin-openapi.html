@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证 | NexusClaw</title>
+  <meta name="description" content="Coze 插件导入器严格遵循 OpenAPI 3.0.x 规范，不支持 OpenAPI 3.1 中的联合类型数组（例如 &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]），且要求每个操作都具备完整的 operationId、description、requestBody 与显式 responses[&quot;200&quot;] JSO...">
+  <link rel="canonical" href="https://nexusclaw.cn/integrations/10-coze-plugin-openapi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证 | NexusClaw">
+  <meta property="og:description" content="Coze 插件导入器严格遵循 OpenAPI 3.0.x 规范，不支持 OpenAPI 3.1 中的联合类型数组（例如 &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]），且要求每个操作都具备完整的 operationId、description、requestBody 与显式 responses[&quot;200&quot;] JSO...">
+  <meta property="og:url" content="https://nexusclaw.cn/integrations/10-coze-plugin-openapi.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证 | NexusClaw">
+  <meta name="twitter:description" content="Coze 插件导入器严格遵循 OpenAPI 3.0.x 规范，不支持 OpenAPI 3.1 中的联合类型数组（例如 &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]），且要求每个操作都具备完整的 operationId、description、requestBody 与显式 responses[&quot;200&quot;] JSO...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/integrations/10-coze-plugin-openapi.html#content",
+      "url": "https://nexusclaw.cn/integrations/10-coze-plugin-openapi.html",
+      "headline": "Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证",
+      "name": "Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证",
+      "description": "Coze 插件导入器严格遵循 OpenAPI 3.0.x 规范，不支持 OpenAPI 3.1 中的联合类型数组（例如 \"type\": [\"string\", \"null\"]），且要求每个操作都具备完整的 operationId、description、requestBody 与显式 responses[\"200\"] JSO...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 主流 AI 框架集成",
+          "item": "https://nexusclaw.cn/integrations/index-zh.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证",
+          "item": "https://nexusclaw.cn/integrations/10-coze-plugin-openapi.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html" aria-current="page">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../integrations/index-zh.html">12 主流 AI 框架集成</a></li>
+          <li aria-current="page">Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (3)</div>
+      <ol class="toc-list">
+        <li><a href="#为什么提供独立的-openapi-3-0-1-规范">为什么提供独立的 OpenAPI 3.0.1 规范？</a></li>
+          <li><a href="#导入-coze-控制台步骤">导入 Coze 控制台步骤</a></li>
+          <li><a href="#自动化验证命令">自动化验证命令</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="kit-10-coze-扣子-openapi-3-0-插件集成规范与自动化契约验证">Kit 10 — Coze (扣子) OpenAPI 3.0 插件集成规范与自动化契约验证</h1>
+<blockquote>
+<p><strong>适用边界声明（请先阅读）</strong>：Coze（扣子）在多渠道 Bot 发布、对话编排与轻量业务插件生态方面上手门槛极低。对于 <strong>1–2 周快速原型、个人助理或无敏感数据读写需求的客服问答 Bot</strong>，<strong>单独使用 Coze 已完全足够</strong>。当企业级 Coze Bot 需要面向多门店/多区域员工开放，并补齐<strong>入模前 PII 脱敏、5 层 RBAC SQL 防越权与高风险写操作 SHA-256 审批校验</strong>时，可将 NexusClaw 作为标准 OpenAPI 3.0 插件零侵入导入 Coze，与 Coze 现有编排能力互补协同。</p>
+</blockquote>
+<h2 id="为什么提供独立的-openapi-3-0-1-规范">为什么提供独立的 OpenAPI 3.0.1 规范？ <a class="heading-anchor" href="#为什么提供独立的-openapi-3-0-1-规范" aria-label="为什么提供独立的 OpenAPI 3.0.1 规范？">#</a></h2>
+<p>Coze 插件导入器严格遵循 <strong>OpenAPI 3.0.x</strong> 规范，不支持 OpenAPI 3.1 中的联合类型数组（例如 <code>&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]</code>），且要求每个操作都具备完整的 <code>operationId</code>、<code>description</code>、<code>requestBody</code> 与显式 <code>responses[&quot;200&quot;]</code> JSON Schema。</p>
+<p>本工具包提供的 <code>coze-nexusclaw-plugin-openapi.json</code> 已针对 Coze 插件解析器完成逐字段兼容性校验，包含 4 个核心接口：</p>
+<ol>
+<li><strong><code>POST /pii/redact</code></strong>（<code>cozeRedactPiiPreModel</code>）：在文本进入大模型节点前执行确定性 PII 脱敏与令牌化，并保留 BOM/SKU/托盘号等工业编码。</li>
+<li><strong><code>POST /sql/validate</code></strong>（<code>cozeValidateScopedSql</code>）：执行 5 层默认拒绝 SQL RBAC 防火墙校验与参数化方言改写。</li>
+<li><strong><code>POST /hitl/propose</code></strong>（<code>cozeProposeHitlWrite</code>）：执行 L1–L4 风险分级并签发绑定规范化参数 SHA-256 的审批单。</li>
+<li><strong><code>POST /hitl/verify</code></strong>（<code>cozeVerifyAndExecuteHitlWrite</code>）：校验审批人职责分离（SoD）、单次使用状态、TOCTOU 参数 SHA-256 一致性与 ETag 锚定后受控放行执行。</li>
+</ol>
+<h2 id="导入-coze-控制台步骤">导入 Coze 控制台步骤 <a class="heading-anchor" href="#导入-coze-控制台步骤" aria-label="导入 Coze 控制台步骤">#</a></h2>
+<ol>
+<li>打开 Coze 空间 -&gt; <code>插件 -&gt; 创建插件 -&gt; 通过 JSON/YAML 导入</code>；</li>
+<li>上传或粘贴 <code>coze-nexusclaw-plugin-openapi.json</code>，将 <code>servers[0].url</code> 替换为您私网或 HTTPS 网关地址；</li>
+<li>在插件鉴权中选择 <code>Service / API Key</code>，Header 名称设为 <code>X-NexusClaw-Api-Key</code>；</li>
+<li>在 Coze 工作流中将 <code>cozeRedactPiiPreModel</code> 置于 LLM 节点之前，将 <code>cozeValidateScopedSql</code> 与 <code>cozeProposeHitlWrite</code> / <code>cozeVerifyAndExecuteHitlWrite</code> 挂载于数据库与 ERP/CRM 写操作节点之前。</li>
+</ol>
+<h2 id="自动化验证命令">自动化验证命令 <a class="heading-anchor" href="#自动化验证命令" aria-label="自动化验证命令">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">node deliverables/geo-expansion-20261229/45-twelve-framework-integration-guides-and-starters/10-coze-plugin-openapi/validate-coze.mjs</code></pre></div>
+      </div>
+    </article>
+    <div class="card">
+      <div class="endpoint-list">
+        <a class="btn btn-subtle" href="./index-zh.html">&larr; 返回 12 主流 AI 框架集成总览</a>
+        <a class="btn btn-subtle" href="./index.html">Pure-EN Integrations Index</a>
+        <a class="btn btn-subtle" href="../tools-v6/policy-compiler-studio.html">Tool 14 六目标策略编译器</a>
+        <a class="btn btn-subtle" href="../faq/zh-50.html">中文 50 问权威 FAQ</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

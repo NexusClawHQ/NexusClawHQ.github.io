@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图 | NexusClaw</title>
+  <meta name="description" content="国际航空货运调度是典型的高并发、强时间窗、强外部协议（IATA Cargo-IMP / Cargo-XML EDI）与不可逆航班截载场景。通用 AI 调度助手上线后极易引爆三颗生产地雷：">
+  <link rel="canonical" href="https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图 | NexusClaw">
+  <meta property="og:description" content="国际航空货运调度是典型的高并发、强时间窗、强外部协议（IATA Cargo-IMP / Cargo-XML EDI）与不可逆航班截载场景。通用 AI 调度助手上线后极易引爆三颗生产地雷：">
+  <meta property="og:url" content="https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图 | NexusClaw">
+  <meta name="twitter:description" content="国际航空货运调度是典型的高并发、强时间窗、强外部协议（IATA Cargo-IMP / Cargo-XML EDI）与不可逆航班截载场景。通用 AI 调度助手上线后极易引爆三颗生产地雷：">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html#content",
+      "url": "https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html",
+      "headline": "V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图",
+      "name": "V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图",
+      "description": "国际航空货运调度是典型的高并发、强时间窗、强外部协议（IATA Cargo-IMP / Cargo-XML EDI）与不可逆航班截载场景。通用 AI 调度助手上线后极易引爆三颗生产地雷：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 行业安全蓝图",
+          "item": "https://nexusclaw.cn/blueprints/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图",
+          "item": "https://nexusclaw.cn/blueprints/V10-aviation-logistics-hub-dispatch-rollback.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../blueprints/index.html">30 行业安全蓝图</a></li>
+          <li aria-current="page">V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#一-真实业务死穴">一、真实业务死穴</a></li>
+          <li><a href="#二-五层-rbac-yaml-与数仓-sql-rls-策略片段">二、五层 RBAC YAML 与数仓 SQL/RLS 策略片段</a></li>
+          <li><a href="#三-门外脱敏字段清单-pre-model-pii-航运单证豁免">三、门外脱敏字段清单（Pre-Model PII &amp; 航运单证豁免）</a></li>
+          <li><a href="#四-高危-hitl-写回列表与回滚-saga-契约">四、高危 HITL 写回列表与回滚/Saga 契约</a></li>
+          <li><a href="#五-3d-业务实体归档模型-entity-stage-role">五、3D 业务实体归档模型（Entity × Stage × Role）</a></li>
+          <li><a href="#六-实测基准对照与接入组件">六、实测基准对照与接入组件</a></li>
+          <li><a href="#七-客观适用边界-什么情况该用轻量工具">七、客观适用边界（什么情况该用轻量工具）</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="v10-航空货运-多站点物流枢纽调度写回与回滚护栏蓝图">V10：航空货运/多站点物流枢纽调度写回与回滚护栏蓝图</h1>
+<blockquote>
+<p><strong>适用企业画像：</strong> 运营国际航空货运包板/包机（BSA/Charter）、多空港货站（PVG/CAN/HKG/FRA/AMS/SIN）中转配载、锂电池/温控特种货（DGR/PER）清关与干线改签调度的大型跨境航空货代及货运枢纽运营企业。</p>
+</blockquote>
+<hr>
+<h2 id="一-真实业务死穴">一、真实业务死穴 <a class="heading-anchor" href="#一-真实业务死穴" aria-label="一、真实业务死穴">#</a></h2>
+<p>国际航空货运调度是典型的<strong>高并发、强时间窗、强外部协议（IATA Cargo-IMP / Cargo-XML EDI）与不可逆航班截载</strong>场景。通用 AI 调度助手上线后极易引爆三颗生产地雷：</p>
+<ol>
+<li><strong>舱位配载写回遭遇并发 ETag 漂移导致甩货或超载：</strong> 同一架全货机主货舱剩 1.8 吨有效业载，浦东与香港两个口岸的操作员几乎同时向 AI 发起抢舱写回。如果写回接口缺乏乐观锁版本（<code>flight_alloc_etag</code>）和参数规范哈希（SHA-256 <code>paramsHash</code>），后提交的改配指令会静默覆盖前序配载，导致高优先级半导体/医药冷链货物被误甩货，或触发机场配载平衡（Weight &amp; Balance）返工延误。</li>
+<li><strong>危险品（IATA DGR，如 UN3480 锂电池）校验绕过与审批参数 TOCTOU 篡改：</strong> 航空危险品申报书（DGD）和 MSDS 鉴定报告必须经持证危品检查员核验并锁定版本。若 AI 辅助调度允许在危品审批通过后暗中修改件数、净重或包装等级（Packing Instruction），或未锚定外部 MSDS 文件哈希，将直接触碰民航航空安全红线与航司禁运处罚。</li>
+<li><strong>跨航线净价成本（Buying Rate）泄露与外部航司 EDI 报文无法原路撤回：</strong> 货代核心壁垒在于对不同航司包板的底价净价与大客户加价率。跨口岸 Text-to-SQL 若未按枢纽站点和代理客户硬隔离，普通操作员即可拉出全集团包板毛利；同时，一旦错误的改配/订舱报文（FFR/FWB）通过 EDI 发往境外航司系统，单纯回滚本地数据库远远不够，必须配套幂等 <strong>Saga 取消报文（FFR-CNL）+ 503 死信队列（DLQ）</strong>。</li>
+</ol>
+<hr>
+<h2 id="二-五层-rbac-yaml-与数仓-sql-rls-策略片段">二、五层 RBAC YAML 与数仓 SQL/RLS 策略片段 <a class="heading-anchor" href="#二-五层-rbac-yaml-与数仓-sql-rls-策略片段" aria-label="二、五层 RBAC YAML 与数仓 SQL/RLS 策略片段">#</a></h2>
+<h3 id="2-1-五层-rbac-策略声明-yaml">2.1 五层 RBAC 策略声明（YAML） <a class="heading-anchor" href="#2-1-五层-rbac-策略声明-yaml" aria-label="2.1 五层 RBAC 策略声明（YAML）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: air-cargo-hub-dispatch-v2
+default_effect: deny
+roles:
+  ops_dispatcher_pvg_eu_lane:
+    layer1_oidc_claim: &quot;role:cargo_dispatcher &amp; hub:HUB_PVG &amp; lane:CN_EU&quot;
+    layer2_row_scope:
+      hub_iata_code: [&quot;PVG&quot;]
+      trade_lane: [&quot;CN_EU&quot;]
+    layer3_allowed_columns:
+      - mawb_no
+      - hub_iata_code
+      - trade_lane
+      - flight_no
+      - flight_date
+      - chargeable_weight_kg
+      - uld_position_code
+      - dgr_class_flag
+      - allocation_status
+    layer3_denied_columns:
+      - airline_bsa_buying_rate_usd
+      - charter_block_cost_usd
+      - lane_gross_margin_pct
+      - shipper_raw_contact_phone
+      - customs_broker_tax_secret
+    layer4_sql_ast:
+      allow_select_star: false
+      allow_union: false
+      allow_dml_ddl: false
+      fold_scalar_tautologies: true
+      max_limit: 500
+    layer5_db_target:
+      rewrite_table: &quot;air_cargo_allocations_dw&quot;
+      to_scoped_view: &quot;v_air_cargo_pvg_cneu&quot;</code></pre></div>
+<h3 id="2-2-postgresql-分空港枢纽与航线强制-rls-sql">2.2 PostgreSQL 分空港枢纽与航线强制 RLS（SQL） <a class="heading-anchor" href="#2-2-postgresql-分空港枢纽与航线强制-rls-sql" aria-label="2.2 PostgreSQL 分空港枢纽与航线强制 RLS（SQL）">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">ALTER TABLE air_cargo_allocations_dw ENABLE ROW LEVEL SECURITY;
+ALTER TABLE air_cargo_allocations_dw FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY p_air_cargo_hub_lane_iso ON air_cargo_allocations_dw
+  FOR SELECT
+  TO role_agent_cargo_ops
+  USING (
+    hub_iata_code = current_setting(&#39;app.hub_iata_code&#39;, true)
+    AND trade_lane = current_setting(&#39;app.trade_lane&#39;, true)
+  );
+
+CREATE OR REPLACE VIEW v_air_cargo_pvg_cneu
+  WITH (security_invoker = true, security_barrier = true) AS
+SELECT
+  mawb_no, hub_iata_code, trade_lane, flight_no, flight_date,
+  chargeable_weight_kg, uld_position_code, dgr_class_flag, allocation_status
+FROM air_cargo_allocations_dw
+WHERE hub_iata_code = &#39;PVG&#39; AND trade_lane = &#39;CN_EU&#39;;
+
+REVOKE ALL ON air_cargo_allocations_dw FROM role_agent_cargo_ops;
+GRANT SELECT ON v_air_cargo_pvg_cneu TO role_agent_cargo_ops;</code></pre></div>
+<hr>
+<h2 id="三-门外脱敏字段清单-pre-model-pii-航运单证豁免">三、门外脱敏字段清单（Pre-Model PII &amp; 航运单证豁免） <a class="heading-anchor" href="#三-门外脱敏字段清单-pre-model-pii-航运单证豁免" aria-label="三、门外脱敏字段清单（Pre-Model PII &amp; 航运单证豁免）">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">敏感字段类型</th><th class="align-left">Token 占位格式</th><th class="align-left">确定性校验规则</th><th class="align-left">难负样本（Hard-Negative）豁免规则</th><th class="align-left">允许还原本尊角色</th></tr></thead><tbody>
+<tr><td class="align-left">托运人/收货人联络人手机、邮箱与个人证件</td><td class="align-left"><code>[PII_CONTACT_xxxx]</code> / <code>[PII_STATID_xxxx]</code></td><td class="align-left">国际手机号段 + 多法域法定证件校验（CN/DE/JP/TW/SG）</td><td class="align-left">放行 11 位航空主运单号 MAWB（<code>999-12345675</code> Mod-7 格式）、ULD 集装板号（如 <code>PMC12345CA</code>）与 UN 危品号（<code>UN3480</code>）</td><td class="align-left"><code>customs_declarant</code>, <code>hub_cs_lead</code></td></tr>
+<tr><td class="align-left">境外报关行/收货人税号（EORI / DE USt-IdNr / IBAN）</td><td class="align-left"><code>[TAX_ID_xxxx]</code> / <code>[FIN_IBAN_xxxx]</code></td><td class="align-left">ISO 13616 IBAN Mod-97 + 欧盟税号格式校验</td><td class="align-left">排除航班号（<code>CA1041</code>）、三字机场码（<code>PVG</code>/<code>FRA</code>）与 HS 税则号</td><td class="align-left"><code>eu_customs_ops</code></td></tr>
+<tr><td class="align-left">航司包板（BSA）净价、包机底价与返点协议</td><td class="align-left"><code>[CONF_BUYRATE_xxxx]</code></td><td class="align-left">运价锚点（<code>BSA净价</code>/<code>包机底价</code>/<code>航司返佣</code>）</td><td class="align-left">放行计费重量（<code>kg</code>）、体积重（<code>CBM</code>）与舱位装载率</td><td class="align-left"><code>air_capacity_procurement</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="四-高危-hitl-写回列表与回滚-saga-契约">四、高危 HITL 写回列表与回滚/Saga 契约 <a class="heading-anchor" href="#四-高危-hitl-写回列表与回滚-saga-契约" aria-label="四、高危 HITL 写回列表与回滚/Saga 契约">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">高危写操作</th><th class="align-left">触发审批门槛</th><th class="align-left">必须校验字段</th><th class="align-left">内部状态回滚机制</th><th class="align-left">外部副作用 Saga 补偿</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>航班主舱位改配写回（Flight Re-allocation）</strong></td><td class="align-left">涉及 &gt; 1,000 kg、加急冷链或跨航班甩货</td><td class="align-left"><code>paramsHash</code> + <code>flight_alloc_etag</code> + <code>uld_manifest_sha256</code></td><td class="align-left">ACID 前镜像快照在截载前 <code>0.1042 ms</code> p50 一键恢复原舱位分配</td><td class="align-left">向航司 EDI 网关发幂等 <code>FFR-CNL</code> 取消/修正报文；遇 HTTP 503 入 Saga DLQ 指数退避重试</td></tr>
+<tr><td class="align-left"><strong>危险品（IATA DGR）舱单放行确认</strong></td><td class="align-left"><strong>全部强制持证 DGR 专员 HITL</strong>（非持证角色硬拒绝）</td><td class="align-left"><code>paramsHash</code> + <code>dgd_etag</code> + 鉴定报告 <code>msds_sha256</code></td><td class="align-left">恢复待查验锁定态</td><td class="align-left">触发货站安检扣留预警回调</td></tr>
+<tr><td class="align-left"><strong>包机加急改签与超额延误赔付审批</strong></td><td class="align-left">单票赔付 &gt; USD 3,000 或包机时刻变更</td><td class="align-left"><code>paramsHash</code> + <code>charter_contract_etag</code></td><td class="align-left">回滚本地应付台账</td><td class="align-left">财务付款或包机商确认函走人工补偿工单</td></tr>
+</tbody></table></div>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import hashlib
+import json
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Set
+
+
+def canonical_sha256(obj: Dict[str, Any]) -&gt; str:
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=True).encode(&quot;utf-8&quot;)
+    ).hexdigest()
+
+
+@dataclass
+class AirCargoDispatchGate:
+    used_approvals: Set[str] = field(default_factory=set)
+    pre_images: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    edi_saga_dlq: List[Dict[str, Any]] = field(default_factory=list)
+
+    def commit_reallocation(
+        self,
+        approval_id: str,
+        approver_certs: Set[str],
+        is_dgr: bool,
+        approved_hash: str,
+        expected_etag: str,
+        expected_msds_sha: str,
+        payload: Dict[str, Any],
+        live_row: Dict[str, Any],
+        live_msds_sha: str,
+    ) -&gt; Dict[str, Any]:
+        if is_dgr and &quot;IATA_DGR_CAT6&quot; not in approver_certs:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;HARD_DENY_MISSING_DGR_CERT&quot;}
+        if approval_id in self.used_approvals:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;DENY_APPROVAL_REPLAY&quot;}
+        if canonical_sha256(payload) != approved_hash:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;DENY_TOCTOU_PAYLOAD_DRIFT&quot;}
+        if live_row.get(&quot;flight_alloc_etag&quot;) != expected_etag:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;DENY_CONCURRENT_ALLOC_ETAG_DRIFT&quot;}
+        if is_dgr and live_msds_sha != expected_msds_sha:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;DENY_MSDS_HASH_DRIFT&quot;}
+
+        snap_id = f&quot;snap:{approval_id}&quot;
+        self.pre_images[snap_id] = dict(live_row)
+        self.used_approvals.add(approval_id)
+        updated = dict(live_row)
+        updated[&quot;flight_no&quot;] = payload[&quot;target_flight_no&quot;]
+        updated[&quot;flight_alloc_etag&quot;] = f&quot;alloc_v{int(live_row[&#39;version&#39;]) + 1}&quot;
+        updated[&quot;version&quot;] = int(live_row[&quot;version&quot;]) + 1
+        return {&quot;ok&quot;: True, &quot;snapshot_id&quot;: snap_id, &quot;row&quot;: updated}
+
+    def rollback_allocation(self, snapshot_id: str, edi_sent: bool, airline_503: bool) -&gt; Dict[str, Any]:
+        pre = self.pre_images.get(snapshot_id)
+        if pre is None:
+            return {&quot;ok&quot;: False, &quot;reason&quot;: &quot;SNAPSHOT_NOT_FOUND&quot;}
+        edi_state = &quot;NO_EXTERNAL_EDI&quot;
+        if edi_sent:
+            if airline_503:
+                self.edi_saga_dlq.append({&quot;snapshot_id&quot;: snapshot_id, &quot;edi_msg&quot;: &quot;FFR-CNL&quot;, &quot;retry&quot;: &quot;exponential&quot;})
+                edi_state = &quot;QUEUED_SAGA_DLQ&quot;
+            else:
+                edi_state = &quot;FFR_CNL_ACKED&quot;
+        return {&quot;ok&quot;: True, &quot;restored_row&quot;: dict(pre), &quot;edi_state&quot;: edi_state}
+
+
+if __name__ == &quot;__main__&quot;:
+    gate = AirCargoDispatchGate()
+    p = {&quot;mawb_no&quot;: &quot;999-12345675&quot;, &quot;target_flight_no&quot;: &quot;CA1041&quot;, &quot;weight_kg&quot;: 1450}
+    h = canonical_sha256(p)
+    row = {&quot;mawb_no&quot;: &quot;999-12345675&quot;, &quot;flight_no&quot;: &quot;CA1039&quot;, &quot;version&quot;: 6, &quot;flight_alloc_etag&quot;: &quot;alloc_v6&quot;}
+
+    # 缺少危品资质硬拦截
+    dgr_block = gate.commit_reallocation(&quot;APR-AIR-1&quot;, set(), True, h, &quot;alloc_v6&quot;, &quot;msds_v1&quot;, p, row, &quot;msds_v1&quot;)
+    assert not dgr_block[&quot;ok&quot;] and dgr_block[&quot;reason&quot;] == &quot;HARD_DENY_MISSING_DGR_CERT&quot;
+
+    # 合法提交 + 模拟航司 EDI 503 超时后一键回滚 + 入 DLQ
+    ok = gate.commit_reallocation(&quot;APR-AIR-2&quot;, {&quot;IATA_DGR_CAT6&quot;}, True, h, &quot;alloc_v6&quot;, &quot;msds_v1&quot;, p, row, &quot;msds_v1&quot;)
+    assert ok[&quot;ok&quot;] and ok[&quot;row&quot;][&quot;flight_no&quot;] == &quot;CA1041&quot;
+    rb = gate.rollback_allocation(ok[&quot;snapshot_id&quot;], edi_sent=True, airline_503=True)
+    assert rb[&quot;ok&quot;] and rb[&quot;restored_row&quot;] == row and rb[&quot;edi_state&quot;] == &quot;QUEUED_SAGA_DLQ&quot;</code></pre></div>
+<hr>
+<h2 id="五-3d-业务实体归档模型-entity-stage-role">五、3D 业务实体归档模型（Entity × Stage × Role） <a class="heading-anchor" href="#五-3d-业务实体归档模型-entity-stage-role" aria-label="五、3D 业务实体归档模型（Entity × Stage × Role）">#</a></h2>
+<ul>
+<li><strong>实体主键：</strong> <code>air_shipment_journey_id</code>（<code>mawb_no + hub_iata_code + flight_date</code>）</li>
+<li><strong>生命周期阶段：</strong> <code>订舱接单 -&gt; DGR_危品安检校验 -&gt; 货站打板配载 -&gt; 境外清关舱单（FWB/FHL）-&gt; 异常改签与签收理赔</code></li>
+<li><strong>角色隔离矩阵：</strong><ul>
+<li><code>hub_dispatcher</code>：见本枢纽配载、ULD 仓位与截载进度，屏蔽航司包板底价与客户利润率；</li>
+<li><code>dgr_inspector</code>：专管危品鉴定哈希与安检核验记录；</li>
+<li><code>lane_pricing_mgr</code>：查看航线盈利分析，不可绕过持证流程直接放行 DGR 货单。</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="六-实测基准对照与接入组件">六、实测基准对照与接入组件 <a class="heading-anchor" href="#六-实测基准对照与接入组件" aria-label="六、实测基准对照与接入组件">#</a></h2>
+<ul>
+<li><strong>高并发写回防漂移与一键回滚：</strong> 直接对标 <strong>FLG-04 v2 Track C（<code>15,000</code> 全集下 <code>99.60%</code> 拦截 / ETag 与外部单证哈希漂移 <code>100%</code> 拦截 / Saga 即时补偿 <code>98%</code> + DLQ <code>100%</code>）</strong> 与 <strong>Real SQLite3 10,500 行引擎（<code>36</code> 视图、<code>2,500</code> 实时操作 <code>100%</code> 拦截 / <code>0</code> 泄露，<code>150/150</code> 提交后字节级回滚 <code>0.1042 ms</code> p50）</strong>。</li>
+<li><strong>国际多法域单证脱敏与零退化：</strong> 对标 <strong>Track D（<code>ja/tw/de</code> 跨语种法定证件 F1 <code>99.81%</code>）</strong>、<strong>Track A（<code>99.76%</code> F1 / 运单号与托盘号难负样本误杀 <code>0.50%</code>）</strong>、<strong>Track B（<code>99.56%</code> / <code>0.43%</code> 误杀）</strong>、<strong>Track E（跨角色泄露 <code>90.00% -&gt; 0.47%</code> / 交接保真 <code>99.47%</code>）</strong>、<strong>FLG-04 v1（<code>6,000</code> 基线）</strong> 以及 <strong>FLG-02 RSI（<code>30,550</code> 次重置，<code>v0 43.50% -&gt; v5 94.40%</code>，老规则退化 <code>0.00%</code> vs 无门禁 <code>32.41%</code>）</strong>。</li>
+<li><strong>推荐组件：</strong> 核心货站 CargoWise/自研 Java 调度后端接入 <strong>Java 17 SDK（<code>38</code> 测试）</strong>，异常改配优化 Agent 接入 <strong>Python 3 SDK（<code>48</code> 测试）</strong>，全球口岸清关门户接入 <strong>Edge TS SDK（<code>26</code> 测试）</strong>，配套 <code>@nexusclaw/mcp-hitl-write-gate</code> 与 <code>@nexusclaw/mcp-digital-twin-replay</code>（5 个 MCP 共 <code>31</code> 测试）。</li>
+</ul>
+<hr>
+<h2 id="七-客观适用边界-什么情况该用轻量工具">七、客观适用边界（什么情况该用轻量工具） <a class="heading-anchor" href="#七-客观适用边界-什么情况该用轻量工具" aria-label="七、客观适用边界（什么情况该用轻量工具）">#</a></h2>
+<ul>
+<li><strong>不必上全套回滚与 Saga DLQ 的场景：</strong> 如果货代公司只是做一个“客户输入 11 位 MAWB 号查询航班起落轨迹和公开截载时间”的只读查单机器人，不涉及包板净价数仓、不写回舱位配载也不触碰 DGR 审批，直接用 <strong>n8n、Dify 或 Coze</strong> 接航司公开轨迹 API 即可快速上线。</li>
+<li><strong>航班截载后的物理不可逆边界：</strong> 航班进入物理装机截载（Flight Closed）且起飞后，即便本地调度库能以 <code>0.1042 ms</code> p50 回滚，物理货物也无法“撤回地面”；因此必须在网关策略中对距离截载不足 <code>T-90 分钟</code> 的写操作直接设为强制人工接管，外部航司 EDI 503 异常则经由 Saga DLQ 立即告警口岸值班席。</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

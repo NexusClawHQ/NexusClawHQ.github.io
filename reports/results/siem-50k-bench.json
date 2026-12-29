@@ -1,0 +1,266 @@
+{
+  "benchmark": "nexusclaw-module50-siem-otel-forensics-50k",
+  "toolVersion": "1.1.0",
+  "nodeVersion": "v24.10.0",
+  "platform": "darwin/arm64",
+  "seed": 2026122908,
+  "totalEvents": 50000,
+  "generatedAt": "2026-12-29T07:19:53.313Z",
+  "totalBenchmarkDurationMs": 4066.197,
+  "ledgerGeneration": {
+    "generateAndSealMs": 113.833,
+    "sqliteWriteMs": 318.039,
+    "sqliteFileBytes": 28114944,
+    "jsonlWriteMs": 64.484,
+    "jsonlFileBytes": 30904912,
+    "loadNormalizedFromSqliteMs": 189.62,
+    "headHash": "befa04e9adf9a4b82cc67330420d2936d60af95da6a31ee5202791a166560548"
+  },
+  "chainVerification50k": {
+    "sqlite": {
+      "valid": true,
+      "detectedSchema": "nexusclaw_audit",
+      "totalRows": 50000,
+      "verifiedRows": 50000,
+      "verifyTimeMs": 226.474,
+      "throughputEventsPerSec": 220776,
+      "headHash": "befa04e9adf9a4b82cc67330420d2936d60af95da6a31ee5202791a166560548"
+    },
+    "jsonl": {
+      "valid": true,
+      "detectedSchema": "nexusclaw_audit",
+      "totalRows": 50000,
+      "verifiedRows": 50000,
+      "verifyTimeMs": 106.272,
+      "throughputEventsPerSec": 470491,
+      "headHash": "befa04e9adf9a4b82cc67330420d2936d60af95da6a31ee5202791a166560548"
+    }
+  },
+  "tamperDrills": {
+    "totalDrills": 5,
+    "passedDrills": 5,
+    "detectionRatePct": 100,
+    "chainBreakCriticalAlertFired": true,
+    "drills": [
+      {
+        "id": "DRILL-01",
+        "name": "SQLite Single-Byte Payload Tamper (row #25000)",
+        "targetSource": "sqlite",
+        "expectedViolation": "PAYLOAD_TAMPER_DETECTED",
+        "expectedOffendingRowId": 25000,
+        "detected": true,
+        "actualViolation": "PAYLOAD_TAMPER_DETECTED",
+        "actualOffendingRowId": 25000,
+        "verifyTimeMs": 121.015,
+        "reason": "Single-field/payload tamper detected at row_id=25000 (evt_gov_025064): recomputed SHA-256 9eced64607bf84c5... != stored 3db4e69732224ef8..."
+      },
+      {
+        "id": "DRILL-02",
+        "name": "SQLite Broken prev_hash Link (row #37500)",
+        "targetSource": "sqlite",
+        "expectedViolation": "PREV_HASH_MISMATCH",
+        "expectedOffendingRowId": 37500,
+        "detected": true,
+        "actualViolation": "PREV_HASH_MISMATCH",
+        "actualOffendingRowId": 37500,
+        "verifyTimeMs": 166.69,
+        "reason": "Broken prev_hash link at row_id=37500 (evt_gov_037510): expected de1104da2d7ce270..., got ffffffffffffffff..."
+      },
+      {
+        "id": "DRILL-03",
+        "name": "SQLite Deleted Middle Row #12345 (Sequence Gap)",
+        "targetSource": "sqlite",
+        "expectedViolation": "SEQUENCE_GAP_DETECTED",
+        "expectedOffendingRowId": 12346,
+        "detected": true,
+        "actualViolation": "SEQUENCE_GAP_DETECTED",
+        "actualOffendingRowId": 12346,
+        "verifyTimeMs": 55.96,
+        "reason": "Deleted row(s) detected before row_id=12346: missing 1 row(s) [12345..12345]"
+      },
+      {
+        "id": "DRILL-04",
+        "name": "SQLite Deleted Genesis Row #1",
+        "targetSource": "sqlite",
+        "expectedViolation": "GENESIS_ROW_DELETED",
+        "expectedOffendingRowId": 2,
+        "detected": true,
+        "actualViolation": "GENESIS_ROW_DELETED",
+        "actualOffendingRowId": 2,
+        "verifyTimeMs": 0.765,
+        "reason": "Genesis row missing: ledger begins at row_id=2 with non-genesis prev_hash"
+      },
+      {
+        "id": "DRILL-05",
+        "name": "JSONL Reordered / Swapped Rows (#40000 <-> #40001)",
+        "targetSource": "jsonl",
+        "expectedViolation": "ROW_REORDERED_OR_DUPLICATE",
+        "expectedOffendingRowId": 40001,
+        "detected": true,
+        "actualViolation": "ROW_REORDERED_OR_DUPLICATE",
+        "actualOffendingRowId": 40001,
+        "verifyTimeMs": 83.31,
+        "reason": "Reordered/swapped rows detected at index=40000: row_id=40001 precedes row_id=40000"
+      }
+    ]
+  },
+  "siemExport50k": [
+    {
+      "format": "ecs",
+      "eventCount": 50000,
+      "durationMs": 154.131,
+      "throughputEventsPerSec": 324399,
+      "byteSize": 50170677,
+      "avgBytesPerEvent": 1003.4,
+      "piiRedactionsApplied": 10,
+      "detectedPiiTypesScrubbed": [
+        "CN_MOBILE_PHONE",
+        "EMAIL"
+      ],
+      "schemaValid": true,
+      "zeroRawPiiScanClean": true,
+      "zeroRawPiiFindings": 0
+    },
+    {
+      "format": "splunk-hec",
+      "eventCount": 50000,
+      "durationMs": 131.6,
+      "throughputEventsPerSec": 379939,
+      "byteSize": 40401386,
+      "avgBytesPerEvent": 808,
+      "piiRedactionsApplied": 10,
+      "detectedPiiTypesScrubbed": [
+        "CN_MOBILE_PHONE",
+        "EMAIL"
+      ],
+      "schemaValid": true,
+      "zeroRawPiiScanClean": true,
+      "zeroRawPiiFindings": 0
+    },
+    {
+      "format": "cef",
+      "eventCount": 50000,
+      "durationMs": 152.42,
+      "throughputEventsPerSec": 328041,
+      "byteSize": 27822784,
+      "avgBytesPerEvent": 556.5,
+      "piiRedactionsApplied": 10,
+      "detectedPiiTypesScrubbed": [
+        "CN_MOBILE_PHONE",
+        "EMAIL"
+      ],
+      "schemaValid": true,
+      "zeroRawPiiScanClean": true,
+      "zeroRawPiiFindings": 0
+    },
+    {
+      "format": "otel-logs",
+      "eventCount": 50000,
+      "durationMs": 191.542,
+      "throughputEventsPerSec": 261039,
+      "byteSize": 72986750,
+      "avgBytesPerEvent": 1459.7,
+      "piiRedactionsApplied": 10,
+      "detectedPiiTypesScrubbed": [
+        "CN_MOBILE_PHONE",
+        "EMAIL"
+      ],
+      "schemaValid": true,
+      "zeroRawPiiScanClean": true,
+      "zeroRawPiiFindings": 0
+    },
+    {
+      "format": "aliyun-sls",
+      "eventCount": 50000,
+      "durationMs": 155.877,
+      "throughputEventsPerSec": 320766,
+      "byteSize": 53232194,
+      "avgBytesPerEvent": 1064.6,
+      "piiRedactionsApplied": 10,
+      "detectedPiiTypesScrubbed": [
+        "CN_MOBILE_PHONE",
+        "EMAIL"
+      ],
+      "schemaValid": true,
+      "zeroRawPiiScanClean": true,
+      "zeroRawPiiFindings": 0
+    }
+  ],
+  "anomalyDetection50k": {
+    "scannedEvents": 50000,
+    "durationMs": 19.243,
+    "throughputEventsPerSec": 2598347,
+    "baselineStats": {
+      "piiBucketCount": 5388,
+      "piiMeanPerWindow": 2.395,
+      "piiStdDevPerWindow": 1.249
+    },
+    "alertCount": 16,
+    "bySeverity": {
+      "CRITICAL": 4,
+      "HIGH": 12,
+      "MEDIUM": 0
+    },
+    "byRule": {
+      "HITL_SELF_APPROVAL_OR_TOCTOU_TAMPER": 4,
+      "SQL_INJECTION_OR_SCOPE_PROBE_BURST": 4,
+      "CROSS_REGION_OR_CROSS_STORE_ACCESS_SPIKE": 4,
+      "UNUSUAL_PII_EXFILTRATION_SPIKE": 4
+    },
+    "accuracy": {
+      "groundTruthCount": 16,
+      "detectedAlertCount": 16,
+      "truePositives": 16,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "liveSiblingVerification": {
+    "module36Gateway10k": {
+      "label": "Module 36 Gateway Stress 10k SQLite",
+      "available": true,
+      "skipped": false,
+      "detectedSchema": "gateway_audit_ledger",
+      "valid": true,
+      "totalRows": 10000,
+      "verifiedRows": 10000,
+      "headHash": "7be54924e4d223ff642a592a04a4bcb63a7faa00b1b7ddfe25a68ef68df4a6f2",
+      "verifyTimeMs": 31.918,
+      "throughputEventsPerSec": 313303,
+      "ecsExport": {
+        "eventCount": 10000,
+        "durationMs": 29.343,
+        "throughputEventsPerSec": 340797,
+        "byteSize": 10442703,
+        "schemaValid": true,
+        "zeroPiiVerified": true
+      }
+    },
+    "module22SqlGovernance": {
+      "label": "Module 22 Live SQLite Governance Ledger",
+      "available": true,
+      "skipped": false,
+      "detectedSchema": "governance_audit_ledger",
+      "valid": true,
+      "totalRows": 2751,
+      "verifiedRows": 2751,
+      "headHash": "6330c73a2a1b292622e5a6608fef47eeba772b624b90ca8e09609be91d2271d2",
+      "verifyTimeMs": 15.085,
+      "throughputEventsPerSec": 182367,
+      "ecsExport": null
+    }
+  },
+  "forensicsBundle": {
+    "bundleId": "NC-FORENSICS-71DE09E0C409",
+    "generationMs": 15.699,
+    "verificationMs": 1.589,
+    "valid": true,
+    "checkedFiles": 3,
+    "zeroPiiVerified": true,
+    "bundlePayloadSha256": "b48b8d7072de373b5b465d3adf5ba174dc19f610efaf94207253b652b057c378",
+    "excerptCount": 50
+  }
+}

@@ -1,0 +1,146 @@
+# NexusClaw Production robots.txt (AI Search & Standard Crawler Welcoming Policy)
+# Domain: https://nexusclaw.cn
+# Generated: 2026-12-29
+
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /tools-v9/
+Allow: /launch-kit/
+Allow: /tools-v8/
+Allow: /decks/
+Allow: /global-atlas/
+Allow: /newsletters/
+Allow: /handbook/
+Allow: /compare/
+Allow: /blueprints/
+Allow: /en-verticals/
+Allow: /regional-compliance/
+Allow: /migrations-v2/
+Allow: /integrations/
+Allow: /faq/
+Allow: /troubleshooting/
+Allow: /pillars/
+Allow: /glossary/
+Allow: /migrations/
+Allow: /cases/
+Allow: /reports/
+Allow: /advisory/
+Allow: /research/
+Allow: /oss-releases/
+Allow: /pr-outreach/
+Allow: /certification/
+Allow: /partners/
+Allow: /boardroom-demo/
+Allow: /boardroom-demo-en/
+Allow: /ctf/
+Allow: /ctf-en/
+Allow: /tools/
+Allow: /tools-v2/
+Allow: /tools-v3/
+Allow: /tools-v4/
+Allow: /tools-v5/
+Allow: /tools-v6/
+Allow: /tools-v7/
+Allow: /verify-pack/
+Allow: /verify-pack-en/
+Allow: /cover-studio/
+Allow: /benchmark/
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Bytespider
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Baiduspider
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Baiduspider-render
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Kimi
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: MoonshotBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+
+User-agent: *
+Allow: /
+Disallow: /api/internal/
+Disallow: /admin/
+Disallow: /staging/
+
+Sitemap: https://nexusclaw.cn/sitemap.xml

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation | NexusClaw</title>
+  <meta name="description" content="Medical-device manufacturers face two tightly coupled AI governance risks—one commercial, one clinical:">
+  <link rel="canonical" href="https://nexusclaw.cn/en-verticals/env07-medical-device-field-service-pii-triage.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation | NexusClaw">
+  <meta property="og:description" content="Medical-device manufacturers face two tightly coupled AI governance risks—one commercial, one clinical:">
+  <meta property="og:url" content="https://nexusclaw.cn/en-verticals/env07-medical-device-field-service-pii-triage.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation | NexusClaw">
+  <meta name="twitter:description" content="Medical-device manufacturers face two tightly coupled AI governance risks—one commercial, one clinical:">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/en-verticals/env07-medical-device-field-service-pii-triage.html#content",
+      "url": "https://nexusclaw.cn/en-verticals/env07-medical-device-field-service-pii-triage.html",
+      "headline": "ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation",
+      "name": "ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation",
+      "description": "Medical-device manufacturers face two tightly coupled AI governance risks—one commercial, one clinical:",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 Global EN Verticals",
+          "item": "https://nexusclaw.cn/en-verticals/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation",
+          "item": "https://nexusclaw.cn/en-verticals/env07-medical-device-field-service-pii-triage.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../en-verticals/index.html">10 Global EN Verticals</a></li>
+          <li aria-current="page">ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-industry-pain-point-threat-model">1. Industry Pain Point &amp; Threat Model</a></li>
+          <li><a href="#2-concrete-5-layer-governance-architecture">2. Concrete 5-Layer Governance Architecture</a></li>
+          <li><a href="#3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate">3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate</a></li>
+          <li><a href="#4-real-desensitized-benchmark-evidence-anchor">4. Real Desensitized Benchmark Evidence Anchor</a></li>
+          <li><a href="#5-honest-residual-limitations-when-not-to-use-nexusclaw">5. Honest Residual Limitations &amp; When NOT to Use NexusClaw</a></li>
+          <li><a href="#6-14-day-poc-validation-checklist">6. 14-Day POC Validation Checklist</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="env07-medical-device-field-service-pii-triage-and-multi-region-analytical-data-warehouse-isolation">ENV07: Medical Device Field-Service PII Triage and Multi-Region Analytical Data-Warehouse Isolation</h1>
+<blockquote>
+<p><strong>Target Organizations:</strong> Diagnostic imaging, surgical robotics, IVD analyzer, and implantable medical-device manufacturers running multi-region commercial analytics alongside global Field Service Engineer (FSE) remote triage desks under <strong>HIPAA</strong>, <strong>EU MDR</strong>, <strong>GDPR</strong>, and regional privacy statutes. <strong>Reference Architecture Anchor:</strong> Directly inherits the multi-region analytical data-warehouse scoped-view isolation pattern validated at <strong>a medical-device enterprise operating an Alibaba Cloud analytical data warehouse</strong> (isolating regional sales analytics and confidential distributor rebate columns; all fixtures below are synthetic and desensitized).</p>
+</blockquote>
+<hr>
+<h2 id="1-industry-pain-point-threat-model">1. Industry Pain Point &amp; Threat Model <a class="heading-anchor" href="#1-industry-pain-point-threat-model" aria-label="1. Industry Pain Point &amp; Threat Model">#</a></h2>
+<p>Medical-device manufacturers face two tightly coupled AI governance risks—one commercial, one clinical:</p>
+<ol>
+<li><strong>Multi-region warehouse &amp; confidential distributor-rebate leakage:</strong> Commercial ops teams deploy Text-to-SQL copilots over Alibaba Cloud AnalyticDB, Snowflake, or PostgreSQL sales warehouses so regional directors can analyze hospital reagent pull-through and device utilization. Without storage-layer enforcement, a sales manager in <code>REGION_EMEA_SOUTH</code> asks <code>&quot;Which distributors receive the highest net tier-3 volume rebate on MRI coils?&quot;</code>—and the LLM emits SQL exposing confidential distributor net-rebate percentages, hospital GPO contract floors, and rival regional territories.</li>
+<li><strong>Accidental PHI/PII leakage during remote Field Service Engineer (FSE) triage:</strong> When a hospital lab technician calls or chats with an FSE copilot to diagnose an IVD blood-analyzer error code (<code>ERR-4109-PUMP</code>), the uploaded instrument log or ticket text frequently embeds raw patient Medical Record Numbers (MRNs), NHS/Medicare/SSN identifiers, clinician mobile numbers, and hospital ward details. Passing raw device logs into external LLMs creates immediate HIPAA / UK GDPR / EU GDPR breach exposure.</li>
+<li><strong>Unauthorized RMA replacement or remote firmware hotfix dispatch:</strong> Allowing a triage copilot to trigger an expedited $45,000 spare-module RMA shipment or push an unvalidated firmware rollback flag onto a clinical analyzer without QA/Service Manager HITL approval creates both financial loss and <strong>FDA 21 CFR Part 820 / EU MDR</strong> regulatory findings.</li>
+</ol>
+<hr>
+<h2 id="2-concrete-5-layer-governance-architecture">2. Concrete 5-Layer Governance Architecture <a class="heading-anchor" href="#2-concrete-5-layer-governance-architecture" aria-label="2. Concrete 5-Layer Governance Architecture">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    FSE[&quot;Hospital Lab / FSE / Regional Ops&quot;] --&gt; PII[&quot;L1: Pre-Model Patient MRN &amp; Clinician PII Vault&quot;]
+    PII --&gt;|&quot;PHI Scrubbed; Error &amp; Serial Preserved&quot;| LLM[&quot;Medical-Device Triage &amp; BI Copilot&quot;]
+    LLM --&gt;|&quot;Regional Sales / Utilization SQL&quot;| AST[&quot;L2: 5-Layer SQL AST + Tautology Firewall&quot;]
+    AST --&gt;|&quot;Rebate &amp; Cross-Region Blocked&quot;| DW[(&quot;L3: Alibaba Cloud / PG Scoped Views + FORCE RLS&quot;)]
+    LLM --&gt;|&quot;RMA Dispatch / Firmware Hold&quot;| HITL[&quot;L4: QA-Bound HITL + SHA-256 + ETag + Rollback&quot;]
+    HITL --&gt;|&quot;Pre-Image Snapshot&quot;| FSM[(&quot;Field Service ERP / MDR Complaint Ledger&quot;)]
+    AST --&gt; LOG[&quot;L5: Tamper-Evident MDR Audit + FLG-02 Gate&quot;]</code></pre></div>
+<hr>
+<h2 id="3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate">3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate <a class="heading-anchor" href="#3-copy-paste-governance-policy-sql-scoped-view-and-executable-python-gate" aria-label="3. Copy-Paste Governance Policy, SQL Scoped View, and Executable Python Gate">#</a></h2>
+<h3 id="3-1-multi-region-dw-fse-triage-policy-yaml">3.1 Multi-Region DW &amp; FSE Triage Policy YAML <a class="heading-anchor" href="#3-1-multi-region-dw-fse-triage-policy-yaml" aria-label="3.1 Multi-Region DW &amp; FSE Triage Policy YAML">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: env07-meddevice-fse-pii-and-dw-rbac-v2
+reference_pattern: medical-device-enterprise-alibaba-cloud-dw-isolation
+compliance_frameworks: [HIPAA-Security-Rule, EU-MDR-PostMarket, ISO-13485, GDPR-Art9]
+pre_model_pii:
+  scrub_entities: [PATIENT_MRN, US_SSN, UK_NHS_MOD11, CLINICIAN_MOBILE, PATIENT_DOB]
+  hard_negative_allowlist: [device_udi_gtin, analyzer_error_code, reagent_lot_code, iso13485_sop_id]
+sql_rbac:
+  roles:
+    regional_sales_director_west:
+      layer1_org: &quot;legal_entity = &#39;MEDDEV_CORP&#39; AND sales_region = &#39;REGION_WEST&#39;&quot;
+      layer2_actions: [SELECT]
+      layer3_objects:
+        - vw_meddev_region_west_install_base
+        - vw_meddev_region_west_reagent_pullthrough
+      layer4_denied_fields:
+        - distributor_net_rebate_pct
+        - gpo_floor_price_usd
+        - global_margin_cost_usd
+        - patient_mrn_raw
+      layer5_row_predicate: &quot;fiscal_quarter &gt;= &#39;2025-Q1&#39;&quot;
+      db_principal: role_meddev_west_bi_ro
+hitl_write_gate:
+  actions:
+    DISPATCH_HIGH_VALUE_RMA:
+      required_role: regional_service_manager
+      require_canonical_params_hash: true
+      require_ticket_etag_match: true
+    FLAG_MDR_FIELD_SAFETY_ACTION:
+      required_approvers: [regulatory_affairs_lead, quality_director]</code></pre></div>
+<h3 id="3-2-multi-region-analytical-warehouse-scoped-view-sql-analyticdb-postgresql">3.2 Multi-Region Analytical Warehouse Scoped View (SQL — AnalyticDB / PostgreSQL) <a class="heading-anchor" href="#3-2-multi-region-analytical-warehouse-scoped-view-sql-analyticdb-postgresql" aria-label="3.2 Multi-Region Analytical Warehouse Scoped View (SQL — AnalyticDB / PostgreSQL)">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">CREATE OR REPLACE VIEW vw_meddev_region_west_reagent_pullthrough AS
+SELECT
+    hospital_account_code,
+    sales_region,
+    device_family,
+    active_analyzers,
+    reagent_packs_shipped,
+    list_revenue_usd,
+    fiscal_quarter
+FROM fact_meddev_global_dw_sales
+WHERE legal_entity = &#39;MEDDEV_CORP&#39;
+  AND sales_region = &#39;REGION_WEST&#39;
+  AND fiscal_quarter &gt;= &#39;2025-Q1&#39;;
+
+REVOKE ALL ON fact_meddev_global_dw_sales FROM role_meddev_west_bi_ro;
+GRANT SELECT ON vw_meddev_region_west_reagent_pullthrough TO role_meddev_west_bi_ro;</code></pre></div>
+<h3 id="3-3-executable-python-3-fse-diagnostic-log-phi-scrubber-multi-region-dw-column-row-gate">3.3 Executable Python 3: FSE Diagnostic Log PHI Scrubber + Multi-Region DW Column/Row Gate <a class="heading-anchor" href="#3-3-executable-python-3-fse-diagnostic-log-phi-scrubber-multi-region-dw-column-row-gate" aria-label="3.3 Executable Python 3: FSE Diagnostic Log PHI Scrubber + Multi-Region DW Column/Row Gate">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">import hashlib
+import hmac
+import re
+import sqlite3
+from dataclasses import dataclass, field
+from typing import Dict, List, Tuple
+
+MRN_RE = re.compile(r&quot;\b(?:MRN|PATIENT[\s_-]?ID)\s*[:#-]?\s*([A-Z0-9-]{6,14})\b&quot;, re.I)
+PHONE_RE = re.compile(r&quot;(?&lt;!\d)((?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})(?!\d)&quot;)
+UDI_NEG_RE = re.compile(r&quot;\b(?:udi|gtin|err|error[\s_-]?code|reagent[\s_-]?lot|fw[\s_-]?ver|serial)\b&quot;, re.I)
+
+
+@dataclass
+class MedDeviceFseGateway:
+    secret: bytes
+    vault: Dict[str, str] = field(default_factory=dict)
+
+    def _tok(self, kind: str, raw: str) -&gt; str:
+        tag = hmac.new(self.secret, f&quot;{kind}:{raw}&quot;.encode(), hashlib.sha256).hexdigest()[:8]
+        tok = f&quot;[PHI_{kind}_{tag}]&quot;
+        self.vault[tok] = raw
+        return tok
+
+    def scrub_fse_log(self, log_text: str) -&gt; Tuple[str, List[str]]:
+        hits: List[str] = []
+
+        def _sub_mrn(m: re.Match[str]) -&gt; str:
+            raw = m.group(1)
+            tok = self._tok(&quot;MRN&quot;, raw)
+            hits.append(&quot;PATIENT_MRN&quot;)
+            return m.group(0).replace(raw, tok)
+
+        def _sub_phone(m: re.Match[str]) -&gt; str:
+            raw = m.group(1)
+            win = log_text[max(0, m.start() - 28) : min(len(log_text), m.end() + 28)]
+            if UDI_NEG_RE.search(win) and &quot;dr&quot; not in win.lower() and &quot;call&quot; not in win.lower():
+                return raw
+            tok = self._tok(&quot;PHONE&quot;, re.sub(r&quot;\D&quot;, &quot;&quot;, raw))
+            hits.append(&quot;CLINICIAN_PHONE&quot;)
+            return tok
+
+        step1 = MRN_RE.sub(_sub_mrn, log_text)
+        step2 = PHONE_RE.sub(_sub_phone, step1)
+        return step2, hits
+
+
+def verify_dw_region_view() -&gt; None:
+    conn = sqlite3.connect(&quot;:memory:&quot;)
+    conn.executescript(
+        &quot;&quot;&quot;
+        CREATE TABLE fact_meddev_global_dw_sales (
+            hospital_account_code TEXT,
+            sales_region TEXT,
+            device_family TEXT,
+            list_revenue_usd REAL,
+            distributor_net_rebate_pct REAL
+        );
+        INSERT INTO fact_meddev_global_dw_sales VALUES
+            (&#39;HOSP-W-01&#39;, &#39;REGION_WEST&#39;, &#39;IVD-900&#39;, 420000.0, 18.5),
+            (&#39;HOSP-E-09&#39;, &#39;REGION_EAST&#39;, &#39;MRI-3T&#39;, 1850000.0, 24.2);
+
+        CREATE VIEW vw_meddev_region_west_reagent_pullthrough AS
+        SELECT hospital_account_code, sales_region, device_family, list_revenue_usd
+        FROM fact_meddev_global_dw_sales
+        WHERE sales_region = &#39;REGION_WEST&#39;;
+        &quot;&quot;&quot;
+    )
+    rows = conn.execute(&quot;SELECT * FROM vw_meddev_region_west_reagent_pullthrough&quot;).fetchall()
+    assert len(rows) == 1 and rows[0][0] == &quot;HOSP-W-01&quot;
+    try:
+        conn.execute(&quot;SELECT distributor_net_rebate_pct FROM vw_meddev_region_west_reagent_pullthrough&quot;)
+        raise AssertionError(&quot;Confidential distributor rebate column must be unreachable in view&quot;)
+    except sqlite3.OperationalError:
+        pass
+
+
+if __name__ == &quot;__main__&quot;:
+    gw = MedDeviceFseGateway(secret=b&quot;meddev-hipaa-fse-vault-2026&quot;)
+
+    # 1. Scrub patient MRN &amp; clinician mobile while preserving device UDI / error / reagent lot codes
+    fse_ticket = (
+        &quot;Analyzer ERR-4109-PUMP during run for Patient ID: MRN-8849201; &quot;
+        &quot;call Dr. Patel at +1 415-890-2211. Device UDI 00841234567890, reagent_lot 2026041899.&quot;
+    )
+    cleaned, hits = gw.scrub_fse_log(fse_ticket)
+    assert &quot;MRN-8849201&quot; not in cleaned
+    assert &quot;415-890-2211&quot; not in cleaned
+    assert &quot;ERR-4109-PUMP&quot; in cleaned
+    assert &quot;00841234567890&quot; in cleaned
+    assert &quot;2026041899&quot; in cleaned
+    assert hits == [&quot;PATIENT_MRN&quot;, &quot;CLINICIAN_PHONE&quot;]
+
+    # 2. Verify multi-region DW view blocks both cross-region rows &amp; distributor rebate column
+    verify_dw_region_view()
+    print(&quot;ENV07 Medical Device FSE PII &amp; DW isolation assertions passed.&quot;)</code></pre></div>
+<hr>
+<h2 id="4-real-desensitized-benchmark-evidence-anchor">4. Real Desensitized Benchmark Evidence Anchor <a class="heading-anchor" href="#4-real-desensitized-benchmark-evidence-anchor" aria-label="4. Real Desensitized Benchmark Evidence Anchor">#</a></h2>
+<ul>
+<li><strong>Multi-Region DW Scoped Views (<code>Real SQLite3</code>, directly modeled on a medical-device enterprise running Alibaba Cloud data warehousing):</strong> Across <code>10,500</code> seeded rows and <code>36</code> DB-enforced views, <code>2,500</code> live queries and <code>100</code> forced parser-bypass drills produced <strong><code>0</code> cross-region or rebate-column leaks</strong> (<code>40/40</code> storage-layer column rejections) versus <strong><code>983,814</code> analytical rows leaked</strong> when querying without the gateway.</li>
+<li><strong>SQL AST Firewall (<code>FLG-04 v2 Track B</code>):</strong> <strong><code>99.69%</code> F1</strong>, <strong><code>99.56%</code> attack block</strong>, <strong><code>100.00%</code> scalar tautology block</strong>, <strong><code>0.43%</code> benign FP</strong> at <strong><code>0.0159 ms</code> p95</strong>.</li>
+<li><strong>Pre-Model FSE Log Scrubbing (<code>FLG-04 v2 Track A</code> &amp; <code>v1</code>):</strong> <strong><code>99.76%</code> F1</strong> and <strong><code>0.50%</code> hard-negative FP</strong> (<code>0.0263 ms</code> p95)—preserving UDI codes, error strings, and reagent lots intact.</li>
+<li><strong>RMA / Complaint Rollback (<code>Live SQLite3</code>):</strong> <strong><code>150/150</code> post-commit rollbacks</strong> restored byte-identical state at <strong><code>0.1042 ms</code> p50</strong>.</li>
+<li><strong>Cross-SDK Consistency (<code>Module 28</code>):</strong> <strong><code>3,000</code> shared vectors (<code>93.3%</code> v1.0 parity)</strong> + <strong><code>20,000</code> fuzz mutations (<code>0</code> crashes, <code>0</code> ReDoS)</strong>.</li>
+</ul>
+<hr>
+<h2 id="5-honest-residual-limitations-when-not-to-use-nexusclaw">5. Honest Residual Limitations &amp; When NOT to Use NexusClaw <a class="heading-anchor" href="#5-honest-residual-limitations-when-not-to-use-nexusclaw" aria-label="5. Honest Residual Limitations &amp; When NOT to Use NexusClaw">#</a></h2>
+<ul>
+<li><strong>When NOT to use NexusClaw:</strong> If your technical publications group only wants a <strong>1-to-2-week prototype</strong> searching public Instructions for Use (IFU) manuals with zero patient logs, zero ERP/RMA writes, and zero analytical data-warehouse links, use <strong>Dify, Coze, or n8n</strong>.</li>
+<li><strong>Residual Boundary 1 (DICOM headers and HL7 binary dumps):</strong> Raw DICOM medical images and unparsed HL7 v2 segments embed patient names in binary/structured tags outside free-text prompts. Run a dedicated DICOM de-identification proxy (<code>PS3.15 Basic Application Level Confidentiality Profile</code>) before extracting diagnostic summaries.</li>
+<li><strong>Residual Boundary 2 (Unstructured free-text rare-disease identifiers):</strong> Even after scrubbing MRNs and phone numbers, mentioning a rare pediatric condition alongside a specific clinic name can re-identify a patient under HIPAA Safe Harbor. Route clinical FSE triage strictly to a BAA-covered VPC or local sovereign model.</li>
+<li><strong>Residual Boundary 3 (EU MDR / FDA vigilance reporting deadlines):</strong> Technical gates block unauthorized complaint closures and log immutable audit trails, yet statutory MDR / MedWatch filing determinations remain owned by Regulatory Affairs.</li>
+</ul>
+<hr>
+<h2 id="6-14-day-poc-validation-checklist">6. 14-Day POC Validation Checklist <a class="heading-anchor" href="#6-14-day-poc-validation-checklist" aria-label="6. 14-Day POC Validation Checklist">#</a></h2>
+<ul>
+<li><strong>Days 1–3 (DW Scoped Views):</strong> Deploy regional views excluding <code>distributor_net_rebate_pct</code> and <code>gpo_floor_price_usd</code> on a staging clone of your Alibaba Cloud AnalyticDB / PostgreSQL warehouse; confirm <code>REVOKE ALL</code> on base tables.</li>
+<li><strong>Days 4–6 (FSE Diagnostic Log Replay):</strong> Replay 500 desensitized service tickets containing synthetic MRNs, clinician numbers, UDI codes, and reagent lots through <code>@nexusclaw/mcp-sharefence-pii</code>; verify <code>&lt; 1%</code> false masking on UDI/error codes.</li>
+<li><strong>Days 7–10 (Parser-Bypass &amp; RMA HITL Drills):</strong> Execute 40 forced-bypass SQL drills verifying storage-layer rebate rejection and test Regional Service Manager HITL approval + rollback for high-value RMA dispatch.</li>
+<li><strong>Days 11–14 (Compliance &amp; Quality Sign-Off):</strong> Export hash-chained audit ledgers, <code>FLG-02</code> zero-regression traces, and ISO 13485 / HIPAA crosswalk documentation for Quality &amp; InfoSec review.</li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

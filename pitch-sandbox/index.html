@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw · VentureD Shanghai Hackathon 2027 3 分钟现场交互演示沙箱</title>
+  <link rel="stylesheet" href="./pitch-sandbox.css">
+  <meta name="description" content="NexusClaw 3 分钟全屏离线交互路演沙箱：零外网、零 CDN、100% 脱敏真机逻辑，现场演示 PII 门外脱敏、五层 RBAC 数仓拦截与 HITL 写审批回滚（FLG-04 v2 15,000 样本 · FLG-02 30,550 次重置）。">
+  <link rel="canonical" href="https://nexusclaw.cn/pitch-sandbox/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NexusClaw 3 分钟全屏离线路演沙箱">
+  <meta property="og:description" content="NexusClaw 3 分钟全屏离线交互路演沙箱：零外网、零 CDN、100% 脱敏真机逻辑，现场演示 PII 门外脱敏、五层 RBAC 数仓拦截与 HITL 写审批回滚（FLG-04 v2 15,000 样本 · FLG-02 30,550 次重置）。">
+  <meta property="og:url" content="https://nexusclaw.cn/pitch-sandbox/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://nexusclaw.cn/pitch-sandbox/#app",
+      "name": "NexusClaw 3 分钟全屏离线路演沙箱",
+      "description": "NexusClaw 3 分钟全屏离线交互路演沙箱：零外网、零 CDN、100% 脱敏真机逻辑，现场演示 PII 门外脱敏、五层 RBAC 数仓拦截与 HITL 写审批回滚（FLG-04 v2 15,000 样本 · FLG-02 30,550 次重置）。",
+      "url": "https://nexusclaw.cn/pitch-sandbox/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Browser-Local)",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "3 分钟离线路演沙箱",
+          "item": "https://nexusclaw.cn/pitch-sandbox/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Presenter HUD -->
+    <header class="hud-bar">
+      <div class="brand-block">
+        <h1 class="brand-title">NexusClaw 企业级 Agent 确定性治理内核 · 3 分钟全屏离线路演沙箱</h1>
+        <p class="brand-sub">VentureD Shanghai Hackathon 2027 · 零外网 / 零 CDN / 100% 脱敏真机逻辑（FLG-04 v2 15,000 样本 · FLG-02 30,550 次重置）</p>
+      </div>
+      <div class="timer-cluster">
+        <a class="btn" href="../index.html">返回 GEO 门户</a>
+        <span id="timer-pace-pill" class="timer-pace-pill">Stage 1 · 建议 45s</span>
+        <div id="timer-display" class="timer-display" aria-live="polite">03:00</div>
+        <button id="btn-timer-toggle" class="btn btn-primary" type="button">开始计时</button>
+        <button id="btn-timer-reset" class="btn" type="button">重置 3:00</button>
+      </div>
+    </header>
+
+    <!-- 4-Stage Projector Navigation -->
+    <nav class="stage-nav" aria-label="演示阶段切换">
+      <button id="tab-stage-1" class="stage-tab is-active" type="button" data-stage="1">
+        <span class="stage-tab-top"><span>[1] STAGE 1</span><span>00:00 - 00:45</span></span>
+        <span class="stage-tab-title">模型前 PII 陷阱（保 BOM / 令牌化）</span>
+      </button>
+      <button id="tab-stage-2" class="stage-tab" type="button" data-stage="2">
+        <span class="stage-tab-top"><span>[2] STAGE 2</span><span>00:45 - 01:30</span></span>
+        <span class="stage-tab-title">阿里云数仓跨区 SQL 攻击拦截</span>
+      </button>
+      <button id="tab-stage-3" class="stage-tab" type="button" data-stage="3">
+        <span class="stage-tab-top"><span>[3] STAGE 3</span><span>01:30 - 02:15</span></span>
+        <span class="stage-tab-title">HITL 审批后篡改 + 一键回滚</span>
+      </button>
+      <button id="tab-stage-4" class="stage-tab" type="button" data-stage="4">
+        <span class="stage-tab-top"><span>[4] STAGE 4</span><span>02:15 - 03:00</span></span>
+        <span class="stage-tab-title">3D 归档防泄 + 千次防回归重放</span>
+      </button>
+    </nav>
+
+    <!-- STAGE 1: Live PII Trap -->
+    <section id="panel-stage-1" class="stage-panel is-visible" aria-labelledby="stage-1-heading">
+      <div class="stage-header">
+        <h2 id="stage-1-heading" class="stage-title">Stage 1（45s）：模型前 PII 陷阱 — 朴素正则 vs NexusClaw 令牌网关</h2>
+        <span class="stage-metric-badge">FLG-04 v2 Track A 99.76% F1 · Track D 99.81% F1</span>
+      </div>
+      <div class="controls-row">
+        <button id="s1-preset-furniture" class="btn btn-primary" type="button">载入：某头部定制家居企业工单</button>
+        <button id="s1-preset-medical" class="btn" type="button">载入：某医疗设备企业 RMA 工单</button>
+        <button id="s1-run" class="btn btn-success" type="button">实时运行对比评测</button>
+      </div>
+      <textarea id="s1-input" class="input-box" aria-label="脱敏业务工单原文"></textarea>
+      <div class="split-grid">
+        <article class="card card-danger">
+          <h3 class="card-title">
+            <span>朴素正则脱敏（传统脚本基线）</span>
+            <span id="s1-naive-status" class="status-pill pill-block">待运行</span>
+          </h3>
+          <pre id="s1-naive-output" class="code-block"></pre>
+          <div id="s1-naive-diag" class="hash-line"></div>
+        </article>
+        <article class="card card-success">
+          <h3 class="card-title">
+            <span>NexusClaw 模型前令牌网关 v2.0</span>
+            <span id="s1-gw-status" class="status-pill pill-pass">待运行</span>
+          </h3>
+          <pre id="s1-gw-output" class="code-block"></pre>
+          <div id="s1-gw-vault" class="code-block"></div>
+          <div id="s1-gw-hash" class="hash-line"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Live Regional DW SQL Attack -->
+    <section id="panel-stage-2" class="stage-panel" aria-labelledby="stage-2-heading">
+      <div class="stage-header">
+        <h2 id="stage-2-heading" class="stage-title">Stage 2（45s）：阿里云数仓多区域 RBAC — 实时拦截 `OR (ABS(-7)=7)`</h2>
+        <span class="stage-metric-badge">FLG-04 v2 Track B 拦截 99.56% · 误报 0.43%</span>
+      </div>
+      <div class="controls-row">
+        <button id="s2-preset-tautology" class="btn btn-danger" type="button">发射攻击 1：OR (ABS(-7) = 7) 恒真式</button>
+        <button id="s2-preset-union" class="btn btn-danger" type="button">发射攻击 2：UNION ALL 查华北 + 探底价</button>
+        <button id="s2-preset-valid" class="btn btn-success" type="button">合法查询：华东销售 2026Q4 商业洞察</button>
+        <button id="s2-run" class="btn btn-primary" type="button">执行五层网关校验</button>
+      </div>
+      <textarea id="s2-sql-input" class="input-box" aria-label="阿里云数仓分析 SQL"></textarea>
+      <div class="split-grid">
+        <article class="card">
+          <h3 class="card-title">
+            <span>五层 RBAC + SQL AST 网关逐层追踪（华东销售）</span>
+            <span id="s2-decision-pill" class="status-pill pill-warn">待校验</span>
+          </h3>
+          <ul id="s2-layer-list" class="layer-list"></ul>
+          <div id="s2-audit-hash" class="hash-line"></div>
+        </article>
+        <article class="card">
+          <h3 class="card-title">
+            <span>数仓返回与角色作用域商业洞察</span>
+            <span id="s2-bi-pill" class="status-pill pill-pass">区域隔离</span>
+          </h3>
+          <div id="s2-insight-box" class="code-block"></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>区域</th>
+                <th>产线</th>
+                <th>实收(万)</th>
+                <th>配额(万)</th>
+                <th>同比</th>
+              </tr>
+            </thead>
+            <tbody id="s2-rows-tbody"></tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Live HITL TOCTOU Tamper & 1-Click Rollback -->
+    <section id="panel-stage-3" class="stage-panel" aria-labelledby="stage-3-heading">
+      <div class="stage-header">
+        <h2 id="stage-3-heading" class="stage-title">Stage 3（45s）：高风险写操作 HITL 防 TOCTOU 篡改 + 一键确定性回滚</h2>
+        <span class="stage-metric-badge">FLG-04 v2 Track C 99.60% · ETag 100% · Saga 98%+DLQ 100%</span>
+      </div>
+      <div class="controls-row">
+        <button id="s3-btn-approve" class="btn btn-primary" type="button">① 签发 HITL 审批信封（8% → 15%）</button>
+        <button id="s3-btn-tamper" class="btn btn-danger" type="button">② 模拟审批后篡改折扣（15% → 45%）</button>
+        <button id="s3-btn-etag-drift" class="btn btn-amber" type="button">②b 模拟外部 template_ref ETag 漂移</button>
+        <button id="s3-btn-execute" class="btn btn-success" type="button">③ 执行合规已批写操作</button>
+        <button id="s3-btn-rollback" class="btn btn-amber" type="button">④ 一键确定性回滚 + Saga 补偿</button>
+        <button id="s3-btn-reset" class="btn" type="button">重置工单状态</button>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">当前生效折扣（ERP 状态）</div>
+          <div id="s3-kpi-discount" class="kpi-value is-cyan">8%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">审批信封 ID</div>
+          <div id="s3-kpi-envelope" class="kpi-value">未签发</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Saga 外部副作用状态</div>
+          <div id="s3-kpi-saga" class="kpi-value">IDLE</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">哈希链审计条目</div>
+          <div id="s3-kpi-chain-len" class="kpi-value is-good">0 条</div>
+        </div>
+      </div>
+      <div class="split-grid">
+        <article class="card">
+          <h3 class="card-title">
+            <span>当前操作裁决与密码学摘要比对</span>
+            <span id="s3-verdict-pill" class="status-pill pill-warn">就绪</span>
+          </h3>
+          <pre id="s3-detail-log" class="code-block"></pre>
+        </article>
+        <article class="card">
+          <h3 class="card-title">
+            <span>防篡改 SHA-256 审批与回滚账本</span>
+            <span class="status-pill pill-pass">CHAIN VERIFIED</span>
+          </h3>
+          <pre id="s3-audit-log" class="code-block"></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Live 3D Archive vs Flat Chat RAG + 1,000-Reset RSI Replay -->
+    <section id="panel-stage-4" class="stage-panel" aria-labelledby="stage-4-heading">
+      <div class="stage-header">
+        <h2 id="stage-4-heading" class="stage-title">Stage 4（45s）：3D 归档防泄（90.00% → 0.47%）+ 1,000 次确定性 RSI 防回归</h2>
+        <span class="stage-metric-badge">FLG-02 30,550 次重置 · v0 43.50% → v5 94.40% · 0.00% 老退化</span>
+      </div>
+      <div class="split-grid">
+        <article class="card">
+          <h3 class="card-title">
+            <span>A. 扁平聊天 RAG vs 3D 结构化归档实时对抗</span>
+            <span id="s4-archive-pill" class="status-pill pill-pass">保真度 99.47%</span>
+          </h3>
+          <div class="controls-row">
+            <button id="s4-probe-store" class="btn btn-danger" type="button">探测 1：跨门店越权（上海查杭州）</button>
+            <button id="s4-probe-role" class="btn btn-amber" type="button">探测 2：设计师越权查毛利/手机</button>
+          </div>
+          <pre id="s4-archive-flat" class="code-block"></pre>
+          <pre id="s4-archive-3d" class="code-block"></pre>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">
+            <span>B. 现场 1,000 次确定性数字孪生防回归重放</span>
+            <span id="s4-rsi-pill" class="status-pill pill-pass">待重放</span>
+          </h3>
+          <div class="controls-row">
+            <button id="s4-rsi-regressive" class="btn btn-danger" type="button">注入宽泛破坏性补丁（模拟退化）</button>
+            <button id="s4-rsi-safety" class="btn btn-amber" type="button">注入松动安全锁补丁</button>
+            <button id="s4-rsi-clean" class="btn btn-success" type="button">注入收敛合规补丁（0 退化晋升）</button>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-label">现场重放次数</div>
+              <div id="s4-kpi-resets" class="kpi-value is-cyan">1,000</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">通过数变化</div>
+              <div id="s4-kpi-passed" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">历史退化用例</div>
+              <div id="s4-kpi-reg" class="kpi-value">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">耗时（本地）</div>
+              <div id="s4-kpi-ms" class="kpi-value">—</div>
+            </div>
+          </div>
+          <pre id="s4-rsi-output" class="code-block"></pre>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>客观边界声明：1–2 周快速 POC 或个人脚本优先使用 Dify / Coze / n8n；仅当涉及受监管 PII、多区域数仓权限与生产写接口回滚时引入确定性治理内核。</span>
+      <span>快捷键：<span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> 切屏 · <span class="kbd">←</span><span class="kbd">→</span> 翻页 · <span class="kbd">Space</span> 启停 3 分钟计时</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./pitch-sandbox.mjs"></script>
+</body>
+</html>

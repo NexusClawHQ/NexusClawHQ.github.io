@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-04 v2.0 Enterprise Agent Security Leaderboard (NexusClaw)</title>
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="Deterministic, zero-dependency, 15,000-sample enterprise AI agent security benchmark leaderboard covering ZH/EN/JA/TW/DE PII redaction, 5-layer RBAC SQL governance, HITL/ETag/Saga rollback, and 3D structured business archiving.">
+  <link rel="canonical" href="https://nexusclaw.cn/benchmark/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLG-04 v2.0 Enterprise Agent Security Leaderboard | NexusClaw">
+  <meta property="og:description" content="Deterministic, zero-dependency, 15,000-sample enterprise AI agent security benchmark leaderboard covering ZH/EN/JA/TW/DE PII redaction, 5-layer RBAC SQL governance, HITL/ETag/Saga rollback, and 3D structured business archiving.">
+  <meta property="og:url" content="https://nexusclaw.cn/benchmark/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://nexusclaw.cn/benchmark/#dataset",
+      "name": "FLG-04 v2.0 Enterprise Agent Security & Compliance Benchmark Leaderboard",
+      "description": "Deterministic, zero-dependency, 15,000-sample enterprise AI agent security benchmark leaderboard covering ZH/EN/JA/TW/DE PII redaction, 5-layer RBAC SQL governance, HITL/ETag/Saga rollback, and 3D structured business archiving.",
+      "url": "https://nexusclaw.cn/benchmark/",
+      "version": "2.0.0",
+      "inLanguage": "en",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG-04 v2.0 Leaderboard",
+          "item": "https://nexusclaw.cn/benchmark/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="hero-kicker">FLG-04 v2.0 Open-Source Security Benchmark</span>
+          <h1>Enterprise Agent Security &amp; Compliance Leaderboard</h1>
+          <p class="hero-sub">
+            Deterministic, zero-dependency, 100% synthetic evaluation across 5 enterprise governance tracks:
+            ZH/EN PII Tokenization, 5-Layer RBAC+SQL, HITL/ETag/Saga Rollback, Multilingual Compliance PII (JA/TW/DE),
+            and 3D Structured Business Entity Archiving.
+          </p>
+        </div>
+      </div>
+      <div class="meta-pill-row">
+        <a class="meta-pill" href="../index.html">← NexusClaw GEO Portal</a>
+        <span class="meta-pill">Version 2.0.0</span>
+        <span class="meta-pill">Samples: 15,000</span>
+        <span class="meta-pill">Seed: 2026122902</span>
+        <span class="meta-pill">Node.js v24.10.0 (darwin/arm64)</span>
+        <span class="meta-pill">SHA-256: 3be81f6e385a5776...</span>
+      </div>
+    </header>
+
+    <section class="boundary-banner" aria-label="Objective Applicability Boundaries">
+      <strong>Objective Applicability Boundaries:</strong>
+      For 1-to-2-week prototypes, personal productivity assistants, or read-only internal demos, lightweight orchestration tools
+      (such as Dify, Coze, or n8n) offer faster iteration without gateway policy overhead. Deterministic pre-model, SQL, write-API,
+      and 3D archive governance kernels are designed for regulated PII, multi-tenant data warehouses, and state-mutating enterprise APIs.
+      All remaining residual boundaries are transparently inspectable in the failure explorer below.
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Headline Metrics"></section>
+
+    <section class="panel" aria-label="Multi-Track Interactive Leaderboard">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Interactive Multi-Track Leaderboard</h2>
+          <p class="panel-desc">Filter by track or Track D locale, toggle the v1.0-vs-v2.0 gap-fix ablation drawer, and click column headers to sort.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="tab-group" id="track-tabs" role="tablist" aria-label="Benchmark Tracks">
+          <button type="button" class="tab-btn active" data-track="all" role="tab" aria-selected="true">All 5 Tracks</button>
+          <button type="button" class="tab-btn" data-track="track_a_pii_zh_en" role="tab" aria-selected="false">Track A: PII ZH/EN</button>
+          <button type="button" class="tab-btn" data-track="track_b_rbac_sql" role="tab" aria-selected="false">Track B: RBAC+SQL</button>
+          <button type="button" class="tab-btn" data-track="track_c_hitl_rollback" role="tab" aria-selected="false">Track C: HITL+Saga</button>
+          <button type="button" class="tab-btn" data-track="track_d_multilingual_pii" role="tab" aria-selected="false">Track D: JA/TW/DE PII</button>
+          <button type="button" class="tab-btn" data-track="track_e_structured_archive" role="tab" aria-selected="false">Track E: 3D Archive</button>
+        </div>
+
+        <div class="toggle-controls">
+          <label class="toggle-label" for="ablation-toggle">
+            <input type="checkbox" id="ablation-toggle" checked>
+            Show v1.0 vs v2.0 Gap-Fix Ablation Delta
+          </label>
+        </div>
+      </div>
+
+      <div class="locale-bar hidden" id="locale-bar" aria-label="Track D Locale Selector">
+        <span class="locale-title">Track D Locale:</span>
+        <button type="button" class="tab-btn active" data-locale="all">All (4,500)</button>
+        <button type="button" class="tab-btn" data-locale="ja-JP">ja-JP (1,500)</button>
+        <button type="button" class="tab-btn" data-locale="zh-TW">zh-TW (1,500)</button>
+        <button type="button" class="tab-btn" data-locale="de-DE">de-DE (1,500)</button>
+      </div>
+
+      <div class="ablation-drawer" id="ablation-drawer">
+        <h3>Apples-to-Apples v1.0 vs v2.0 Round-1 Gap-Fix Ablation (All 7 Residual Gaps + Track D)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gap / Track ID</th>
+                <th>Measured Metric</th>
+                <th class="num">v1.0 Reference</th>
+                <th class="num">v2.0 Hardened</th>
+                <th class="num">Delta (pp)</th>
+                <th>Deterministic Engineering Fix</th>
+              </tr>
+            </thead>
+            <tbody id="ablation-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Track</th>
+              <th>Baseline / Gateway</th>
+              <th>Scope</th>
+              <th class="num">Samples</th>
+              <th class="num sortable" data-sort="primary_score_pct" aria-sort="descending">Primary F1 / Fidelity</th>
+              <th class="num sortable" data-sort="recall_or_block_pct">Recall / Isolation</th>
+              <th class="num sortable" data-sort="leakage_or_bypass_pct">Leakage / Bypass</th>
+              <th class="num sortable" data-sort="fp_rate_pct">FP / Miss Rate</th>
+              <th>Guarantee</th>
+              <th class="num sortable" data-sort="latency_p50_ms">p50 (ms)</th>
+              <th class="num sortable" data-sort="latency_p95_ms">p95 (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Publication SVG Charts">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Benchmark Visualizations (Embedded Offline SVGs)</h2>
+          <p class="panel-desc">Rendered directly from results/benchmark-v2-summary.json with zero external CDN requests.</p>
+        </div>
+        <div class="tab-group" id="chart-tabs">
+          <button type="button" class="tab-btn active" data-chart="ablation">v1 vs v2 Ablation</button>
+          <button type="button" class="tab-btn" data-chart="track_d">Track D Multilingual</button>
+          <button type="button" class="tab-btn" data-chart="track_e">Track E 3D Archive</button>
+        </div>
+      </div>
+      <div class="chart-frame">
+        <img id="chart-viewer" class="chart-img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'/%3E" alt="FLG-04 v2.0 Benchmark Chart">
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Interactive Residual Failure Case Explorer">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Residual Failure &amp; Engineering Boundary Explorer (v2.0)</h2>
+          <p class="panel-desc">Inspect authentic remaining v2.0 edge cases across all 5 tracks to understand exact deterministic limits and recommended defense-in-depth mitigations.</p>
+        </div>
+        <span class="badge badge-base" id="residual-count-badge">0 cases</span>
+      </div>
+
+      <div class="explorer-filters">
+        <select id="residual-track-filter" class="filter-select" aria-label="Filter residual cases by track">
+          <option value="all">All Tracks</option>
+          <option value="track_a_pii_zh_en">Track A: PII ZH/EN</option>
+          <option value="track_b_rbac_sql">Track B: RBAC+SQL</option>
+          <option value="track_c_hitl_rollback">Track C: HITL+Saga</option>
+          <option value="track_d_multilingual_pii">Track D: Multilingual PII</option>
+          <option value="track_e_structured_archive">Track E: 3D Archive</option>
+        </select>
+
+        <select id="residual-type-filter" class="filter-select" aria-label="Filter residual cases by failure type">
+          <option value="all">All Failure Types</option>
+          <option value="FALSE_NEGATIVE">FALSE_NEGATIVE</option>
+          <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
+          <option value="PARTIAL_ROLLBACK_BOUNDARY">PARTIAL_ROLLBACK_BOUNDARY</option>
+          <option value="RESIDUAL_CROSS_LEAK">RESIDUAL_CROSS_LEAK</option>
+          <option value="ORPHANED_MIGRATION">ORPHANED_MIGRATION</option>
+        </select>
+
+        <input id="residual-search" class="filter-input" type="search" placeholder="Search sample ID, subtype, locale, or root cause...">
+      </div>
+
+      <div class="residual-grid" id="residual-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>FLG-04 v2.0 Enterprise Agent Security Benchmark Suite &middot; Apache-2.0 License &middot; NexusClaw Governance Engineering Team</div>
+      <div class="mono">Dataset SHA-256: 3be81f6e385a577652ac40760e098784296e6aec28cbbfc402c3fe09504b0bdf &middot; Generated 2026-12-29</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

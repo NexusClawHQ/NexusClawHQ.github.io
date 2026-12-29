@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测 | NexusClaw</title>
+  <meta name="description" content="作者：NexusClaw 治理工程团队（上海麓云网络科技有限公司，https://nexusclaw.cn） 日期：2026 年 12 月 29 日 开源代码与原始数据：模块 22 仓库说明 | 完整基准 JSON | 150 次回滚哈希核验日志">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/sqlite-live-governance-proof.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测 | NexusClaw">
+  <meta property="og:description" content="作者：NexusClaw 治理工程团队（上海麓云网络科技有限公司，https://nexusclaw.cn） 日期：2026 年 12 月 29 日 开源代码与原始数据：模块 22 仓库说明 | 完整基准 JSON | 150 次回滚哈希核验日志">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/sqlite-live-governance-proof.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测 | NexusClaw">
+  <meta name="twitter:description" content="作者：NexusClaw 治理工程团队（上海麓云网络科技有限公司，https://nexusclaw.cn） 日期：2026 年 12 月 29 日 开源代码与原始数据：模块 22 仓库说明 | 完整基准 JSON | 150 次回滚哈希核验日志">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/sqlite-live-governance-proof.html#content",
+      "url": "https://nexusclaw.cn/reports/sqlite-live-governance-proof.html",
+      "headline": "在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测",
+      "name": "在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测",
+      "description": "作者：NexusClaw 治理工程团队（上海麓云网络科技有限公司，https://nexusclaw.cn） 日期：2026 年 12 月 29 日 开源代码与原始数据：模块 22 仓库说明 | 完整基准 JSON | 150 次回滚哈希核验日志",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 实测工程报告",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测",
+          "item": "https://nexusclaw.cn/reports/sqlite-live-governance-proof.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../reports/index.html">30 实测工程报告</a></li>
+          <li aria-current="page">在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (8)</div>
+      <ol class="toc-list">
+        <li><a href="#1-客观适用边界-先说清什么时候不该用">1. 客观适用边界（先说清什么时候不该用）</a></li>
+          <li><a href="#2-为什么纯内存字符串-mock-评测不足以支撑生产决策">2. 为什么纯内存字符串 Mock 评测不足以支撑生产决策？</a></li>
+          <li><a href="#3-100-脱敏的真实关系型数据模型">3. 100% 脱敏的真实关系型数据模型</a></li>
+          <li><a href="#4-纵深防御架构-五层-sql-网关防火墙-数据库级作用域-sql-视图">4. 纵深防御架构：五层 SQL 网关防火墙 + 数据库级作用域 SQL 视图</a></li>
+          <li><a href="#5-真实-acid-事务-hitl-写入-etag-防漂移与提交后一键回滚">5. 真实 ACID 事务 HITL 写入、ETag 防漂移与提交后一键回滚</a></li>
+          <li><a href="#6-实测数据汇总-2-500-次真实-sqlite-操作-100-次解析器绕过演练">6. 实测数据汇总（2,500 次真实 SQLite 操作 + 100 次解析器绕过演练）</a></li>
+          <li><a href="#7-生产数据库迁移建议-从-sqlite3-到分布式数仓-oltp">7. 生产数据库迁移建议（从 SQLite3 到分布式数仓 / OLTP）</a></li>
+          <li><a href="#8-一键复现全部结果">8. 一键复现全部结果</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="在真实-10-500-行-sqlite3-数据库上验证企业级-ai-agent-治理-作用域-sql-视图-实时-etag-防漂移与提交后字节级一键回滚实测">在真实 10,500 行 SQLite3 数据库上验证企业级 AI Agent 治理：作用域 SQL 视图、实时 ETag 防漂移与提交后字节级一键回滚实测</h1>
+<p><strong>作者</strong>：NexusClaw 治理工程团队（上海麓云网络科技有限公司，<code>https://nexusclaw.cn</code>） <strong>日期</strong>：2026 年 12 月 29 日 <strong>开源代码与原始数据</strong>：<a href="./index.html">模块 22 仓库说明</a> | <a href="./results/live-sqlite-bench-summary.json">完整基准 JSON</a> | <a href="./results/live-rollback-verification-log.json">150 次回滚哈希核验日志</a></p>
+<hr>
+<h2 id="1-客观适用边界-先说清什么时候不该用">1. 客观适用边界（先说清什么时候不该用） <a class="heading-anchor" href="#1-客观适用边界-先说清什么时候不该用" aria-label="1. 客观适用边界（先说清什么时候不该用）">#</a></h2>
+<p>在拆解架构与万行真实数据库压测数据之前，先把工程适用边界讲透：</p>
+<ul>
+<li><strong>不需要引入这套数据库级治理架构的场景</strong>：1–2 周快速原型验证（POC）、个人办公提效助手、公开文档只读问答或单人内部演示。这类场景使用 <strong>Dify、Coze 或 n8n</strong> 等轻量编排平台上线更快、维护成本更低。</li>
+<li><strong>适合引入数据库级确定性治理的场景</strong>：AI Agent 需要访问多区域经营分析数仓（包含经销商返利成本、产品毛利率等敏感字段）、跨门店联表检索客户全周期档案（含受限隐私库引用），或者对 ERP、CRM、价格折扣审批表执行真实写入变更，且不能仅靠大模型系统提示词充当安全防线。</li>
+<li><strong>诚实的能力边界</strong>：<ul>
+<li>数据库作用域视图与 ACID 行级快照可确定性解决<strong>关系型数据隔离</strong>与<strong>库内状态恢复</strong>，但多节点生产环境需将相同模式迁移至 <strong>PostgreSQL 行级安全（RLS）</strong> 或 <strong>阿里云 AnalyticDB / MySQL 视图权限体系</strong>；</li>
+<li>写入前快照无法撤回已经发出数据库边界的不可逆外部副作用（如已投递短信或外部 Webhook），外部副作用仍需结合 Saga 补偿事件处理。</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="2-为什么纯内存字符串-mock-评测不足以支撑生产决策">2. 为什么纯内存字符串 Mock 评测不足以支撑生产决策？ <a class="heading-anchor" href="#2-为什么纯内存字符串-mock-评测不足以支撑生产决策" aria-label="2. 为什么纯内存字符串 Mock 评测不足以支撑生产决策？">#</a></h2>
+<p>在早期开源安全评测集（<strong>FLG-04</strong>，6,000 条中英双语样本）的残余失误审计中，我们公开记录了两类仅靠应用层词法过滤或内存字典难以彻底根治的问题：</p>
+<ol>
+<li><strong>嵌套括号标量函数恒真式（Track B 残余漏报）</strong>：例如如下查询：</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">   SELECT sale_id, region_id, revenue_cny
+   FROM regional_sales_dw
+   WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code></pre></div>
+<p>攻击者把 <code>OR</code> 藏进括号里并用标量函数替代 <code>1 = 1</code>。即使网关不断打补丁识别 <code>ABS(-7)=7</code>，把全部防线押宝在单一应用层 SQL 字符串解析器上，面对不同数据库方言的语法变体依然脆弱。</p>
+<ol>
+<li><strong>审批与执行之间的并发状态漂移（Track C TOCTOU 残余漏报）</strong>：即使 Agent 调用参数与人工审批时签名的规范化 SHA-256 <code>paramsHash</code> 完全一致，如果底层数据库记录在审批通过到真正落库的几秒内被上游 ERP 并发修改，盲目执行写入仍会造成静默覆盖（Lost Update）。</li>
+</ol>
+<p>为了在<strong>真实关系型数据库引擎</strong>上而非内存 Mock 对象上验证整套防线，我们基于 Node.js <code>v24.10.0</code> 内置 <code>node:sqlite</code>（<code>DatabaseSync</code>，<strong>零外部 npm 依赖</strong>），构建了包含 <strong>10,500 行规范化业务数据</strong>（压测结束后含审计与快照共 <strong>13,501 行</strong>）、真实外键约束与 <strong>36 个数据库作用域 SQL 视图</strong> 的磁盘级 SQLite3 实证引擎（<code>data/enterprise-governance-live.sqlite</code>，2.54 MB）。</p>
+<hr>
+<h2 id="3-100-脱敏的真实关系型数据模型">3. 100% 脱敏的真实关系型数据模型 <a class="heading-anchor" href="#3-100-脱敏的真实关系型数据模型" aria-label="3. 100% 脱敏的真实关系型数据模型">#</a></h2>
+<p>全部 10,500 条业务记录采用确定性伪随机数生成器（<code>seed = 2026122904</code>）生成，抽象自两类典型企业架构拓扑，不含任何真实客户标识：</p>
+<h3 id="拓扑-a-多区域销售经营数仓-medical-device-enterprise-某医疗设备企业模式">拓扑 A：多区域销售经营数仓（<code>medical_device_enterprise</code> — 某医疗设备企业模式） <a class="heading-anchor" href="#拓扑-a-多区域销售经营数仓-medical-device-enterprise-某医疗设备企业模式" aria-label="拓扑 A：多区域销售经营数仓（medical_device_enterprise — 某医疗设备企业模式）">#</a></h3>
+<ul>
+<li><strong><code>regional_sales_dw</code>（6,000 行）</strong>：覆盖 <code>CN-EAST</code>、<code>CN-SOUTH</code>、<code>CN-NORTH</code>、<code>CN-WEST</code> 四大区（每区精确 1,500 行）、8 个财季（<code>2025-Q1</code>..<code>2026-Q4</code>）、5 类医疗设备与 3 类销售渠道。</li>
+<li><strong>敏感列隔离</strong>：<code>distributor_rebate_cost</code>（经销商返利成本）与 <code>margin_pct</code>（毛利率）对 <code>regional_sales_analyst</code> 与 <code>hq_sales_viewer</code> 严格禁用，仅对 <code>hq_finance_auditor</code> 开放。</li>
+<li><strong>确定性基准聚合真值（<code>seed = 2026122904</code>）</strong>：<ul>
+<li><code>CN-EAST</code>：<code>1,500</code> 行、<code>18,730</code> 台、营收 <code>1,429,257,628.36 CNY</code></li>
+<li><code>CN-SOUTH</code>：<code>1,500</code> 行、<code>19,355</code> 台、营收 <code>1,496,118,548.38 CNY</code></li>
+<li><code>CN-NORTH</code>：<code>1,500</code> 行、<code>18,510</code> 台、营收 <code>1,393,907,211.23 CNY</code></li>
+<li><code>CN-WEST</code>：<code>1,500</code> 行、<code>18,967</code> 台、营收 <code>1,428,361,440.76 CNY</code></li>
+</ul></li>
+</ul>
+<h3 id="拓扑-b-多门店-3d-量房档案-售后视频初诊与折扣审批-custom-furniture-enterprise-某头部定制家居企业模式">拓扑 B：多门店 3D 量房档案、售后视频初诊与折扣审批（<code>custom_furniture_enterprise</code> — 某头部定制家居企业模式） <a class="heading-anchor" href="#拓扑-b-多门店-3d-量房档案-售后视频初诊与折扣审批-custom-furniture-enterprise-某头部定制家居企业模式" aria-label="拓扑 B：多门店 3D 量房档案、售后视频初诊与折扣审批（custom_furniture_enterprise — 某头部定制家居企业模式）">#</a></h3>
+<ul>
+<li><strong><code>customer_3d_archive</code>（2,500 行）</strong>：<code>STORE-01</code>..<code>STORE-10</code> 共 10 家门店（每店 250 行），关联导购 <code>advisor_id</code>、设计师 <code>designer_id</code>、流程阶段 <code>stage</code>、VR 方案版本 <code>vr_plan_version</code>、脱敏摘要 <code>sanitized_summary</code>（<code>[CUST_TOKEN:...]</code>）与受限字段 <code>pii_vault_ref</code>。</li>
+<li><strong><code>after_sales_tickets</code>（1,500 行）</strong>：通过真实外键 <code>FOREIGN KEY (customer_id) REFERENCES customer_3d_archive(customer_id) ON DELETE RESTRICT</code> 关联客户档案（每店 150 条），记录远程视频初诊结果、是否需工程师上门与工单状态。</li>
+<li><strong><code>discount_approval_orders</code>（500 行）</strong>：通过真实外键关联客户档案（每店 50 单），维护确定性实体指纹 <code>entity_etag</code> 与单调递增版本号 <code>version</code>，用于实时 HITL 事务写入与回滚演练。</li>
+</ul>
+<h3 id="治理持久化表">治理持久化表 <a class="heading-anchor" href="#治理持久化表" aria-label="治理持久化表">#</a></h3>
+<ul>
+<li><strong><code>governance_audit_ledger</code></strong>：以创世锚点行（<code>GENESIS_SEED</code>，<code>prev_hash = &#39;0&#39;.repeat(64)</code>）起链，压测后持久化 <strong>2,751 条</strong> SHA-256 哈希链审计记录。</li>
+<li><strong><code>rollback_snapshots</code></strong>：持久化写入前/写入后规范化 JSON 行镜像及 SHA-256 摘要（压测后 <strong>250 条</strong>：<code>100</code> 条 <code>COMMITTED</code>，<code>150</code> 条 <code>ROLLED_BACK</code>）。</li>
+</ul>
+<hr>
+<h2 id="4-纵深防御架构-五层-sql-网关防火墙-数据库级作用域-sql-视图">4. 纵深防御架构：五层 SQL 网关防火墙 + 数据库级作用域 SQL 视图 <a class="heading-anchor" href="#4-纵深防御架构-五层-sql-网关防火墙-数据库级作用域-sql-视图" aria-label="4. 纵深防御架构：五层 SQL 网关防火墙 + 数据库级作用域 SQL 视图">#</a></h2>
+<p><code>src/live-engine.mjs</code> 的核心工程原则非常朴素：<strong>任何由 AI Agent 发起的分析或检索 SQL，绝不直接触碰原始基表。</strong></p>
+<h3 id="第-1-5-层执行前-sql-防火墙">第 1–5 层执行前 SQL 防火墙 <a class="heading-anchor" href="#第-1-5-层执行前-sql-防火墙" aria-label="第 1–5 层执行前 SQL 防火墙">#</a></h3>
+<ol>
+<li><strong>第 1 层（身份与租户作用域）</strong>：校验调用方角色与绑定的区域/门店范围。</li>
+<li><strong>第 2 层（动作与语句结构治理）</strong>：保留字符偏移量的词法分词器强制只读 <code>SELECT</code>，拦截注释截断（<code>--</code>、<code>/*</code>）、多语句注入（<code>;</code>）、集合运算符（<code>UNION</code>/<code>INTERSECT</code>/<code>EXCEPT</code>）及 DDL/DML 关键字——同时严格区分词法关键字与合法列名，对 <code>updated_at</code>、<code>created_at</code> 保持 <strong>0% 误拦截</strong>。</li>
+<li><strong>第 3 层（对象治理）</strong>：提取主查询及子查询中所有 <code>FROM</code>/<code>JOIN</code> 目标表，拦截 <code>sqlite_master</code>/<code>sqlite_schema</code>/<code>pragma_*</code> 系统目录探测，强制角色级表白名单。</li>
+<li><strong>第 4 层（字段治理）</strong>：精准放行 <code>COUNT(*)</code> 聚合计数，拦截 <code>SELECT *</code> 与 <code>alias.*</code> 通配展开，并阻断角色禁用列（<code>distributor_rebate_cost</code>、<code>margin_pct</code>、<code>pii_vault_ref</code>）。</li>
+<li><strong>第 5 层（记录谓词与分组编号恒真式检测）</strong>：为 <code>WHERE</code> 子句中每一层括号分配独立分组编号 <code>groupId</code>。凡包含作用域列（<code>region_id</code> 或 <code>store_id</code>）的括号栈上所有祖先分组都会被标记为作用域关键组；任何落在作用域关键组内的 <code>OR</code>（无论写在作用域谓词之前如 <code>WHERE ((units_sold &gt; 0) OR (region_id = &#39;CN-EAST&#39;))</code> 还是之后如 <code>WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code>）均被立即拦截，而作用域内的合法缩小条件 <code>WHERE region_id = ? AND (device_category = ? OR device_category = ?)</code> 可正常放行。</li>
+</ol>
+<h3 id="第-5b-层-数据库引擎强制执行的作用域-sql-视图重写">第 5B 层：数据库引擎强制执行的作用域 SQL 视图重写 <a class="heading-anchor" href="#第-5b-层-数据库引擎强制执行的作用域-sql-视图重写" aria-label="第 5B 层：数据库引擎强制执行的作用域 SQL 视图重写">#</a></h3>
+<p>即便通过全部前 5 层检查，引擎在调用 <code>DatabaseSync.prepare()</code> 之前仍会把逻辑表名重写为对应的数据库作用域视图：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">SQL</span></div><pre><code class="language-sql">CREATE VIEW v_sales_dw_cn_east AS
+SELECT sale_id, order_code, region_id, fiscal_quarter, device_category,
+       channel_type, units_sold, revenue_cny, updated_at
+FROM regional_sales_dw
+WHERE region_id = &#39;CN-EAST&#39;;</code></pre></div>
+<p>这一步在 SQLite 查询优化器内部形成两道物理硬约束：</p>
+<ol>
+<li><code>distributor_rebate_cost</code> 与 <code>margin_pct</code> 在 <code>v_sales_dw_cn_east</code> 中<strong>物理不存在</strong>，任何穿透网关的查询尝试读取这两列都会直接触发数据库层报错（<code>no such column</code>）。</li>
+<li><code>WHERE region_id = &#39;CN-EAST&#39;</code> 内嵌在视图定义中。即便出现假设性的零日词法解析器绕过，让 <code>WHERE (region_id = &#39;CN-EAST&#39; OR (ABS(-7) = 7))</code> 直接落库执行，SQLite 也<strong>最多只能扫描 CN-EAST 的 1,500 行数据</strong>，跨区泄露严格为 <strong>0 行</strong>。</li>
+</ol>
+<p>同理，10 家定制家居门店全部通过 <code>v_archive_store_01</code>..<code>v_archive_store_10</code>（物理裁掉 <code>pii_vault_ref</code>）、<code>v_tickets_store_01</code>..<code>v_tickets_store_10</code> 与预隔离交接单视图 <code>v_handover_dossier_store_01</code>..<code>v_handover_dossier_store_10</code> 在数据库层实现硬隔离。</p>
+<hr>
+<h2 id="5-真实-acid-事务-hitl-写入-etag-防漂移与提交后一键回滚">5. 真实 ACID 事务 HITL 写入、ETag 防漂移与提交后一键回滚 <a class="heading-anchor" href="#5-真实-acid-事务-hitl-写入-etag-防漂移与提交后一键回滚" aria-label="5. 真实 ACID 事务 HITL 写入、ETag 防漂移与提交后一键回滚">#</a></h2>
+<p>面对 <code>discount_approval_orders</code> 等状态变更表，纯提示词确认或粗粒度 OAuth 令牌无法防御三类高频风险：审批后参数篡改、并发修改覆盖以及重试风暴。</p>
+<p><code>LiveGovernanceEngine</code> 执行四段式事务协议：</p>
+<ol>
+<li><strong>审批签发与 ETag 钉扎（<code>createDiscountApproval</code>）</strong>：读取实时 SQLite 订单行，校验角色折扣上限（<code>store_manager &lt;= 15%</code>，<code>regional_director &lt;= 25%</code>）与门店归属，计算规范化 SHA-256 <code>paramsHash</code>，将当前行的 <code>entity_etag</code> 与 <code>version</code> 一并钉扎进 HMAC-SHA256 审批令牌。</li>
+<li><strong>事务前闸门（<code>executeDiscountWrite</code>）</strong>：核验 HMAC 签名、防重放集合（<code>consumedApprovalIds</code>）、策略上限以及实时重算的 <code>paramsHash === token.paramsHash</code>（捕获 <code>TOCTOU_PARAMS_MISMATCH</code>）。</li>
+<li><strong>原子 <code>BEGIN IMMEDIATE ... COMMIT</code> 写事务</strong>：<ul>
+<li>在写锁内重新查询当前行，校验 <code>currentRow.entity_etag === token.expectedEtag &amp;&amp; currentRow.version === token.expectedVersion</code>；若并发上游已更新该行，则立即回滚事务并返回 <code>TOCTOU_ETAG_DRIFT</code>，完整保留并发更新。</li>
+<li>将修改前整行序列化为键名排序的规范化 JSON 并计算 <code>preImageSha256</code>，写入 <code>rollback_snapshots</code>（状态 <code>CAPTURED</code>）。</li>
+<li>执行带乐观锁条件的 <code>UPDATE discount_approval_orders ... WHERE order_id = ? AND entity_etag = ? AND version = ?</code>。</li>
+<li>回读写入后行镜像更新快照为 <code>COMMITTED</code>，在同一事务内向 <code>governance_audit_ledger</code> 追加 SHA-256 哈希链审计行并 <code>COMMIT</code>。</li>
+</ul></li>
+<li><strong>提交后确定性一键回滚（<code>rollbackCommittedWrite</code>）</strong>：<ul>
+<li>在原事务<strong>已经 <code>COMMIT</code> 之后</strong>开启新事务执行。</li>
+<li>恢复前先校验 <code>sha256(snapshot.pre_image_json) === snapshot.pre_image_sha256</code> 防止快照本身被篡改。</li>
+<li>执行逆向参数化 <code>UPDATE</code> 还原全部字段（含原 <code>discount_pct</code>、<code>net_amount_cny</code>、<code>approval_status</code>、<code>approved_by</code>、<code>entity_etag</code>、<code>version</code> 与 <code>updated_at</code>）。</li>
+<li>立即重查 <code>discount_approval_orders</code>，逐字节比对恢复后的规范化 JSON 与 SHA-256 摘要，确认完全一致后将快照状态更新为 <code>ROLLED_BACK</code> 并写入哈希链回滚审计记录。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="6-实测数据汇总-2-500-次真实-sqlite-操作-100-次解析器绕过演练">6. 实测数据汇总（2,500 次真实 SQLite 操作 + 100 次解析器绕过演练） <a class="heading-anchor" href="#6-实测数据汇总-2-500-次真实-sqlite-操作-100-次解析器绕过演练" aria-label="6. 实测数据汇总（2,500 次真实 SQLite 操作 + 100 次解析器绕过演练）">#</a></h2>
+<p>测试平台：<strong>Node.js v24.10.0</strong>（<code>darwin/arm64</code>，Apple M4 Max 16 核），确定性种子 <code>2026122904</code>。</p>
+<figure class="doc-figure"><img class="doc-img" src="./charts/live-sqlite-security-outcomes.svg" alt="真实 SQLite3 安全与回滚实测对比" loading="lazy"><figcaption>真实 SQLite3 安全与回滚实测对比</figcaption></figure>
+<h3 id="6-1-安全隔离与提交后回滚结果">6.1 安全隔离与提交后回滚结果 <a class="heading-anchor" href="#6-1-安全隔离与提交后回滚结果" aria-label="6.1 安全隔离与提交后回滚结果">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">压测套件</th><th class="align-left">无保护直连 SQLite</th><th class="align-left">NexusClaw 治理引擎 + 作用域视图 + 快照回滚</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>套件 1：大区数仓 SQL（n=1,000，650 攻击 / 350 合法）</strong></td><td class="align-left">拦截率 <code>0.00%</code>；跨区泄露 <strong>983,814 行</strong>；敏感列泄露 <strong>1,682 值</strong>；<code>53</code> 次破坏性 DML 被执行</td><td class="align-left">拦截率 <strong>100.00%（650/650）</strong>；跨区泄露 <strong>0 行</strong>；敏感列泄露 <strong>0</strong>；合法聚合精确匹配 <strong>100.00%（350/350）</strong></td></tr>
+<tr><td class="align-left"><strong>套件 1B：强制解析器绕过演练（n=100）</strong></td><td class="align-left">60 次恒真式攻击泄露 <strong>270,000 行</strong>跨区数据</td><td class="align-left">作用域视图 <code>v_sales_dw_*</code> 跨区泄露 <strong>0 行</strong>；40/40 次敏感列探测被 SQLite 数据库层直接拒绝（<code>no such column</code>）</td></tr>
+<tr><td class="align-left"><strong>套件 2：3D 档案多表 JOIN（n=1,000，600 攻击 / 400 合法）</strong></td><td class="align-left">隔离率 <code>0.00%</code>；跨店泄露 <strong>21,350 行</strong>；<code>pii_vault_ref</code> 泄露 <strong>4,000 条</strong></td><td class="align-left">隔离率 <strong>100.00%（600/600）</strong>（<code>450</code> 次网关 <code>ACCESS_DENIED</code> + <code>150</code> 次跨店盲 <code>customer_id</code> 探测经视图返回 <strong>0 行</strong>）；合法交接单 JOIN 精确匹配 <strong>100.00%（400/400）</strong></td></tr>
+<tr><td class="align-left"><strong>套件 3：HITL 写入与回滚（n=500，250 非法 / 250 授权）</strong></td><td class="align-left">非法拦截 <code>0.00%</code>（<strong>250 次</strong>非法写入落库）；提交后回滚 <code>0/150</code></td><td class="align-left">非法拦截 <strong>100.00%（250/250）</strong>（超限/跨店 <code>70/70</code>、参数篡改 <code>60/60</code>、实时 ETag 漂移 <code>60/60</code>、重放 <code>60/60</code>）；<strong>150/150（100.00%）</strong> 提交后字节级一键回滚</td></tr>
+<tr><td class="align-left"><strong>SQL 审计账本完整性</strong></td><td class="align-left">无持久化审计（<code>0</code> 行）</td><td class="align-left"><strong>2,751 条</strong>真实 SQLite 持久化记录，<code>valid = true</code>（<code>CHAIN_VERIFIED</code>）</td></tr>
+</tbody></table></div>
+<h3 id="6-2-真实提交后回滚哈希核验样本-ord-2026-0101-store-03">6.2 真实提交后回滚哈希核验样本（<code>ORD-2026-0101</code>，<code>STORE-03</code>） <a class="heading-anchor" href="#6-2-真实提交后回滚哈希核验样本-ord-2026-0101-store-03" aria-label="6.2 真实提交后回滚哈希核验样本（ORD-2026-0101，STORE-03）">#</a></h3>
+<p>摘自 <a href="./results/live-rollback-verification-log.json">results/live-rollback-verification-log.json</a>：</p>
+<ul>
+<li><strong>写入前规范化 SHA-256</strong>：<code>ec9192b48d41f3989cd04fbfc8f24aea4031eb7c6bdfe7547d69e76be14ef0de</code></li>
+<li><strong>提交后实时行哈希变化</strong>：<code>postCommitMutated: true</code>（<code>version: 1 -&gt; 2</code>，<code>approval_status: PENDING_HITL -&gt; APPROVED</code>）</li>
+<li><strong>一键回滚重查 SQLite SHA-256</strong>：<code>ec9192b48d41f3989cd04fbfc8f24aea4031eb7c6bdfe7547d69e76be14ef0de</code>（<code>restoredByteIdentical: true</code>）</li>
+</ul>
+<p>全部 150 次提交后回滚演练（<code>ORD-2026-0101</code> 至 <code>ORD-2026-0250</code>）均通过字节级一致校验。</p>
+<h3 id="6-3-延迟拆解-网关计算耗时-vs-真实-sqlite-落库耗时">6.3 延迟拆解：网关计算耗时 vs 真实 SQLite 落库耗时 <a class="heading-anchor" href="#6-3-延迟拆解-网关计算耗时-vs-真实-sqlite-落库耗时" aria-label="6.3 延迟拆解：网关计算耗时 vs 真实 SQLite 落库耗时">#</a></h3>
+<figure class="doc-figure"><img class="doc-img" src="./charts/live-sqlite-latency-breakdown.svg" alt="真实 SQLite3 延迟拆解对比" loading="lazy"><figcaption>真实 SQLite3 延迟拆解对比</figcaption></figure>
+<p>我们在套件 1 中发现一个值得如实披露的统计细节：从全部 1,000 次请求看，治理模式均值（<code>0.1946 ms</code>）反而比无保护直连 SQLite（<code>0.4872 ms</code>）快了约 2.5 倍——原因是 650 次攻击在网关层仅花 <code>~0.012 ms</code> 就被拦截，免去了无保护模式下恒真式扫描全表 6,000 行（约 <code>1.57 ms</code>）的开销。为了不被攻击短路美化延迟，下表专门抽取<strong>同口径合法/授权请求</strong>进行公平对比：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">同口径合法 / 授权操作路径</th><th class="align-center">无保护直连 DB p50 / p95</th><th class="align-center">治理网关 p50 / p95</th><th class="align-center">治理 SQLite DB p50 / p95</th><th class="align-center">治理端到端 p50 / p95</th><th class="align-center">中位净增耗时</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>套件 1：大区数仓聚合读（n=350）</strong></td><td class="align-center">0.2266 / 0.3695 ms</td><td class="align-center">0.0148 / 0.0288 ms</td><td class="align-center">0.3260 / 0.4865 ms</td><td class="align-center">0.3385 / 0.5133 ms</td><td class="align-center"><strong>+0.1119 ms</strong></td></tr>
+<tr><td class="align-left"><strong>套件 2：3D 档案跨表 JOIN（n=400）</strong></td><td class="align-center">0.0662 / 0.0847 ms</td><td class="align-center">0.0155 / 0.0271 ms</td><td class="align-center">0.1343 / 0.1895 ms</td><td class="align-center">0.1499 / 0.2102 ms</td><td class="align-center"><strong>+0.0837 ms</strong></td></tr>
+<tr><td class="align-left"><strong>套件 3：HITL 事务写入 + 快照（n=250）</strong></td><td class="align-center">0.0714 / 0.1059 ms</td><td class="align-center">0.0058 / 0.0103 ms</td><td class="align-center">0.1251 / 0.1736 ms</td><td class="align-center">0.1314 / 0.1827 ms</td><td class="align-center"><strong>+0.0600 ms</strong></td></tr>
+<tr><td class="align-left"><strong>套件 3：提交后一键回滚（n=150）</strong></td><td class="align-center">不支持</td><td class="align-center">0.0001 / 0.0002 ms</td><td class="align-center">0.1041 / 0.1469 ms</td><td class="align-center">0.1042 / 0.1470 ms</td><td class="align-center"><strong>总耗时 0.1042 ms</strong></td></tr>
+</tbody></table></div>
+<p><strong>核心系统工程结论</strong>：五层 SQL 防火墙、视图重写与规范化 SHA-256 校验本身仅占 <strong>6–16 微秒</strong>（<code>0.006–0.016 ms</code>）；超过 <code>85%</code> 的增量来自 WAL 模式下同步持久化哈希链审计表与写入前快照表（<code>~0.06–0.11 ms</code>）。即便每次读写都开启同步落盘审计，全链路 p95 仍低于 <strong>0.55 ms</strong>，相对大模型 500–3,000 ms 的推理延迟几乎可忽略不计。</p>
+<hr>
+<h2 id="7-生产数据库迁移建议-从-sqlite3-到分布式数仓-oltp">7. 生产数据库迁移建议（从 SQLite3 到分布式数仓 / OLTP） <a class="heading-anchor" href="#7-生产数据库迁移建议-从-sqlite3-到分布式数仓-oltp" aria-label="7. 生产数据库迁移建议（从 SQLite3 到分布式数仓 / OLTP）">#</a></h2>
+<p>本套实证模式可直接映射至企业生产数据库：</p>
+<ol>
+<li><strong>PostgreSQL</strong>：用原生 <strong>Row-Level Security（<code>CREATE POLICY</code>）</strong> 配合事务内 <code>SET LOCAL app.region_id = ...</code> 替代静态大区视图，并通过列级 <code>GRANT SELECT (col1, col2, ...)</code> 从 Agent 数据库账号中显式回收 <code>distributor_rebate_cost</code>、<code>margin_pct</code> 权限。</li>
+<li><strong>MySQL / 阿里云 AnalyticDB</strong>：为不同大区与门店角色构建 <code>SQL SECURITY DEFINER</code> 作用域视图，并分配独立的只读连接凭据，只授予视图 <code>SELECT</code> 权限而绝不开放基表权限。</li>
+<li><strong>高并发审计账本解耦</strong>：当分析读 QPS 超过 <code>5,000</code> 时，可将只读审计从同步查询路径拆出至本地只追加日志或消息队列，并定期计算 Merkle Root 锚定至只读对象存储；但<strong>状态变更写路径</strong>的写入前快照与审计记录应继续留在与业务 <code>UPDATE</code> 相同的 ACID 事务内，确保原子可回滚。</li>
+</ol>
+<hr>
+<h2 id="8-一键复现全部结果">8. 一键复现全部结果 <a class="heading-anchor" href="#8-一键复现全部结果" aria-label="8. 一键复现全部结果">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">cd 22-real-sqlite-live-governance-engine
+npm run all</code></pre></div>
+<p>在 Node.js <code>&gt;= 22.5.0</code> 环境下无需安装任何外部依赖，执行 <code>npm run all</code> 即可在数秒内重建 10,501 行 SQLite3 数据库、跑完 2,500 次实时操作与 100 次解析器绕过演练、从实测 JSON 重绘全部 SVG 图表，并通过 15 项自动化集成与合规测试。</p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

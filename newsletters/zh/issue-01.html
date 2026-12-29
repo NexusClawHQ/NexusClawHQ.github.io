@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测</title>
+  <meta name="description" content="企业把大模型接进客服或售后工单系统，第三周通常会出现一对反向事故：一边是带空格或语音口述的客户身份证号直接漏给外部 API，另一边是工厂的 12 位板件 BOM 料号和托盘号被正则误伤成 [REDACTED]，产线工单当场乱码。">
+  <link rel="canonical" href="https://nexusclaw.cn/newsletters/zh/issue-01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测">
+  <meta property="og:description" content="企业把大模型接进客服或售后工单系统，第三周通常会出现一对反向事故：一边是带空格或语音口述的客户身份证号直接漏给外部 API，另一边是工厂的 12 位板件 BOM 料号和托盘号被正则误伤成 [REDACTED]，产线工单当场乱码。">
+  <meta property="og:url" content="https://nexusclaw.cn/newsletters/zh/issue-01.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测">
+  <meta name="twitter:description" content="企业把大模型接进客服或售后工单系统，第三周通常会出现一对反向事故：一边是带空格或语音口述的客户身份证号直接漏给外部 API，另一边是工厂的 12 位板件 BOM 料号和托盘号被正则误伤成 [REDACTED]，产线工单当场乱码。">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://nexusclaw.cn/newsletters/zh/issue-01.html#article",
+      "url": "https://nexusclaw.cn/newsletters/zh/issue-01.html",
+      "headline": "NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测",
+      "name": "NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测",
+      "description": "企业把大模型接进客服或售后工单系统，第三周通常会出现一对反向事故：一边是带空格或语音口述的客户身份证号直接漏给外部 API，另一边是工厂的 12 位板件 BOM 料号和托盘号被正则误伤成 [REDACTED]，产线工单当场乱码。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "24 期双周技术简报（中文）",
+          "item": "https://nexusclaw.cn/newsletters/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 01 期",
+          "item": "https://nexusclaw.cn/newsletters/zh/issue-01.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html" aria-current="page">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../newsletters/zh/index.html">24 期双周技术简报（中文）</a></li>
+          <li aria-current="page">第 01 期</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (4)</div>
+      <ol class="toc-list">
+        <li><a href="#flg-04-v1-到-v2-的实测对比">FLG-04 v1 到 v2 的实测对比</a></li>
+          <li><a href="#模型前占位与按角色受控还原">模型前占位与按角色受控还原</a></li>
+          <li><a href="#诚实的失效边界与选型建议">诚实的失效边界与选型建议</a></li>
+          <li><a href="#本地复现与新手贡献入口">本地复现与新手贡献入口</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="nexusclaw-技术双周报-01-生产环境-pii-脱敏为什么正则总翻车-模型前校验和实测">NexusClaw 技术双周报 #01：生产环境 PII 脱敏为什么正则总翻车？模型前校验和实测</h1>
+<ul>
+<li><strong>期号与日期</strong>：2027-01-12 · 面向研发技术群 / 掘金 / 公众号双周技术简报</li>
+<li><strong>实证基线</strong>：<code>FLG-04 v1</code>（6,000 样本）· <code>FLG-04 v2</code>（15,000 多语种样本，<code>seed=2026122902</code>）</li>
+</ul>
+<p>企业把大模型接进客服或售后工单系统，第三周通常会出现一对反向事故：一边是带空格或语音口述的客户身份证号直接漏给外部 API，另一边是工厂的 12 位板件 BOM 料号和托盘号被正则误伤成 <code>[REDACTED]</code>，产线工单当场乱码。</p>
+<p>根因并不复杂——纯正则只能看“长得像不像数字串”，无法区分德国税号、中国 18 位身份证与工业 SKU 编码。</p>
+<h2 id="flg-04-v1-到-v2-的实测对比">FLG-04 v1 到 v2 的实测对比 <a class="heading-anchor" href="#flg-04-v1-到-v2-的实测对比" aria-label="FLG-04 v1 到 v2 的实测对比">#</a></h2>
+<p>在开源基准 <code>FLG-04 v1</code> Track A（2,500 条中英样本，含 500 条工业 BOM/SKU 硬负例）上，原生正则脱敏的实体 F1 只有 <strong><code>66.41%</code></strong>，硬负例误杀极高；切换至模型前校验和占位网关后，F1 提升至 <strong><code>99.28%</code></strong>。</p>
+<p>扩充到 <code>FLG-04 v2</code>（15,000 条样本）后，差距进一步拉大：针对日文 MyNumber、中国台湾地区证件与统编、德国 Steuer-ID 与 IBAN 的多语种赛道，v1 启发式规则 F1 仅 <strong><code>17.0%</code></strong>；接入 <code>GB11643</code> Mod-11、Luhn、Mod-10、ISO 7064 Mod 11,10 与 IBAN Mod-97 数学校验和，并叠加 180 字符跨句拼接与物流上下文消歧后，Track D 多语种实体 F1 升至 <strong><code>99.81%</code></strong>，Track A 达到 <strong><code>99.76%</code></strong>，托盘/SKU 硬负例误杀率从 <strong><code>20.0%</code> 压降到 <code>0.5%</code></strong>。</p>
+<h2 id="模型前占位与按角色受控还原">模型前占位与按角色受控还原 <a class="heading-anchor" href="#模型前占位与按角色受控还原" aria-label="模型前占位与按角色受控还原">#</a></h2>
+<p>请求离开企业内网前，网关先清洗零宽字符和全角数字，仅对通过数学校验和的敏感字段替换为会话级占位符：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;inbound_redacted&quot;: &quot;核对定制柜体 SKU-2026-88412，联系 [[PII_CN_MOBILE_01]]（证件 [[PII_CN_ID_01]]）&quot;,
+  &quot;protected_hard_negatives&quot;: [&quot;SKU-2026-88412&quot;],
+  &quot;upstream_raw_pii_bytes&quot;: 0,
+  &quot;restore_policy&quot;: { &quot;store_advisor&quot;: &quot;MASKED_LAST4&quot;, &quot;auditor&quot;: &quot;UNMASK_WITH_LOG&quot; }
+}</code></pre></div>
+<p>上游模型全程接触 0 字节真实明文；回复返回内网后，再由网关依据调用方已鉴权角色决定保留脱敏态还是记录审计后还原。某头部定制家居企业在门店到工厂 3D 归档交接中，正是靠这套边界保住了 BOM 料号不被破坏。</p>
+<h2 id="诚实的失效边界与选型建议">诚实的失效边界与选型建议 <a class="heading-anchor" href="#诚实的失效边界与选型建议" aria-label="诚实的失效边界与选型建议">#</a></h2>
+<p>数学校验和不是银弹，两类已知残余局限必须在架构评审里提前讲清：</p>
+<ul>
+<li><strong>严重缺字 OCR 扫描件</strong>：若 OCR 漏识别了身份证两位数字，校验和会主动拒判，宁可交由上游 OCR 置信度拦截，也不牺牲工业料号零误杀。</li>
+<li><strong>非结构化人名与口语地址</strong>：仅靠数学校验无法区分小区名与产品系列名，涉及自由文本仍需按延迟预算叠加领域 NER。</li>
+<li><strong>什么时候不用这套方案</strong>：如果是 1～2 周 POC、内部公开文档问答或单人效率脚本，直接用 <strong>Dify、Coze 或 n8n</strong> 交付更快、维护成本更低；只有当受监管客户手机号、证件号或医疗售后记录要跨网调用大模型时，再引入模型前网关。</li>
+</ul>
+<h2 id="本地复现与新手贡献入口">本地复现与新手贡献入口 <a class="heading-anchor" href="#本地复现与新手贡献入口" aria-label="本地复现与新手贡献入口">#</a></h2>
+<p>复现命令：<code>cd benchmarks/flg04-v1-security &amp;&amp; npm run generate &amp;&amp; npm test</code>。欢迎认领 <code>nexusclaw-guard-sdks</code> 的 <strong><code>GFI-01</code></strong>（<code>python/src/nexusclaw_guard/pii.py</code>，约 2 小时）：在不削弱 <code>SSN:</code> 词边界检测的前提下支持自定义 BOM/SKU 前缀白名单。</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="双周报导航">
+        <a class="btn btn-subtle" href="./index.html">&larr; 返回中文 12 期目录</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">全部 12 期中文</a>
+          <a class="btn btn-subtle" href="../en/issue-01.html">Pure-EN Edition (Issue #01)</a>
+          <a class="btn btn-subtle" href="../../oss-releases/workshops.html">12 期实战工作坊</a>
+        </div>
+        <a class="btn btn-primary" href="./issue-02.html">下一期 (#02) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

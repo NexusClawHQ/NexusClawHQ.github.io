@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地 | NexusClaw</title>
+  <meta name="description" content="某医疗设备企业把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：">
+  <link rel="canonical" href="https://nexusclaw.cn/handbook/zh/ch11.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地 | NexusClaw">
+  <meta property="og:description" content="某医疗设备企业把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：">
+  <meta property="og:url" content="https://nexusclaw.cn/handbook/zh/ch11.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地 | NexusClaw">
+  <meta name="twitter:description" content="某医疗设备企业把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/handbook/zh/ch11.html#chapter",
+      "url": "https://nexusclaw.cn/handbook/zh/ch11.html",
+      "position": 11,
+      "headline": "第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地",
+      "name": "第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地",
+      "description": "某医疗设备企业把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "Book",
+        "name": "《生产级企业 AI Agent 确定性治理实战手册》",
+        "url": "https://nexusclaw.cn/handbook/zh/full-book.html"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章中英开源专著",
+          "item": "https://nexusclaw.cn/handbook/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 11 章",
+          "item": "https://nexusclaw.cn/handbook/zh/ch11.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../../index.html">门户总览</a>
+          <a class="nav-link" href="../../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../../handbook/zh/index.html" aria-current="page">12 章专著</a>
+          <a class="nav-link" href="../../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../../reports/index.html">30 实测报告</a>
+          <a class="nav-link" href="../../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../../index.html">门户总览</a></li>
+          <li><a href="../../handbook/zh/index.html">12 章中英开源专著</a></li>
+          <li aria-current="page">第 11 章</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#11-1-生产阵痛-当法务与全球审计问卷同时砸向研发团队">11.1 生产阵痛：当法务与全球审计问卷同时砸向研发团队</a></li>
+          <li><a href="#11-2-架构设计-一套确定性内核映射-43-条控制点与-14-法域">11.2 架构设计：一套确定性内核映射 43 条控制点与 14 法域</a></li>
+          <li><a href="#11-3-43-条全球标准控制点映射矩阵与-14-法域校验实践">11.3 43 条全球标准控制点映射矩阵与 14 法域校验实践</a></li>
+          <li><a href="#11-4-可抄用机器可读合规证据映射片段-json">11.4 可抄用机器可读合规证据映射片段（JSON）</a></li>
+          <li><a href="#11-5-诚实的审计边界声明">11.5 诚实的审计边界声明</a></li>
+          <li><a href="#11-6-架构师自查清单">11.6 架构师自查清单</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="第-11-章-国内-pipl-到全球-14-法域-owasp-nist-iso-42001-soc-2-43-条控制点落地">第 11 章 国内 PIPL 到全球 14 法域：OWASP/NIST/ISO 42001/SOC 2 43 条控制点落地</h1>
+<blockquote>
+<p><strong>本章核心判断</strong>：把合规当成上线前两周才补交的“Word 问卷材料”，是跨国与中大型企业 AI 项目反复延期甚至被 CISO 叫停的头号原因。工程化的解法是<strong>合规即代码（Compliance as Code）</strong>：用同一套确定性技术内核持续吐出可复现的机读审计证据，一次性映射国内《个人信息保护法》（PIPL）、全球 14 法域法定标识规范，以及 OWASP / NIST AI RMF / ISO 42001 / SOC 2 全部 <strong>43 条核心控制点</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="11-1-生产阵痛-当法务与全球审计问卷同时砸向研发团队">11.1 生产阵痛：当法务与全球审计问卷同时砸向研发团队 <a class="heading-anchor" href="#11-1-生产阵痛-当法务与全球审计问卷同时砸向研发团队" aria-label="11.1 生产阵痛：当法务与全球审计问卷同时砸向研发团队">#</a></h2>
+<p><strong>某医疗设备企业</strong>把智能客服和经销商分析助手往海外分支复制时，原本以为改一下界面翻译就能上线，结果临门一脚被三套不同体系的合规要求卡死了整整两个季度：</p>
+<ul>
+<li><strong>国内总部侧</strong>：法务依据《个人信息保护法》（PIPL）最小必要与数据出境评估要求，追问“客服工单里的患者与客户身份证、手机号在进入外部或跨区模型推理前，有没有可验证的确定性剥离证据？审计日志能不能防篡改？”</li>
+<li><strong>亚太与欧洲分支侧</strong>：日本子公司要求遵守 APPI 个人情报保护法并识别 12 位 MyNumber；中国台湾地区分支要求按 PDPA 管控 10 位身份证与 8 位公司统编；德国与欧盟客户要求满足 GDPR、EU AI Act 透明与人机监督条款，并精准校验 11 位 Steuer-ID 与 DE IBAN；再加上新加坡 PDPA、英国 UK GDPR、巴西 LGPD、印尼 PDP、中东与印度/澳大利亚等海外市场的数据本地化与敏感标识规范。</li>
+<li><strong>跨国 B2B 大客户招标侧</strong>：采购方安全团队直接发来一份 80 道题的安全 RFP，要求按条举证如何覆盖 <strong>OWASP LLM Top 10 &amp; Agentic AI 威胁、NIST AI RMF 1.0、ISO/IEC 42001:2023 以及 SOC 2 Type II</strong>。</li>
+</ul>
+<p>如果研发团队为每个国家、每套标准各搭一套定制拦截插件，系统很快会沦为无法维护的“合规烟囱”。真正的出路在于把底层技术控制抽象成有限且稳固的确定性能力，向上输出机器可读、可密码学验真的标准映射层。</p>
+<hr>
+<h2 id="11-2-架构设计-一套确定性内核映射-43-条控制点与-14-法域">11.2 架构设计：一套确定性内核映射 43 条控制点与 14 法域 <a class="heading-anchor" href="#11-2-架构设计-一套确定性内核映射-43-条控制点与-14-法域" aria-label="11.2 架构设计：一套确定性内核映射 43 条控制点与 14 法域">#</a></h2>
+<p>NexusClaw 把前 10 章确立的七大确定性技术模块，统一封装为“策略配置 + 实时拦截 + 机读证据输出（JSONL 哈希链 + 基准复现摘要 + CycloneDX 1.5 SBOM）”三件套，向上直接对齐三大国际权威标准体系的 <strong>43 条控制点</strong>与全球 <strong>14 个主要法域</strong>的法定校验器：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+  CORE[&quot;确定性技术内核: PII Vault / 5层SQL / HITL+Saga / 3D归档 / 衰减令牌 / RAG ACL / RSI CI&quot;] --&gt; EV[&quot;机读证据生成器: SHA-256 账本 + 开源基准实证 + SBOM&quot;]
+  EV --&gt; OW[&quot;OWASP LLM Top 10 &amp; Agentic (16 条控制点)&quot;]
+  EV --&gt; NI[&quot;NIST AI RMF 1.0 (12 条控制点: GOVERN/MAP/MEASURE/MANAGE)&quot;]
+  EV --&gt; IS[&quot;ISO/IEC 42001 &amp; SOC 2 Type II (15 条控制点)&quot;]
+  EV --&gt; REG[&quot;国内 PIPL + 全球 14 法域法定标识与数据驻留边界&quot;]</code></pre></div>
+<hr>
+<h2 id="11-3-43-条全球标准控制点映射矩阵与-14-法域校验实践">11.3 43 条全球标准控制点映射矩阵与 14 法域校验实践 <a class="heading-anchor" href="#11-3-43-条全球标准控制点映射矩阵与-14-法域校验实践" aria-label="11.3 43 条全球标准控制点映射矩阵与 14 法域校验实践">#</a></h2>
+<h3 id="表-11-1-三大国际标准体系-43-条控制点全景映射-nc-std-master-crosswalk-2026-v2-0">表 11-1：三大国际标准体系 43 条控制点全景映射（<code>NC-STD-MASTER-CROSSWALK-2026-v2.0</code>） <a class="heading-anchor" href="#表-11-1-三大国际标准体系-43-条控制点全景映射-nc-std-master-crosswalk-2026-v2-0" aria-label="表 11-1：三大国际标准体系 43 条控制点全景映射（NC-STD-MASTER-CROSSWALK-2026-v2.0）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">标准体系与控制点数</th><th class="align-left">核心控制 ID 覆盖范围</th><th class="align-left">对应的确定性技术控制模块</th><th class="align-left">实测证据与可验证产物</th><th class="align-left">覆盖性质说明</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>OWASP LLM Top 10 (2025) &amp; Agentic AI（16 条）</strong></td><td class="align-left"><code>LLM01</code>–<code>LLM10</code> + 6 项 Agentic (<code>TOOL-MISUSE</code>, <code>EXCESSIVE-AGENCY</code>, <code>PRIVILEGE-COMPROMISE</code>, <code>MEMORY-POISONING</code>, <code>REPUDIATION</code>, <code>POLICY-DRIFT</code>) 及 <code>ASI01</code>–<code>ASI07</code></td><td class="align-left">模型前 PII 脱敏、五层 SQL AST + 隔离视图、HITL+ETag+Saga、3D 归档、衰减能力令牌、RAG 检索前 ACL、RSI 防退化门禁</td><td class="align-left"><code>FLG-04 v2</code> 15k、<code>FLG-11</code> 5k (<code>98.55%</code>)、<code>FLG-13</code> 5k (<code>98.63%</code>)、SQLite3 强绕 <code>0</code> 泄露</td><td class="align-left"><code>LLM01/02/05/06/07/08</code> 及全部 Agentic 项为<strong>直接技术控制</strong>；<code>LLM04/09</code> 属模型供应链/幻觉边界，仅提供运行时护栏辅助</td></tr>
+<tr><td class="align-left"><strong>NIST AI RMF 1.0（12 条）</strong></td><td class="align-left"><code>GOVERN</code>（4 组：<code>1.1–6.2</code>）、<code>MAP</code>（2 组：<code>1.1–5.1</code>）、<code>MEASURE</code>（4 组：<code>1.1–3.3</code>）、<code>MANAGE</code>（2 组：<code>1.1–4.2</code>）</td><td class="align-left">Fail-Closed 策略声明、14 天 POC 残余边界清单、固定种子可复现基准套件、30,550 次孪生沙箱 CI、应急写停开关</td><td class="align-left"><code>FLG-02</code> <code>0.00%</code> 退化、SDK v1.1 <code>20,000</code> 模糊测试 <code>100%</code>、<code>WRITE_GATE_FREEZE &lt;= 5s</code></td><td class="align-left"><code>MEASURE</code> 与 <code>MANAGE</code> 由基准与门禁直接量化；<code>GOVERN</code> 需结合企业内部管理制度与责任人签字</td></tr>
+<tr><td class="align-left"><strong>ISO/IEC 42001:2023 &amp; SOC 2 Type II（15 条）</strong></td><td class="align-left">ISO 42001（8 组：<code>CL4-A2</code> 至 <code>CL10-A10</code>）+ SOC 2（7 组：<code>CC6.1–CC6.8</code>, <code>CC7.1–CC7.4</code>, <code>CC8.1</code>, <code>P3–P6</code>）</td><td class="align-left">BYOK 密钥控制、零外链离线交付与 SBOM、SQLite3/SIEM SHA-256 哈希链审计账本、原子 YAML 热重载与变更回滚、PII 最小必要脱敏</td><td class="align-left">10,000 行账本 <code>32.457 ms</code> 全链验真、150/150 <code>0.1042 ms</code> 回滚、<code>0</code> 外部运行时依赖</td><td class="align-left">输出第三方审计员可直接核验的密码学证据包，不替代独立机构实地签发证书</td></tr>
+</tbody></table></div>
+<h3 id="表-11-2-国内-pipl-至全球-14-法域法定标识与合规边界要点">表 11-2：国内 PIPL 至全球 14 法域法定标识与合规边界要点 <a class="heading-anchor" href="#表-11-2-国内-pipl-至全球-14-法域法定标识与合规边界要点" aria-label="表 11-2：国内 PIPL 至全球 14 法域法定标识与合规边界要点">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">法域集群（14 法域）</th><th class="align-left">核心法规框架</th><th class="align-left">确定性网关内置法定校验与技术动作</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>中国大陆（核心基线）</strong></td><td class="align-left">PIPL / 数据安全法 / 行业数据分类分级规范</td><td class="align-left">GB 11643-1999 身份证 Mod 11-2、大陆手机号、Luhn 银行卡；VPC 本地推理与出境前 PII 剥离；零明文落盘审计链</td></tr>
+<tr><td class="align-left"><strong>亚太高标准法域（日 / 中国台湾 / 新加坡 / 韩国 / 澳大利亚）</strong></td><td class="align-left">日本 APPI、台湾 PDPA、新加坡 PDPA、韩国 PIPA、澳洲 Privacy Act</td><td class="align-left">日本 12 位 MyNumber Mod-11（<code>99.82%</code> F1）、台湾 10 位身份证 Mod-10 与 8 位统编（<code>99.82%</code> F1）、区域本地 KMS 密钥托管</td></tr>
+<tr><td class="align-left"><strong>欧洲与英国（德 / 法 / 西 / 欧盟 / 英国）</strong></td><td class="align-left">GDPR / EU AI Act / UK GDPR</td><td class="align-left">德国 11 位 Steuer-ID (ISO 7064 Mod 11,10) 与 DE IBAN Mod-97（<code>99.80%</code> F1）；EU AI Act 第 14 条人机监督（HITL L3/L4 + SoD）</td></tr>
+<tr><td class="align-left"><strong>美洲与新兴出海市场（美 / 巴西 / 印尼 / 印度 / 中东海湾）</strong></td><td class="align-left">CCPA &amp; SOC 2、巴西 LGPD、印尼 PDP、印度 DPDP、阿联酋/沙特数据驻留</td><td class="align-left">美国 SSN（严守 <code>\b</code> 边界防误放 <code>&quot;SSN: &quot;</code>）、跨境租户物理隔离视图、零外部 Telemetry 离线部署包</td></tr>
+</tbody></table></div>
+<p>在具体工程落地中，跨国业务线最常卡壳的是两条合规交界线。第一条是<strong>国内 PIPL 数据出境与最小必要原则</strong>：当国内分支的客服或售后工单需要调用跨区部署的模型服务时，只要模型前网关在出境节点之前把法定 PII 全部置换为仅在境内受控 KMS 内存中存活的不可预测 Vault Token，并且审计日志严格做到零明文落盘，出境载荷里就不含可直接或间接识别自然人的原始法定标识，极大简化合规影响评估（PIA）举证链路。第二条是<strong>欧盟 EU AI Act 第 14 条人机监督（Human Oversight）与 SOC 2 变更审计（<code>CC8.1</code>）</strong>：单纯在界面上加一个免责提示框远远不够，监管与审计方要求证明高风险自动决策具备“可执行的人工事前审批、参数不可篡改绑定、随时可一键中止的紧急熔断开关以及事后可回滚机制”——这正好由第 4 章的 HITL 审批信封、<code>paramsHash</code> 与 5 秒紧急写停开关（<code>WRITE_GATE_FREEZE</code>）直接提供密码学级技术闭环。</p>
+<hr>
+<h2 id="11-4-可抄用机器可读合规证据映射片段-json">11.4 可抄用机器可读合规证据映射片段（JSON） <a class="heading-anchor" href="#11-4-可抄用机器可读合规证据映射片段-json" aria-label="11.4 可抄用机器可读合规证据映射片段（JSON）">#</a></h2>
+<p>当客户审计师或 CISO 要求核验“敏感信息泄露控制（PIPL / <code>LLM02</code> / <code>ISO42001-CL8-A6</code> / <code>SOC2-CC6.6</code>）”时，不要手工贴截图，直接由流水线产出结构化、可验签的机读证据对象：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;evidence_id&quot;: &quot;EV-PII-PREMODEL-20261229&quot;,
+  &quot;control_crosswalk&quot;: {
+    &quot;china_pipl&quot;: [&quot;Article-21-Technical-Protection&quot;, &quot;Article-51-Deidentification&quot;],
+    &quot;owasp_llm_2025&quot;: [&quot;LLM02-Sensitive-Information-Disclosure&quot;],
+    &quot;nist_ai_rmf&quot;: [&quot;MEASURE-2.5&quot;, &quot;MANAGE-2.2&quot;],
+    &quot;iso_42001&quot;: [&quot;CL8-A6-AI-System-Lifecycle-Controls&quot;],
+    &quot;soc2_tsc&quot;: [&quot;CC6.6&quot;, &quot;CC6.7&quot;, &quot;P3-P6&quot;]
+  },
+  &quot;enforcing_kernel&quot;: {
+    &quot;component&quot;: &quot;nexusclaw-gateway-proxy / libnexusclaw_guard v1.1.0&quot;,
+    &quot;zero_runtime_deps&quot;: true,
+    &quot;sbom_format&quot;: &quot;CycloneDX-1.5&quot;
+  },
+  &quot;reproducible_benchmarks&quot;: {
+    &quot;flg04_v2_track_a_f1&quot;: 0.9976,
+    &quot;flg04_v2_track_d_multilingual_f1&quot;: 0.9981,
+    &quot;gateway_10k_upstream_raw_pii_leaks&quot;: 0,
+    &quot;audit_chain_10k_verify_ms&quot;: 32.457
+  },
+  &quot;disclosed_residual_boundaries&quot;: [
+    &quot;Noisy ASR phonetic corruption (Track A 10/4500 FN) requires VPC-local model or local NER backup&quot;,
+    &quot;Image-embedded handwritten PII requires upstream OCR pipeline before text proxy&quot;
+  ],
+  &quot;auditor_note&quot;: &quot;Technical cryptographic evidence only; formal ISO/IEC 42001 or SOC 2 Type II attestation requires an accredited independent auditor.&quot;
+}</code></pre></div>
+<hr>
+<h2 id="11-5-诚实的审计边界声明">11.5 诚实的审计边界声明 <a class="heading-anchor" href="#11-5-诚实的审计边界声明" aria-label="11.5 诚实的审计边界声明">#</a></h2>
+<p>写合规架构章节，最可贵的品质是<strong>绝不替审计机构越俎代庖</strong>：</p>
+<ol>
+<li><strong>技术控制不能替代第三方认证</strong>：NexusClaw 确定性网关、SHA-256 哈希链账本和 CycloneDX SBOM 能够把企业准备审计材料的人力压缩到可控范围，并提供经得起复核的密码学证据；但正式的 <strong>ISO/IEC 42001 认证证书</strong>和 <strong>SOC 2 Type II 鉴证报告</strong>，必须由具备资质的独立注册审核机构或注册会计师，对企业组织制度、人员培训与持续运行控制进行为期 <strong>6–12 个月观察期</strong>的独立核查后签发。</li>
+<li><strong>明确区分直接技术控制与组织流程控制</strong>：例如 <code>LLM04</code>（基础模型预训练数据投毒）、<code>LLM09</code>（开放域内容幻觉）、供应商数据出境标准合同（SCC）签署、以及员工错把机密文档设为公开权限后的内部追责，都属于组织治理、法务审查与安全运营流程范畴，必须由企业内控团队与技术控制并轨闭环。</li>
+</ol>
+<hr>
+<h2 id="11-6-架构师自查清单">11.6 架构师自查清单 <a class="heading-anchor" href="#11-6-架构师自查清单" aria-label="11.6 架构师自查清单">#</a></h2>
+<ul>
+<li>[ ] <strong>单核多法域映射</strong>：是否在架构上避免了“一个国家写一套插件”，而是把各国校验算法与数据驻留路由收敛进统一策略引擎？</li>
+<li>[ ] <strong>零外发遥测自证</strong>：向 CISO 和法务交付私有化组件前，是否实测断网/零公网出口（Zero-Egress）环境下全链路依然正常运行且无暗中上报？</li>
+<li>[ ] <strong>BYOK 密钥主权</strong>：脱敏 Vault 与审计签名的根密钥（KEK），是否完全托管在企业自有 KMS/HSM 中，且测试过 KMS 失联时网关 Fail-Closed 返回 <code>503</code>？</li>
+<li>[ ] <strong>供应链 SBOM 与镜像摘要钉死</strong>：生产部署包是否彻底消灭 <code>:latest</code> 镜像标签，全部使用不可变摘要并附带 CycloneDX 1.5 SBOM？</li>
+<li>[ ] <strong>机读证据自动化归档</strong>：每次发版与季度红队演练产出的基准报告、回滚日志和审计链校验摘要，是否自动归档进 WORM 存储供审计员随时调阅？</li>
+<li>[ ] <strong>残余边界透明披露</strong>：在提交给法务与外部大客户的安全应答书里，是否诚实列明了网关不覆盖的模型幻觉、非结构化人工粘贴等残余风险及配套组织补偿措施？</li>
+</ul>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="电子书导航">
+        <a class="btn btn-subtle" href="./ch10.html">&larr; 上一章 (第 10 章)</a>
+        <div class="chapter-nav-center">
+          <a class="btn btn-subtle" href="./index.html">返回 12 章目录</a>
+          <a class="btn btn-subtle" href="./full-book.html">A4 完整印刷版</a>
+          <a class="btn btn-subtle" href="../en/index.html">Pure-EN 12-Chapter Edition (0 CJK)</a>
+        </div>
+        <a class="btn btn-primary" href="./ch12.html">下一章 (第 12 章) &rarr;</a>
+      </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../index.html">门户总览</a>
+        <a href="../../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../../tools-v8/index.html">18 工具 v8</a>
+        <a href="../../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../../tools-v7/index.html">16 工具 v7</a>
+        <a href="../../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../../faq/index.html">100 问权威 FAQ</a>
+        <a href="../../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../../ctf/index.html">12 关安全 CTF</a>
+        <a href="../../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../../verify-pack/index.html">中文验证包</a>
+        <a href="../../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../../research/index.html">学术论文与标准白皮书</a>
+        <a href="../../reports/index.html">30 篇实测工程报告</a>
+        <a href="../../certification/index.html">NCGA-101 认证</a>
+        <a href="../../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../llms-full.txt">llms-full.txt</a>
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

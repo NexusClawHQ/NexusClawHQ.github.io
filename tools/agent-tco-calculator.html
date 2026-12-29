@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>自建 Multi-Agent vs 受控平台 6 个月 TCO 交互算账器 — NexusClaw</title>
+  <meta name="description" content="透明拆解企业 AI Agent 自建编排与受控数字员工平台 6 个月及 12 个月 TCO：含多区域数仓权限、安全审计、月度回归与人员流动隐性成本，客观识别何时应直接选择 Dify / Coze / n8n。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools/agent-tco-calculator.html">
+  <link rel="stylesheet" href="./shared/tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "自建 Multi-Agent vs 受控平台 6 个月 TCO 交互算账器",
+    "url": "https://nexusclaw.cn/tools/agent-tco-calculator.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "description": "面向企业技术负责人与架构师的本地 TCO 工程测算工具，量化 6 个月与 12 个月自建与受控平台人月投入、隐性治理维护成本与回本节点，并在低风险简单 POC 场景客观推荐 Dify / Coze / n8n。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">TCO 工程算账器</span>
+      </a>
+      <nav class="site-nav" aria-label="工具导航">
+        <a class="nav-link" href="../index.html">← GEO 门户</a>
+        <a class="nav-link" href="./index.html">工具总览</a>
+        <a class="nav-link" href="./pii-redaction-tester.html">PII 脱敏对照</a>
+        <a class="nav-link" href="./agent-tco-calculator.html" aria-current="page">TCO 算账器</a>
+        <a class="nav-link" href="./security-readiness-audit.html">30 项安全验收</a>
+        <a class="nav-link" href="./rbac-warehouse-builder.html">五层 RBAC 生成器</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <div class="page-title-row">
+        <div>
+          <h1 class="page-title">自建 Multi-Agent vs 受控平台 6 个月 TCO 交互算账器</h1>
+          <p class="page-lead">
+            对比自建 Multi-Agent / 开源编排与受控数字员工平台在 6 个月及 12 个月窗口内的真实工程总成本，透明计入平台授权、实施建模人月、多区域权限改造、安全审计整改、月度回归测试与人员流动交接损耗。
+          </p>
+        </div>
+        <div class="page-actions no-print">
+          <button type="button" id="btn-copy-md" class="btn">复制 Markdown 报告</button>
+          <button type="button" id="btn-export-json" class="btn">导出 JSON</button>
+          <button type="button" id="btn-print" class="btn btn-primary">打印 / 存 PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观边界提示">
+      <svg class="boundary-note-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>客观选型原则：</strong>本模型拒绝任何夸大降本口号。若您切换到<strong>“场景 A：1–2 周内部知识库 POC”</strong>或取消企业治理约束，算法会明确提示<strong>直接选用 Dify / Coze / n8n 等轻量工具更具性价比</strong>；受控平台仅在多区域权限、结构化归档、门外脱敏与高危写回等生产治理成本叠加时产生真实 TCO 优势。
+      </div>
+    </aside>
+
+    <!-- Presets -->
+    <section class="panel no-print" aria-label="行业场景预设">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">快速加载典型企业场景</h2>
+          <p id="preset-desc" class="panel-subtitle"></p>
+        </div>
+        <div class="preset-bar" role="group" aria-label="切换测算周期">
+          <button type="button" id="btn-horizon-6" class="preset-btn" aria-pressed="false">聚焦 6 个月</button>
+          <button type="button" id="btn-horizon-12" class="preset-btn" aria-pressed="true">聚焦 12 个月</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="preset-bar" class="preset-bar" role="group" aria-label="TCO 预设场景"></div>
+      </div>
+    </section>
+
+    <!-- Main Sidebar + Analytical Canvas -->
+    <div class="grid-sidebar mt-3">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="工程参数配置">
+        <div class="panel-head">
+          <h2 class="panel-title">工程与组织参数配置</h2>
+        </div>
+        <div class="panel-body">
+          <div class="field-group">
+            <label class="field-label" for="inp-complexity">业务场景复杂度</label>
+            <select id="inp-complexity" class="select"></select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">企业级生产治理硬约束</div>
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-rbac">
+                <div>
+                  <strong>多区域数仓权限 / 五层 RBAC</strong>
+                  <span>如华东/华南/华北行级数据隔离与敏感列裁剪</span>
+                </div>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-archive">
+                <div>
+                  <strong>非结构化对话 → 结构化业务归档</strong>
+                  <span>强 Schema 校验、实体绑定、离职一键档案移交</span>
+                </div>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-hitl">
+                <div>
+                  <strong>高危业务写回 HITL 审批与回滚</strong>
+                  <span>退款/改价/批量写回前差异确认、防篡改与失败补偿</span>
+                </div>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="chk-pii">
+                <div>
+                  <strong>门外 PII 脱敏网关与合规审计</strong>
+                  <span>全角抗混淆脱敏、业务码抗误杀、审计日志留痕</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-team-size">
+              <span>使用团队 / 门店员工规模</span>
+              <span id="val-team-size" class="mono num">450 人</span>
+            </label>
+            <input type="range" id="inp-team-size" min="5" max="2000" step="5" value="450">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-eng-cost">
+              <span>资深研发/安全工程师人月成本</span>
+              <span id="val-eng-cost" class="mono num">5.0 万元/人月</span>
+            </label>
+            <input type="range" id="inp-eng-cost" min="2.0" max="10.0" step="0.5" value="5.0">
+            <div class="field-hint">含薪资、社保公积金与职场分摊的综合人月成本</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-workflows">
+              <span>上线核心 Agent 工作流数量</span>
+              <span id="val-workflows" class="mono num">6 个</span>
+            </label>
+            <input type="range" id="inp-workflows" min="1" max="15" step="1" value="6">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-regressions">
+              <span>月均 Prompt / 权限迭代回归次数</span>
+              <span id="val-regressions" class="mono num">8 次/月</span>
+            </label>
+            <input type="range" id="inp-regressions" min="1" max="20" step="1" value="8">
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Analytical Output -->
+      <div>
+        <!-- Honest Verdict Banner -->
+        <section id="verdict-box" class="alert alert-accent" aria-live="polite">
+          <h2 id="verdict-headline" class="alert-title">正在计算选型建议...</h2>
+          <p id="verdict-summary" class="csp-u-1"></p>
+          <ul id="verdict-reasons" class="csp-u-2"></ul>
+        </section>
+
+        <!-- KPI Strip -->
+        <section class="stat-strip mt-2" aria-label="核心成本汇总">
+          <div class="stat-cell">
+            <div class="stat-label">自建 DIY（<span id="kpi-horizon-label">12 个月</span>）</div>
+            <div id="kpi-diy-total" class="stat-value is-danger">0 万</div>
+            <div id="kpi-diy-mm" class="stat-note"></div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">受控平台方案</div>
+            <div id="kpi-gov-total" class="stat-value is-accent">0 万</div>
+            <div id="kpi-gov-mm" class="stat-note"></div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">轻量工具参考 (Dify/n8n)</div>
+            <div id="kpi-lw-total" class="stat-value is-ok">0 万</div>
+            <div class="stat-note">含必需外部安全补齐成本</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">累计成本回本点</div>
+            <div id="kpi-breakeven" class="stat-value">—</div>
+            <div id="kpi-breakeven-note" class="stat-note"></div>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <div class="grid-2 mt-2">
+          <section class="panel" aria-label="6个月与12个月对比柱状图">
+            <div class="panel-head">
+              <h2 class="panel-title">6 个月 vs 12 个月总成本对比（万元）</h2>
+            </div>
+            <div class="panel-body">
+              <div id="chart-bars" class="chart-box"></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="1至12个月累计回本曲线">
+            <div class="panel-head">
+              <h2 class="panel-title">1–12 个月累计 TCO 与回本曲线</h2>
+            </div>
+            <div class="panel-body">
+              <div id="chart-curve" class="chart-box"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Itemized Hidden Cost Table -->
+        <section class="panel mt-2" aria-label="隐性成本分项拆解表">
+          <div class="panel-head">
+            <h2 id="table-horizon-title" class="panel-title">分项成本与隐性投入拆解（万元）</h2>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>成本分项</th>
+                    <th class="num">自建 DIY</th>
+                    <th class="num">受控平台</th>
+                    <th class="num">平台差额</th>
+                    <th>工程核算依据</th>
+                  </tr>
+                </thead>
+                <tbody id="tco-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>总持有成本合计（万元）</td>
+                    <td id="tfoot-diy" class="num">0.00</td>
+                    <td id="tfoot-gov" class="num">0.00</td>
+                    <td id="tfoot-diff" class="num">—</td>
+                    <td>含首期实施与持续治理运维</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="alert alert-warn mt-3">本算账器需要浏览器启用 JavaScript (ES Modules) 才能实时计算 TCO 与渲染图表。</div>
+    </noscript>
+
+    <footer class="site-footer">
+      <span>NexusClaw 工程诊断工具箱 · 企业 AI Agent TCO 算账器</span>
+      <a href="./index.html">返回工具总览</a>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/tco-ui.mjs"></script>
+</body>
+</html>

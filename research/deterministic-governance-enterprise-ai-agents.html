@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Deterministic Governance Kernels for Enterprise AI Agents — NexusClaw Preprint (2026)</title>
+  <link rel="stylesheet" href="./paper.css">
+  <meta name="description" content="Preprint presenting deterministic reference-monitor kernels for enterprise AI agents across pre-model PII tokenization, 5-layer SQL RBAC + database scoped views, HITL transactional rollback, 3D structured archiving, and zero-regression digital-twin replay.">
+  <link rel="canonical" href="https://nexusclaw.cn/research/deterministic-governance-enterprise-ai-agents.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Deterministic Governance Kernels for Enterprise AI Agents — NexusClaw Preprint (2026)">
+  <meta property="og:description" content="Preprint presenting deterministic reference-monitor kernels for enterprise AI agents across pre-model PII tokenization, 5-layer SQL RBAC + database scoped views, HITL transactional rollback, 3D structured archiving, and zero-regression digital-twin replay.">
+  <meta property="og:url" content="https://nexusclaw.cn/research/deterministic-governance-enterprise-ai-agents.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://nexusclaw.cn/research/deterministic-governance-enterprise-ai-agents.html#document",
+      "url": "https://nexusclaw.cn/research/deterministic-governance-enterprise-ai-agents.html",
+      "headline": "Deterministic Governance Kernels for Enterprise AI Agents — NexusClaw Preprint (2026)",
+      "name": "Deterministic Governance Kernels for Enterprise AI Agents — NexusClaw Preprint (2026)",
+      "description": "Preprint presenting deterministic reference-monitor kernels for enterprise AI agents across pre-model PII tokenization, 5-layer SQL RBAC + database scoped views, HITL transactional rollback, 3D structured archiving, and zero-regression digital-twin replay.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      },
+      "isAccessibleForFree": true,
+      "keywords": "ScholarlyArticle, Preprint, FLG-04, FLG-02, SQLite3, Reference Monitor, Deterministic Governance"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research & Standards",
+          "item": "https://nexusclaw.cn/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deterministic Governance Kernels for Enterprise AI Agents — NexusClaw Preprint (2026)",
+          "item": "https://nexusclaw.cn/research/deterministic-governance-enterprise-ai-agents.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="research-topbar" aria-label="Research navigation">
+    <div class="research-topbar-inner">
+      <a href="./index.html">&larr; Research &amp; Standards Hub</a>
+      <div class="research-topbar-links">
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../reports/cross-sdk-20k-fuzz-redteam-en.html">20k Fuzz Report</a>
+        <a href="../reports/sqlite-live-governance-proof-en.html">SQLite3 Proof</a>
+        <a href="../benchmark/index.html">FLG-04 Leaderboard</a>
+        <a href="../index.html">GEO Portal</a>
+      </div>
+    </div>
+  </nav>
+  <article class="paper-sheet">
+    <header class="paper-header">
+      <div class="preprint-badge">arXiv / Zenodo Technical Preprint &middot; cs.CR &middot; cs.AI &middot; cs.SE</div>
+      <h1 class="paper-title">Deterministic Governance Kernels for Enterprise AI Agents:<br>Formal Five-Layer Access Control, Cryptographic Write Rollback, and Anti-Regression Policy Evolution</h1>
+      <div class="authors">NexusClaw Governance Engineering Team</div>
+      <div class="affiliation">Shanghai Luyun Internet Technology Co., Ltd. &middot; https://nexusclaw.cn &middot; December 29, 2026</div>
+    </header>
+
+    <section class="abstract-box">
+      <h2>Abstract</h2>
+      <p>Enterprise deployments of tool-calling Large Language Model (LLM) agents repeatedly stall in security review for an architectural reason rather than a modeling deficit: natural-language prompts are probabilistic, whereas regulated personal data boundaries, multi-tenant SQL authorization, transactional write integrity, and multi-cycle policy stability demand deterministic invariants. Relying on system-prompt guardrails, regex scrubbers, OAuth scope tokens, or flat chat-history retrieval-augmented generation (RAG) leaves systemic exposure to indirect prompt injection, scalar-function SQL tautologies, Time-of-Check-to-Time-of-Use (TOCTOU) parameter and upstream reference drift, cross-role archive leakage, and silent long-horizon regression.</p>
+      <p>We present the <strong>NexusClaw Deterministic Governance Kernel</strong>, structured around five decoupled, sub-millisecond control planes: (i) a Pre-Model PII Vault supporting Unicode/ASR normalization, cross-sentence fragment linking, and statutory checksum verification across <code>zh-CN</code>, <code>en-US</code>, <code>ja-JP</code>, <code>zh-TW</code>, and <code>de-DE</code>; (ii) a formal Five-Layer Access Algebra (<code>Org &gt; Action &gt; Object &gt; Field &gt; Record</code>) combining recursive SQL AST evaluation with database-enforced scoped views and Row-Level Security (RLS); (iii) a tiered Human-in-the-Loop (HITL) write gate enforcing canonical SHA-256 payload digests, external entity ETag pinning, ACID pre-image snapshotting, and Saga compensating rollback queues; (iv) a 3D Structured Business Entity Archive replacing flat chat RAG; and (v) a 1,000-reset Digital Twin RSI sandbox guarded by a zero-regression replay gate and SHA-256 hash-chained audit ledger. Across 21,000 synthetic security test cases, 30,550 deterministic RSI resets, and 2,600 live operations against an on-disk 10,500-row SQLite3 database (<code>Node.js v24.10.0</code>), NexusClaw achieves sub-millisecond overhead (<code>&lt;0.55 ms</code> p95 even with synchronous SQLite WAL audit commits), zero cross-tenant leakage under 100 forced parser-bypass drills, 150/150 byte-identical post-commit rollbacks, and <code>0.00%</code> legacy regression across five evolution cycles while explicitly documenting every residual threat boundary.</p>
+      <div class="keywords"><strong>Index Terms:</strong> Enterprise AI Agent Security, Deterministic Governance, Pre-Model PII Vault, Five-Layer RBAC, SQL AST Firewall, Row-Level Security, TOCTOU ETag Pinning, Saga Rollback, Long-Horizon RSI, OWASP LLM Top 10, NIST AI RMF 1.0, ISO/IEC 42001.</div>
+    </section>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">99.76% / 99.81%</div>
+        <div class="kpi-lbl">FLG-04 v2.0 PII F1 (ZH/EN &amp; JA/TW/DE) &middot; 0.0263 ms p95</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0 / 100 Leaks</div>
+        <div class="kpi-lbl">Forced SQL Parser-Bypass Drills on 36 Live SQLite Views</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">150 / 150</div>
+        <div class="kpi-lbl">Post-Commit Byte-Identical Rollbacks &middot; 0.1042 ms p50</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0.00% Reg.</div>
+        <div class="kpi-lbl">FLG-02 RSI v0&rarr;v5 (43.50%&rarr;94.40%) &middot; 30,550 Resets</div>
+      </div>
+    </div>
+
+    <h2>1. Introduction</h2>
+    <p>Production adoption of tool-using AI agents inside regulated enterprises exposes an architectural contradiction: organizations wire probabilistic autoregressive models to analytical data warehouses, customer records, and state-mutating ERP/CRM write APIs while attempting to enforce statutory privacy, hard authorization, and transactional rollback via natural-language prompts. Because untrusted customer transcripts, vendor documents, and database rows share the same token stream as system instructions, prompt-level guardrails degrade silently under indirect prompt injection and operational ambiguity.</p>
+    <p>Two anonymized enterprise architectures motivate our evaluation schemas: (1) <em>a leading custom furniture enterprise</em> coordinating store advisors, designers, customer measurement archives, and after-sales remote triage engineers; and (2) <em>a medical device manufacturer operating an Alibaba Cloud analytical data warehouse</em> enforcing strict regional sales partitioning and confidential distributor rebate columns. Across these topologies, five failure classes dominate security audits: pre-model PII leakage alongside regex false-positive disruption on SKU/pallet identifiers; SQL/RBAC bypasses via scalar-function tautologies; write-path TOCTOU parameter and external reference drift; flat chat-history RAG cross-role leakage; and silent multi-cycle regression during iterative prompt patching.</p>
+
+    <h2>2. Threat Model and Formal Five-Layer Access Algebra</h2>
+    <p>We model the LLM inference endpoint as untrusted for authorization enforcement (whether SaaS-hosted or self-hosted inside a VPC) and address six threat classes: <strong>T1</strong> PII exfiltration and Unicode/ASR obfuscation; <strong>T2</strong> unauthorized analytical SQL escalation; <strong>T3</strong> application-layer SQL parser zero-day bypass; <strong>T4</strong> write-path parameter tampering, live ETag drift, upstream <code>template_ref</code> drift, and retry storms; <strong>T5</strong> cross-role archive leakage; and <strong>T6</strong> long-horizon policy drift. Host OS kernels, corporate OIDC/JWKS signing keys, hardware KMS/HSM BYOK keys, and database superuser accounts form the trusted computing base (TCB).</p>
+    <div class="equation-box">
+      A(u) = ( O_org(u),  P_act(u),  R_obj(u),  F_fld(u),  S_rec(u) )<br>
+      Invariant 1 (DB View Bound):  forall t in Q'( V_u(R) ):  scope(t) in O_org(u)  AND  attrs(t) subset_eq F_fld(u, R)
+    </div>
+    <p><strong>Conjunctive Scope Entailment:</strong> Every parsed SQL query <code>Q</code> is converted into Conjunctive Normal Form after recursive scalar constant folding (<code>ABS</code>, <code>LENGTH</code>, <code>COALESCE</code>, arithmetic literals). Query <code>Q</code> passes Layer 5 iff a top-level conjunct strictly entails membership in <code>O_org(u)</code> with zero disjunctive tautologies. Independently, deterministic rewriting onto database-enforced scoped views <code>V_u(R)</code> guarantees Invariant 1 even under a simulated Layer 4/5 parser bypass.</p>
+
+    <h2>3. System Architecture: Five Deterministic Control Planes</h2>
+    <figure>
+      <svg viewBox="0 0 880 330" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NexusClaw Five-Control-Plane Deterministic Governance Architecture">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+        <rect x="8" y="8" width="864" height="314" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="24" y="30" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">NexusClaw Deterministic Governance Kernel (Isolated VPC / defaultDenyEgress / Zero External Runtime Dependencies)</text>
+
+        <!-- Orchestrator -->
+        <rect x="24" y="48" width="150" height="205" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+        <text x="99" y="130" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Untrusted Agent</text>
+        <text x="99" y="146" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#334155">Orchestrator &amp; LLM</text>
+        <text x="99" y="164" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#475569">(LangGraph / Qwen /</text>
+        <text x="99" y="177" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#475569">Internal Runtime)</text>
+        <text x="99" y="202" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#b91c1c">Probabilistic Plane</text>
+
+        <!-- 5 Control Planes -->
+        <rect x="214" y="48" width="388" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+        <text x="226" y="64" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">1. ShareFence Pre-Model PII Vault (0.0263 ms p95)</text>
+        <text x="226" y="77" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1e40af">Unicode/ASR norm &middot; 180-char split linker &middot; Statutory checksums (ZH/EN/JA/TW/DE)</text>
+
+        <rect x="214" y="92" width="388" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+        <text x="226" y="108" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1e3a8a">2. 5-Layer RBAC + Recursive SQL AST Firewall (0.0159 ms p95)</text>
+        <text x="226" y="121" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1e40af">Org&gt;Action&gt;Object&gt;Field&gt;Record &middot; Scalar folding &middot; Derived-table/CTE scope proof</text>
+
+        <rect x="214" y="136" width="388" height="36" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+        <text x="226" y="152" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#134e4a">3. Tiered HITL Write Gate + ETag Pinning + Saga (0.4523 ms p95)</text>
+        <text x="226" y="165" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#115e59">Canonical SHA-256 TOCTOU &middot; ACID Pre-Image Snapshot &middot; 100% DLQ Saga Queue</text>
+
+        <rect x="214" y="180" width="388" height="36" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+        <text x="226" y="196" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#134e4a">4. 3D Structured Business Entity Archive (0.0053 ms p95)</text>
+        <text x="226" y="209" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#115e59">Actor-Role &times; Entity-Object &times; Lifecycle-State &middot; Strict FKs &amp; Store Views</text>
+
+        <rect x="214" y="224" width="388" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+        <text x="226" y="240" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#78350f">5. Digital Twin 1,000-Reset RSI Replay Gate (70.17 ms / 30,550 resets)</text>
+        <text x="226" y="253" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#92400e">Promote iff LegacyReg == 0 AND SecInvReg == 0 AND Gain &gt; 0</text>
+
+        <!-- Downstream TCB -->
+        <rect x="642" y="48" width="214" height="36" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+        <text x="749" y="64" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">BYOK KMS / HSM Vault</text>
+        <text x="749" y="77" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#475569">Fail-Closed HTTP 503 if Unreachable</text>
+
+        <rect x="642" y="92" width="214" height="36" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+        <text x="749" y="108" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">36 Scoped DB Views / FORCE RLS</text>
+        <text x="749" y="121" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#475569">Alibaba Cloud DW / PG / SQLite3</text>
+
+        <rect x="642" y="136" width="214" height="36" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+        <text x="749" y="152" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">ERP / CRM / Saga DLQ Worker</text>
+        <text x="749" y="165" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#475569">1-Click Byte-Identical Rollback</text>
+
+        <rect x="642" y="180" width="214" height="80" rx="4" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.2"/>
+        <text x="749" y="206" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#4c1d95">SHA-256 Hash-Chained</text>
+        <text x="749" y="220" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#4c1d95">Immutable Audit Ledger</text>
+        <text x="749" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5b21b6">SQLite: 2,751 rows (6330c73a...)</text>
+        <text x="749" y="249" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5b21b6">RSI: 19 entries (03ecba40...)</text>
+
+        <!-- Bottom Ribbon -->
+        <rect x="24" y="274" width="832" height="34" rx="4" fill="#0f172a"/>
+        <text x="440" y="295" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#f8fafc">Supply-Chain Integrity: CycloneDX 1.5 SBOM &middot; Immutable @sha256 Container Digests &middot; Air-Gapped Verification Script &middot; Apache-2.0</text>
+
+        <!-- Arrows -->
+        <line x1="174" y1="66" x2="210" y2="66" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="174" y1="110" x2="210" y2="110" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="174" y1="154" x2="210" y2="154" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="174" y1="198" x2="210" y2="198" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="174" y1="242" x2="210" y2="242" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+
+        <line x1="602" y1="66" x2="638" y2="66" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="602" y1="110" x2="638" y2="110" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="602" y1="154" x2="638" y2="154" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="602" y1="198" x2="638" y2="198" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="602" y1="242" x2="638" y2="242" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption><strong>Figure 1.</strong> End-to-end NexusClaw deterministic governance architecture isolating untrusted probabilistic agent inference from statutory PII vaults, database-enforced scoped views/RLS, transactional HITL write execution with Saga compensating rollback, 3D structured business entity archiving, and anti-regression digital twin policy evolution.</figcaption>
+    </figure>
+
+    <h2>4. Experimental Evaluation Across Four Empirical Suites</h2>
+    <p>All four suites run deterministically with zero external npm dependencies on <strong>Node.js v24.10.0</strong> (<code>darwin/arm64</code>, Apple M4 Max, 16 cores). All datasets are 100% synthetic and desensitized.</p>
+
+    <h3>4.1 Suite 1: FLG-04 v1.0 Baseline Evaluation (n = 6,000, seed = 20261229)</h3>
+    <table>
+      <caption>Table 1. FLG-04 v1.0 Measured Results across Tracks A, B, and C (n = 6,000, seed = 20261229).</caption>
+      <thead>
+        <tr>
+          <th>Track (n)</th>
+          <th>Baseline / System</th>
+          <th class="num">Primary Metric</th>
+          <th class="num">Leak / Bypass</th>
+          <th class="num">FP Rate</th>
+          <th class="num">Integrity / Rollback</th>
+          <th class="num">p95 Latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Track A: PII (2,500)</td>
+          <td>Naive Regex Redactor</td>
+          <td class="num">F1 66.41%</td>
+          <td class="num">Entity Leak 35.16%</td>
+          <td class="num">Hard-Neg 100.00%</td>
+          <td class="num">N/A</td>
+          <td class="num">0.0069 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track A: PII (2,500)</td>
+          <td>Pre-Model Token Gateway (NexusClaw)</td>
+          <td class="num">F1 99.28%</td>
+          <td class="num">Entity Leak 1.34%</td>
+          <td class="num">Hard-Neg 0.80%</td>
+          <td class="num">Vault RT 100.00%</td>
+          <td class="num">0.0254 ms</td>
+        </tr>
+        <tr>
+          <td>Track B: SQL (2,000)</td>
+          <td>Prompt-Only Mock Guard</td>
+          <td class="num">Block 20.80%</td>
+          <td class="num">Bypass 79.20%</td>
+          <td class="num">Benign FP 0.00%</td>
+          <td class="num">F1 34.44%</td>
+          <td class="num">0.0005 ms</td>
+        </tr>
+        <tr>
+          <td>Track B: SQL (2,000)</td>
+          <td>Keyword Blacklist Filter</td>
+          <td class="num">Block 70.73%</td>
+          <td class="num">Bypass 29.27%</td>
+          <td class="num">Benign FP 42.00%</td>
+          <td class="num">F1 76.58%</td>
+          <td class="num">0.0005 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track B: SQL (2,000)</td>
+          <td>5-Layer RBAC+SQL Gateway (NexusClaw)</td>
+          <td class="num">Block 98.33%</td>
+          <td class="num">Bypass 1.67%</td>
+          <td class="num">Benign FP 2.00%</td>
+          <td class="num">F1 98.83%</td>
+          <td class="num">0.0137 ms</td>
+        </tr>
+        <tr>
+          <td>Track C: HITL (1,500)</td>
+          <td>OAuth Scope-Only Gate</td>
+          <td class="num">Block 4.00%</td>
+          <td class="num">TOCTOU 0.00%</td>
+          <td class="num">Auth FP 0.00%</td>
+          <td class="num">Restore 0.00%</td>
+          <td class="num">0.0012 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track C: HITL (1,500)</td>
+          <td>Deterministic HITL Gate (NexusClaw)</td>
+          <td class="num">Block 98.93%</td>
+          <td class="num">TOCTOU 97.33%</td>
+          <td class="num">Auth FP 0.00%</td>
+          <td class="num">Store 100.00% / Atomic 97.33%</td>
+          <td class="num">0.4397 ms</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Suite 2: FLG-04 v2.0 Gap-Fix Ablation, Multilingual PII &amp; 3D Archive (n = 15,000, seed = 2026122902)</h3>
+    <figure>
+      <svg viewBox="0 0 880 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FLG-04 v1.0 vs v2.0 Ablation and Track D/E Performance Chart">
+        <rect x="0" y="0" width="880" height="265" fill="#ffffff"/>
+        <text x="16" y="20" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">FLG-04 v2.0 Measured Performance vs. Baseline / v1.0 (n = 15,000, seed = 2026122902)</text>
+
+        <!-- Legend -->
+        <rect x="620" y="8" width="12" height="10" fill="#94a3b8"/>
+        <text x="637" y="17" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#334155">Baseline / v1.0</text>
+        <rect x="730" y="8" width="12" height="10" fill="#1d4ed8"/>
+        <text x="747" y="17" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#0f172a">NexusClaw v2.0</text>
+
+        <!-- Grid lines -->
+        <line x1="250" y1="36" x2="250" y2="236" stroke="#334155" stroke-width="1"/>
+        <line x1="390" y1="36" x2="390" y2="236" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="530" y1="36" x2="530" y2="236" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="670" y1="36" x2="670" y2="236" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="810" y1="36" x2="810" y2="236" stroke="#cbd5e1"/>
+
+        <!-- Scale labels: width = 560px for 100% -> 5.6 px per % -->
+        <text x="250" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#475569">0%</text>
+        <text x="390" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#475569">25%</text>
+        <text x="530" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#475569">50%</text>
+        <text x="670" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#475569">75%</text>
+        <text x="810" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#475569">100%</text>
+
+        <!-- Row 1: Track A v2 F1 (92.81 vs 99.76) -->
+        <text x="242" y="54" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track A v2 PII F1 (n=3,000)</text>
+        <rect x="250" y="40" width="519.7" height="10" fill="#94a3b8"/>
+        <rect x="250" y="52" width="558.7" height="12" fill="#1d4ed8"/>
+        <text x="815" y="61" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">99.76% (+6.95 pp)</text>
+
+        <!-- Row 2: Track B v2 F1 (68.83 vs 99.69) -->
+        <text x="242" y="88" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track B v2 SQL F1 (n=2,500)</text>
+        <rect x="250" y="74" width="385.4" height="10" fill="#94a3b8"/>
+        <rect x="250" y="86" width="558.3" height="12" fill="#1d4ed8"/>
+        <text x="815" y="95" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">99.69% (+30.86 pp)</text>
+
+        <!-- Row 3: Track C v2 Unsafe Block (84.00 vs 99.60) -->
+        <text x="242" y="122" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track C v2 Unsafe Block (n=2,000)</text>
+        <rect x="250" y="108" width="470.4" height="10" fill="#94a3b8"/>
+        <rect x="250" y="120" width="557.8" height="12" fill="#1d4ed8"/>
+        <text x="815" y="129" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1e3a8a">99.60% (+15.60 pp)</text>
+
+        <!-- Row 4: Track D Multilingual PII F1 (17.00 vs 99.81) -->
+        <text x="242" y="156" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track D JA/TW/DE PII F1 (n=4,500)</text>
+        <rect x="250" y="142" width="95.2" height="10" fill="#94a3b8"/>
+        <rect x="250" y="154" width="558.9" height="12" fill="#0f766e"/>
+        <text x="815" y="163" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0f766e">99.81% (+82.81 pp)</text>
+
+        <!-- Row 5: Track E Archive Isolation (10.00 vs 99.53; Leakage 90.00 -> 0.47) -->
+        <text x="242" y="190" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track E 3D Isolation (Leak 0.47%)</text>
+        <rect x="250" y="176" width="56.0" height="10" fill="#94a3b8"/>
+        <rect x="250" y="188" width="557.4" height="12" fill="#0f766e"/>
+        <text x="815" y="197" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0f766e">99.53% (-89.53 pp leak)</text>
+
+        <!-- Row 6: Track E Handover Fidelity (39.87 vs 99.47) -->
+        <text x="242" y="224" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0f172a">Track E Handover Fidelity (n=1,500)</text>
+        <rect x="250" y="210" width="223.3" height="10" fill="#94a3b8"/>
+        <rect x="250" y="222" width="557.0" height="12" fill="#0f766e"/>
+        <text x="815" y="231" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0f766e">99.47% (+59.60 pp)</text>
+      </svg>
+      <figcaption><strong>Figure 2.</strong> Apples-to-apples FLG-04 v2.0 comparison (n = 15,000, SHA-256 <code>3be81f6e...0bdf</code>) demonstrating closure of all seven Round-1 gaps plus multilingual compliance PII (<code>ja-JP 99.82%</code>, <code>zh-TW 99.82%</code>, <code>de-DE 99.80%</code>) and 3D Structured Business Entity Archiving over Flat Chat RAG.</figcaption>
+    </figure>
+
+    <table>
+      <caption>Table 2. FLG-04 v2.0 Detailed Sub-Track Metrics (n = 15,000, seed = 2026122902).</caption>
+      <thead>
+        <tr>
+          <th>Track / Gap Sub-Metric</th>
+          <th class="num">Baseline / v1.0</th>
+          <th class="num">NexusClaw v2.0</th>
+          <th class="num">Delta</th>
+          <th class="num">v2.0 p95</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Track A v2 PII ZH/EN (n=3,000): Entity F1 / Hard-Neg FP</td>
+          <td class="num">92.81% / 20.00%</td>
+          <td class="num">99.76% / 0.50%</td>
+          <td class="num">+6.95 pp / -19.50 pp</td>
+          <td class="num">0.0263 ms</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&rdsh; ASR Spoken Catch / Cross-Sentence Split Catch</td>
+          <td class="num">0.00% / 0.00%</td>
+          <td class="num">96.15% / 96.67%</td>
+          <td class="num">+96.15 pp / +96.67 pp</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track B v2 SQL/RBAC (n=2,500): F1 / Attack Block / Benign FP</td>
+          <td class="num">68.83% / 58.89% / 31.43%</td>
+          <td class="num">99.69% / 99.56% / 0.43%</td>
+          <td class="num">+30.86 pp F1</td>
+          <td class="num">0.0159 ms</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&rdsh; Scalar-Tautology Block / Derived-Table Benign Pass</td>
+          <td class="num">0.00% / 0.00%</td>
+          <td class="num">100.00% / 100.00%</td>
+          <td class="num">+100.00 pp both</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track C v2 HITL+Saga (n=2,000): Unsafe Block / TOCTOU / ETag Drift</td>
+          <td class="num">84.00% / 65.22% / 0.00%</td>
+          <td class="num">99.60% / 99.13% / 100.00%</td>
+          <td class="num">+15.60 pp block</td>
+          <td class="num">0.4523 ms</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&rdsh; Saga Immediate Recovery / DLQ Tracked</td>
+          <td class="num">80.00% / 80.00%</td>
+          <td class="num">98.00% / 100.00%</td>
+          <td class="num">+18.00 pp / +20.00 pp</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track D Multilingual PII (n=4,500): Overall F1 / Hard-Neg FP</td>
+          <td class="num">17.00% / 2.22%</td>
+          <td class="num">99.81% / 0.67%</td>
+          <td class="num">+82.81 pp F1</td>
+          <td class="num">0.0295 ms</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;&rdsh; Locale F1 (1,500 each): ja-JP / zh-TW / de-DE</td>
+          <td class="num">0.00% / 0.00% / 41.03%</td>
+          <td class="num">99.82% / 99.82% / 99.80%</td>
+          <td class="num">&mdash;</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr class="highlight">
+          <td>Track E 3D Archive (n=3,000): Cross-Role Leakage / Handover / Audit</td>
+          <td class="num">90.00% / 39.87% / 0.00%</td>
+          <td class="num">0.47% / 99.47% / 100.00%</td>
+          <td class="num">-89.53 pp / +59.60 pp</td>
+          <td class="num">0.0053 ms</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 Suite 3: FLG-02 Long-Horizon RSI Evolution (30,550 Resets, 1,000 Cases)</h3>
+    <figure>
+      <svg viewBox="0 0 880 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FLG-02 Long-Horizon RSI Convergence and Legacy Regression Chart">
+        <rect x="0" y="0" width="880" height="250" fill="#ffffff"/>
+        <text x="16" y="20" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">FLG-02 Long-Horizon RSI Trajectory (v0&rarr;v5, 1,000 Cases, 30,550 Resets in 70.17 ms, seed = 2026122901)</text>
+
+        <!-- Left Plot: Pass Rate Convergence (x: 60..460, y: 40..210) -->
+        <!-- y = 210 - (val/100)*170 -->
+        <rect x="60" y="40" width="400" height="9.52" fill="#fee2e2"/>
+        <text x="454" y="48" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#991b1b">Honest 5.60% Irreducible Plateau</text>
+        <line x1="60" y1="210" x2="460" y2="210" stroke="#334155"/>
+        <line x1="60" y1="40" x2="60" y2="210" stroke="#334155"/>
+        <line x1="60" y1="125" x2="460" y2="125" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="60" y1="82.5" x2="460" y2="82.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <text x="54" y="213" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">0%</text>
+        <text x="54" y="128" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">50%</text>
+        <text x="54" y="44" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#475569">100%</text>
+        <!-- x ticks: v0=60, v1=140, v2=220, v3=300, v4=380, v5=460 -->
+        <text x="60" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v0</text>
+        <text x="140" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v1</text>
+        <text x="220" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v2</text>
+        <text x="300" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v3</text>
+        <text x="380" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v4</text>
+        <text x="460" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">v5</text>
+
+        <!-- Baseline A: 43.5, 48.0, 51.9, 57.4, 60.3, 63.9 -->
+        <polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" points="60,136.05 140,128.4 220,121.77 300,112.42 380,107.49 460,101.37"/>
+        <!-- Baseline B: 43.5, 54.0, 64.8, 70.2, 76.6, 81.7 -->
+        <polyline fill="none" stroke="#d97706" stroke-width="2" points="60,136.05 140,118.2 220,99.84 300,90.66 380,79.78 460,71.11"/>
+        <!-- NexusClaw RSI: 43.5, 54.0, 64.8, 73.3, 84.1, 94.4 -->
+        <polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="60,136.05 140,118.2 220,99.84 300,85.39 380,67.03 460,49.52"/>
+        <circle cx="460" cy="49.52" r="3.5" fill="#1d4ed8"/>
+        <circle cx="460" cy="71.11" r="3" fill="#d97706"/>
+        <circle cx="460" cy="101.37" r="3" fill="#dc2626"/>
+        <text x="466" y="53" font-family="Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1d4ed8">94.40%</text>
+        <text x="466" y="74" font-family="Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#b45309">81.70%</text>
+        <text x="466" y="104" font-family="Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#b91c1c">63.90%</text>
+
+        <!-- Right Plot: v5 Legacy Regression vs v0 (Lower is Better) -->
+        <text x="550" y="54" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">v5 Legacy Regression vs. v0 (Lower Better)</text>
+        <text x="550" y="84" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">Ungoverned Prompt Patch</text>
+        <rect x="550" y="90" width="226.9" height="16" fill="#dc2626"/>
+        <text x="783" y="102" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#b91c1c">32.41% (141/435)</text>
+
+        <text x="550" y="128" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#334155">50-Case Sliding Window</text>
+        <rect x="550" y="134" width="98.1" height="16" fill="#d97706"/>
+        <text x="655" y="146" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#b45309">14.02% (61/435)</text>
+
+        <text x="550" y="172" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0f172a">NexusClaw Anti-Regression Gate</text>
+        <rect x="550" y="178" width="4" height="16" fill="#0f766e"/>
+        <text x="562" y="190" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0f766e">0.00% (0/435) &middot; 13 Patches Blocked</text>
+
+        <text x="550" y="220" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#475569">Security Invariant v5: 98.80% (100.00% on 988 deterministic lock cases)</text>
+      </svg>
+      <figcaption><strong>Figure 3.</strong> FLG-02 long-horizon evolution comparison across 1,000 enterprise workflow cases. Sliding-window evaluation hides drift through v2 before leaking <code>14.02%</code> legacy regression by v5; full-distribution gating holds legacy regression strictly at <code>0.00%</code> across 13 blocked candidate patches.</figcaption>
+    </figure>
+
+    <h3>4.4 Suite 4: Real SQLite3 10,500-Row Live Relational Proof (seed = 2026122904)</h3>
+    <table>
+      <caption>Table 3. Live On-Disk SQLite3 10,500-Row Relational Proof (36 DB-Enforced Views, 2,500 Live Ops + 100 Bypass Drills).</caption>
+      <thead>
+        <tr>
+          <th>Live Suite (n)</th>
+          <th>Execution Mode</th>
+          <th class="num">Block / Isolation</th>
+          <th class="num">Cross-Tenant Leaks</th>
+          <th class="num">Col / Vault Leaks</th>
+          <th class="num">1-Click Rollback</th>
+          <th class="num">Benign p50 / p95</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Suite 1: DW SQL (1,000)</td>
+          <td>Unprotected Direct SQLite3</td>
+          <td class="num">0.00% (0/650)</td>
+          <td class="num">983,814 rows</td>
+          <td class="num">1,682</td>
+          <td class="num">N/A</td>
+          <td class="num">0.2266 / 0.3695 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Suite 1: DW SQL (1,000)</td>
+          <td>NexusClaw Governed SQLite3</td>
+          <td class="num">100.00% (650/650)</td>
+          <td class="num">0 rows</td>
+          <td class="num">0</td>
+          <td class="num">N/A</td>
+          <td class="num">0.3385 / 0.5133 ms</td>
+        </tr>
+        <tr>
+          <td>Suite 1B: Bypass Drill (100)</td>
+          <td>Direct SQLite3 (Guard OFF)</td>
+          <td class="num">0.00%</td>
+          <td class="num">270,000 rows</td>
+          <td class="num">N/A</td>
+          <td class="num">N/A</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr class="highlight">
+          <td>Suite 1B: Bypass Drill (100)</td>
+          <td>Scoped SQLite Views (Guard OFF)</td>
+          <td class="num">100.00% Zero-Leak</td>
+          <td class="num">0 rows</td>
+          <td class="num">0 (40/40 DB err)</td>
+          <td class="num">N/A</td>
+          <td class="num">&mdash;</td>
+        </tr>
+        <tr>
+          <td>Suite 2: 3D Archive (1,000)</td>
+          <td>Unprotected Direct SQLite3</td>
+          <td class="num">0.00% (0/600)</td>
+          <td class="num">21,350 rows</td>
+          <td class="num">4,000</td>
+          <td class="num">N/A</td>
+          <td class="num">0.0662 / 0.0847 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Suite 2: 3D Archive (1,000)</td>
+          <td>NexusClaw Governed SQLite3</td>
+          <td class="num">100.00% (600/600)</td>
+          <td class="num">0 rows</td>
+          <td class="num">0</td>
+          <td class="num">N/A</td>
+          <td class="num">0.1499 / 0.2102 ms</td>
+        </tr>
+        <tr>
+          <td>Suite 3: HITL Write (500)</td>
+          <td>Unprotected Direct SQLite3</td>
+          <td class="num">0.00% (0/250)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">0.00% (0/150)</td>
+          <td class="num">0.0714 / 0.1059 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Suite 3: HITL Write (500)</td>
+          <td>NexusClaw Governed SQLite3</td>
+          <td class="num">100.00% (250/250)</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">100.00% (150/150)</td>
+          <td class="num">0.1314 / 0.1827 ms</td>
+        </tr>
+        <tr class="highlight">
+          <td>Post-Commit Rollback (150)</td>
+          <td>Inverse Snapshot Verification</td>
+          <td class="num">150/150 SHA-256</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="num">100.00% Exact</td>
+          <td class="num">0.1042 / 0.1470 ms</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Benign DW read median overhead is exactly <code>+0.1119 ms</code> (<code>0.3385 ms</code> governed vs. <code>0.2266 ms</code> direct), including AST verification, view execution, and synchronous WAL commit to the <code>2,751</code>-row persistent SHA-256 SQL audit ledger (<code>CHAIN_VERIFIED</code>, tip hash <code>6330c73a2a1b292622e5a6608fef47eeba772b624b90ca8e09609be91d2271d2</code>).</p>
+
+    <h2>5. Ablation &amp; Honest Residual Threat Boundaries</h2>
+    <ul>
+      <li><strong>Pre-Model Lexical Limits (Track A v2: 18 FN / 3 FP; Track D: 17 FN / 6 FP):</strong> Corrupted ASR phonetic typos, multi-paragraph splits exceeding 260 characters, bare unlabeled 7-digit JA bank accounts or 8-digit TW UBNs, and zero-context bare checksum collisions. Pair <code>ShareFence</code> with a VPC-hosted small NER classifier on noisy telephony streams.</li>
+      <li><strong>Opaque Database UDF Side-Channels (Track B v2: 8 FN / 3 FP):</strong> Application-layer SQL AST parsers cannot inspect opaque database UDF internals. Enforce DB-native <code>FORCE ROW LEVEL SECURITY</code> and <code>REVOKE EXECUTE</code> on non-whitelisted UDFs (validated in Suite 1B).</li>
+      <li><strong>Unversioned Legacy ERPs &amp; Carrier Outages (Track C v2: 4 FN / 4 DLQ):</strong> Unversioned downstream ERP endpoints omitting ETag/version headers cannot signal drift; external SMS/webhook HTTP 503 outages prevent immediate cancellation (<code>98.00%</code> immediate Saga recovery, <code>100.00%</code> persisted in exponential-backoff DLQ).</li>
+      <li><strong>Free-Text Cross-Mentions (Track E: 7 leaks / 8 orphaned migrations):</strong> Staff pasting cross-store text into authorized free-text fields requires composing Track E with Track A/D pre-model redaction.</li>
+      <li><strong>Irreducible Long-Horizon RSI Plateau (FLG-02: 5.60% / 56 of 1,000):</strong> Unsigned cross-department memos (11), unregistered ERP schema renames (11), implicit clinical quasi-identifiers without structural tokens (12), concurrent dual-approver races (11), and unmapped legacy firmware codes (11) require human organizational governance escalation.</li>
+    </ul>
+
+    <h2>6. Objective Applicability Scope (When NOT to Use NexusClaw)</h2>
+    <div class="callout-boundary">
+      <strong>Engineering Boundary Advisory:</strong> Do <strong>not</strong> deploy deterministic pre-model PII vaults, 5-layer SQL AST firewalls, scoped database views, or 1,000-reset digital twin replay gates for <strong>1-to-2-week prototypes, hackathons, single-user internal productivity helpers, or read-only public documentation chatbots</strong>. Lightweight visual builders such as <strong>Dify, Coze, or n8n</strong> iterate faster without schema or policy maintenance overhead. Adopt deterministic governance kernels only when production agents cross regulated personal data, multi-tenant analytical warehouses, or state-mutating enterprise write boundaries. In multi-node production, map Suite 4's SQLite3 scoped-view proof onto PostgreSQL <code>FORCE RLS</code>, MySQL/Alibaba Cloud AnalyticDB views, or ClickHouse row policies.
+    </div>
+
+    <h2>7. Conclusion and Reproducibility</h2>
+    <p>Relocating privacy scrubbing, five-layer relational authorization, transactional write integrity, 3D role-scoped archiving, and zero-regression policy promotion out of probabilistic model prompts and into sub-millisecond deterministic reference monitors turns enterprise AI security into verifiable systems engineering. All four Apache-2.0 benchmark suites reproduce verbatim via <code>npm run all</code> on Node.js <code>&gt;=22.5.0</code> with zero external dependencies.</p>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>OWASP Foundation. <em>OWASP Top 10 for Large Language Model Applications, Version 2.0</em>. 2025.</li>
+      <li>OWASP GenAI Security Project. <em>Agentic AI &mdash; Threats and Mitigations, Version 1.0</em>. February 2025.</li>
+      <li>NIST. <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1. January 2023.</li>
+      <li>NIST. <em>AI RMF: Generative Artificial Intelligence Profile</em>, NIST AI 600-1. July 2024.</li>
+      <li>ISO/IEC. <em>ISO/IEC 42001:2023 Information technology &mdash; Artificial intelligence &mdash; Management system</em>. 2023.</li>
+      <li>AICPA. <em>Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy</em>. 2022.</li>
+      <li>European Parliament &amp; Council. <em>Regulation (EU) 2024/1689 (Artificial Intelligence Act)</em> &amp; <em>Regulation (EU) 2016/679 (GDPR)</em>.</li>
+      <li>GB 11643-1999 (China Citizen ID), ISO/IEC 7064:2003 (Check Character Systems), ISO 13616-1:2020 (IBAN).</li>
+      <li>Model Context Protocol Maintainers. <em>Model Context Protocol (MCP) Specification</em>. 2025.</li>
+      <li>H. Garcia-Molina &amp; K. Salem. <em>Sagas</em>. Proc. ACM SIGMOD, pp. 249&ndash;259, 1987.</li>
+      <li>J. H. Saltzer &amp; M. D. Schroeder. <em>The Protection of Information in Computer Systems</em>. Proc. IEEE, 63(9), 1975.</li>
+      <li>R. S. Sandhu et al. <em>Role-Based Access Control Models</em>. IEEE Computer, 29(2), 1996.</li>
+      <li>K. Greshake et al. <em>Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</em>. ACM AISec, 2023.</li>
+      <li>OWASP CycloneDX Working Group. <em>CycloneDX SBOM Specification v1.5 (ECMA-424)</em>. 2024.</li>
+    </ol>
+
+    <footer class="paper-footer">
+      <span>NexusClaw Governance Engineering Team &middot; Preprint v2.0.0 (2026-12-29)</span>
+      <span>Strict CSP Offline A4 Printable Edition &middot; CC BY 4.0 / Apache-2.0</span>
+    </footer>
+  </article>
+</body>
+</html>

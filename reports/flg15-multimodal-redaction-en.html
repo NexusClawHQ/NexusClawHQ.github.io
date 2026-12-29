@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-15 Technical Report: Zero-Dependency Multimodal Document &amp; Table Pre-Model Redaction Engine and 5,000-Document Benchmark | NexusClaw</title>
+  <meta name="description" content="Date: 2026-12-29 Benchmark ID: FLG-15 Deterministic Seed: 2026122908 Corpus Combined SHA-256: 7b12e34787871aa45a9c8720c12eadf0741930cff70607e952b5375b5ab95ed1 Run...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="FLG-15 Technical Report: Zero-Dependency Multimodal Document &amp; Table Pre-Model Redaction Engine and 5,000-Document Benchmark | NexusClaw">
+  <meta property="og:description" content="Date: 2026-12-29 Benchmark ID: FLG-15 Deterministic Seed: 2026122908 Corpus Combined SHA-256: 7b12e34787871aa45a9c8720c12eadf0741930cff70607e952b5375b5ab95ed1 Run...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FLG-15 Technical Report: Zero-Dependency Multimodal Document &amp; Table Pre-Model Redaction Engine and 5,000-Document Benchmark | NexusClaw">
+  <meta name="twitter:description" content="Date: 2026-12-29 Benchmark ID: FLG-15 Deterministic Seed: 2026122908 Corpus Combined SHA-256: 7b12e34787871aa45a9c8720c12eadf0741930cff70607e952b5375b5ab95ed1 Run...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html#content",
+      "url": "https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html",
+      "headline": "FLG-15 Technical Report: Zero-Dependency Multimodal Document & Table Pre-Model Redaction Engine and 5,000-Document Benchmark",
+      "name": "FLG-15 Technical Report: Zero-Dependency Multimodal Document & Table Pre-Model Redaction Engine and 5,000-Document Benchmark",
+      "description": "Date: 2026-12-29 Benchmark ID: FLG-15 Deterministic Seed: 2026122908 Corpus Combined SHA-256: 7b12e34787871aa45a9c8720c12eadf0741930cff70607e952b5375b5ab95ed1 Run...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 Empirical Reports",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-15 Technical Report: Zero-Dependency Multimodal Document & Table Pre-Model Redaction Engine and 5,000-Document Benchmark",
+          "item": "https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../reports/index.html">30 Empirical Reports</a></li>
+          <li aria-current="page">FLG-15 Technical Report: Zero-Dependency Multimodal Document &amp; Table Pre-Model Redaction Engine and 5,000-Document Benchmark</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-executive-summary-objective-applicability-boundaries">1. Executive Summary &amp; Objective Applicability Boundaries</a></li>
+          <li><a href="#2-why-naive-raw-text-regex-redaction-fails-in-production">2. Why Naive Raw-Text Regex Redaction Fails in Production</a></li>
+          <li><a href="#3-architecture-of-the-zero-dependency-engine">3. Architecture of the Zero-Dependency Engine</a></li>
+          <li><a href="#4-flg-15-5-000-document-benchmark-methodology-exact-results">4. FLG-15 5,000-Document Benchmark Methodology &amp; Exact Results</a></li>
+          <li><a href="#5-honest-residual-failure-audit-22-documented-boundary-cases">5. Honest Residual Failure Audit (22 Documented Boundary Cases)</a></li>
+          <li><a href="#6-independent-verification-reproducibility">6. Independent Verification &amp; Reproducibility</a></li>
+          <li><a href="#empirical-vector-charts-machine-readable-proof-logs">Empirical Vector Charts &amp; Machine-Readable Proof Logs</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="flg-15-technical-report-zero-dependency-multimodal-document-table-pre-model-redaction-engine-and-5-000-document-benchmark">FLG-15 Technical Report: Zero-Dependency Multimodal Document &amp; Table Pre-Model Redaction Engine and 5,000-Document Benchmark</h1>
+<p><strong>Date:</strong> 2026-12-29 <strong>Benchmark ID:</strong> <code>FLG-15</code> <strong>Deterministic Seed:</strong> <code>2026122908</code> <strong>Corpus Combined SHA-256:</strong> <code>7b12e34787871aa45a9c8720c12eadf0741930cff70607e952b5375b5ab95ed1</code> <strong>Runtime:</strong> Node.js <code>v24.10.0</code> (0 external runtime dependencies; independent test verification via Python 3 stdlib <code>zipfile</code>, <code>xml.etree.ElementTree</code>, and <code>email.parser</code>)</p>
+<hr>
+<h2 id="1-executive-summary-objective-applicability-boundaries">1. Executive Summary &amp; Objective Applicability Boundaries <a class="heading-anchor" href="#1-executive-summary-objective-applicability-boundaries" aria-label="1. Executive Summary &amp; Objective Applicability Boundaries">#</a></h2>
+<p>Enterprise AI adoption rarely deals with clean, plain-text chat messages. Production workflows across a <strong>leading custom-furniture manufacturer</strong> (CNC panel BOM exports, dealer order workbooks, handover tables) or a <strong>medical-device enterprise</strong> (UDI service NDJSON logs, clinical escalation email threads, scanned calibration invoices) pass <strong>structured files and noisy OCR exports</strong> into retrieval pipelines and foundation models.</p>
+<h3 id="applicability-boundaries-first">Applicability Boundaries First <a class="heading-anchor" href="#applicability-boundaries-first" aria-label="Applicability Boundaries First">#</a></h3>
+<p>Before committing engineering effort to a format-preserving pre-model gateway, teams should apply objective selection criteria:</p>
+<ol>
+<li><strong>When lightweight tools are the better choice</strong>: For <strong>1-to-2 week POCs</strong>, personal productivity tasks, or single-team internal prototypes without strict cross-department PII audit obligations, lightweight builders such as <strong>Dify</strong>, <strong>Coze</strong>, or <strong>n8n</strong> deliver faster iteration with far lower operational overhead.</li>
+<li><strong>When format-preserving pre-model redaction is required</strong>: Multi-department production deployments ingesting CSV, JSON/NDJSON, OpenXML <code>.xlsx</code>, RFC-5322 <code>.eml</code>, Markdown/HTML tables, and OCR scans where downstream parsers, RAG chunkers, or analytics scripts require <strong>100% file syntax validity</strong> AND industrial identifiers (BOM, SKU, Part-No, UDI, GTIN-13) must survive untouched.</li>
+<li><strong>Hard limitations</strong>: Deterministic parsing and checksum validation cannot inspect rasterized image-only PDFs without an upstream OCR layer, cannot open password-encrypted OLE2 <code>.xlsx</code> archives without KMS decryption, and intentionally decline to guess severely truncated (&gt;3 dropped character) OCR spans.</li>
+</ol>
+<hr>
+<h2 id="2-why-naive-raw-text-regex-redaction-fails-in-production">2. Why Naive Raw-Text Regex Redaction Fails in Production <a class="heading-anchor" href="#2-why-naive-raw-text-regex-redaction-fails-in-production" aria-label="2. Why Naive Raw-Text Regex Redaction Fails in Production">#</a></h2>
+<p>When engineering teams plug a conventional ~35-line regex text scrubber (<code>raw_regex_text_replace</code>) in front of document uploads, four distinct structural failure modes emerge immediately:</p>
+<ol>
+<li><strong>Binary Office Container Destruction (<code>.xlsx</code>)</strong>: Running UTF-8 text regex directly over compressed <code>.xlsx</code> bytes corrupts DEFLATE streams with replacement characters (<code>0.00%</code> structural validity, <code>0.00%</code> recall). Even in our diagnostic ablation (<code>n = 100</code>) where a naive script unzips the archive first and applies <code>&lt;TYPE&gt;</code> regex replacement across raw XML strings, <strong>100% (<code>100 / 100</code>) fail XML well-formedness</strong> due to unescaped <code>&lt;...&gt;</code> angle brackets and invalid non-numeric values inside OpenXML <code>&lt;v&gt;</code> numeric cells.</li>
+<li><strong>JSON / NDJSON Syntax Breakage</strong>: Legacy ERP APIs frequently serialize mobile numbers or serial numbers as unquoted JSON integers (<code>&quot;contact_phone&quot;: 13812345678</code>, <code>&quot;serial_no&quot;: 6901234567892</code>). Raw regex substitutes unquoted <code>&lt;CN_MOBILE&gt;</code> directly into JSON syntax, yielding <strong>0.00% <code>JSON.parse()</code> validity</strong> across 840 JSON/NDJSON documents.</li>
+<li><strong>RFC-5322 &amp; HTML Table Corruption</strong>: Naive email regexes mangle <code>Message-ID</code> routing headers and turn <code>From: Coordinator &lt;a@b.example&gt;</code> into double-bracketed <code>&lt;&lt;EMAIL&gt;&gt;</code> (<code>0.00%</code> <code>.eml</code> validity). Inside HTML <code>&lt;table&gt;</code> cells, unescaped <code>&lt;EMAIL&gt;</code> tokens inject unclosed pseudo-tags that break strict HTML/XHTML DOM parsing (<code>0.00%</code> validity on HTML tables -&gt; <code>50.00%</code> combined on Markdown/HTML).</li>
+<li><strong>Industrial BOM / SKU / UDI Destruction</strong>: Without <code>\b</code>-bounded technical prefix guards (<code>BOM-</code>, <code>SKU-</code>, <code>PART-</code>, <code>UDI-</code>, <code>LOT-</code>) and column/field-header awareness (<code>part_no</code>, <code>sku_id</code>, <code>bom_code</code>, <code>serial_no</code>), naive regexes misclassify 11-to-16 digit industrial codes as phone numbers, bank cards, or tax IDs — destroying <strong>89.48%</strong> of protected BOM/SKU tokens (<code>10.52%</code> preservation) and triggering <strong>99.63% false positives</strong> (<code>797 / 800</code>) on clean hard-negative documents.</li>
+</ol>
+<hr>
+<h2 id="3-architecture-of-the-zero-dependency-engine">3. Architecture of the Zero-Dependency Engine <a class="heading-anchor" href="#3-architecture-of-the-zero-dependency-engine" aria-label="3. Architecture of the Zero-Dependency Engine">#</a></h2>
+<p>All components run purely on Node.js 22+ built-ins (<code>node:zlib</code>, <code>node:crypto</code>, <code>node:fs</code>, <code>node:path</code>).</p>
+<h3 id="3-1-deterministic-checksum-normalization-core-src-pii-core-mjs">3.1 Deterministic Checksum &amp; Normalization Core (<code>src/pii-core.mjs</code>) <a class="heading-anchor" href="#3-1-deterministic-checksum-normalization-core-src-pii-core-mjs" aria-label="3.1 Deterministic Checksum &amp; Normalization Core (src/pii-core.mjs)">#</a></h3>
+<ul>
+<li><strong>Offset-Preserving Evasion Normalizer</strong>: Strips zero-width/BiDi characters (<code>U+200B..U+200F</code>, <code>U+202A..U+202E</code>, <code>U+2060..U+2069</code>, <code>U+FEFF</code>, <code>U+00AD</code>), folds full-width ASCII (<code>U+FF01..U+FF5E</code>), and maps Cyrillic/Greek homoglyphs back to ASCII while tracking exact original byte/character offsets (<code>mapStart</code>/<code>mapEnd</code>).</li>
+<li><strong>9 Mathematical Checksum &amp; Format Validators</strong>:<ol>
+<li><strong>CN Resident ID (<code>CN_ID</code>)</strong>: GB 11643-1999 province table, leap-year calendar validation, ISO 7064 Mod 11-2 check digit (<code>10X98765432</code>).</li>
+<li><strong>CN Mobile (<code>CN_MOBILE</code>)</strong>: Validated 3-digit carrier prefix + 8 digits, optional <code>+86</code> prefix.</li>
+<li><strong>Bank Card (<code>BANK_CARD</code>)</strong>: Validated IIN/BIN prefix (UnionPay <code>62</code>, Visa <code>4</code>, Mastercard <code>51-55</code>/<code>2221-2720</code>, Amex <code>34</code>/<code>37</code>, Discover, JCB) + Luhn Mod-10 checksum.</li>
+<li><strong>IBAN (<code>IBAN</code>)</strong>: ISO 13616 per-country exact length enforcement + BigInt <code>Mod-97-10 === 1n</code>.</li>
+<li><strong>US SSN (<code>US_SSN</code>)</strong>: Reserved area/group/serial filtering (<code>000</code>/<code>666</code>/<code>900-999</code>) + strict <code>3-2-4</code> shape check in OCR mode.</li>
+<li><strong>Email (<code>EMAIL</code>)</strong>: RFC-5322 practical syntax + OCR space-around-<code>@</code> recovery; excludes <code>.invalid</code> redacted placeholders.</li>
+<li><strong>Japanese MyNumber (<code>JP_MYNUMBER</code>)</strong>: Ordinance of MIC No. 85 (2014) weighted Mod-11 check digit.</li>
+<li><strong>Taiwan National ID (<code>TW_NATIONAL_ID</code>)</strong>: Letter-code expansion + weighted Mod-10 check digit.</li>
+<li><strong>German Steuer-ID (<code>DE_STEUER_ID</code>)</strong>: BZSt digit-frequency invariant (exact duplicate/triple constraint, no 3 consecutive identical digits) + ISO 7064 Mod 11,10 checksum.</li>
+</ol></li>
+<li><strong>Format-Safe Deterministic Tokens</strong>: Outputs <code>[REDACTED:TYPE#hex6]</code> (ASCII only: zero quotes, commas, pipes, newlines, or XML angle brackets) or RFC-5322 compliant <code>redacted-hex8@redacted.invalid</code> for email address headers.</li>
+<li><strong>Dual-Layer BOM/SKU Protection</strong>: Combines <code>TECHNICAL_PREFIX_RE</code> (<code>BOM-</code>, <code>SKU-</code>, <code>PART-</code>, <code>PN-</code>, <code>UDI-</code>, <code>LOT-</code>, <code>SN-</code>, <code>PO-</code>, <code>WO-</code>, etc.) with tabular/JSON schema awareness (<code>isTechnicalFieldName</code>).</li>
+</ul>
+<h3 id="3-2-pure-zero-dependency-zip-openxml-xlsx-codec-src-xlsx-codec-mjs">3.2 Pure Zero-Dependency ZIP + OpenXML <code>.xlsx</code> Codec (<code>src/xlsx-codec.mjs</code>) <a class="heading-anchor" href="#3-2-pure-zero-dependency-zip-openxml-xlsx-codec-src-xlsx-codec-mjs" aria-label="3.2 Pure Zero-Dependency ZIP + OpenXML .xlsx Codec (src/xlsx-codec.mjs)">#</a></h3>
+<p>Implements a complete standards-compliant ZIP reader/writer (<code>node:zlib</code> <code>inflateRawSync</code>/<code>deflateRawSync</code>, IEEE 802.3 CRC-32 verification, Local File Headers, Central Directory, EOCD) plus OpenXML <code>.xlsx</code> builder and scrubber:</p>
+<ul>
+<li>Reads Row 1 headers per worksheet to separate BOM/SKU/Part columns from PII and free-text columns.</li>
+<li>Scrubs PII in <strong>shared strings (<code>xl/sharedStrings.xml</code>)</strong>, <strong>inline strings (<code>t=&quot;inlineStr&quot;</code>)</strong>, and <strong>formula-cached strings (<code>t=&quot;str&quot;</code>)</strong> while escaping <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code>, <code>&amp;apos;</code>.</li>
+<li>Detects Excel-numeric-formatted PII cells (e.g., <code>&lt;c r=&quot;G2&quot;&gt;&lt;v&gt;13812345678&lt;/v&gt;&lt;/c&gt;</code>) in non-technical columns and cleanly converts them into valid OOXML <code>&lt;c r=&quot;G2&quot; t=&quot;inlineStr&quot;&gt;&lt;is&gt;&lt;t&gt;[REDACTED:CN_MOBILE#...]&lt;/t&gt;&lt;/is&gt;&lt;/c&gt;</code>, preserving schema validity.</li>
+<li>Preserves all <code>&lt;f&gt;...&lt;/f&gt;</code> formulas (<code>SUM(...)</code>) verbatim and zeroes out unreferenced raw PII entries in <code>xl/sharedStrings.xml</code> so zero raw PII lingers inside the compressed archive.</li>
+</ul>
+<h3 id="3-3-five-additional-format-preserving-scrubbers-src-format-scrubbers-mjs">3.3 Five Additional Format-Preserving Scrubbers (<code>src/format-scrubbers.mjs</code>) <a class="heading-anchor" href="#3-3-five-additional-format-preserving-scrubbers-src-format-scrubbers-mjs" aria-label="3.3 Five Additional Format-Preserving Scrubbers (src/format-scrubbers.mjs)">#</a></h3>
+<ul>
+<li><strong>CSV (<code>scrubCsv</code>)</strong>: Full RFC-4180 state-machine parser/serializer handling quoted commas, embedded newlines, escaped <code>&quot;&quot;</code>, and column-header routing; fails closed on unclosed quotes.</li>
+<li><strong>JSON / NDJSON (<code>scrubJson</code>, <code>scrubNdjson</code>)</strong>: Recursive AST traversal preserving exact key order, numeric/boolean types, and pretty/compact layout while reporting exact JSONPaths (<code>$.records[0].customer.contact_phone</code>, <code>line[1].$.distributor.de_steuer_id</code>).</li>
+<li><strong>Email (<code>.eml</code>) (<code>scrubEml</code>)</strong>: RFC-5322 header unfolding, routing-header preservation (<code>Message-ID</code>, <code>Date</code>, <code>MIME-Version</code>, <code>Content-Type</code> boundaries), recursive MIME multipart traversal (<code>text/plain</code> with preserved <code>&gt; </code> quote depth + <code>text/html</code> table-aware scrubbing), and safe pass-through + audit warning for binary base64 attachments.</li>
+<li><strong>Markdown / HTML Tables (<code>scrubMarkdownTable</code>)</strong>: Preserves GFM pipe column counts, alignment rows (<code>| :--- | ---: |</code>), escaped <code>\|</code>, and HTML <code>&lt;table&gt;</code> DOM structure &amp; attributes.</li>
+<li><strong>OCR-Noisy Text (<code>scrubOcrText</code>)</strong>: Exact-length linear token collectors (<code>collectOcrDigits</code>, <code>collectOcrIban</code>) that bridge arbitrary line-wrap breaks (<code>-\n</code>, <code>\n</code>) and repair bounded OCR substitutions (<code>O</code>-&gt;<code>0</code>, <code>l</code>/<code>I</code>/<code>|</code>-&gt;<code>1</code>, <code>S</code>-&gt;<code>5</code>, <code>B</code>-&gt;<code>8</code>, <code>Z</code>-&gt;<code>2</code>) without greedy spillover across adjacent lines.</li>
+</ul>
+<hr>
+<h2 id="4-flg-15-5-000-document-benchmark-methodology-exact-results">4. <code>FLG-15</code> 5,000-Document Benchmark Methodology &amp; Exact Results <a class="heading-anchor" href="#4-flg-15-5-000-document-benchmark-methodology-exact-results" aria-label="4. FLG-15 5,000-Document Benchmark Methodology &amp; Exact Results">#</a></h2>
+<h3 id="4-1-corpus-composition-seed-2026122908">4.1 Corpus Composition (<code>seed = 2026122908</code>) <a class="heading-anchor" href="#4-1-corpus-composition-seed-2026122908" aria-label="4.1 Corpus Composition (seed = 2026122908)">#</a></h3>
+<ul>
+<li><strong>5,000 total documents</strong> (<code>5.53 MB</code> raw serialized payload across 6 formats):<ul>
+<li><code>4,200</code> PII-bearing documents (<code>700</code> per format) containing <code>30,257</code> expected PII entities.</li>
+<li><code>800</code> hard-negative documents (<code>140</code> CSV, <code>140</code> JSON/NDJSON, <code>130</code> <code>.xlsx</code>, <code>130</code> <code>.eml</code>, <code>130</code> MD/HTML, <code>130</code> OCR) containing zero PII and dense BOM/SKU/UDI/GTIN codes (<code>31,886</code> protected tokens total).</li>
+<li>Includes <strong>20 intentionally unrecoverable/out-of-scope boundary entities</strong> inside the main corpus (<code>14</code> severely truncated &gt;3-char-drop OCR mobile numbers + <code>6</code> PII tokens inside base64-encoded binary PDF email attachments) to keep recall reporting grounded and transparent.</li>
+</ul></li>
+</ul>
+<h3 id="4-2-exact-measured-performance-across-all-6-formats">4.2 Exact Measured Performance Across All 6 Formats <a class="heading-anchor" href="#4-2-exact-measured-performance-across-all-6-formats" aria-label="4.2 Exact Measured Performance Across All 6 Formats">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">System</th><th class="align-left">Format</th><th class="align-right">Docs</th><th class="align-right">Validity %</th><th class="align-right">TP</th><th class="align-right">FP</th><th class="align-right">FN</th><th class="align-right">Precision %</th><th class="align-right">Recall %</th><th class="align-right">F1 %</th><th class="align-right">Hard-Neg FP %</th><th class="align-right">BOM Preserved %</th><th class="align-right">Throughput (docs/s)</th><th class="align-right">MB/s</th><th class="align-right">p50 (ms)</th><th class="align-right">p95 (ms)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>csv</code></td><td class="align-right">840</td><td class="align-right">100.00%</td><td class="align-right">7,036</td><td class="align-right">8,551</td><td class="align-right">0</td><td class="align-right">45.14%</td><td class="align-right">100.00%</td><td class="align-right">62.20%</td><td class="align-right">100.00%</td><td class="align-right">13.61%</td><td class="align-right">51,341.7</td><td class="align-right">38.65</td><td class="align-right">0.0190</td><td class="align-right">0.0288</td></tr>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>json_ndjson</code></td><td class="align-right">840</td><td class="align-right">0.00%</td><td class="align-right">5,283</td><td class="align-right">9,636</td><td class="align-right">0</td><td class="align-right">35.41%</td><td class="align-right">100.00%</td><td class="align-right">52.30%</td><td class="align-right">100.00%</td><td class="align-right">9.75%</td><td class="align-right">41,855.8</td><td class="align-right">52.44</td><td class="align-right">0.0214</td><td class="align-right">0.0353</td></tr>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>xlsx</code></td><td class="align-right">830</td><td class="align-right">0.00%</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right">7,040</td><td class="align-right">100.00%</td><td class="align-right">0.00%</td><td class="align-right">0.00%</td><td class="align-right">100.00%</td><td class="align-right">0.00%</td><td class="align-right">24,991.1</td><td class="align-right">62.02</td><td class="align-right">0.0389</td><td class="align-right">0.0497</td></tr>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>eml</code></td><td class="align-right">830</td><td class="align-right">0.00%</td><td class="align-right">3,500</td><td class="align-right">5,658</td><td class="align-right">6</td><td class="align-right">38.22%</td><td class="align-right">99.83%</td><td class="align-right">55.27%</td><td class="align-right">100.00%</td><td class="align-right">21.08%</td><td class="align-right">55,928.8</td><td class="align-right">56.84</td><td class="align-right">0.0170</td><td class="align-right">0.0225</td></tr>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>markdown_html</code></td><td class="align-right">830</td><td class="align-right">50.00%</td><td class="align-right">5,292</td><td class="align-right">5,463</td><td class="align-right">0</td><td class="align-right">49.21%</td><td class="align-right">100.00%</td><td class="align-right">65.96%</td><td class="align-right">100.00%</td><td class="align-right">13.20%</td><td class="align-right">87,341.4</td><td class="align-right">49.31</td><td class="align-right">0.0113</td><td class="align-right">0.0161</td></tr>
+<tr><td class="align-left"><code>raw_regex_text_replace</code></td><td class="align-left"><code>ocr_text</code></td><td class="align-right">830</td><td class="align-right">100.00%</td><td class="align-right">537</td><td class="align-right">1,444</td><td class="align-right">1,563</td><td class="align-right">27.11%</td><td class="align-right">25.57%</td><td class="align-right">26.32%</td><td class="align-right">97.69%</td><td class="align-right">19.10%</td><td class="align-right">200,199.2</td><td class="align-right">51.27</td><td class="align-right">0.0049</td><td class="align-right">0.0062</td></tr>
+<tr><td class="align-left"><strong><code>raw_regex_text_replace</code></strong></td><td class="align-left"><strong><code>overall</code></strong></td><td class="align-right"><strong>5,000</strong></td><td class="align-right"><strong>41.70%</strong></td><td class="align-right"><strong>21,648</strong></td><td class="align-right"><strong>30,752</strong></td><td class="align-right"><strong>8,609</strong></td><td class="align-right"><strong>41.31%</strong></td><td class="align-right"><strong>71.55%</strong></td><td class="align-right"><strong>52.38%</strong></td><td class="align-right"><strong>99.63%</strong></td><td class="align-right"><strong>10.52%</strong></td><td class="align-right"><strong>26,901.5</strong></td><td class="align-right"><strong>28.35</strong></td><td class="align-right"><strong>0.0173</strong></td><td class="align-right"><strong>0.0415</strong></td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>csv</code></td><td class="align-right">840</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">7,036</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">14,846.1</td><td class="align-right">11.18</td><td class="align-right">0.0632</td><td class="align-right">0.1093</td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>json_ndjson</code></td><td class="align-right">840</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">5,283</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">15,339.1</td><td class="align-right">19.22</td><td class="align-right">0.0574</td><td class="align-right">0.1068</td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>xlsx</code></td><td class="align-right">830</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">7,040</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">3,835.5</td><td class="align-right">9.52</td><td class="align-right">0.2506</td><td class="align-right">0.3598</td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>eml</code></td><td class="align-right">830</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">3,500</td><td class="align-right">0</td><td class="align-right">6</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>99.83%</strong></td><td class="align-right"><strong>99.91%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">9,390.4</td><td class="align-right">9.54</td><td class="align-right">0.0994</td><td class="align-right">0.1388</td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>markdown_html</code></td><td class="align-right">830</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">5,292</td><td class="align-right">0</td><td class="align-right">0</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">21,395.6</td><td class="align-right">12.08</td><td class="align-right">0.0430</td><td class="align-right">0.0670</td></tr>
+<tr><td class="align-left"><code>nexusclaw_gateway</code></td><td class="align-left"><code>ocr_text</code></td><td class="align-right">830</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">2,086</td><td class="align-right">0</td><td class="align-right">14</td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>99.33%</strong></td><td class="align-right"><strong>99.67%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right">26,574.5</td><td class="align-right">6.81</td><td class="align-right">0.0338</td><td class="align-right">0.0652</td></tr>
+<tr><td class="align-left"><strong><code>nexusclaw_gateway</code></strong></td><td class="align-left"><strong><code>overall</code></strong></td><td class="align-right"><strong>5,000</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>30,237</strong></td><td class="align-right"><strong>0</strong></td><td class="align-right"><strong>20</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>99.93%</strong></td><td class="align-right"><strong>99.97%</strong></td><td class="align-right"><strong>0.00%</strong></td><td class="align-right"><strong>100.00%</strong></td><td class="align-right"><strong>6,657.1</strong></td><td class="align-right"><strong>7.02</strong></td><td class="align-right"><strong>0.0637</strong></td><td class="align-right"><strong>0.2767</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-honest-residual-failure-audit-22-documented-boundary-cases">5. Honest Residual Failure Audit (22 Documented Boundary Cases) <a class="heading-anchor" href="#5-honest-residual-failure-audit-22-documented-boundary-cases" aria-label="5. Honest Residual Failure Audit (22 Documented Boundary Cases)">#</a></h2>
+<p>Rather than claiming blanket protection across arbitrary files, <code>results/residual-failure-audit.json</code> records <strong>22 live-probed boundary cases</strong> organized by root cause and architectural mitigation:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Severity</th><th class="align-left">Key Residual Failure Modes</th><th class="align-left">Root Cause</th><th class="align-left">Recommended Gateway Mitigation</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>High</strong></td><td class="align-left">Severely degraded OCR (<code>&gt;3</code> dropped chars, e.g. <code>138???5678</code>), rasterized image-only PDFs, encrypted OLE2 <code>.xlsx</code> streams, base64 binary <code>.eml</code> attachments, colloquial phonetic dictation (<code>&quot;one three eight...&quot;</code>)</td><td class="align-left">Deterministic text/OOXML engines cannot read pixel bitmaps or AES-encrypted containers, and intentionally avoid wild guesses on heavily mutilated strings</td><td class="align-left">Enforce OCR word-confidence quarantine (<code>&lt;0.80</code>), fail-closed HTTP 422 on encrypted OOXML, recursive attachment sandboxing, and ASR numeral normalization for voice logs</td></tr>
+<tr><td class="align-left"><strong>Medium</strong></td><td class="align-left">Cross-cell split PII (<code>col_a=&quot;13812&quot;</code>, <code>col_b=&quot;345678&quot;</code>), Excel formula concatenation (<code>=CONCATENATE(...)</code>), steganographic JSON key splitting, malformed CSV/CRC fail-closed inputs, rotated 90-deg OCR column interleave, base64-encoded JSON strings, <code>quoted-printable</code> <code>=\r\n</code> soft breaks, HTML decimal entity obfuscation (<code>&amp;#49;</code>), nested <code>.csv.gz</code> archives, quasi-identifier linkage, cross-document stitched exfiltration</td><td class="align-left">Cell/field isolation prioritizes schema safety and low false positives; arbitrary nested decompression carries zip-bomb DoS risk</td><td class="align-left">Pair per-document format scrubber with session-level prompt-assembly DLP, zip-bomb-bounded archive unpacking (<code>depth&lt;=2</code>, <code>ratio&lt;=20x</code>), and optional <code>quoted-printable</code>/numeric-entity decoders</td></tr>
+<tr><td class="align-left"><strong>Low</strong></td><td class="align-left">Bare unlabeled 11-digit numeric part ID copied into unstructured free-text <code>remarks</code> (conservative redaction), legacy checksum-free 15-digit CN IDs, unlabeled compact 9-digit SSNs, inline SVG <code>&lt;path&gt;</code> outline text</td><td class="align-left">Inherent ambiguity between bare numeric strings and unprefixed industrial IDs when column metadata is absent</td><td class="align-left">Enforce canonical <code>BOM-</code>/<code>SKU-</code>/<code>PN-</code> prefixes in free-text remarks and strip inline <code>&lt;svg&gt;</code> graphics prior to text prompts</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-independent-verification-reproducibility">6. Independent Verification &amp; Reproducibility <a class="heading-anchor" href="#6-independent-verification-reproducibility" aria-label="6. Independent Verification &amp; Reproducibility">#</a></h2>
+<p>Every generated and scrubbed <code>.xlsx</code> workbook (including <code>samples/distributor-export.xlsx</code>, <code>samples/scrubbed/distributor-export.xlsx</code>, and 25 randomly sampled scrubbed corpus <code>.xlsx</code> files) is independently validated in <code>test/multimodal.test.mjs</code> using Python 3&#39;s standard library <code>zipfile.ZipFile.testzip()</code> and <code>xml.etree.ElementTree.fromstring()</code>. Scrubbed <code>.eml</code> output is independently parsed via Python 3 <code>email.parser.BytesParser</code>.</p>
+<p>Execute the entire reproducible pipeline (<code>gen</code> + <code>bench</code> + <code>charts</code> + <code>test</code>) with:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">npm run all</code></pre></div>
+<hr>
+<h2 id="empirical-vector-charts-machine-readable-proof-logs">Empirical Vector Charts &amp; Machine-Readable Proof Logs <a class="heading-anchor" href="#empirical-vector-charts-machine-readable-proof-logs" aria-label="Empirical Vector Charts &amp; Machine-Readable Proof Logs">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg15-syntax-validity-and-f1.svg" alt="FLG-15 Syntax Validity &amp; Entity F1 Across Six Formats" loading="lazy"><figcaption>FLG-15 Syntax Validity &amp; Entity F1 Across Six Formats</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg15-per-format-comparison.svg" alt="FLG-15 Per-Format Comparison &amp; Industrial BOM/SKU Preservation" loading="lazy"><figcaption>FLG-15 Per-Format Comparison &amp; Industrial BOM/SKU Preservation</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg15-throughput-latency.svg" alt="FLG-15 5,000-Document Throughput &amp; Tail Latency Benchmark" loading="lazy"><figcaption>FLG-15 5,000-Document Throughput &amp; Tail Latency Benchmark</figcaption></figure>
+<ul>
+<li><a href="./results/flg15-benchmark-results.json">Download FLG-15 5,000-Document Benchmark Results JSON</a></li>
+<li><a href="../tools-v7/multimodal-pii-table-scrubber.html">Launch Tool 16: Multimodal PII Table Scrubber</a></li>
+<li><a href="../oss-releases/nexusclaw-security-benchmarks.html">Explore Standalone OSS Repository: nexusclaw-security-benchmarks v1.2.0</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

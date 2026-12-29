@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python) | NexusClaw</title>
+  <meta name="description" content="autogen_reply_hook_guard.py extends nexusclaw-guard v1.1 (AutoGenReplyHook, PreModelPiiGateway, FiveLayerRbacSqlGateway, HitlWriteGate) into a prioritized reply-h...">
+  <link rel="canonical" href="https://nexusclaw.cn/integrations/05-autogen-ag2-python.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python) | NexusClaw">
+  <meta property="og:description" content="autogen_reply_hook_guard.py extends nexusclaw-guard v1.1 (AutoGenReplyHook, PreModelPiiGateway, FiveLayerRbacSqlGateway, HitlWriteGate) into a prioritized reply-h...">
+  <meta property="og:url" content="https://nexusclaw.cn/integrations/05-autogen-ag2-python.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python) | NexusClaw">
+  <meta name="twitter:description" content="autogen_reply_hook_guard.py extends nexusclaw-guard v1.1 (AutoGenReplyHook, PreModelPiiGateway, FiveLayerRbacSqlGateway, HitlWriteGate) into a prioritized reply-h...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/integrations/05-autogen-ag2-python.html#content",
+      "url": "https://nexusclaw.cn/integrations/05-autogen-ag2-python.html",
+      "headline": "Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python)",
+      "name": "Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python)",
+      "description": "autogen_reply_hook_guard.py extends nexusclaw-guard v1.1 (AutoGenReplyHook, PreModelPiiGateway, FiveLayerRbacSqlGateway, HitlWriteGate) into a prioritized reply-h...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 Framework Integrations",
+          "item": "https://nexusclaw.cn/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python)",
+          "item": "https://nexusclaw.cn/integrations/05-autogen-ag2-python.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">Enterprise AI Governance GEO</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">GEO Portal</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Tools v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">Launch Kit</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO Decks</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../newsletters/index.html">24 Newsletters</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../reports/index.html">30 Reports</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../regional-compliance/index.html">12 Regions</a>
+          <a class="nav-link" href="../integrations/index.html" aria-current="page">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../integrations/index.html">12 Framework Integrations</a></li>
+          <li aria-current="page">Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python)</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (3)</div>
+      <ol class="toc-list">
+        <li><a href="#what-this-kit-provides">What This Kit Provides</a></li>
+          <li><a href="#drop-in-wiring-with-autogen-ag2-conversableagent">Drop-In Wiring with AutoGen / AG2 ConversableAgent</a></li>
+          <li><a href="#live-verification">Live Verification</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="kit-05-autogen-ag2-multi-agent-reply-hook-security-guard-python">Kit 05 — AutoGen / AG2 Multi-Agent Reply Hook Security Guard (Python)</h1>
+<blockquote>
+<p><strong>Applicability Boundary (Read First)</strong>: If you are experimenting with local coding assistants, 1–2 week research prototypes, or single-user multi-agent brainstorming without production credentials or regulated data, plain AutoGen/AG2 or lightweight workflow builders (Dify, Coze, n8n) are simpler and sufficient. Use this drop-in kit when AutoGen/AG2 <code>ConversableAgent</code> conversations ingest untrusted external content (emails, tickets, web pages, tool outputs), handle customer PII, or dispatch enterprise SQL and write tool calls.</p>
+</blockquote>
+<h2 id="what-this-kit-provides">What This Kit Provides <a class="heading-anchor" href="#what-this-kit-provides" aria-label="What This Kit Provides">#</a></h2>
+<p><code>autogen_reply_hook_guard.py</code> extends <code>nexusclaw-guard</code> v1.1 (<code>AutoGenReplyHook</code>, <code>PreModelPiiGateway</code>, <code>FiveLayerRbacSqlGateway</code>, <code>HitlWriteGate</code>) into a prioritized reply-hook chain matching AutoGen/AG2&#39;s <code>ConversableAgent.register_reply(trigger, reply_func)</code> signature:</p>
+<ol>
+<li><strong><code>indirect_prompt_injection_hook(...)</code></strong>: Inspects incoming inter-agent and tool-result messages for indirect prompt-injection patterns (instruction overrides, delimiter breakouts, role impersonation, tool-call smuggling, and hidden Unicode BiDi overrides). Short-circuits fail-closed <code>(True, blocked_reply)</code> and seals an audit ledger event.</li>
+<li><strong><code>pii_redaction_hook(...)</code></strong>: Redacts statutory PII (CN Resident ID, mobile phones, bank cards, IBAN, US SSN, emails) across message history before LLM generation while preserving technical BOM/SKU/pallet identifiers.</li>
+<li><strong><code>tool_call_guard_hook(...)</code></strong>: Intercepts <code>tool_calls</code> and <code>function_call</code> payloads before tool execution, enforcing the 5-layer RBAC SQL firewall and the 4-tier HITL Write Gate (OAuth scopes, canonical SHA-256 TOCTOU pinning, ETag pinning).</li>
+<li><strong><code>register_on_agent(agent, ...)</code></strong>: One-line registration helper attaching all three hooks in strict security order onto any AutoGen / AG2 <code>ConversableAgent</code>.</li>
+</ol>
+<h2 id="drop-in-wiring-with-autogen-ag2-conversableagent">Drop-In Wiring with AutoGen / AG2 <code>ConversableAgent</code> <a class="heading-anchor" href="#drop-in-wiring-with-autogen-ag2-conversableagent" aria-label="Drop-In Wiring with AutoGen / AG2 ConversableAgent">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">PYTHON</span></div><pre><code class="language-python">from autogen_reply_hook_guard import AutoGenSecurityGuard
+
+guard = AutoGenSecurityGuard()
+guard.register_on_agent(
+    assistant_agent,
+    principal=verified_caller_principal,
+    approvals=active_hitl_approvals,
+)</code></pre></div>
+<h2 id="live-verification">Live Verification <a class="heading-anchor" href="#live-verification" aria-label="Live Verification">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">python3 deliverables/geo-expansion-20261229/45-twelve-framework-integration-guides-and-starters/05-autogen-ag2-python/test_integration.py</code></pre></div>
+      </div>
+    </article>
+    <div class="card">
+      <div class="endpoint-list">
+        <a class="btn btn-subtle" href="./index.html">&larr; All 12 Framework Integration Kits (EN)</a>
+        <a class="btn btn-subtle" href="../oss-releases/nexusclaw-guard-sdks.html">nexusclaw-guard-sdks (v1.1.0)</a>
+        <a class="btn btn-subtle" href="../tools-v6/policy-compiler-studio.html">Tool 14: 6-Target Policy Compiler</a>
+        <a class="btn btn-subtle" href="../faq/en-50.html">50 Canonical EN FAQs</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw Enterprise AI Agent Control Plane</strong>
+        <p>Deterministic governance for production multi-role enterprise AI agents. For 1–2 week POCs or personal automation, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">GEO Portal</a>
+        <a href="../tools-v9/index.html">20 Interactive Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Canonical EN FAQs</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">30 Empirical Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks · Grand Finale v7.0.0 · Built 2026-12-29 · Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

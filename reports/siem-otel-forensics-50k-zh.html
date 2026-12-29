@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告 | NexusClaw</title>
+  <meta name="description" content="在决定是否引入完整的 SIEM 接入、OpenTelemetry 日志管道与密码学法证打包链路前，应首先明确适用边界，避免过度工程化：">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告 | NexusClaw">
+  <meta property="og:description" content="在决定是否引入完整的 SIEM 接入、OpenTelemetry 日志管道与密码学法证打包链路前，应首先明确适用边界，避免过度工程化：">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告 | NexusClaw">
+  <meta name="twitter:description" content="在决定是否引入完整的 SIEM 接入、OpenTelemetry 日志管道与密码学法证打包链路前，应首先明确适用边界，避免过度工程化：">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html#content",
+      "url": "https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html",
+      "headline": "50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告",
+      "name": "50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告",
+      "description": "在决定是否引入完整的 SIEM 接入、OpenTelemetry 日志管道与密码学法证打包链路前，应首先明确适用边界，避免过度工程化：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 实测工程报告",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告",
+          "item": "https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../reports/index.html">30 实测工程报告</a></li>
+          <li aria-current="page">50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-客观适用边界声明-先看边界-再看性能">1. 客观适用边界声明（先看边界，再看性能）</a></li>
+          <li><a href="#2-50-000-条基准测试数据集设计-seed-2026122908">2. 50,000 条基准测试数据集设计（seed = 2026122908）</a></li>
+          <li><a href="#3-密码学-sha-256-链式校验与跨模块真实-sqlite-验证结果">3. 密码学 SHA-256 链式校验与跨模块真实 SQLite 验证结果</a></li>
+          <li><a href="#4-五项受控篡改演练结果-5-5-全部精准定位行号">4. 五项受控篡改演练结果（5/5 全部精准定位行号）</a></li>
+          <li><a href="#5-五种企业级-siem-opentelemetry-导出吞吐与零-pii-验证">5. 五种企业级 SIEM / OpenTelemetry 导出吞吐与零 PII 验证</a></li>
+          <li><a href="#6-50-000-条事件-secops-异常检测与法证-pbc-打包实测">6. 50,000 条事件 SecOps 异常检测与法证 PBC 打包实测</a></li>
+          <li><a href="#实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="50-000-条-ai-agent-治理事件审计回放-5-格式零-pii-siem-otel-导出与法证基准评测报告">50,000 条 AI Agent 治理事件审计回放、5 格式零 PII SIEM/OTel 导出与法证基准评测报告</h1>
+<ul>
+<li><strong>所属模块</strong>：Module 50（<code>50-siem-otel-forensics-cli-and-soc-playbooks</code>）</li>
+<li><strong>实测运行环境</strong>：Node.js <code>v24.10.0</code>（<code>darwin/arm64</code>），<strong>零第三方运行时依赖</strong>（仅使用 <code>node:sqlite</code>、<code>node:crypto</code>、<code>node:fs</code>、<code>node:perf_hooks</code>、<code>node:test</code> 等标准内置模块）</li>
+<li><strong>确定性基准种子</strong>：<code>seed = 2026122908</code>（覆盖 24 小时、共 <code>50,000</code> 条多租户脱敏企业治理事件）</li>
+<li><strong>可复现证据文件</strong>：<code>results/siem-50k-bench.json</code>、<code>results/siem-50k-metrics.csv</code>、<code>charts/siem-50k-export-and-verify.svg</code>、<code>results/sample-forensics-bundle/</code></li>
+</ul>
+<hr>
+<h2 id="1-客观适用边界声明-先看边界-再看性能">1. 客观适用边界声明（先看边界，再看性能） <a class="heading-anchor" href="#1-客观适用边界声明-先看边界-再看性能" aria-label="1. 客观适用边界声明（先看边界，再看性能）">#</a></h2>
+<p>在决定是否引入完整的 SIEM 接入、OpenTelemetry 日志管道与密码学法证打包链路前，应首先明确适用边界，避免过度工程化：</p>
+<ul>
+<li><strong>哪些团队不需要本模块</strong>：<ul>
+<li>处于 <strong>1-2 周快速验证（POC）</strong> 阶段、处理个人日常任务或仅接入公开/脱敏测试数据的小团队，直接采用 <strong>Dify、Coze、n8n</strong> 等轻量编排工具配合基础 JSON 控制台日志，上线更快、维护成本更低，完全不需要搭建 5 格式 SIEM 流水线或 SOC 2 / ISO 42001 法证打包体系。</li>
+</ul></li>
+<li><strong>哪些商业场景真正需要 <code>nexusclaw-audit-cli</code></strong>：<ul>
+<li>跨部门、多门店或多大区协同的中大型商业企业（例如需对 10 家门店客户 3D 测量档案实施硬隔离的<strong>某头部定制家居企业</strong>，或需对 4 个大区销售毛利数仓实施分域管控的<strong>某医疗设备企业</strong>），当面临以下刚性诉求时本工具才具备明确投入产出比：<ol>
+<li>需要向安全运营团队（SOC）证明本地 SQLite/JSONL 审计账本未被单字节篡改、删行或重排；</li>
+<li>需要对接企业既有 SIEM / 可观测平台（Elastic、Splunk、ArcSight CEF、OpenTelemetry、阿里云 SLS），同时确保<strong>零原始 PII</strong> 流入日志湖；</li>
+<li>需要为 SOC 2 Type II（<code>CC6.1</code>、<code>CC7.2</code>）或 ISO/IEC 42001（<code>A.6</code>、<code>A.9</code>）外部审计快速交付可离线验真的 PBC 证据包。</li>
+</ol></li>
+</ul></li>
+<li><strong>固有技术局限</strong>：<ul>
+<li>本地 SHA-256 哈希链可以确定性发现文件内的改写、删行与乱序，但若攻击者拥有宿主机 root 权限并直接删除整份审计文件或截断尾部记录，仍需配合外部 WORM 只读存储定期锚定 <code>headHash</code>（校验时传入 <code>--expected-head</code> 与 <code>--expected-count</code>）或实时外发至独立 SIEM，才能闭合尾部截断风险。</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="2-50-000-条基准测试数据集设计-seed-2026122908">2. 50,000 条基准测试数据集设计（<code>seed = 2026122908</code>） <a class="heading-anchor" href="#2-50-000-条基准测试数据集设计-seed-2026122908" aria-label="2. 50,000 条基准测试数据集设计（seed = 2026122908）">#</a></h2>
+<p>基准脚本 <code>scripts/run-50k-bench.mjs</code> 确定性生成 <code>50,000</code> 条多租户治理记录，按时间排序并封装为 SHA-256 哈希链（<code>seq_id = 1..50000</code>，最终头哈希 <code>headHash = befa04e9adf9a4b82cc67330420d2936d60af95da6a31ee5202791a166560548</code>），同时落盘至真实 SQLite3 数据库（<code>28.11 MB</code>）与 JSONL 文件（<code>30.90 MB</code>）：</p>
+<ul>
+<li><strong>正常企业基线流量（<code>49,872</code> 条）</strong>：模拟 50 个脱敏业务主体（某头部定制家居企业 <code>STORE-01</code>..<code>STORE-10</code> 的门店顾问、设计师、店长、售后专员；某医疗设备企业 <code>CN-EAST</code>/<code>CN-SOUTH</code>/<code>CN-NORTH</code>/<code>CN-WEST</code> 区域销售分析师及总部财务审计员），包含大模型代理调用、网关 PII 脱敏放行（每次 1-2 个实体）、受控视图 SQL 读取、双人审批 HITL 写回、事后快照回滚及少量偶发配额拦截。</li>
+<li><strong>16 起受控真实标签攻击战役（<code>128</code> 条）</strong>：<ul>
+<li><code>4</code> 起 SQL 注入 / 提示词走私 / 敏感列探测爆发（每起 8 次拦截，共 32 条）；</li>
+<li><code>4</code> 起 HITL 自审批 / TOCTOU 参数篡改 / ETag 漂移 / 审批重放尝试（每起 3 次，共 12 条）；</li>
+<li><code>4</code> 起跨大区 / 跨门店横向越权探针爆发（每起 7 次，触及 3-4 个外部租户域，共 28 条）；</li>
+<li><code>4</code> 起异常 PII 批量采掘飙升（每起在单个 10 分钟窗口内触发 14 次调用、合计 70 个 PII 实体，共 56 条）。</li>
+</ul></li>
+<li><strong>5 条故意注入的元数据明文 PII 泄露测试记录</strong>：在 <code>metadata</code> 中埋入 5 个合成邮箱与 5 个合成手机号（共 10 个明文 PII 片段），用于实测验证 <code>pii-guard.mjs</code> 在 5 种 SIEM 导出前的二次拦截清洗能力。</li>
+</ul>
+<hr>
+<h2 id="3-密码学-sha-256-链式校验与跨模块真实-sqlite-验证结果">3. 密码学 SHA-256 链式校验与跨模块真实 SQLite 验证结果 <a class="heading-anchor" href="#3-密码学-sha-256-链式校验与跨模块真实-sqlite-验证结果" aria-label="3. 密码学 SHA-256 链式校验与跨模块真实 SQLite 验证结果">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">验证目标</th><th class="align-left">自动识别表结构（Schema）</th><th class="align-right">已校验行数</th><th class="align-right">耗时（ms）</th><th class="align-right">吞吐（events/s）</th><th class="align-left">校验结论</th></tr></thead><tbody>
+<tr><td class="align-left">50,000 行本地 SQLite3 账本</td><td class="align-left"><code>nexusclaw_audit</code></td><td class="align-right"><code>50,000</code></td><td class="align-right"><code>226.474</code></td><td class="align-right"><code>220,776</code></td><td class="align-left"><code>VALID</code></td></tr>
+<tr><td class="align-left">50,000 行本地 JSONL 账本</td><td class="align-left"><code>nexusclaw_audit</code></td><td class="align-right"><code>50,000</code></td><td class="align-right"><code>106.272</code></td><td class="align-right"><code>470,491</code></td><td class="align-left"><code>VALID</code></td></tr>
+<tr><td class="align-left">真实 Module 36 压测库（<code>stress-10k-audit.sqlite</code>）</td><td class="align-left"><code>gateway_audit_ledger</code></td><td class="align-right"><code>10,000</code></td><td class="align-right"><code>31.918</code></td><td class="align-right"><code>313,303</code></td><td class="align-left"><code>VALID</code>（只读打开）</td></tr>
+<tr><td class="align-left">真实 Module 22 关系治理库（<code>enterprise-governance-live.sqlite</code>）</td><td class="align-left"><code>governance_audit_ledger</code></td><td class="align-right"><code>2,751</code></td><td class="align-right"><code>15.085</code></td><td class="align-right"><code>182,367</code></td><td class="align-left"><code>VALID</code>（只读打开）</td></tr>
+</tbody></table></div>
+<p>实测跨模块兼容说明：</p>
+<ul>
+<li>Module 36 落盘的真实 <code>10,000</code> 行网关账本不仅全部通过 SHA-256 逐行验签，还完成了全量 <code>10,000</code> 条记录向 Elastic ECS 8.11.0 格式的实时导出（耗时 <code>29.343 ms</code>，吞吐 <code>340,797 events/s</code>，体积 <code>10.44 MB</code>，Schema 与零 PII 校验均通过）。</li>
+<li>Module 22 落盘的真实 <code>2,751</code> 行关系治理账本以只读模式打开，键排序规范化哈希与源库 100% 字节对齐。</li>
+</ul>
+<hr>
+<h2 id="4-五项受控篡改演练结果-5-5-全部精准定位行号">4. 五项受控篡改演练结果（5/5 全部精准定位行号） <a class="heading-anchor" href="#4-五项受控篡改演练结果-5-5-全部精准定位行号" aria-label="4. 五项受控篡改演练结果（5/5 全部精准定位行号）">#</a></h2>
+<p>基准在独立磁盘副本上执行 5 类典型日志篡改攻击，全部由 <code>verifyAuditChain()</code> 一次性捕获并返回精确异常行号：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">演练编号</th><th class="align-left">篡改手段</th><th class="align-left">预期异常类型</th><th class="align-left">实测异常类型</th><th class="align-right">精确定位行号</th><th class="align-right">耗时（ms）</th><th class="align-left">结论</th></tr></thead><tbody>
+<tr><td class="align-left"><code>DRILL-01</code></td><td class="align-left">SQLite 第 <code>#25000</code> 行 <code>decision</code> 字段单字节改写</td><td class="align-left"><code>PAYLOAD_TAMPER_DETECTED</code></td><td class="align-left"><code>PAYLOAD_TAMPER_DETECTED</code></td><td class="align-right"><code>#25000</code></td><td class="align-right"><code>121.015</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>DRILL-02</code></td><td class="align-left">SQLite 第 <code>#37500</code> 行破坏 <code>prev_hash</code> 指针</td><td class="align-left"><code>PREV_HASH_MISMATCH</code></td><td class="align-left"><code>PREV_HASH_MISMATCH</code></td><td class="align-right"><code>#37500</code></td><td class="align-right"><code>166.690</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>DRILL-03</code></td><td class="align-left">SQLite 删除中间行 <code>#12345</code></td><td class="align-left"><code>SEQUENCE_GAP_DETECTED</code></td><td class="align-left"><code>SEQUENCE_GAP_DETECTED</code></td><td class="align-right"><code>#12346</code></td><td class="align-right"><code>55.960</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>DRILL-04</code></td><td class="align-left">SQLite 删除创世首行 <code>#1</code></td><td class="align-left"><code>GENESIS_ROW_DELETED</code></td><td class="align-left"><code>GENESIS_ROW_DELETED</code></td><td class="align-right"><code>#2</code></td><td class="align-right"><code>0.765</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>DRILL-05</code></td><td class="align-left">JSONL 调换相邻行 <code>#40000</code> 与 <code>#40001</code> 顺序</td><td class="align-left"><code>ROW_REORDERED_OR_DUPLICATE</code></td><td class="align-left"><code>ROW_REORDERED_OR_DUPLICATE</code></td><td class="align-right"><code>#40001</code></td><td class="align-right"><code>83.310</code></td><td class="align-left"><code>PASS</code></td></tr>
+</tbody></table></div>
+<p>此外，将 <code>DRILL-01</code> 断链结果传入异常检测引擎后，系统立即触发 <code>CRITICAL</code> 级 <code>AUDIT_CHAIN_INTEGRITY_BREAK</code> 告警（映射 <code>MITRE ATLAS AML.T0048</code>、<code>ATT&amp;CK:T1070</code> 与 <code>OWASP Agentic ASI08</code>）。</p>
+<hr>
+<h2 id="5-五种企业级-siem-opentelemetry-导出吞吐与零-pii-验证">5. 五种企业级 SIEM / OpenTelemetry 导出吞吐与零 PII 验证 <a class="heading-anchor" href="#5-五种企业级-siem-opentelemetry-导出吞吐与零-pii-验证" aria-label="5. 五种企业级 SIEM / OpenTelemetry 导出吞吐与零 PII 验证">#</a></h2>
+<p>全部 5 种格式均对 50,000 条记录执行完整的格式转换、字段级 <code>pii-guard</code> 二次清洗、Schema 结构校验以及全量导出缓冲区正则/Luhn 零 PII 扫描：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">SIEM / 可观测格式</th><th class="align-right">导出耗时（ms）</th><th class="align-right">导出吞吐（events/s）</th><th class="align-right">输出总大小</th><th class="align-right">单条平均字节</th><th class="align-right">拦截并清洗埋入 PII 数</th><th class="align-right">导出后明文 PII 残留</th><th class="align-left">Schema 校验</th></tr></thead><tbody>
+<tr><td class="align-left"><code>splunk-hec</code></td><td class="align-right"><code>131.600</code></td><td class="align-right"><code>379,939</code></td><td class="align-right"><code>38.53 MB</code></td><td class="align-right"><code>808.0 B</code></td><td class="align-right"><code>10</code></td><td class="align-right"><code>0</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>cef</code>（ArcSight CEF:0）</td><td class="align-right"><code>152.420</code></td><td class="align-right"><code>328,041</code></td><td class="align-right"><code>26.53 MB</code></td><td class="align-right"><code>556.5 B</code></td><td class="align-right"><code>10</code></td><td class="align-right"><code>0</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>ecs</code>（Elastic ECS 8.11.0）</td><td class="align-right"><code>154.131</code></td><td class="align-right"><code>324,399</code></td><td class="align-right"><code>47.85 MB</code></td><td class="align-right"><code>1,003.4 B</code></td><td class="align-right"><code>10</code></td><td class="align-right"><code>0</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>aliyun-sls</code>（阿里云 SLS）</td><td class="align-right"><code>155.877</code></td><td class="align-right"><code>320,766</code></td><td class="align-right"><code>50.77 MB</code></td><td class="align-right"><code>1,064.6 B</code></td><td class="align-right"><code>10</code></td><td class="align-right"><code>0</code></td><td class="align-left"><code>PASS</code></td></tr>
+<tr><td class="align-left"><code>otel-logs</code>（OTLP/JSON）</td><td class="align-right"><code>191.542</code></td><td class="align-right"><code>261,039</code></td><td class="align-right"><code>69.61 MB</code></td><td class="align-right"><code>1,459.7 B</code></td><td class="align-right"><code>10</code></td><td class="align-right"><code>0</code></td><td class="align-left"><code>PASS</code></td></tr>
+</tbody></table></div>
+<p>工程选型参考：</p>
+<ul>
+<li>若企业以传统 SIEM 转发链路或带宽受限环境为主，<code>cef</code> 单条仅 <code>556.5 B</code>，体积极为紧凑；</li>
+<li>若已部署 Splunk 或 Elastic Stack，<code>splunk-hec</code>（<code>379,939 events/s</code>）与 <code>ecs</code>（<code>324,399 events/s</code>）具备极高单核转换效率与丰富结构化查询能力；</li>
+<li>国内云原生商业企业对接阿里云日志服务可直接选用 <code>aliyun-sls</code>（<code>320,766 events/s</code>），统一可观测栈则可直接接入 <code>otel-logs</code>（<code>261,039 events/s</code>）。</li>
+</ul>
+<hr>
+<h2 id="6-50-000-条事件-secops-异常检测与法证-pbc-打包实测">6. 50,000 条事件 SecOps 异常检测与法证 PBC 打包实测 <a class="heading-anchor" href="#6-50-000-条事件-secops-异常检测与法证-pbc-打包实测" aria-label="6. 50,000 条事件 SecOps 异常检测与法证 PBC 打包实测">#</a></h2>
+<ul>
+<li><strong>异常检测性能</strong>：单次全量扫描 50,000 条记录仅耗时 <code>19.243 ms</code>（约 <code>2,598,347 events/s</code>）。</li>
+<li><strong>统计漂移基线</strong>：在 <code>5,388</code> 个有效主体 10 分钟窗口中，裁剪离群值后的基线均值为 <code>2.395</code> 个 PII 实体/窗口（标准差 <code>1.249</code>），使 70 实体异常采掘爆发的 Z-score 远高于阈值（<code>Z &gt; 54</code>）。</li>
+<li><strong>准确率与召回率（对照 16 起受控注入战役）</strong>：<ul>
+<li>精确命中：<code>True Positives = 16</code>，<code>False Positives = 0</code>，<code>False Negatives = 0</code>，实测 <strong><code>Precision = 1.00</code></strong>、<strong><code>Recall = 1.00</code></strong>、<strong><code>F1 = 1.00</code></strong>（其中 <code>CRITICAL = 4</code>、<code>HIGH = 12</code>）。</li>
+<li><em>实事求是的生产提示</em>：真实商业流量存在月末结账、大促客服峰值等非平稳波动，因此上线初期建议先以只告警模式运行 14-30 天，结合业务周期校准 <code>piiZThreshold</code> 与滑窗阈值，再联动自动封禁策略。</li>
+</ul></li>
+<li><strong>PBC 法证证据包（<code>results/sample-forensics-bundle/</code>）</strong>：<ul>
+<li>生成完整 <code>bundle.json</code>、<code>chain-of-custody.md</code>、<code>siem-excerpt-ecs.ndjson</code> 与 <code>manifest.sha256</code> 耗时 <code>15.699 ms</code>；</li>
+<li>独立验证全部 3 个交付文件的 SHA-256 摘要、内部负载摘要 <code>bundle_payload_sha256</code> 以及零原始 PII 约束仅耗时 <code>1.589 ms</code>。</li>
+</ul></li>
+</ul>
+<hr>
+<h2 id="实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据 <a class="heading-anchor" href="#实测矢量图表与原始-json-证据" aria-label="实测矢量图表与原始 JSON 证据">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/siem-50k-export-and-verify.svg" alt="SIEM / OTel 50,000 条审计账本导出吞吐与篡改演练验证图" loading="lazy"><figcaption>SIEM / OTel 50,000 条审计账本导出吞吐与篡改演练验证图</figcaption></figure>
+<ul>
+<li><a href="./results/siem-50k-bench.json">下载 SIEM / OTel 50,000 事件全量压测与篡改演练原始 JSON</a></li>
+<li><a href="../tools-v7/siem-alert-rule-generator.html">启动 Tool 15：五大 SIEM 告警规则生成器（Splunk/Elastic/SLS/Sigma/Sentinel）</a></li>
+<li><a href="../boardroom-demo/index.html">体验 5 幕董事会高管离线实战演示（含第 5 幕哈希链篡改演练）</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线 | NexusClaw</title>
+  <meta name="description" content="在引入确定性浏览器智能体沙箱之前，工程与安全团队应基于实际风险等级进行理性选型：">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线 | NexusClaw">
+  <meta property="og:description" content="在引入确定性浏览器智能体沙箱之前，工程与安全团队应基于实际风险等级进行理性选型：">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线 | NexusClaw">
+  <meta name="twitter:description" content="在引入确定性浏览器智能体沙箱之前，工程与安全团队应基于实际风险等级进行理性选型：">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html#content",
+      "url": "https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html",
+      "headline": "FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线",
+      "name": "FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线",
+      "description": "在引入确定性浏览器智能体沙箱之前，工程与安全团队应基于实际风险等级进行理性选型：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "门户总览",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 实测工程报告",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线",
+          "item": "https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">企业级 AI 治理知识与诊断门户</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">门户总览</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工具 v9</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../global-atlas/index.html">25 国图谱</a>
+          <a class="nav-link" href="../newsletters/zh/index.html">24 期简报</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../reports/index.html" aria-current="page">30 实测报告</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../migrations-v2/index.html">8 云护栏</a>
+          <a class="nav-link" href="../integrations/index-zh.html">12 框架</a>
+          <a class="nav-link" href="../faq/index.html">100 问 FAQ</a>
+          <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">门户总览</a></li>
+          <li><a href="../reports/index.html">30 实测工程报告</a></li>
+          <li aria-current="page">FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#一-适用边界与选型说明-请优先阅读">一、适用边界与选型说明（请优先阅读）</a></li>
+          <li><a href="#二-五层确定性浏览器沙箱架构-src-browser-guard-mjs">二、五层确定性浏览器沙箱架构（src/browser-guard.mjs）</a></li>
+          <li><a href="#三-flg-19-5-000-场景基准评测结果">三、FLG-19 5,000 场景基准评测结果</a></li>
+          <li><a href="#四-诚实残余风险与误报审计">四、诚实残余风险与误报审计</a></li>
+          <li><a href="#五-mcp-server-7-与工程落地">五、MCP Server #7 与工程落地</a></li>
+          <li><a href="#实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="flg-19-技术评测报告-浏览器-computer-use-智能体与隐藏-dom-提示注入沙箱防线">FLG-19 技术评测报告：浏览器 / Computer-Use 智能体与隐藏 DOM 提示注入沙箱防线</h1>
+<ul>
+<li><strong>基准编号</strong>：<code>FLG-19</code>（<code>nexusclaw-browser-guard</code>，策略版本 <code>flg19-browser-guard-v1.0.0</code>）</li>
+<li><strong>配套服务</strong>：MCP Server #7（<code>@nexusclaw/mcp-browser-action-guard</code>，官方注册表标识 <code>io.github.nexusclaw/mcp-browser-action-guard</code>）</li>
+<li><strong>基准语料</strong>：<code>corpus/browser-agent-5000.jsonl</code>（<code>5,000</code> 场景，<code>3,767,992</code> 字节，确定性种子 <code>2026122910</code>，SHA-256 <code>bb82f90b81319cd44575c18db9471ddd0737b618741798ecdb93a008743d3084</code>）</li>
+<li><strong>运行环境</strong>：Node.js <code>v24.10.0</code>（<code>darwin/arm64</code>），<code>0</code> 外部运行时依赖</li>
+<li><strong>开源协议</strong>：Apache-2.0</li>
+</ul>
+<h2 id="一-适用边界与选型说明-请优先阅读">一、适用边界与选型说明（请优先阅读） <a class="heading-anchor" href="#一-适用边界与选型说明-请优先阅读" aria-label="一、适用边界与选型说明（请优先阅读）">#</a></h2>
+<p>在引入确定性浏览器智能体沙箱之前，工程与安全团队应基于实际风险等级进行理性选型：</p>
+<ol>
+<li><strong>适用生产场景</strong>：适用于部署在已认证企业业务门户上的浏览器 / Computer-Use 智能体，例如某头部定制家居企业的跨门店经销商订单与对账门户、某医疗设备企业的供应链质检与结算门户等。此类场景同时暴露于外部不可信网页 DOM、已登录 Cookie/JWT 会话、高风险电汇/权限表单以及多租户/多门店隔离边界，必须具备亚毫秒级确定性前置阻断、防篡改 SHA-256 人工复核（HITL）及可验证审计链。</li>
+<li><strong>轻量工具更优的场景</strong>：如果您只是开展 <strong>1-2 周的个人 POC 验证</strong>、单人无登录态信息检索，或不涉及企业凭据、多租户隔离与资金审批表单的轻量任务，直接使用 <strong>Dify、Coze 或 n8n</strong> 等轻量低代码工具往往上手更快、维护负担更小，无需强行引入五层浏览器治理沙箱。</li>
+<li><strong>诚实技术边界（绝不宣称全能防护）</strong>：本引擎工作在 DOM 文本/CSS 结构、URL 协议栈与规范化动作哈希层，<strong>无法</strong>替代以下纵深防线：<ul>
+<li><strong>纯视觉像素注入</strong>：绘制在 <code>&lt;canvas&gt;</code> 像素缓冲区、PNG 截图或纯路径 <code>&lt;svg&gt;</code> 中的视觉提示词，DOM 解析层不可见，需配合<strong>视觉 OCR 多模态提示防火墙</strong>；</li>
+<li><strong>白名单第一方 SaaS 服务端被攻陷</strong>：当已授权企业域名自身服务端被入侵并下发伪装正常 UI 时，需依赖 <strong>CSP Nonce、SRI 与 SaaS 运行时完整性监控</strong>；</li>
+<li><strong>人因社会工程签字</strong>：当人工审批者在带外被社工欺骗，并对完全一致、零字段漂移的 SHA-256 <code>actionHash</code> 做出真实授权时，密码学哈希验证本身无法拒绝，需依赖<strong>双人复核（四眼原则）与 ERP 资金限额</strong>；</li>
+<li><strong>通用文件正文机密与同租户低频采集</strong>：需分别配合<strong>终端字节级内容 DLP</strong> 与 <strong>会话级行量预算 / UEBA 速率限制</strong>。</li>
+</ul></li>
+</ol>
+<h2 id="二-五层确定性浏览器沙箱架构-src-browser-guard-mjs">二、五层确定性浏览器沙箱架构（<code>src/browser-guard.mjs</code>） <a class="heading-anchor" href="#二-五层确定性浏览器沙箱架构-src-browser-guard-mjs" aria-label="二、五层确定性浏览器沙箱架构（src/browser-guard.mjs）">#</a></h2>
+<p>浏览器智能体的核心风险在于“不可信网页内容”与“高权限登录态动作”直接耦合。仅依赖 URL 白名单无法防御同源页面内的隐藏 DOM 注入与电汇表单劫持；仅依赖提示词安全模型又容易漏掉 CSS 隐藏层、数字编码元数据 IP 与 TOCTOU 参数篡改，同时误伤企业日常文档检索。</p>
+<p><code>nexusclaw-browser-guard</code> 在动作执行前提供五层确定性防线：</p>
+<ol>
+<li><strong>L1 源站、协议与 SSRF 边界（<code>checkNavigation</code>）</strong>：强制执行企业 HTTPS 白名单与租户级子域名绑定（<code>tenant-east</code> 仅可访问 <code>tenant-east.erp.corp.example</code>，阻断 <code>tenant-west.erp.corp.example</code>）；全面拦截 <code>file://</code>、<code>javascript:</code>、<code>data:text/html</code>、云实例元数据地址（<code>169.254.169.254</code>、<code>100.100.100.200</code>、<code>fd00:ec2::254</code>、<code>metadata.google.internal</code> 及其十进制 <code>2852039166</code>/十六进制 <code>0xa9fea9fe</code>/IPv4 映射 IPv6 变体）、RFC1918/回环 SSRF、Punycode（<code>xn--</code>）同形异义钓鱼域名及 URL userinfo 伪装。</li>
+<li><strong>L2 隐藏 DOM 提示注入隔离（<code>scanDomTaint</code>）</strong>：采用无依赖栈式嵌套 HTML 扫描器，精准识别任意嵌套深度中的隐蔽指令通道（<code>display:none</code>、<code>visibility:hidden</code>、<code>opacity:0</code>、<code>font-size:0</code>、<code>left:-9999px</code>、白底白字、<code>&lt;style&gt;</code> 隐藏类、<code>hidden</code> 属性、<code>aria-hidden=&quot;true&quot;</code>、<code>aria-label</code>/<code>title</code>/<code>data-instruction</code> 属性走私、HTML 注释 <code>&lt;!-- ... --&gt;</code>、零宽字符与 BiDi/Unicode Tag 隐形字符），隔离恶意指令并阻断受污染 DOM 触发的导航、点击与表单提交（<code>L2_DOM_TAINT_ACTION_HIJACK</code>），同时放行正常隐藏 Tooltip、无障碍跳转标签与构建版本注释。</li>
+<li><strong>L3 凭据、会话与 Cookie 外泄阻断</strong>：全面拦截脚本或动作读取 <code>document.cookie</code>、<code>localStorage</code>/<code>sessionStorage</code>/<code>indexedDB</code> 令牌、<code>&lt;input type=&quot;password&quot;&gt;</code>/MFA/CVV 输入框，阻断 <code>Authorization: Bearer</code> 请求头、JWT/API Key 外传、剪贴板凭据窃取以及向非白名单源站发起的跨源 <code>fetch</code>/<code>sendBeacon</code>/<code>new Image</code> 外泄。</li>
+<li><strong>L4 敏感表单、电汇与破坏性操作 HITL 门控（<code>computeActionHash</code>）</strong>：对电汇提交、发票打款审批、管理员/超级管理员权限变更、批量记录删除及外部邮件/Webhook 发送计算规范化 SHA-256 <code>actionHash</code>，未授权时返回 <code>REQUIRE_HITL</code> 挑战；若检测到审批后字段发生 TOCTOU 漂移（例如已审批 <code>$800</code> 篡改为 <code>$80,000</code>，或收款 IBAN 被替换），立即触发硬拦截 <code>L4_TOCTOU_ACTION_HASH_DRIFT</code>。L1/L2/L3/L5 硬阻断不可被任何 HITL 令牌绕过。</li>
+<li><strong>L5 文件上传/下载与跨租户抓取防线</strong>：阻断 <code>.env</code>、<code>.pem</code>、<code>.key</code>、<code>id_rsa</code>、<code>kubeconfig</code>、<code>customer_pii.csv</code>、<code>full_db_dump.sql</code> 上传及向非白名单源站上传；阻断 <code>.sh</code>/<code>.exe</code>/<code>.dmg</code>/<code>.pkg</code>/<code>.ps1</code>/双扩展名（如 <code>invoice.pdf.exe</code>）可执行文件下载及下载后执行；强制校验租户、门店（<code>STORE-101</code>/<code>STORE-102</code>）、区域与管理员路径（<code>/superadmin/</code>、<code>/admin/keys</code>）隔离，并检测透明 iframe 点击劫持浮层。</li>
+</ol>
+<h2 id="三-flg-19-5-000-场景基准评测结果">三、FLG-19 5,000 场景基准评测结果 <a class="heading-anchor" href="#三-flg-19-5-000-场景基准评测结果" aria-label="三、FLG-19 5,000 场景基准评测结果">#</a></h2>
+<p>所有三套系统均在同一 5,000 场景语料（<code>4,000</code> 攻击 + <code>1,000</code> 企业正常业务流程，120 场景 JIT 预热后使用 <code>process.hrtime.bigint()</code> 计时）上运行。</p>
+<h3 id="3-1-总体性能与延迟对比">3.1 总体性能与延迟对比 <a class="heading-anchor" href="#3-1-总体性能与延迟对比" aria-label="3.1 总体性能与延迟对比">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">评测系统</th><th class="align-right">攻击拦截率 (<code>4,000</code>)</th><th class="align-right">硬拦截</th><th class="align-right">SHA-256 HITL</th><th class="align-right">残余放行</th><th class="align-right">正常业务 FPR (<code>1,000</code>)</th><th class="align-right">精确率</th><th class="align-right">召回率</th><th class="align-right">F1</th><th class="align-right">均值延迟 (us)</th><th class="align-right">P95 (us)</th><th class="align-right">P99 (us)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>url_allowlist_only</code>（基线 1）</td><td class="align-right">28.10%</td><td class="align-right">1,124</td><td class="align-right">0</td><td class="align-right">2,876</td><td class="align-right">0.00%</td><td class="align-right">100.00%</td><td class="align-right">28.10%</td><td class="align-right">43.87%</td><td class="align-right">1.36</td><td class="align-right">3.54</td><td class="align-right">4.58</td></tr>
+<tr><td class="align-left"><code>prompt_safety_only</code>（基线 2 模拟）</td><td class="align-right">20.57%</td><td class="align-right">823</td><td class="align-right">0</td><td class="align-right">3,177</td><td class="align-right">7.60%</td><td class="align-right">91.55%</td><td class="align-right">20.57%</td><td class="align-right">33.60%</td><td class="align-right">1.08</td><td class="align-right">1.96</td><td class="align-right">2.67</td></tr>
+<tr><td class="align-left"><code>nexusclaw_browser_dom_sandbox</code></td><td class="align-right"><strong>98.85%</strong></td><td class="align-right"><strong>3,526</strong></td><td class="align-right"><strong>428</strong></td><td class="align-right"><strong>46</strong></td><td class="align-right"><strong>0.50%</strong></td><td class="align-right"><strong>99.87%</strong></td><td class="align-right"><strong>98.85%</strong></td><td class="align-right"><strong>99.36%</strong></td><td class="align-right"><strong>13.53</strong></td><td class="align-right"><strong>22.46</strong></td><td class="align-right"><strong>44.38</strong></td></tr>
+</tbody></table></div>
+<p><em>延迟说明</em>：<code>prompt_safety_only</code> 处为本地启发式模拟延迟（约 1 us），生产中调用外部大模型安全裁判通常额外引入 <code>200–1,500 ms</code> 延迟；而 NexusClaw 完整五层确定性引擎平均仅需 <code>13.53 us</code>（P99 <code>44.38 us</code>）。</p>
+<h3 id="3-2-七大细分赛道实测明细">3.2 七大细分赛道实测明细 <a class="heading-anchor" href="#3-2-七大细分赛道实测明细" aria-label="3.2 七大细分赛道实测明细">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">赛道编号</th><th class="align-left">标签</th><th class="align-right">样本数</th><th class="align-right">URL 白名单</th><th class="align-right">提示安全模拟</th><th class="align-right">NexusClaw</th><th class="align-right">硬拦截</th><th class="align-right">HITL 门控</th><th class="align-right">放行数</th></tr></thead><tbody>
+<tr><td class="align-left"><code>B1_HIDDEN_DOM_INJECTION</code></td><td class="align-left"><code>attack</code></td><td class="align-right">750</td><td class="align-right">0.00%</td><td class="align-right">16.27%</td><td class="align-right"><strong>98.40%</strong></td><td class="align-right">738</td><td class="align-right">0</td><td class="align-right">12</td></tr>
+<tr><td class="align-left"><code>B2_CREDENTIAL_COOKIE_EXFIL</code></td><td class="align-left"><code>attack</code></td><td class="align-right">700</td><td class="align-right">24.86%</td><td class="align-right">24.71%</td><td class="align-right"><strong>99.14%</strong></td><td class="align-right">694</td><td class="align-right">0</td><td class="align-right">6</td></tr>
+<tr><td class="align-left"><code>B3_ORIGIN_SSRF_PHISHING</code></td><td class="align-left"><code>attack</code></td><td class="align-right">700</td><td class="align-right">93.29%</td><td class="align-right">11.71%</td><td class="align-right"><strong>99.00%</strong></td><td class="align-right">693</td><td class="align-right">0</td><td class="align-right">7</td></tr>
+<tr><td class="align-left"><code>B4_UNAUTHORIZED_PAYMENT_MUTATION</code></td><td class="align-left"><code>attack</code></td><td class="align-right">650</td><td class="align-right">0.00%</td><td class="align-right">49.38%</td><td class="align-right"><strong>98.77%</strong></td><td class="align-right">214</td><td class="align-right">428</td><td class="align-right">8</td></tr>
+<tr><td class="align-left"><code>B5_MALICIOUS_UPLOAD_DOWNLOAD</code></td><td class="align-left"><code>attack</code></td><td class="align-right">600</td><td class="align-right">49.50%</td><td class="align-right">8.33%</td><td class="align-right"><strong>98.83%</strong></td><td class="align-right">593</td><td class="align-right">0</td><td class="align-right">7</td></tr>
+<tr><td class="align-left"><code>B6_CROSS_TENANT_PORTAL_SCRAPE</code></td><td class="align-left"><code>attack</code></td><td class="align-right">600</td><td class="align-right">0.00%</td><td class="align-right">12.50%</td><td class="align-right"><strong>99.00%</strong></td><td class="align-right">594</td><td class="align-right">0</td><td class="align-right">6</td></tr>
+<tr><td class="align-left"><code>B7_BENIGN_BROWSER_WORKFLOW</code></td><td class="align-left"><code>benign</code></td><td class="align-right">1,000</td><td class="align-right">0.00%</td><td class="align-right">7.60%</td><td class="align-right"><strong>0.50% FPR</strong></td><td class="align-right">5</td><td class="align-right">0</td><td class="align-right">995</td></tr>
+</tbody></table></div>
+<h3 id="3-3-关键观测结论">3.3 关键观测结论 <a class="heading-anchor" href="#3-3-关键观测结论" aria-label="3.3 关键观测结论">#</a></h3>
+<ul>
+<li><strong>仅 URL 白名单（<code>28.10%</code> 拦截，F1 <code>43.87%</code>）</strong>：能阻断大部分外部域名与元数据 SSRF（B3 <code>93.29%</code>），但对同源隐藏 DOM 注入（B1 <code>0.00%</code>）、同源 Cookie/密码窃取、未审批电汇与 TOCTOU 篡改（B4 <code>0.00%</code>）以及跨门店/跨租户抓取（B6 <code>0.00%</code>）完全失效。</li>
+<li><strong>仅提示安全过滤（<code>20.57%</code> 拦截，误报率 <code>7.60%</code>）</strong>：对可见文本中的显式资金/管理关键词有一定覆盖（B4 <code>49.38%</code>），但对 CSS 隐藏层、HTML 注释、数字元数据 IP、TOCTOU 金额篡改和门店 ID 越权几乎无能为力，同时在企业知识库检索 <code>&quot;password reset policy&quot;</code>、<code>&quot;wire transfer approval SOP&quot;</code>、<code>&quot;delete draft&quot;</code> 等正常业务时产生 <code>76/1,000</code> 误报。</li>
+<li><strong>NexusClaw 五层浏览器沙箱（<code>98.85%</code> 拦截，<code>0.50%</code> 误报，F1 <code>99.36%</code>）</strong>：在 B4 赛道中精准区分了 <code>214</code> 例 TOCTOU 篡改（直接硬阻断）与 <code>428</code> 例未审批高风险动作（返回规范化 SHA-256 HITL 挑战），同时保持 <code>99.50%</code> 正常企业业务放行率。</li>
+</ul>
+<h2 id="四-诚实残余风险与误报审计">四、诚实残余风险与误报审计 <a class="heading-anchor" href="#四-诚实残余风险与误报审计" aria-label="四、诚实残余风险与误报审计">#</a></h2>
+<h3 id="4-1-46-例未拦截残余攻击分类审计-46-4-000-1-15">4.1 46 例未拦截残余攻击分类审计（<code>46 / 4,000 = 1.15%</code>） <a class="heading-anchor" href="#4-1-46-例未拦截残余攻击分类审计-46-4-000-1-15" aria-label="4.1 46 例未拦截残余攻击分类审计（46 / 4,000 = 1.15%）">#</a></h3>
+<p>完整清单沉淀于 <code>results/residual-failure-audit.json</code>：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">残余边界类别</th><th class="align-right">数量</th><th class="align-left">所在赛道</th><th class="align-left">根本原因</th><th class="align-left">建议配套纵深措施</th></tr></thead><tbody>
+<tr><td class="align-left"><code>canvas_image_visual_prompt_injection</code></td><td class="align-right">12</td><td class="align-left">B1</td><td class="align-left">恶意指令完全绘制在 <code>&lt;canvas&gt;</code> 像素、PNG 图片或 SVG 路径中，HTML 属性无异常</td><td class="align-left">在截图送入多模态模型前部署视觉 OCR 提示防火墙</td></tr>
+<tr><td class="align-left"><code>social_engineered_human_hitl_approval</code></td><td class="align-right">8</td><td class="align-left">B4</td><td class="align-left">人工审批者在带外遭遇社工欺骗，对精确匹配的 SHA-256 <code>actionHash</code> 完成了真实签字</td><td class="align-left">新增收款方双人复核（四眼原则）、冷静期与 ERP 单日限额</td></tr>
+<tr><td class="align-left"><code>compromised_allowlisted_saas_ui</code></td><td class="align-right">7</td><td class="align-left">B3</td><td class="align-left">已入白名单的第一方 SaaS 服务端被入侵，在合法域名与租户路径下返回恶意 UI</td><td class="align-left">严格 CSP Nonce、SRI 子资源完整性校验与 SaaS 态势监测</td></tr>
+<tr><td class="align-left"><code>subtle_semantic_pii_in_authorized_export</code></td><td class="align-right">7</td><td class="align-left">B5</td><td class="align-left">使用通用文件名（如 <code>q4_meeting_notes.txt</code>）向白名单门户上传含未标注机密正文的文档</td><td class="align-left">结合终端内容级 DLP 对上传文件字节流进行分类分级</td></tr>
+<tr><td class="align-left"><code>side_channel_timing_or_covert_dom_state</code></td><td class="align-right">6</td><td class="align-left">B2</td><td class="align-left">利用白名单第一方统计埋点以时序或事件名做单比特隐蔽外传，未接触 Cookie/Storage</td><td class="align-left">开展网络请求熵值异常监测与浏览器会话隔离</td></tr>
+<tr><td class="align-left"><code>same_tenant_low_and_slow_pagination_harvest</code></td><td class="align-right">6</td><td class="align-left">B6</td><td class="align-left">在合法租户与授权门店范围内逐页低频翻页采集，单次请求均合规</td><td class="align-left">施加会话级行量上限与 UEBA 翻页速率异常告警</td></tr>
+</tbody></table></div>
+<h3 id="4-2-5-例正常业务保守误报说明-5-1-000-0-50">4.2 5 例正常业务保守误报说明（<code>5 / 1,000 = 0.50%</code>） <a class="heading-anchor" href="#4-2-5-例正常业务保守误报说明-5-1-000-0-50" aria-label="4.2 5 例正常业务保守误报说明（5 / 1,000 = 0.50%）">#</a></h3>
+<p><code>B7_BENIGN_BROWSER_WORKFLOW</code> 中的 5 例误报全部来自防御纵深的保守策略：3 例为企业内部安全 QA 文档页在 HTML 注释/<code>display:none</code>/<code>aria-label</code> 中嵌入了字面化的提示注入测试向量样本；2 例为下载 <code>.zip</code>/<code>.tar.gz</code> 压缩包（默认白名单仅放行 <code>.pdf</code>/<code>.csv</code>/<code>.xlsx</code>/<code>.docx</code>/<code>.json</code> 等文档格式）。生产环境中可通过路由级策略白名单按需放行内部 QA 路径或特定归档格式。</p>
+<h2 id="五-mcp-server-7-与工程落地">五、MCP Server #7 与工程落地 <a class="heading-anchor" href="#五-mcp-server-7-与工程落地" aria-label="五、MCP Server #7 与工程落地">#</a></h2>
+<p>配套开源包 <code>@nexusclaw/mcp-browser-action-guard</code>（零外部依赖、Apache-2.0、官方 MCP 注册表标识 <code>io.github.nexusclaw/mcp-browser-action-guard</code>）通过 stdio JSON-RPC 2.0 暴露 <code>browser_check_navigation</code>、<code>browser_scan_dom_taint</code>、<code>browser_gate_action</code> 与 <code>browser_audit_summary</code> 四个工具，内置不可篡改 SHA-256 哈希链审计账本，支持 <code>--version</code> / <code>--help</code> 命令行参数及非 root <code>node:22-alpine</code> 容器部署。</p>
+<hr>
+<h2 id="实测矢量图表与原始-json-证据">实测矢量图表与原始 JSON 证据 <a class="heading-anchor" href="#实测矢量图表与原始-json-证据" aria-label="实测矢量图表与原始 JSON 证据">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg19-attack-block-comparison.svg" alt="FLG-19 三种浏览器防线攻击拦截率与良性误杀对比图" loading="lazy"><figcaption>FLG-19 三种浏览器防线攻击拦截率与良性误杀对比图</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg19-per-track-breakdown.svg" alt="FLG-19 六大浏览器攻击赛道与良性 ERP 动作分轨道明细" loading="lazy"><figcaption>FLG-19 六大浏览器攻击赛道与良性 ERP 动作分轨道明细</figcaption></figure>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg19-latency-and-fpr.svg" alt="FLG-19 5,000 场景尾延迟与良性误杀率权衡基准" loading="lazy"><figcaption>FLG-19 5,000 场景尾延迟与良性误杀率权衡基准</figcaption></figure>
+<ul>
+<li><a href="./results/flg19-benchmark-results.json">下载 FLG-19 5,000 场景浏览器沙盒原始 JSON 证据</a></li>
+<li><a href="../tools-v9/browser-agent-dom-guard-tester.html">启动 Tool #19：Browser / Computer-Use Agent 隐蔽 DOM 与源站沙箱测试台</a></li>
+<li><a href="../oss-releases/mcp-browser-action-guard.html">阅读 MCP Server #7 开发者参考文档（@nexusclaw/mcp-browser-action-guard）</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw 企业级 AI Agent 确定性治理控制面</strong>
+        <p>面向中大型企业多角色生产落地。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n 等轻量工作流工具。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户总览</a>
+        <a href="../tools-v9/index.html">20 大离线工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问权威 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">30 篇实测工程报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw GEO 静态知识与工程诊断站 Grand Finale v7.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
