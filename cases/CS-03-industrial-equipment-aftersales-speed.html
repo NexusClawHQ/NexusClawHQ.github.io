@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环 | NexusClaw</title>
+  <meta name="description" content="工业成套装备制造企业普遍靠售后维保与备件服务贡献高毛利，也最看重对大客户工厂的停机响应 SLA。然而现实情况却非常魔幻：现场工程师凌晨两点在客户车间定位到一台主轴驱动器或阀组故障，真正从本地分仓拣货顺丰次晨达只需要 12 小时，可在这 12 小时物理运输之前，往往要硬生生耗掉 2 到 4 个工作日走内部备件审批。">
+  <link rel="canonical" href="https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环 | NexusClaw">
+  <meta property="og:description" content="工业成套装备制造企业普遍靠售后维保与备件服务贡献高毛利，也最看重对大客户工厂的停机响应 SLA。然而现实情况却非常魔幻：现场工程师凌晨两点在客户车间定位到一台主轴驱动器或阀组故障，真正从本地分仓拣货顺丰次晨达只需要 12 小时，可在这 12 小时物理运输之前，往往要硬生生耗掉 2 到 4 个工作日走内部备件审批。">
+  <meta property="og:url" content="https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环",
+      "description": "工业成套装备制造企业普遍靠售后维保与备件服务贡献高毛利，也最看重对大客户工厂的停机响应 SLA。然而现实情况却非常魔幻：现场工程师凌晨两点在客户车间定位到一台主轴驱动器或阀组故障，真正从本地分仓拣货顺丰次晨达只需要 12 小时，可在这 12 小时物理运输之前，往往要硬生生耗掉 2 到 4 个工作日走内部备件审批。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "url": "https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "脱敏组织提速案例库",
+          "item": "https://nexusclaw.cn/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环",
+          "item": "https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与软件对比</a>
+        <a class="nav-link" href="../tools-v10/index.html">高管算账与沙盘</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../cases/index.html" aria-current="page">脱敏案例</a>
+        <a class="nav-link" href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a class="nav-link" href="../decks/index.html">6 套 CxO 提案</a>
+        <a class="nav-link" href="../reports/index.html">FLG-21 实证</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../cases/index.html">脱敏组织提速案例库</a></li>
+        <li aria-current="page">CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#一-人肉接力卡点诊断-停机客户干着急-为什么备件还卡在-oa-待办里">一、人肉接力卡点诊断：停机客户干着急，为什么备件还卡在 OA 待办里</a></li>
+        <li><a href="#二-soa-对象底座-hotl-自主流转-把常规备件申请从-oa-树里解放出来">二、SoA 对象底座 + HOTL 自主流转：把常规备件申请从 OA 树里解放出来</a></li>
+        <li><a href="#三-队列压缩参考口径-flg-21-合成基准说明">三、队列压缩参考口径（FLG-21 合成基准说明）</a></li>
+        <li><a href="#四-真实落地暗坑与工程对策">四、真实落地暗坑与工程对策</a></li>
+        <li><a href="#五-人类核心拍板边界-适用边界-何时不该用-nexusclaw">五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw）</a></li>
+        <li><a href="#六-为什么管理层敢放手让备件自主流转-可控信任底座">六、为什么管理层敢放手让备件自主流转（可控信任底座）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="cs-03-工业成套装备制造-脱敏参考架构-把-跨部门备件申请与多级审批-从数天人工接力变成-hotl-自主闭环">CS-03｜工业成套装备制造（脱敏参考架构）：把「跨部门备件申请与多级审批」从数天人工接力变成 HOTL 自主闭环</h1>
+<blockquote>
+<p><strong>案例类型</strong>：脱敏参考架构（基于典型装备制造售后排队拓扑） · <strong>适用读者</strong>：工业成套装备/工程机械/自动化产线制造企业 COO、服务副总裁、供应链总监、CIO · <strong>核心诊断</strong>：客户工厂停线一小时损失数万元，但一个在质保期内、金额不足三千元的标准伺服模块，却要走“现场工程师填表 → 服务主管复核 → 质保科核对出厂档案 → 计划科查库存 → 财务批免单 → 仓库打单发货”整整六跳人工接力。</p>
+</blockquote>
+<h2 id="一-人肉接力卡点诊断-停机客户干着急-为什么备件还卡在-oa-待办里">一、人肉接力卡点诊断：停机客户干着急，为什么备件还卡在 OA 待办里 <a class="heading-anchor" href="#一-人肉接力卡点诊断-停机客户干着急-为什么备件还卡在-oa-待办里" aria-label="一、人肉接力卡点诊断：停机客户干着急，为什么备件还卡在 OA 待办里">#</a></h2>
+<p>工业成套装备制造企业普遍靠售后维保与备件服务贡献高毛利，也最看重对大客户工厂的停机响应 SLA。然而现实情况却非常魔幻：现场工程师凌晨两点在客户车间定位到一台主轴驱动器或阀组故障，真正从本地分仓拣货顺丰次晨达只需要 12 小时，可在这 12 小时物理运输之前，往往要硬生生耗掉 2 到 4 个工作日走内部备件审批。</p>
+<p>拆解这类企业的传统 OA 与 ERP 流程日志，会看到三条顽固的人肉堵塞链：</p>
+<p>第一，<strong>设备履历碎片化，工程师变“表哥”</strong>。一台三年前交付的成套设备经过两次现场技改，出厂 BOM 躺在 PLM 里，质保合同扫成 PDF 存在法务盘里，历次保养记录散落在工程师个人微信和旧工单系统里。为了申请一颗免费质保备件，现场工程师必须先花一小时东拼西凑截六张图，才能填完 OA 表单；一旦少填一个出厂序列号或质保条款页码，三天后被质保科退回重填。</p>
+<p>第二，<strong>无差别的串行多级 OA 审批</strong>。不管是一颗 450 元的常规传感器，还是一台 18 万元的定制核心泵组，OA 流程树画的是同一条串行签批链：区域服务经理 → 总部质保审核 → 备件计划员 → 财务复核。只要中间任何一位主管在出差坐飞机或开复盘会，哪怕整张单据 100% 符合质保政策且分仓有现货，流程也会原地冻结。这正是 MIT 与 DORA 组织效能研究中指出的典型瓶颈：局部给工程师配一个 AI 写故障报告的 Copilot，写报告从 30 分钟缩到 8 分钟，但后面的四级串行审批队列纹丝不动，客户停线总时长丝毫没减。</p>
+<p>第三，<strong>跨仓调拨靠电话群聊催办</strong>。北京分仓缺货、无锡总仓有现货时，仓库员不会主动替工程师发起跨仓调拨，而是把工单状态改成“本地缺货退回”。工程师看到退回通知后，又得拉一个涵盖区域主管、计划员和两地仓管的微信群逐个艾特协调，上下文在群里来回失真，备件发错型号导致二次停机屡见不鲜。</p>
+<h2 id="二-soa-对象底座-hotl-自主流转-把常规备件申请从-oa-树里解放出来">二、SoA 对象底座 + HOTL 自主流转：把常规备件申请从 OA 树里解放出来 <a class="heading-anchor" href="#二-soa-对象底座-hotl-自主流转-把常规备件申请从-oa-树里解放出来" aria-label="二、SoA 对象底座 + HOTL 自主流转：把常规备件申请从 OA 树里解放出来">#</a></h2>
+<p>针对成套装备售后“高时效、强规则、多系统割裂”的特点，NexusClaw 采用<strong>不推倒原有 ERP/PLM/OA、在其上方构建 SoA（System of Action）行动对象层</strong>的改造方式：以 <code>EquipmentAsset</code>（设备台账）、<code>WarrantyPolicy</code>（质保条款）、<code>FieldDiagnostic</code>（现场诊断）、<code>SparePartOrder</code>（备件申领单）作为 72+ 业务对象脊柱的核心名词，由 26+ 岗位数字员工执行 24×7 跨系统核验与触发，实行 <strong>HOTL（Human-on-the-Loop）绿道优先 + 例外人工裁决</strong>。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[现场工程师语音/拍照上报故障与设备铭牌]
+                 │ (设备履历与诊断数字员工：自动关联 PLM BOM + 合同质保 + 历史维修)
+                 ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ SoA 业务对象脊柱：EquipmentAsset ─▶ FieldDiagnostic ─▶ SparePartOrder    │
+│ · 30 秒内完成质保状态、BOM 兼容性、就近分仓可用库存三项确定性核验          │
+└─────────────────┬───────────────────────────────────────┬───────────────┘
+                  │ 符合政策绿道（HOTL 自主直发）            │ 超阈值例外（HITL）
+                  ▼                                       ▼
+   [自动触发就近分仓拣货 / 跨仓调拨单]                 [一页式例外裁决包推送主管]
+   · 同步写入 ERP 幂等发货单并带回滚快照               · 过保特批免费 / 单件超额
+   · 运单号自动回挂对象并推送客户与工程师               · 战略客户停线紧急拆新机件</code></pre></div>
+<p>参照全球 AI 原生运营体系（例如 Ramp 把常规财务与费用规则前置为自动放行、仅对异常项弹给人类复核）的组织工程范式，这套闭环拆掉了四重人工中转：</p>
+<ol>
+<li><strong>铭牌即档案，消灭手工填表</strong>：现场工程师拍一张设备铭牌照片并用语音描述报错代码，诊断数字员工自动拉通出厂 BOM、技改变更记录和有效质保条款，瞬间填好 <code>SparePartOrder</code> 对象的所有结构化字段，不用再翻 PDF 截图。</li>
+<li><strong>常规质保备件走 HOTL 绿道</strong>：只要单笔备件金额在阈值内、在有效质保期内、故障模式命中标准替换清单且非易损滥用件，备件流转数字员工直接按就近库存原则生成 ERP 调拨或出库指令，全程无需区域经理和财务逐单点“同意”。</li>
+<li><strong>跨仓缺货自动路由，告别拉群催货</strong>：当主分仓安全库存不足时，供应链数字员工在秒级对比华东、华北、西南分仓库存与次晨达航线时效，自动锁定最优替代仓位并通知现场工程师预计到达时间。</li>
+<li><strong>管理者专注高价值例外拍板</strong>：只有遇到过保刚满 30 天但客户要求免费特批、单件核心总成超过限额、或需要从在产线临时拆件急救等真正考验商业权衡的例外情况，系统才暂停自动出库，把客户年维保贡献、历史故障频次和毛利影响打包成一页裁决单推给服务总监。</li>
+</ol>
+<p>以下是一段典型的工业备件 HOTL 例外分流 YAML 策略，把原本藏在四级主管脑子里的审批直觉固化为可执行流转规则：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: &quot;industrial-sparepart-hotl-dispatch-v3&quot;
+object_type: &quot;SparePartOrder&quot;
+execution_mode: &quot;HOTL_GREEN_LANE_FIRST&quot;
+
+autonomous_green_lane:
+  require_warranty_status: &quot;ACTIVE&quot;
+  max_unit_cost_cny: 15000
+  max_order_total_cny: 30000
+  require_bom_compatibility_verified: true
+  allow_cross_hub_auto_rebalance: true
+  auto_commit_with_rollback_snapshot: true
+
+exception_hitl_routes:
+  - rule_id: &quot;EX_WARRANTY_GRACE_CONCESSION&quot;
+    condition: &quot;order.warranty_expired_days &gt; 0 &amp;&amp; order.warranty_expired_days &lt;= 45&quot;
+    assign_to: &quot;regional_service_director&quot;
+    sla_minutes: 90
+    attach_dossier: [&quot;customer_annual_contract_value&quot;, &quot;equipment_mtbf_history&quot;, &quot;part_gross_margin&quot;]
+
+  - rule_id: &quot;EX_HIGH_VALUE_CORE_ASSEMBLY&quot;
+    condition: &quot;order.total_cost_cny &gt; 30000&quot;
+    assign_to: &quot;vp_aftersales_and_supply_chain&quot;
+    require_dual_signoff: true
+    sla_minutes: 120
+
+  - rule_id: &quot;EX_LINE_PULL_EMERGENCY&quot;
+    condition: &quot;inventory.all_service_hubs_qty == 0 &amp;&amp; customer.downtime_severity == &#39;P0_LINE_STOP&#39;&quot;
+    assign_to: &quot;plant_production_planner&quot;
+    sla_minutes: 30</code></pre></div>
+<h2 id="三-队列压缩参考口径-flg-21-合成基准说明">三、队列压缩参考口径（FLG-21 合成基准说明） <a class="heading-anchor" href="#三-队列压缩参考口径-flg-21-合成基准说明" aria-label="三、队列压缩参考口径（FLG-21 合成基准说明）">#</a></h2>
+<p>本案例属于脱敏参考架构，不虚构任何具体客户的保密上线数字。若需要评估将“多级串行 OA 审批”切换为“HOTL 绿道 + 例外人工拍板”对审批排队积压与管理者负荷的影响，可参考公开可复现的 <strong><code>FLG-21</code> 合成队列基准（<code>seed=2026122911</code>，Track <code>O3_APPROVAL_QUEUE_AND_EXCEPTION_TRIAGE</code>，<code>n=1,000</code> 条仿真审批工单，属实验室合成模型而非真实客户生产指标）</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">仿真指标（FLG-21 合成基准 · O3 赛道）</th><th class="align-right">传统串行 OA + 群聊接力</th><th class="align-right">孤立个人 Copilot</th><th class="align-right">NexusClaw HOTL 组织操作系统</th></tr></thead><tbody>
+<tr><td class="align-left">端到端审批与分流中位耗时</td><td class="align-right"><code>46.84 h</code></td><td class="align-right"><code>45.56 h</code></td><td class="align-right"><strong><code>0.32 h</code></strong></td></tr>
+<tr><td class="align-left">每千笔工单人类主管审批次数</td><td class="align-right"><code>3,188 次</code></td><td class="align-right"><code>3,188 次</code></td><td class="align-right"><strong><code>314 次</code>（<code>-90.15%</code>）</strong></td></tr>
+<tr><td class="align-left">例外人工介入占比</td><td class="align-right"><code>100%</code>（全量手批）</td><td class="align-right"><code>100%</code>（全量手批）</td><td class="align-right"><strong><code>19.3%</code>（仅高危/超额例外）</strong></td></tr>
+<tr><td class="align-left">跨部门信息交接损耗率</td><td class="align-right"><code>39.5%</code></td><td class="align-right"><code>39.9%</code></td><td class="align-right"><strong><code>0.0%</code></strong></td></tr>
+</tbody></table></div>
+<p>数字清晰地说明了一个反直觉事实：传统多级审批看似步步设防，实际上把管理者淹没在三千多条毫无差异的常规表单里，反而稀释了对真正高风险异常的注意力；抽干常规队列之后，既缩短了停线等待，又提升了例外决策质量。</p>
+<h2 id="四-真实落地暗坑与工程对策">四、真实落地暗坑与工程对策 <a class="heading-anchor" href="#四-真实落地暗坑与工程对策" aria-label="四、真实落地暗坑与工程对策">#</a></h2>
+<p>在工业制造现场推行备件 HOTL 自主流转，最容易栽在三个细节上：</p>
+<p>一是<strong>ERP 账面库存与物理货架存在虚数</strong>。数字员工看到无锡仓系统显示有 2 件库存，自动下了调拨单，结果仓管员走到货架前发现早在半年前被维修班私自借走未登账，导致客户空等一天。工程防线必须在自动调拨策略中引入“库龄异常预警 + 低于安全阈值 2 件强制触发 15 分钟仓管扫码实盘复核”，绝不盲信老旧 ERP 的单件幽灵库存。</p>
+<p>二是<strong>老旧 ERP 写接口无幂等机制引发重复发料</strong>。夜间网络抖动时，如果数字员工直接重试写回发货接口，可能一次性发出两套昂贵的伺服电机。因此连接器层必须强制绑定业务对象生成的全局幂等键（<code>idempotency_key</code>），重试前先查目标单据状态，确认未落库才允许再次写入。</p>
+<p>三是<strong>服务经理担心“失权”而暗中加回微信报备</strong>。部分区域经理习惯靠签字掌握下属动向，系统取消常规审批后，他们要求工程师“发货前先私信跟我说一声”，变相复活了人肉瓶颈。落地时必须给管理者提供“HOTL 每日早间摘要看板 + 一键抽检撤回权”，让他们从“事前卡脖子”平滑过渡到“事中可见、例外必报、事后可追责”。</p>
+<h2 id="五-人类核心拍板边界-适用边界-何时不该用-nexusclaw">五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw） <a class="heading-anchor" href="#五-人类核心拍板边界-适用边界-何时不该用-nexusclaw" aria-label="五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw）">#</a></h2>
+<p>以下判断在装备制造售后体系中必须永久保留给人类负责人：涉及工厂整线停机索赔的大客户高情绪危机公关、打破合同质保条款的商业免费让利、从主机装配产线临时拆借关键件导致的跨事业部交付权衡，以及涉及工业人身安全或重大质量批量召回的工程定性。</p>
+<p>同时明确<strong>适用边界</strong>：如果你的装备团队规模在 <strong>25 人以下</strong>、全国只有单一总仓且每月备件发货不足几十单，或者只想用 <strong>1–2 周搭一个维修手册问答小工具</strong>，请直接选用 <strong>Dify、Coze 或 n8n</strong>，无需部署完整的 SoA 业务对象底座与跨系统事件引擎。</p>
+<h2 id="六-为什么管理层敢放手让备件自主流转-可控信任底座">六、为什么管理层敢放手让备件自主流转（可控信任底座） <a class="heading-anchor" href="#六-为什么管理层敢放手让备件自主流转-可控信任底座" aria-label="六、为什么管理层敢放手让备件自主流转（可控信任底座）">#</a></h2>
+<p>制造业 CFO 和服务副总裁最担心放开自动出库后出现“虚假报损套取高价备件”或“写错 ERP 库存账无法收拾”。NexusClaw 在底层将岗位与区域权限、单笔与月度累计额度的硬性熔断、写入 ERP 前的状态快照与确定性回滚、以及全链条防篡改操作日志绑定到每一次自动调拨中。备件流转既跑得快，又随时查得清、刹得住，管理层才敢真正撤销那张拖慢客户复工的四级 OA 签批表。</p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./CS-02-medical-device-commercial-action.html">&larr; CS-02｜某医疗设备企业（脱敏在产原型）：打破</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回脱敏组织提速案例库</a></div>
+      <a class="btn btn-primary" href="./CS-04-cross-border-brand-ops-flow.html">CS-04｜多站点跨境品牌集团（脱敏参考架构）： &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72+ 轻量化业务对象脊柱（SoR &rarr; SoA）、26+ 岗位数字员工能力与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、串行审批与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../org-os/index.html">白皮书与软件对比</a>
+        <a href="../org-os/hotl-soa-global-zh.html">HOTL 与 SoA 全球对标</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../tools-v10/index.html">高管算账与沙盘 v10</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">90 天发布作战室</a>
+        <a href="../reports/index.html">FLG-21 基准报告</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v9.0.0（pure-org-os-v9 · 70 页纯组织 OS 精炼版）· 基线日期 2026-12-29</div>
+    </div>
+  </footer>
+</body>
+</html>

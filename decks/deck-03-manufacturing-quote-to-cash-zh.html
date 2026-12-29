@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>装备制造与非标 B2B 高管简报：从串行 OA 审批堵车跃迁至 HOTL 自主流转与例外拍板 | NexusClaw</title>
+  <meta name="description" content="面向装备制造与非标 B2B CEO/COO 的组织效率高管简报：基于 FLG-21 O3/O4/O5 合成队列基准与全球 HOTL 运营范式，阐明如何将每千单 3,188 次串行 OA 审批压降至 314 次例外拍板，并将报价审批中位周期从 46.84h 压缩至 0.32h。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "装备制造与非标 B2B：从串行 OA 审批堵车跃迁至 HOTL 自主流转与例外拍板",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "HOTL Autonomous Flow",
+      "Exception-Only HITL",
+      "Non-Standard B2B Quote-to-Cash",
+      "Business-Object Spine",
+      "Copilot Coordination Paradox"
+    ]
+  }
+  </script>
+  <link rel="canonical" href="https://nexusclaw.cn/decks/deck-03-manufacturing-quote-to-cash-zh.html">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 03 · ZH · 装备制造</span>
+        <span>非标 B2B HOTL 自主流转高管简报（A4 横版 · 8 页 · Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="简报导航">
+        <a class="topbar-link" href="./index.html">全部 6 套提案</a>
+        <a class="topbar-link" href="../index.html">组织 OS 门户</a>
+        <a class="topbar-link" href="./deck-01-custom-furniture-org-velocity-zh.html">Deck 01 定制家居</a>
+        <a class="topbar-link" href="./deck-02-medical-device-commercial-action-zh.html">Deck 02 医疗器械</a>
+        <a class="topbar-link" href="./deck-04-ceo-coo-copilot-paradox-zh.html">Deck 04 Copilot 悖论</a>
+        <a class="topbar-link" href="../boardroom-demo/index.html">五幕董事会实景演练 (ZH)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw 高管决策简报 03 · 装备制造与非标 B2B CEO / COO / 销售与供应链副总裁</span>
+        <h1>装备制造与非标 B2B：从串行 OA 审批堵车跃迁至 HOTL 自主流转与例外拍板</h1>
+        <p class="cover-lead">
+          为什么一份毛利达标、工艺成熟的常规设备报价，要卡在 OA 审批树里排 2–5 天？借鉴全球 <strong>Klarna / Ramp / Sierra</strong> 的 <strong>HOTL（人类在回路之上）</strong> 运营范式，结合 <strong>FLG-21 合成队列基准</strong>，把管理者从 88% 的机械点「同意」中彻底释放出来。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">46.84h → 0.32h</span>
+            <span class="cover-kpi-label">FLG-21 O3 审批与例外分流中位周期（145.35x 压缩）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">3,188 → 314</span>
+            <span class="cover-kpi-label">O3 每千单管理者审批触碰（-90.15% 例行打扰）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">4.00x 管理幅宽</span>
+            <span class="cover-kpi-label">全局有效管理幅宽倍数（个人 Copilot 反而降至 0.92x）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">649 / 649 (100%)</span>
+            <span class="cover-kpi-label">不可替代人类判断边界 100% 升级（0 越权自动关闭）</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>编号：NC-ORG-DECK-03-ZH · 严格 CSP 零外链 · A4 横版离线打印就绪</span>
+        <span>口径声明：量化数据均来自 FLG-21 可复现合成队列基准（5,000 流程 × 3 模式，seed=2026122911）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & SERIAL OA JAM -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · 客观适用边界与非标 B2B 审批堵车根因</span>
+          <h2>先划边界：为什么每加一层 OA 审批，报价与交付速度就掉一个台阶</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（决策前必读）：</strong>若团队 <strong>&lt; 25 人</strong>、SKU 高度标准化，或只需 <strong>1–2 周内部流程原型（POC）</strong>，直接选用 <strong>Dify、Coze 或 n8n</strong> 搭配轻量表单更省成本。只有当非标报价、工艺核算、信用审查、法务条款与排产跨越多个职能部门，导致管理者陷入每日上百条串行审批队列时，才需要 NexusClaw 的 HOTL 组织操作系统。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>串行 OA 审批树的「95.56% 纯空等」现实</h3>
+            <ul class="clean-list">
+              <li><strong>无差别串联：</strong>无论是 6% 标准目录折扣还是 25% 战略破价，统统走「销售→技术售前→成本核算→商务 Deal Desk→财务→副总」串行队列，FLG-21 O3 每千单触发 <span class="val-bad">3,188 次</span> 管理者人工审批。</li>
+              <li><strong>审批本身只花 2.28h，等待却花 53.26h：</strong>O3 均值耗时 <code>55.73 h</code> 中，<code>95.56%</code> 消耗在领导出差/开会排队（<code>10.49 h</code>）与非工作时段跨天等待（<code>42.77 h</code>）。</li>
+              <li><strong>橡皮图章效应：</strong>高管一天点 80 次「同意」，精力被常规合规单耗尽，真正潜藏高风险的非标条款反而容易疲劳漏看。</li>
+            </ul>
+          </div>
+          <div class="card card-indigo">
+            <h3>非标工程改版导致的「版本漂移」</h3>
+            <ul class="clean-list">
+              <li><strong>附件满天飞：</strong>技术售前在群里改了第 4 版配置参数，成本核算仍按第 2 版表格报价，导致中标即亏损或排产返工。</li>
+              <li><strong>上下文丢失 39.5%：</strong>FLG-21 O3 传统模式下 <code>39.50%</code> 的报价审批因前后口径不一致需要退回补料。</li>
+              <li><strong>老销售离职断档：</strong>非标项目周期长，关键销售或售前工程师离职，客户技术约定散落个人邮件与聊天框（O5 上下文丢失 <span class="val-bad">73.0%</span>）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>组织重构第一原则：</strong>不要用 AI 给串行 OA「写更长的审批申请表」，而要重写流转机制——<strong>把 80%+ 政策边界内的常规单从人类审批队列里彻底移走</strong>。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 用规则确定的 HOTL 绿色通道替代无差别人工串联</span>
+        <span>02 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PILLAR 1 HOTL + SVG 1 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · 全球突破支柱一：HOTL 自主流转 + 例外人工拍板（Klarna / Ramp / Sierra 范式）</span>
+          <h2>从「事事等人点同意（HITL）」跃迁到「常规自主跑、例外人拍板（HOTL）」</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 264" role="img" aria-label="传统串行 OA 审批树对比 NexusClaw HOTL 绿色通道与例外审批台架构图">
+            <rect x="4" y="4" width="972" height="256" rx="8" class="svg-bg"/>
+            <!-- Top: Legacy Serial OA -->
+            <rect x="18" y="16" width="944" height="84" rx="6" class="svg-lane-bad"/>
+            <text x="32" y="35" class="svg-label">传统串行 OA（所有单无差别排队）· 每千单 3,188 次审批 · 46.84h 中位周期 · 95.56% 空等</text>
+            <rect x="32" y="47" width="128" height="40" rx="4" class="svg-box-soft-bad"/>
+            <text x="96" y="71" text-anchor="middle" class="svg-label">销售提单</text>
+            <line x1="160" y1="67" x2="196" y2="67" class="svg-line-bad"/>
+            <rect x="196" y="47" width="128" height="40" rx="4" class="svg-box-soft-bad"/>
+            <text x="260" y="71" text-anchor="middle" class="svg-label">技术售前批</text>
+            <line x1="324" y1="67" x2="360" y2="67" class="svg-line-bad"/>
+            <rect x="360" y="47" width="128" height="40" rx="4" class="svg-box-soft-bad"/>
+            <text x="424" y="71" text-anchor="middle" class="svg-label">成本核算批</text>
+            <line x1="488" y1="67" x2="524" y2="67" class="svg-line-bad"/>
+            <rect x="524" y="47" width="128" height="40" rx="4" class="svg-box-soft-bad"/>
+            <text x="588" y="71" text-anchor="middle" class="svg-label">商务财务批</text>
+            <line x1="652" y1="67" x2="688" y2="67" class="svg-line-bad"/>
+            <rect x="688" y="47" width="128" height="40" rx="4" class="svg-box-soft-bad"/>
+            <text x="752" y="71" text-anchor="middle" class="svg-label">副总排期批</text>
+            <line x1="816" y1="67" x2="850" y2="67" class="svg-line-bad"/>
+            <rect x="850" y="47" width="96" height="40" rx="4" class="svg-box-bad"/>
+            <text x="898" y="71" text-anchor="middle" class="svg-label-inv">46.84h</text>
+
+            <!-- Bottom: NexusClaw HOTL Split -->
+            <rect x="18" y="114" width="944" height="136" rx="6" class="svg-lane-ok"/>
+            <text x="32" y="133" class="svg-label">NexusClaw HOTL 组织操作系统 · 每千单 314 次例外审批（-90.15%）· 0.32h 常规中位周期</text>
+
+            <!-- Entry Gate -->
+            <rect x="32" y="156" width="194" height="72" rx="6" class="svg-box-navy"/>
+            <text x="129" y="182" text-anchor="middle" class="svg-label-inv">确定性政策路由网关</text>
+            <text x="129" y="199" text-anchor="middle" class="svg-sub-inv">校验毛利底线 · 工艺 BOM</text>
+            <text x="129" y="215" text-anchor="middle" class="svg-sub-inv">客户信用额 · 法务标准条款</text>
+
+            <!-- Upper Branch: HOTL Green Lane -->
+            <line x1="226" y1="174" x2="292" y2="164" class="svg-line-teal"/>
+            <rect x="292" y="144" width="460" height="44" rx="5" class="svg-box-teal"/>
+            <text x="522" y="163" text-anchor="middle" class="svg-label-inv">HOTL 绿色通道（80.7% O3 合标单 · 全局 86.08%）</text>
+            <text x="522" y="179" text-anchor="middle" class="svg-sub-inv">数字员工 24×7 校验归档 · 写入 DealQuote__c · 自动生成一键回滚快照 · 0 次打扰经理</text>
+            <line x1="752" y1="166" x2="796" y2="166" class="svg-line-teal"/>
+            <rect x="796" y="144" width="150" height="44" rx="5" class="svg-box-ok"/>
+            <text x="871" y="164" text-anchor="middle" class="svg-label-inv">0.32h 自动闭环</text>
+            <text x="871" y="180" text-anchor="middle" class="svg-sub-inv">1-Click Rollback 就绪</text>
+
+            <!-- Lower Branch: Exception HITL -->
+            <line x1="226" y1="208" x2="292" y2="218" class="svg-line-amber"/>
+            <rect x="292" y="198" width="460" height="44" rx="5" class="svg-box-soft-amber"/>
+            <text x="522" y="216" text-anchor="middle" class="svg-label">例外人工拍板台（19.3% O3 含双人复核 · 全局 13.92%）</text>
+            <text x="522" y="232" text-anchor="middle" class="svg-sub">25% 破价折扣 / 新型法务条款 / 产能冲突 → 立即暂停并预装完整对象证据包</text>
+            <line x1="752" y1="220" x2="796" y2="220" class="svg-line-amber"/>
+            <rect x="796" y="198" width="150" height="44" rx="5" class="svg-box-amber"/>
+            <text x="871" y="217" text-anchor="middle" class="svg-label-inv">高管精准拍板</text>
+            <text x="871" y="233" text-anchor="middle" class="svg-sub-inv">100% 升级 · 0 越权</text>
+          </svg>
+          <p class="svg-caption">图 1：FLG-21 O3 审批队列重构对照——常规单自主秒过，管理者精力全部聚焦 19.3% 高风险例外</p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-ok">
+            <h3>1. 政策内默认自主流转</h3>
+            <p>标准折扣、常规付款周期、已验证工艺清单的报价自动校验并推送下单，不再消耗高管出差间隙的注意力。</p>
+          </div>
+          <div class="card card-amber">
+            <h3>2. 越界自动暂停 + 预装证据包</h3>
+            <p>一旦触碰破价红线或非标违约条款，系统主动冻结下游动作，把成本测算、历史订单与替代方案一次性呈给拍板人。</p>
+          </div>
+          <div class="card card-indigo">
+            <h3>3. 全程快照 + 一键回滚兜底</h3>
+            <p>每笔 HOTL 自动执行绑定不可变对象版本快照，发现偏差可一键回滚至执行前状态，解决高管「怕失控」的心理门槛。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>借鉴 Klarna / Ramp / Sierra 运营架构 · 让人做判断、让机器跑流程</span>
+        <span>03 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: BUSINESS OBJECT SPINE FOR NON-STANDARD B2B -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · 全球突破支柱二：非标制造业务对象底座（System of Action）</span>
+          <h2>打通「商机→技术规范→成本报价→排产交付」，让工程变更不再在群里走失</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-indigo">
+            <h3>非标 B2B 核心业务对象链（72+ 对象体系）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>业务对象（名词）</th>
+                  <th>数字员工核心动作（动词）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Opportunity__c</code></td>
+                  <td>客户招标文件解析、需求变更捕获、商机阶段推进</td>
+                </tr>
+                <tr>
+                  <td><code>SpecSheet__c</code></td>
+                  <td>技术参数版本锁定、历史相似非标工况自动检索</td>
+                </tr>
+                <tr>
+                  <td><code>DealQuote__c</code></td>
+                  <td>BOM 联动核算、毛利红线自动校验、合标单 HOTL 放行</td>
+                </tr>
+                <tr>
+                  <td><code>ApprovalException__c</code></td>
+                  <td>超权折扣/非标法务条款暂停打包、一键批准或回滚</td>
+                </tr>
+                <tr>
+                  <td><code>ProductionOrder__c</code></td>
+                  <td>工艺变更同步排产计划、关键物料短缺预警</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>从「靠老工程师记性」到「对象时间轴永续继承」</h3>
+            <p>非标装备从立项到交付往往跨越 3–9 个月，期间客户改参数、销售换岗、售前调动屡见不鲜。在 NexusClaw 中，任何技术修订直接绑定到 <code>SpecSheet__c</code> 新版本，自动触发 <code>DealQuote__c</code> 重算差价，杜绝「按旧图报价、按新图赔钱」的经典暗亏。</p>
+            <div class="metric-strip">
+              <div class="metric-tile metric-tile-ok">
+                <span class="metric-num metric-num-ok">0.0%</span>
+                <span class="metric-lbl">FLG-21 O3 内部对象交接上下文丢失</span>
+              </div>
+              <div class="metric-tile metric-tile-ok">
+                <span class="metric-num metric-num-ok">0.2%</span>
+                <span class="metric-lbl">O5 关键人员异动交接丢失（原 73.0%）</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-num">194.54h → 1.39h</span>
+                <span class="metric-lbl">O5 专家离职接管中位压缩（139.54x）</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-num">3.83x</span>
+                <span class="metric-lbl">O3 管理者有效管理幅宽提升</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>72+ 业务对象（名词）+ 26+ 数字员工能力（动词）· O3/O5 数据源自 FLG-21 合成基准</span>
+        <span>04 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: COPILOT PARADOX ON MULTI-ROLE RFP -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · 全球突破支柱三：破解多角色标书与非标方案的 Copilot 协同悖论</span>
+          <h2>为什么给销售买了个人 Copilot，跨部门联合投标反而变慢了 22.5%？</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="paradox-box">
+          <strong>FLG-21 Track O4 实证发现（印证 MIT / DORA 组织悖论）：</strong>当销售与售前各自使用个人 Copilot 写标书和报价说明时，个人起草耗时从 <code>8.44 h</code> 降至 <code>5.74 h</code>，但未归档的冗长草稿涌入下游法务、商务与技术评审队列，导致返工激增（<code>1.20 h → 2.22 h</code>）、排队拥堵恶化（<code>12.41 h → 17.54 h</code>），端到端中位周期不降反升 <strong>+22.5%（95.07 h → 116.47 h）</strong>！
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>FLG-21 O4 多角色标书/方案协同（1,000 单）</th>
+              <th class="num-cell">传统 OA + 群</th>
+              <th class="num-cell">个人 Copilot 孤岛</th>
+              <th class="num-cell">NexusClaw 组织 OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-paradox">
+              <td><strong>中位端到端周期</strong></td>
+              <td class="num-cell">95.07 h</td>
+              <td class="num-cell val-bad">116.47 h (+22.5% 变慢)</td>
+              <td class="num-cell val-ok">1.72 h (67.85x vs Copilot)</td>
+            </tr>
+            <tr>
+              <td>个人有效起草/作业均值</td>
+              <td class="num-cell">8.44 h</td>
+              <td class="num-cell">5.74 h (局部更快)</td>
+              <td class="num-cell val-ok">1.79 h</td>
+            </tr>
+            <tr class="row-paradox">
+              <td>下游返工与核对均值</td>
+              <td class="num-cell">1.20 h</td>
+              <td class="num-cell val-bad">2.22 h (+85% 返工)</td>
+              <td class="num-cell val-ok">0.00 h</td>
+            </tr>
+            <tr class="row-paradox">
+              <td>跨部门评审队列争抢等待</td>
+              <td class="num-cell">12.41 h</td>
+              <td class="num-cell val-bad">17.54 h (+41% 拥堵)</td>
+              <td class="num-cell val-ok">0.27 h</td>
+            </tr>
+            <tr>
+              <td>交接上下文丢失率</td>
+              <td class="num-cell">63.60%</td>
+              <td class="num-cell val-bad">87.30%</td>
+              <td class="num-cell val-ok">0.30%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>管理者有效管理幅宽</td>
+              <td class="num-cell">1.00x</td>
+              <td class="num-cell val-bad">0.82x (反被拖累)</td>
+              <td class="num-cell val-ok">5.31x</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="insight-box">
+          <strong>COO 破局要点：</strong>不要用个人 AI 制造更多需要下游人工核对的「精美垃圾文本」，而要让所有标书条款直接绑定共享的 <code>SpecSheet__c</code> 与 <code>DealQuote__c</code> 统一对象底座。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>FLG-21 O4 合成队列基准 · 揭示个人提速与组织拥堵的结构性背离</span>
+        <span>05 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: MANAGER LOAD & SPAN VISUAL + SVG 2 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · 管理者时间解放实证：审批减负与管理幅宽跃迁</span>
+          <h2>每千单减少 88%–90% 机械审批触碰，管理幅宽从 1.00x 跃升至 4.00x</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 225" role="img" aria-label="管理者每千单审批负荷压降与有效管理幅宽对比图">
+            <rect x="4" y="4" width="952" height="217" rx="8" class="svg-bg"/>
+            <!-- Left Panel: Manager Approvals per 1,000 -->
+            <text x="22" y="28" class="svg-title">每千条流程管理者人工审批触碰次数（越低越减负）</text>
+            <text x="22" y="54" class="svg-label">O3 非标报价与审批队列</text>
+            <text x="22" y="75" class="svg-sub">传统 / 个人Copilot</text>
+            <rect x="148" y="63" width="270" height="16" rx="3" class="svg-bar-human"/>
+            <text x="426" y="75" class="svg-mono-bad">3,188 次</text>
+
+            <text x="22" y="99" class="svg-sub">NexusClaw HOTL</text>
+            <rect x="148" y="87" width="27" height="16" rx="3" class="svg-bar-orgos"/>
+            <text x="183" y="99" class="svg-mono-ok">314 次 (-90.15%)</text>
+
+            <text x="22" y="136" class="svg-label">全企业五轨汇总（5,000 条流程）</text>
+            <text x="22" y="158" class="svg-sub">传统 / 个人Copilot</text>
+            <rect x="148" y="146" width="160" height="16" rx="3" class="svg-bar-human"/>
+            <text x="316" y="158" class="svg-mono-bad">1,372.2 次</text>
+
+            <text x="22" y="182" class="svg-sub">NexusClaw HOTL</text>
+            <rect x="148" y="170" width="20" height="16" rx="3" class="svg-bar-orgos"/>
+            <text x="176" y="182" class="svg-mono-ok">163.4 次 (-88.09%)</text>
+
+            <!-- Divider -->
+            <line x1="508" y1="20" x2="508" y2="204" class="svg-line-dash"/>
+
+            <!-- Right Panel: Effective Manager Span Multiplier -->
+            <text x="530" y="28" class="svg-title">管理者有效管理幅宽倍数（含 15% 辅导下限）</text>
+            <text x="530" y="66" class="svg-sub">传统 OA + 群</text>
+            <rect x="652" y="54" width="66" height="22" rx="4" class="svg-bar-human"/>
+            <text x="726" y="70" class="svg-mono">1.00x（基线）</text>
+
+            <text x="530" y="108" class="svg-sub">个人 Copilot 孤岛</text>
+            <rect x="652" y="96" width="60" height="22" rx="4" class="svg-bar-copilot"/>
+            <text x="720" y="112" class="svg-mono-bad">0.92x（冗长草稿拖累）</text>
+
+            <text x="530" y="150" class="svg-sub">NexusClaw 组织OS</text>
+            <rect x="652" y="138" width="264" height="22" rx="4" class="svg-bar-orgos"/>
+            <text x="664" y="154" class="svg-label-inv">4.00x 有效幅宽（原始审批容量 8.51x）</text>
+
+            <text x="530" y="192" class="svg-sub">注：保留 15% 不可压缩的人际辅导与团队建设时间，拒绝脱离现实的理论极值。</text>
+          </svg>
+          <p class="svg-caption">图 2：FLG-21 管理者审批减负与有效管理幅宽实测对比（所有 28 个人力角色池队列利用率严格稳态）</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>为什么幅宽翻 4 倍却不牺牲风险控制？</h3>
+            <p>过去高管一天签 80 份常规单反而无暇细看高风险条款；HOTL 把 86%+ 常规单交给确定性规则引擎校验，高管每天只需聚焦 8–10 个自带证据包的真正例外，决策质量反而更高。</p>
+          </div>
+          <div class="card">
+            <h3>组织扁平化的真实杠杆</h3>
+            <p>公司从 300 人扩到 1,200 人时，不再需要每增 30 名一线就增设 1 层纯「传话+批单」的中层经理，显著降低组织沟通层级衰减。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>FLG-21 全量 15,000 次离散事件队列仿真验证</span>
+        <span>06 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DOMESTIC BIG-4 COEXISTENCE -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 不替换现有 OA、ERP 与 PLM：切入国内四大软件协同盲区</span>
+          <h2>保留泛微/致远与金蝶/用友的法定底座，用 NexusClaw 跑通跨部门实时行动流</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>制造企业既有系统</th>
+              <th>继续承担的职责（零替换）</th>
+              <th>为什么单靠它解不开非标堵车</th>
+              <th>NexusClaw 行动层补位方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>泛微 / 致远 OA</strong></td>
+              <td>人事、报销、法定公章用印流程</td>
+              <td>表单驱动 + 人推人审批，缺乏业务对象上下文与自动回滚</td>
+              <td>非标报价/例外审单迁入 HOTL 绿色通道，仅在法务用印节点回接 OA</td>
+            </tr>
+            <tr>
+              <td><strong>金蝶 / 用友 / SAP ERP</strong></td>
+              <td>总账财务、采购入库、BOM 主数据</td>
+              <td>重事后记账，对售前改版与跨角色协商无过程感知</td>
+              <td>挂载在 ERP 之上，合规报价审核完成后受控同步生产订单</td>
+            </tr>
+            <tr>
+              <td><strong>飞书 / 钉钉 / 企业微信</strong></td>
+              <td>日常即时沟通与审批提醒入口</td>
+              <td>群聊记录无法自动结构化，容易造成工艺口径版本错乱</td>
+              <td>保留为员工交互入口，关键参数与例外决策包直接沉淀到对象底座</td>
+            </tr>
+            <tr>
+              <td><strong>Dify / Coze / n8n</strong></td>
+              <td>单部门文档问答或 1–2 周流程验证</td>
+              <td>缺少跨角色对象状态机、双人复核规则与一键回滚能力</td>
+              <td>轻量工具继续做前期探索，进入核心报价下单链路再接入 NexusClaw</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="insight-box">
+          <strong>低阻力切换原则：</strong>不推翻工厂已运行十年的 ERP 与财务账套，以「业务对象行动层」渐进接管最堵的报价—审批—改版—排产交接环节。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>和平共存策略 · 保护既有信息化投入</span>
+        <span>07 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 90-DAY ROLLOUT & IRREDUCIBLE JUDGMENT -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · 90 天报价到交付落地计划与 649 例不可替代人类判断清单</span>
+          <h2>三步走跑通非标 HOTL，5 类高管主权边界永不交由机器越权代行</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-indigo">
+            <h3>第 1–30 天：梳理政策红线与对象建模</h3>
+            <p>选取 1 条核心非标产线，明确标准折扣/毛利/信用边界，上线 <code>SpecSheet__c</code> 与 <code>DealQuote__c</code> 影子归档。</p>
+          </div>
+          <div class="card card-teal">
+            <h3>第 31–60 天：开启 HOTL 绿色通道</h3>
+            <p>对政策内常规报价开放自动校验与放行，配备一键回滚快照；越界单进入高管例外审批台。</p>
+          </div>
+          <div class="card card-ok">
+            <h3>第 61–90 天：打通排产与全域推广</h3>
+            <p>联动 ERP 生产订单与工程变更通知，扩展至全部事业部与多角色标书协同（终结 O4 拥堵）。</p>
+          </div>
+        </div>
+        <div class="card card-amber">
+          <h3>FLG-21 全量审计：5 类 649 例（12.98%）不可替代人类判断（另含 47 例双人复核 = 13.92%）</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>不可替代人类判断类别</th>
+                <th>专属决策权归属</th>
+                <th class="num-cell">FLG-21 样本数</th>
+                <th class="num-cell">传统中位耗时</th>
+                <th class="num-cell">NexusClaw 中位耗时</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>战略破价与特批定价（<code>strategic_pricing_exception</code>）</td>
+                <td>商业副总裁（<code>vp_commercial</code>）</td>
+                <td class="num-cell">151 (3.02%)</td>
+                <td class="num-cell">98.04 h</td>
+                <td class="num-cell val-ok">18.74 h</td>
+              </tr>
+              <tr>
+                <td>跨事业部模糊资源权衡（<code>ambiguous_cross_bu_resource_tradeoff</code>）</td>
+                <td>事业部总经理（<code>bu_general_manager</code>）</td>
+                <td class="num-cell">143 (2.86%)</td>
+                <td class="num-cell">147.26 h</td>
+                <td class="num-cell val-ok">20.22 h</td>
+              </tr>
+              <tr>
+                <td>高情绪客户危机降温（<code>high_emotion_customer_deescalation</code>）</td>
+                <td>客户总监（<code>customer_director</code>）</td>
+                <td class="num-cell">136 (2.72%)</td>
+                <td class="num-cell">193.01 h</td>
+                <td class="num-cell val-ok">20.75 h</td>
+              </tr>
+              <tr>
+                <td>新建高层战略关系（<code>net_new_executive_relationship</code>）</td>
+                <td>执行发起高管（<code>executive_sponsor</code>）</td>
+                <td class="num-cell">113 (2.26%)</td>
+                <td class="num-cell">167.72 h</td>
+                <td class="num-cell val-ok">18.72 h</td>
+              </tr>
+              <tr>
+                <td>新型非标法律条款谈判（<code>novel_legal_clause_negotiation</code>）</td>
+                <td>法务顾问（<code>legal_counsel</code>）</td>
+                <td class="num-cell">106 (2.12%)</td>
+                <td class="num-cell">71.56 h</td>
+                <td class="num-cell val-ok">20.89 h</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>下一步建议：打开五幕董事会实景演练 Act 4（实测常规单自主跑通 vs 25% 破价例外暂停与一键回滚）</span>
+        <span>08 / 08</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

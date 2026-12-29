@@ -1,5 +1,5 @@
 /**
- * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module)
+ * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v9.0.0 Pure Org-OS Edition)
  * Zero inline scripts, zero innerHTML injection, pure DOM node construction.
  */
 
@@ -135,18 +135,17 @@ function initSearchPanel(root) {
         : 0;
       statusEl.textContent = entries
         ? isEn
-          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Type keywords to filter.`
-          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：PII、RBAC、TOCTOU、Dify、阿里云数仓、GDPR。`
+          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Try: HOTL, SoA, FLG-21, Copilot Paradox, Dify, or Ontology.`
+          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：HOTL、SoA、FLG-21、Copilot 悖论、等待成本、泛微、飞书、定制家居、阿里云数仓。`
         : '';
       return;
     }
 
     const ranked = searchIndexEntries(entries || [], query, activeScope, 15);
-
     if (ranked.length === 0) {
       statusEl.textContent = isEn
-        ? `No matching pages for "${query}". Try switching scope to All Site or using shorter terms.`
-        : `未找到与「${query}」匹配的页面。可尝试切换至「全站范围」或输入更短关键词。`;
+        ? `No matching pages for "${query}". Try switching scope to All 70 Pages or using shorter terms.`
+        : `未找到与「${query}」匹配的页面。可尝试切换至「全站 70 页」或输入更短关键词。`;
       return;
     }
 
@@ -176,15 +175,12 @@ function initSearchPanel(root) {
   for (const btn of scopeBtns) {
     btn.addEventListener('click', async () => {
       activeScope = btn.getAttribute('data-scope-choice') || 'all';
-      for (const b of scopeBtns) {
-        b.classList.toggle('active', b === btn);
-      }
+      for (const b of scopeBtns) b.classList.toggle('active', b === btn);
       await ensureLoaded();
       renderResults(input.value);
     });
   }
 
-  // Preload index quietly when running over HTTP(S)
   if (typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:') {
     ensureLoaded().then(() => renderResults(input.value));
   } else {
@@ -199,7 +195,6 @@ if (typeof document !== 'undefined') {
     const roots = document.querySelectorAll('[data-search-root]');
     for (const root of roots) initSearchPanel(root);
 
-    // Press "/" to focus first search box
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== '/' || ev.metaKey || ev.ctrlKey || ev.altKey) return;
       const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();

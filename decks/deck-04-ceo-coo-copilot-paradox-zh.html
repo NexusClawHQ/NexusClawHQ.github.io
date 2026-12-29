@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>CEO / COO 组织效率专场：为什么全员买 Copilot 反而让公司更堵，以及如何用业务对象底座提速 | NexusClaw</title>
+  <meta name="description" content="旗舰 CEO/COO 董事会专场简报：结合 MIT/DORA 组织协调悖论与 FLG-21 15,000 次合成离散事件队列基准，拆解为什么发个人 Copilot 让复杂协同变慢 +22.5%，以及如何用四大全球支柱与业务对象底座将中位周期从 142.20h 压缩至 1.46h。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "CEO 与 COO 组织效率专场：为什么全员买 Copilot 反而让公司更堵，以及如何用业务对象底座提速",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "Copilot Coordination Paradox",
+      "AI-Native Enterprise Organizational Operating System",
+      "HOTL Autonomous Flow",
+      "System of Action Accessible Ontology",
+      "FLG-21 Synthetic Queueing Benchmark"
+    ]
+  }
+  </script>
+  <link rel="canonical" href="https://nexusclaw.cn/decks/deck-04-ceo-coo-copilot-paradox-zh.html">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 04 · ZH · CEO/COO 旗舰专场</span>
+        <span>Copilot 悖论与组织操作系统简报（A4 横版 · 8 页 · Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="简报导航">
+        <a class="topbar-link" href="./index.html">全部 6 套提案</a>
+        <a class="topbar-link" href="../index.html">组织 OS 门户</a>
+        <a class="topbar-link" href="./deck-01-custom-furniture-org-velocity-zh.html">Deck 01 定制家居</a>
+        <a class="topbar-link" href="./deck-02-medical-device-commercial-action-zh.html">Deck 02 医疗器械</a>
+        <a class="topbar-link" href="./deck-03-manufacturing-quote-to-cash-zh.html">Deck 03 非标制造</a>
+        <a class="topbar-link" href="../boardroom-demo/index.html">五幕董事会实景演练 (ZH)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw 旗舰董事会简报 04 · CEO / COO / 创始人组织效率专场</span>
+        <h1>CEO / COO 组织效率专场：为什么全员买 Copilot 反而让公司更堵，以及如何用业务对象底座提速</h1>
+        <p class="cover-lead">
+          给全员发个人 AI 账号，每个人写文案、做表格都快了一倍，为什么公司一笔订单、一份报价、一张周报的端到端交付周期纹丝不动甚至更慢？基于 <strong>FLG-21 合成离散事件队列基准（5,000 流程 × 3 模式）</strong> 与两家脱敏生产企业原型，给出 AI 原生企业组织操作系统的完整解法。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">142.20h → 1.46h</span>
+            <span class="cover-kpi-label">FLG-21 全局端到端中位周期（97.41x 压缩 vs 传统）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">+22.5% 变慢</span>
+            <span class="cover-kpi-label">Track O4 个人 Copilot 悖论实证（95.07h → 116.47h）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">134.11h → 3.65h</span>
+            <span class="cover-kpi-label">均值人工等待时长压缩 -97.28%（原占比高达 95.25%）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">4.00x 管理幅宽</span>
+            <span class="cover-kpi-label">管理者例行审批减少 88.09%，专注 12.98% 不可替代判断</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>编号：NC-ORG-DECK-04-ZH · 严格 CSP 零外链 · A4 横版离线打印就绪</span>
+        <span>口径声明：生产原型源自某头部定制家居企业与某医疗设备企业；量化指标源自 FLG-21 开源合成队列基准</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & EXECUTIVE QUESTION -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · 客观适用边界与规模化减速定律</span>
+          <h2>先划边界：当公司越做越大、运转越来越慢，问题出在「人肉路由层」</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（CEO 必读）：</strong>若公司规模 <strong>&lt; 25 人</strong>、部门扁平，或仅计划开展 <strong>1–2 周单点 POC 与个人提效实验</strong>，轻量工具如 <strong>Dify、Coze、n8n</strong> 与独立个人 Copilot 更快、更省。只有当多部门接力排队、聊天群丢上下文、审批海与周报延迟成为增长天花板时，才需要重构为 AI 原生企业组织操作系统。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>为什么 500 人的公司，往往比 50 人的公司响应慢 10 倍？</h3>
+            <ul class="clean-list">
+              <li><strong>人类是跨系统「旋转椅胶水」：</strong>IM 聊天、OA 审批、CRM 商机、ERP 排产、数仓报表彼此割裂，全靠员工手动复制粘贴、截屏转发、开会拉齐。</li>
+              <li><strong>95.25% 时间耗在「等人」而非「做事」：</strong>FLG-21 全局 5,000 条多部门流程显示，均值 <code>140.81 h</code> 中真正有效作业仅 <code>5.81 h</code>，其余 <span class="val-bad">134.11 h（95.25%）</span> 全部浪费在人工队列、下班跨夜与周报批处理等待上。</li>
+              <li><strong>只招人解不开队列死结：</strong>扩招 30% 人手同时增加了横向沟通节点，跨班次空等与聊天框上下文丢失（<span class="val-bad">56.24%</span>）依然吞噬组织速度。</li>
+            </ul>
+          </div>
+          <div class="card card-indigo">
+            <h3>CEO 必须看穿的效率幻觉：局部加速 ≠ 组织提速</h3>
+            <ul class="clean-list">
+              <li><strong>个体提效的上限锁死在 4.75%：</strong>即便个人 AI 把员工写字速度提快 50%，压缩的只是占比不足 5% 的局部作业时间，对占 95% 的跨部门等待几乎毫无触动。</li>
+              <li><strong>FLG-21 全局实测对照：</strong>全员配个人 Copilot 后，全局中位周期仅从 <code>142.20 h</code> 微调至 <code>134.78 h</code>（仅 <span class="val-amber">1.06x</span>），人工等待占比反而从 <code>95.25%</code> 升至 <span class="val-bad">95.80%</span>。</li>
+              <li><strong>真正杠杆在「消灭人肉接力跳数」：</strong>把信息从人的聊天窗口迁入共享业务对象主干，并由数字员工 24×7 自动推进常规流转，才触及 95% 等待冰山。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 直击企业规模化变慢的结构性根因</span>
+        <span>02 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: COPILOT PARADOX + SVG 1 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · 全球突破支柱三：破解 MIT / DORA 个人 Copilot 协同悖论</span>
+          <h2>为什么个人 Copilot 在复杂跨部门协同里不仅没提速，反而让公司慢了 22.5%？</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" role="img" aria-label="三种组织运行模式的均值作业时间与人工等待构成及 O4 Copilot 悖论对比图">
+            <rect x="4" y="4" width="952" height="224" rx="8" class="svg-bg"/>
+            <!-- Left: Mean Active vs Wait Stacked Bars -->
+            <text x="20" y="28" class="svg-title">全局 5,000 条流程均值拆解：有效作业 vs 人工空等（小时）</text>
+
+            <text x="20" y="58" class="svg-label">传统人肉 OA+群 (140.81h)</text>
+            <rect x="20" y="66" width="20" height="22" rx="2" class="svg-bar-active"/>
+            <rect x="41" y="66" width="405" height="22" rx="2" class="svg-bar-wait"/>
+            <text x="454" y="81" class="svg-mono-bad">95.25% 空等</text>
+
+            <text x="20" y="114" class="svg-label">个人 Copilot 孤岛 (125.36h)</text>
+            <rect x="20" y="122" width="16" height="22" rx="2" class="svg-bar-active"/>
+            <rect x="37" y="122" width="363" height="22" rx="2" class="svg-bar-copilot"/>
+            <text x="408" y="137" class="svg-mono-bad">95.80% 空等</text>
+
+            <text x="20" y="170" class="svg-label">NexusClaw 组织OS (5.08h)</text>
+            <rect x="20" y="178" width="5" height="22" rx="2" class="svg-bar-active"/>
+            <rect x="26" y="178" width="12" height="22" rx="2" class="svg-bar-orgos"/>
+            <text x="46" y="193" class="svg-mono-ok">仅 3.65h 等待（-97.28% 绝对等待压缩）</text>
+
+            <!-- Divider -->
+            <line x1="546" y1="18" x2="546" y2="210" class="svg-line-dash"/>
+
+            <!-- Right: Track O4 Paradox Spotlight -->
+            <text x="566" y="28" class="svg-title">Track O4 协同悖论：个人快写 → 审核大堵车</text>
+            <rect x="566" y="42" width="368" height="168" rx="6" class="svg-lane-bad"/>
+            <text x="582" y="64" class="svg-label">O4 多角色方案与跨部门审批（1,000 单仿真）</text>
+
+            <text x="582" y="90" class="svg-sub">传统人肉中位</text>
+            <rect x="678" y="78" width="164" height="16" rx="3" class="svg-bar-human"/>
+            <text x="850" y="90" class="svg-mono">95.07 h</text>
+
+            <text x="582" y="118" class="svg-sub">个人 Copilot</text>
+            <rect x="678" y="106" width="202" height="16" rx="3" class="svg-bar-copilot"/>
+            <text x="886" y="118" class="svg-mono-bad">116.47 h</text>
+
+            <text x="582" y="146" class="svg-sub">NexusClaw OS</text>
+            <rect x="678" y="134" width="6" height="16" rx="3" class="svg-bar-orgos"/>
+            <text x="692" y="146" class="svg-mono-ok">1.72 h（队列仅 0.27 h）</text>
+
+            <text x="582" y="176" class="svg-mono-bad">关键机制：个人 Copilot 生成冗长未归档草稿</text>
+            <text x="582" y="194" class="svg-sub">→ 下游法务/商务核对排队 12.41h→17.54h，返工 +85%，</text>
+            <text x="582" y="206" class="svg-sub">管理者有效幅宽由 1.00x 反跌至 0.92x（O4 跌至 0.82x）</text>
+          </svg>
+          <p class="svg-caption">图 1：FLG-21 合成队列基准验证的「个人提速 vs 组织变堵」动力学（与 MIT/DORA 行业实证现象高度同构）</p>
+        </div>
+        <div class="grid-3">
+          <div class="card card-danger">
+            <h3>1. 制造了更多「待核对草稿」</h3>
+            <p>上游员工用个人 AI 10 分钟生成 3,000 字方案，下游商务与法务要花双倍时间逐字挑错，审核队列立刻过载。</p>
+          </div>
+          <div class="card card-danger">
+            <h3>2. 关掉浏览器，记忆即归零</h3>
+            <p>个人 Copilot 的提示词与多轮修正留在私人会话里，没有沉淀到企业业务对象，跨部门上下文丢失率反而升至 <code>58.84%</code>（O4 达 <code>87.30%</code>）。</p>
+          </div>
+          <div class="card card-ok">
+            <h3>3. 解法：从「个人副驾」升维「组织底座」</h3>
+            <p>把 AI 绑定在共享业务对象与规则网关上，输出即结构化事实、合规单即自动流转，彻底解除下游人力审核瓶颈。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>FLG-21 合成队列基准 · 揭示组织级 AI 投资回报的分水岭</span>
+        <span>03 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FOUR GLOBAL BREAKTHROUGH PILLARS -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · AI 原生企业组织操作系统的四大全球突破支柱</span>
+          <h2>不是又一个聊天机器人，而是重塑企业运转规律的四根结构支柱</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>支柱 ① HOTL 自主流转 + 例外人工拍板</h3>
+            <p><span class="pill pill-ok">对标 Klarna / Ramp / Sierra 运营范式</span></p>
+            <p>改变「事事等人批」的工业时代惯性：政策边界内 <strong>86.08%</strong> 常规流转由数字员工 24×7 自主闭环并自带一键回滚；管理层只处理 <strong>13.92%</strong> 高风险与不可替代人类例外，审批触碰压降 <strong>88.09%</strong>。</p>
+          </div>
+          <div class="card card-indigo">
+            <h3>支柱 ② 行动系统（SoA）与轻量化企业本体</h3>
+            <p><span class="pill pill-indigo">对标 Palantir Accessible Ontology</span></p>
+            <p>以 <strong>72+ 业务对象（名词）</strong> 统一客户、户型 VR、报价、排产、数仓诊断与售后工单，叠加 <strong>26+ 数字员工能力（动词）</strong> 自动推进流转，消灭聊天框断层与离职失忆，内部交接丢失降至 <strong>0.00%</strong>。</p>
+          </div>
+          <div class="card card-danger">
+            <h3>支柱 ③ 终结 MIT / DORA 个人 Copilot 协同悖论</h3>
+            <p><span class="pill pill-bad">FLG-21 O4 +22.5% 变慢 vs Org OS 1.46h</span></p>
+            <p>不再用孤立个人 AI 给审批队列添堵；所有 AI 产出直接基于共享对象统一真相源校验并执行，把全局端到端中位耗时从 <strong>142.20 h</strong> 压缩至 <strong>1.46 h</strong>（97.41x），等待时长压降 <strong>97.28%</strong>。</p>
+          </div>
+          <div class="card card-teal">
+            <h3>支柱 ④ 无侵入切入国内四大软件协同盲区</h3>
+            <p><span class="pill pill-indigo">和平共存 飞书 / 钉钉 / 泛微 / 金蝶</span></p>
+            <p>不推倒现有 IM、OA、ERP 与阿里云数仓，而是作为轻量化 <strong>System of Action</strong> 直接向上挂载，90 天分阶段见效，把企业过去十年建好的静态记录系统激活为自主行动引擎。</p>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>底层静默信任保障：</strong>区域范围隔离、敏感字段前置保护、版本化快照与一键回滚默默运行在底座之下——它们不是独立卖给技术团队的「小插件」，而是让 CEO/COO 敢放心把常规流程交给 AI 自主运行的底气。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 四大全球支柱 · CEO / COO 战略视图</span>
+        <span>04 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DUAL PRODUCTION BLUEPRINTS -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · 双重脱敏生产原型落地实证（绝不虚构客户保密 ROI）</span>
+          <h2>从门店到工厂、从云端数仓到一线战区：两套已跑通的真实组织蓝本</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-teal">
+            <h3>原型 A：某头部定制家居企业（跨角色业务对象主干）</h3>
+            <ul class="clean-list">
+              <li><strong>解决的组织痛点：</strong>导购、设计师、审单拆单、工厂与售后长期靠聊天群接力，信息丢失严重且售后盲派上门居高不下。</li>
+              <li><strong>真实落地链路：</strong>门店导购大脑（异议话术与户型案例初配）→ 设计师 AI 深化与 VR 渲染 → 客户/导购/设计/AI 全量统一对象归档 → AI 视频远程排障售后。</li>
+              <li><strong>FLG-21 O1 队列映射：</strong>中位信息流转 <code>190.25 h → 2.61 h</code>，内部丢失 <code>0.00%</code>，建模上门避免率 <code>72.40%</code>（<code>27.60%</code> 真实硬件维修诚实保留派工）。</li>
+            </ul>
+          </div>
+          <div class="card card-indigo">
+            <h3>原型 B：某医疗设备企业（既有阿里云数仓之上的行动系统）</h3>
+            <ul class="clean-list">
+              <li><strong>解决的组织痛点：</strong>阿里云数仓数据齐全，但多区域销售代表苦等每周运营报表；总部又因跨区串扰顾虑不敢直接向一线开放实时查询。</li>
+              <li><strong>真实落地链路：</strong>无侵入挂载于既有阿里云数仓之上，由数字员工按角色与战区范围实时输出商业健康诊断与经销商拜访动作，底层静默锁死跨区越权。</li>
+              <li><strong>FLG-21 O2 队列映射：</strong>中位商业洞察 <code>144.70 h → 0.62 h</code>，端到端闭环 <code>166.52 h → 0.73 h</code>，<code>175</code> 次跨区探查静默拦截（<code>0</code> 泄露）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>证据严谨声明：</strong>以上两家企业的业务场景与链路拓扑为真实脱敏生产原型；具体小时数、百分比与压缩倍数均出自 <strong>FLG-21 开源可复现合成队列基准</strong>（<code>seed=2026122911</code>），确保零泄露、零夸大、每项数字可复算。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>真实生产拓扑 + 透明合成基准 · 经得起董事会推敲的证据纪律</span>
+        <span>05 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: FLG-21 ALL-5-TRACK SCORECARD + SVG 2 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · FLG-21 全五轨组织基准成绩单（15,000 次仿真）</span>
+          <h2>横跨履约、数仓行动、审批、标书协同与人员交接的全面队列压缩</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 154" role="img" aria-label="FLG-21 O1 到 O5 五大企业轨道中位周期压缩对比图">
+            <rect x="4" y="4" width="952" height="146" rx="8" class="svg-bg"/>
+            <text x="18" y="24" class="svg-title">FLG-21 五大企业轨道中位端到端周期对比（小时）：灰=传统人肉 · 红=个人Copilot · 青=NexusClaw Org OS</text>
+
+            <!-- O1 -->
+            <text x="18" y="48" class="svg-label">O1 定制履约</text>
+            <rect x="112" y="36" width="150" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="112" y="46" width="132" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="112" y="56" width="4" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="270" y="52" class="svg-mono">190.25h → <tspan class="svg-mono-ok">2.61h</tspan></text>
+
+            <!-- O2 -->
+            <text x="18" y="92" class="svg-label">O2 数仓行动</text>
+            <rect x="112" y="80" width="131" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="112" y="90" width="114" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="112" y="100" width="3" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="252" y="96" class="svg-mono">166.52h → <tspan class="svg-mono-ok">0.73h</tspan></text>
+
+            <!-- O3 -->
+            <text x="18" y="134" class="svg-label">O3 审批分流</text>
+            <rect x="112" y="122" width="38" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="112" y="132" width="36" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="112" y="142" width="3" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="160" y="138" class="svg-mono">46.84h → <tspan class="svg-mono-ok">0.32h</tspan></text>
+
+            <!-- Right Column: O4 & O5 & OVERALL -->
+            <line x1="484" y1="32" x2="484" y2="144" class="svg-line-dash"/>
+
+            <!-- O4 -->
+            <text x="502" y="48" class="svg-label">O4 标书悖论</text>
+            <rect x="596" y="36" width="76" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="596" y="46" width="94" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="596" y="56" width="4" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="700" y="52" class="svg-mono-bad">95.07→116.47h → <tspan class="svg-mono-ok">1.72h</tspan></text>
+
+            <!-- O5 -->
+            <text x="502" y="92" class="svg-label">O5 离职交接</text>
+            <rect x="596" y="80" width="154" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="596" y="90" width="130" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="596" y="100" width="3" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="758" y="96" class="svg-mono">194.54h → <tspan class="svg-mono-ok">1.39h</tspan></text>
+
+            <!-- OVERALL -->
+            <text x="502" y="134" class="svg-label">全局 5,000单</text>
+            <rect x="596" y="122" width="112" height="8" rx="2" class="svg-bar-human"/>
+            <rect x="596" y="132" width="106" height="8" rx="2" class="svg-bar-copilot"/>
+            <rect x="596" y="142" width="4" height="8" rx="2" class="svg-bar-orgos"/>
+            <text x="716" y="138" class="svg-mono">142.20h → <tspan class="svg-mono-ok">1.46h (97.41x)</tspan></text>
+          </svg>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>轨道（每轨 1,000 单仿真）</th>
+              <th class="num-cell">传统人肉中位</th>
+              <th class="num-cell">个人 Copilot 中位</th>
+              <th class="num-cell">NexusClaw 中位</th>
+              <th class="num-cell">上下文丢失变化</th>
+              <th class="num-cell">管理者审批降幅</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>O1 跨角色定制履约与远程售后</td>
+              <td class="num-cell">190.25 h</td>
+              <td class="num-cell">168.14 h</td>
+              <td class="num-cell val-ok">2.61 h</td>
+              <td class="num-cell">65.4% → 0.7%</td>
+              <td class="num-cell val-ok">-77.58%</td>
+            </tr>
+            <tr>
+              <td>O2 多区域数仓商业诊断到行动</td>
+              <td class="num-cell">166.52 h</td>
+              <td class="num-cell">145.07 h</td>
+              <td class="num-cell val-ok">0.73 h</td>
+              <td class="num-cell">39.7% → 0.1%</td>
+              <td class="num-cell val-ok">-81.20%</td>
+            </tr>
+            <tr>
+              <td>O3 串行审批队列与例外分流</td>
+              <td class="num-cell">46.84 h</td>
+              <td class="num-cell">45.56 h</td>
+              <td class="num-cell val-ok">0.32 h</td>
+              <td class="num-cell">39.5% → 0.0%</td>
+              <td class="num-cell val-ok">-90.15%</td>
+            </tr>
+            <tr class="row-paradox">
+              <td>O4 多角色标书协同（Copilot 悖论）</td>
+              <td class="num-cell">95.07 h</td>
+              <td class="num-cell val-bad">116.47 h (+22.5%)</td>
+              <td class="num-cell val-ok">1.72 h</td>
+              <td class="num-cell">63.6% → 0.3%</td>
+              <td class="num-cell val-ok">-93.11%</td>
+            </tr>
+            <tr>
+              <td>O5 核心人员离职与专家交接</td>
+              <td class="num-cell">194.54 h</td>
+              <td class="num-cell">164.52 h</td>
+              <td class="num-cell val-ok">1.39 h</td>
+              <td class="num-cell">73.0% → 0.2%</td>
+              <td class="num-cell val-ok">-82.39%</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>全局 5,000 单汇总（OVERALL）</strong></td>
+              <td class="num-cell"><strong>142.20 h</strong></td>
+              <td class="num-cell"><strong>134.78 h</strong></td>
+              <td class="num-cell val-ok"><strong>1.46 h</strong></td>
+              <td class="num-cell"><strong>56.24% → 0.26%</strong></td>
+              <td class="num-cell val-ok"><strong>-88.09%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>28 个人力角色池全部严格稳态（max rho 0.8622 / 0.9168 / 0.4389），附带真实 SQLite 23,752 条血缘账本校验</span>
+        <span>06 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DOMESTIC BIG-4 MAP -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 组织软件全景图：与国内四大软件盲区的清晰边界</span>
+          <h2>为什么飞书、钉钉、泛微、金蝶各司其职，但仍需要一层「AI 组织行动系统」</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>软件品类的本质</th>
+              <th>代表产品</th>
+              <th>它最擅长什么（保留）</th>
+              <th>为什么解决不了「人肉接力」</th>
+              <th>NexusClaw 定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>沟通流（System of Chat）</td>
+              <td>飞书 / 钉钉 / 企业微信</td>
+              <td>即时消息、会议、日历</td>
+              <td>聊天窗口按时间冲走，无法形成跨角色状态机</td>
+              <td>承接聊天→对象自动沉淀</td>
+            </tr>
+            <tr>
+              <td>表单流（System of Forms）</td>
+              <td>泛微 / 致远 OA</td>
+              <td>人事行政与合规用印</td>
+              <td>默认每事都要人逐级签字，造成审批拥堵</td>
+              <td>86% 常规单走 HOTL 绿道</td>
+            </tr>
+            <tr>
+              <td>记录账（System of Record）</td>
+              <td>金蝶 / 用友 / SAP / 数仓</td>
+              <td>财务总账、库存、明细存储</td>
+              <td>静态记账，不会主动发现异常并驱动一线执行</td>
+              <td>把冷数据变一线实时行动</td>
+            </tr>
+            <tr>
+              <td>个人副驾（Personal Copilot）</td>
+              <td>ChatGPT / Dify / Coze / n8n</td>
+              <td>个人写作、1–2 周快速 POC</td>
+              <td>无共享对象、无战区边界，易诱发 O4 协同悖论</td>
+              <td>小团队用轻量，规模化升 OS</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>组织行动系统（System of Action）</strong></td>
+              <td><strong>NexusClaw Org OS</strong></td>
+              <td><strong>72+ 对象 + 26+ 数字员工 + HOTL</strong></td>
+              <td><strong>不适用于 &lt;25 人或单周轻量脚本场景</strong></td>
+              <td><strong>挂载既有软件之上提速全公司</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>客观选型，拒绝拉踩 · 各自站在最适合的生态位</span>
+        <span>07 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CEO/COO 90-DAY CHECKLIST -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · CEO / COO 90 天行动清单与诚实边界自检</span>
+          <h2>5 分钟判断贵司是否已到「从个人 Copilot 升级为组织操作系统」的临界点</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-indigo">
+            <h3>董事会 5 问自检（命中 ≥ 3 条即具备 90 天切入条件）</h3>
+            <ul class="clean-list">
+              <li>1. 组织规模超过 25–50 人，核心订单/报价需跨越 3 个以上部门接力？</li>
+              <li>2. 员工已用上个人 AI，但公司整体交付周期与周报延迟几乎没变？</li>
+              <li>3. 管理者每周超过 30% 时间花在机械点「同意」和群里追进度？</li>
+              <li>4. 已有阿里云数仓或 ERP，但一线拿不到按战区隔离的实时商业诊断？</li>
+              <li>5. 资深导购、设计师或核心销售离职时，客户承诺与改版记录严重流失？</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>90 天零推倒落地节奏（可立即启动）</h3>
+            <ul class="clean-list">
+              <li><strong>Days 1–30（单点对象主干）：</strong>选一条最痛的跨部门链路或一个试点大区数仓，以影子归档 / 只读诊断模式上线。</li>
+              <li><strong>Days 31–60（HOTL 绿色通道）：</strong>切分常规合标单与高风险例外，解放管理者例行审批负荷，全链路支持一键回滚。</li>
+              <li><strong>Days 61–90（全组织复制）：</strong>贯通售后/排产/离职一键交接，建立常态化例外拍板经营节奏。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>最后一次边界提醒：</strong>若自检结果属于 <strong>&lt;25 人团队</strong>或 <strong>1–2 周验证期</strong>，请毫不犹豫优先使用 <strong>Dify / Coze / n8n</strong>；即使全面采用 NexusClaw，<strong>12.98%（649 例）不可替代的高管战略定价、大客关系、高情绪客诉与新型法务判断</strong>也必须永远掌握在人类领袖手中。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>立即打开五幕董事会实景演练（Act 1–5 离线全互动，支持导出定制化 90 天落地纪要）</span>
+        <span>08 / 08</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

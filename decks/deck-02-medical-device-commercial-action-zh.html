@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>医疗器械与多区域销售高管简报：不推倒现有数仓，把冷数字变成一线自主商业行动 | NexusClaw</title>
+  <meta name="description" content="面向医疗器械与多区域销售 CEO/销售副总裁的 AI 原生行动系统简报：以某医疗设备企业阿里云数仓落地为脱敏原型，结合 FLG-21 O2 合成基准，展示如何将 144.70h 周报等待压缩至 0.62h 角色化商业诊断，并在底层静默守护区域边界。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "医疗器械与多区域销售：不推倒现有数仓，把冷数字变成一线自主商业行动",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "System of Action Over Existing Data Warehouse",
+      "Multi-Region Commercial Diagnostics",
+      "HOTL Autonomous Flow",
+      "Role-Scoped Territory Isolation",
+      "Medical Device Field Sales Velocity"
+    ]
+  }
+  </script>
+  <link rel="canonical" href="https://nexusclaw.cn/decks/deck-02-medical-device-commercial-action-zh.html">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 02 · ZH · 医疗器械</span>
+        <span>多区域销售行动系统高管简报（A4 横版 · 8 页 · Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="简报导航">
+        <a class="topbar-link" href="./index.html">全部 6 套提案</a>
+        <a class="topbar-link" href="../index.html">组织 OS 门户</a>
+        <a class="topbar-link" href="./deck-01-custom-furniture-org-velocity-zh.html">Deck 01 定制家居主干</a>
+        <a class="topbar-link" href="./deck-03-manufacturing-quote-to-cash-zh.html">Deck 03 非标制造 HOTL</a>
+        <a class="topbar-link" href="./deck-04-ceo-coo-copilot-paradox-zh.html">Deck 04 Copilot 悖论</a>
+        <a class="topbar-link" href="../boardroom-demo/index.html">五幕董事会实景演练 (ZH)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw 高管决策简报 02 · 医疗器械与多区域商业化 CEO / 销售副总裁 / CIO</span>
+        <h1>医疗器械与多区域销售：不推倒现有数仓，把冷数字变成一线自主商业行动</h1>
+        <p class="cover-lead">
+          投入数百万建好的云端数仓，为什么一线大区销售依然每周苦等运营发 Excel 周报？基于<strong>某医疗设备企业</strong>脱敏阿里云数仓生产蓝本与 <strong>FLG-21 O2 合成队列基准</strong>，拆解如何在既有数仓之上叠加「商业行动系统（System of Action）」，让一线随时获得角色化商业诊断，并在底层静默锁死跨区边界。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">144.70h → 0.62h</span>
+            <span class="cover-kpi-label">FLG-21 O2 中位商业洞察获取耗时（消除周报批处理延迟）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">166.52h → 0.73h</span>
+            <span class="cover-kpi-label">FLG-21 O2 商业发现到行动闭环中位耗时（227.5x）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">175 越权 / 0 泄露</span>
+            <span class="cover-kpi-label">底层区域范围边界静默守护，让总部敢向一线开放实时数仓</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">-81.20% 审批触碰</span>
+            <span class="cover-kpi-label">O2 每千单管理层干预从 665 降至 125（仅处理例外）</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>编号：NC-ORG-DECK-02-ZH · 严格 CSP 零外链 · A4 横版离线打印就绪</span>
+        <span>口径声明：架构源自某医疗设备企业脱敏生产蓝本；量化周期源自 FLG-21 O2 合成基准（非客户保密 ROI）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & COLD DW BOTTLENECK -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · 客观适用边界与「冷数仓」组织堵点</span>
+          <h2>先划边界：为什么建好了阿里云数仓与 BI 大屏，一线销售仍像「盲人摸象」</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（决策前必读）：</strong>若团队不足 <strong>25 人</strong>、区域结构单一，或只需 <strong>1–2 周验证问答原型（POC）</strong>，使用常规 BI 看板配合 <strong>Dify、Coze 或 n8n</strong> 即可满足需求。只有当多区域销售团队需要直连既有企业数仓获取实时商业诊断，且总部因跨区数据串扰顾虑长期不敢向一线放权时，才需要 NexusClaw 的组织级行动层。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>传统「总部提数→周报下发」的 97.33% 空等损耗</h3>
+            <ul class="clean-list">
+              <li><strong>一线要行动，总部给的是冷数字：</strong>大区销售周一发现某核心经销商回款异常，只能提工单请销售运营跑 SQL，等到周五收到静态表格，最佳拜访与补货窗口已过。</li>
+              <li><strong>FLG-21 O2 队列拆解：</strong>传统模式下 O2 均值周期 <span class="val-bad">172.78 h</span> 中，真正分析与决策仅 <code>4.15 h</code>，其余 <span class="val-bad">168.16 h（97.33%）</span> 耗在周报批处理（<code>58.96 h</code>）、非工作时段（<code>87.57 h</code>）与人工排期（<code>21.63 h</code>）。</li>
+              <li><strong>不敢放权的根本死结：</strong>各战区渠道返利、经销商底价与医院进院进度高度敏感，总部担心一线越权窥探邻区业绩，干脆一刀切关闭实时查询入口。</li>
+            </ul>
+          </div>
+          <div class="card card-indigo">
+            <h3>为什么发个人 Copilot 粘贴表格依旧跑不快？</h3>
+            <ul class="clean-list">
+              <li><strong>数据仍是「上周五的旧账」：</strong>个人 Copilot 只能帮运营把已导出的 Excel 写得更像总结，无法消除 <code>54.24 h</code> 批处理延迟与提数排期。</li>
+              <li><strong>FLG-21 O2 个人 Copilot 对照：</strong>BI 洞察中位耗时仅从 <code>144.70 h</code> 降至 <code>126.22 h</code>，等待占比高达 <span class="val-bad">97.75%</span>，销售管理层例行干预次数 <code>665</code> 丝毫未减。</li>
+              <li><strong>无业务对象承接动作：</strong>分析完不生成跟进对象、不绑定拜访任务，数字看完即忘，下次开会还得重新人工追进度。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>管理学洞察：</strong>多区域商业团队缺的不是更多 BI 图表，而是把冷数仓直接翻译成<strong>「按你的战区口径，今天业绩健不健康、哪家经销商偏离目标、下一步该做什么」</strong>的自主行动层。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 把静态记录系统（SoR）升级为组织行动系统（SoA）</span>
+        <span>02 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: REAL PRODUCTION BLUEPRINT + SVG 1 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · 脱敏生产原型：某医疗设备企业阿里云数仓之上的商业行动系统</span>
+          <h2>不改数仓底层一张表，让华东代表与大区副总裁各自拿到精准商业诊断</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-figure">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 264" role="img" aria-label="既有阿里云数仓之上挂载 NexusClaw 商业行动系统架构图">
+            <rect x="4" y="4" width="972" height="256" rx="8" class="svg-bg"/>
+            <!-- Layer 1 Left: Existing Alibaba Cloud DW -->
+            <rect x="20" y="26" width="190" height="212" rx="7" class="svg-box-navy"/>
+            <text x="115" y="56" text-anchor="middle" class="svg-label-inv">既有企业数据底座</text>
+            <text x="115" y="75" text-anchor="middle" class="svg-sub-inv">（零推倒 · 零改表）</text>
+            <rect x="34" y="92" width="162" height="36" rx="4" class="svg-box-indigo"/>
+            <text x="115" y="114" text-anchor="middle" class="svg-sub-inv">阿里云数仓 DW / ADS</text>
+            <rect x="34" y="138" width="162" height="36" rx="4" class="svg-box-indigo"/>
+            <text x="115" y="160" text-anchor="middle" class="svg-sub-inv">渠道进销存 / 返利口径</text>
+            <rect x="34" y="184" width="162" height="36" rx="4" class="svg-box-indigo"/>
+            <text x="115" y="206" text-anchor="middle" class="svg-sub-inv">ERP 回款与出库台账</text>
+
+            <line x1="210" y1="132" x2="250" y2="132" class="svg-line-teal"/>
+
+            <!-- Middle: NexusClaw Action & Scope Layer -->
+            <rect x="250" y="26" width="330" height="212" rx="7" class="svg-lane-ok"/>
+            <text x="415" y="50" text-anchor="middle" class="svg-title">NexusClaw 商业行动系统（SoA）</text>
+            <rect x="268" y="64" width="294" height="46" rx="5" class="svg-box-teal"/>
+            <text x="415" y="84" text-anchor="middle" class="svg-label-inv">商业诊断数字员工（24×7 运行）</text>
+            <text x="415" y="100" text-anchor="middle" class="svg-sub-inv">把冷数字翻译为：业绩健康度 + 偏差归因 + 建议动作</text>
+
+            <rect x="268" y="122" width="294" height="46" rx="5" class="svg-box-soft-indigo"/>
+            <text x="415" y="142" text-anchor="middle" class="svg-label">业务对象归档：TerritoryDiagnosis__c</text>
+            <text x="415" y="158" text-anchor="middle" class="svg-sub">绑定经销商跟进计划 · 异常自动派单 · 全程留痕</text>
+
+            <rect x="268" y="180" width="294" height="44" rx="5" class="svg-box-soft"/>
+            <text x="415" y="199" text-anchor="middle" class="svg-label">底层静默保障：战区与职级边界隔离</text>
+            <text x="415" y="214" text-anchor="middle" class="svg-sub">FLG-21 O2：1,000 次合规直通 · 175 次跨区探查静默拦截</text>
+
+            <line x1="580" y1="88" x2="626" y2="76" class="svg-line-teal"/>
+            <line x1="580" y1="168" x2="626" y2="184" class="svg-line-amber"/>
+
+            <!-- Right Top: Regional Rep -->
+            <rect x="626" y="26" width="334" height="98" rx="7" class="svg-box-soft-teal"/>
+            <text x="642" y="49" class="svg-label">角色 A：一线区域销售代表（如华东战区）</text>
+            <text x="642" y="69" class="svg-sub">• 实时追问本区动销健康度与目标缺口（0.62h 中位闭环）</text>
+            <text x="642" y="87" class="svg-sub">• 自动生成本周 Top3 异常经销商拜访与补货行动卡</text>
+            <text x="642" y="105" class="svg-mono-ok">• 仅见本区授权数据，彻底告别周五苦等运营周报</text>
+
+            <!-- Right Bottom: Regional VP -->
+            <rect x="626" y="140" width="334" height="98" rx="7" class="svg-box-soft-amber"/>
+            <text x="642" y="163" class="svg-label">角色 B：大区总监 / 销售副总裁（多战区例外拍板）</text>
+            <text x="642" y="183" class="svg-sub">• 常规指标巡检由数字员工代劳，审批触碰减少 81.20%</text>
+            <text x="642" y="201" class="svg-sub">• 仅在返利异常、大客跨区冲突等 12.5% 例外时收到决策包</text>
+            <text x="642" y="219" class="svg-mono-amber">• 跨区汇总视角合法授权，聚焦高价值商业判断</text>
+          </svg>
+          <p class="svg-caption">图 1：某医疗设备企业阿里云数仓之上的非侵入式行动系统（生产拓扑脱敏原型 + FLG-21 O2 队列数据）</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>一线拿到的是「行动建议」，不再是原始 SQL 报表</h3>
+            <p>区域代表打开对话框询问「本旬华东区耗材动销是否健康」，系统即时读取阿里云数仓，输出清晰诊断结论、异常经销商清单与推荐跟进动作，并直接写入 <code>DealerAction__c</code> 对象跟踪结果。</p>
+          </div>
+          <div class="card card-teal">
+            <h3>无侵入挂载：保护既有数仓与 BI 投资</h3>
+            <p>不需要重建 ETL，不需要把数据搬家到陌生平台，也不必淘汰现有 BI 报表；NexusClaw 以只读范围视图与受控行动对象叠加在既有数仓之上，几周内即可在试点大区上线。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>某医疗设备企业脱敏蓝本 · 零虚构客户 ROI 百分比</span>
+        <span>03 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: QUIET TRUST PREREQUISITE -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · 静默底座价值：为什么严格的区域边界是「一线商业提速」的前提</span>
+          <h2>没有底层战区边界，总部不敢向一线开放数仓；有了它，放权与速度兼得</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-indigo">
+            <h3>CEO 与销售 VP 最担心的三类现实商业风险</h3>
+            <ul class="clean-list">
+              <li><strong>跨区比价与返利外泄：</strong>华东销售代表试探查询华北核心经销商的年度返利档位，引发渠道窜货与议价失控。</li>
+              <li><strong>人员流动带走大区盘子：</strong>离职代表借 AI 批量导出非本人负责的医院进院清单与历史成交价。</li>
+              <li><strong>口径混乱导致决策失真：</strong>不同销售用个人工具拼凑数据，开经营会时半小时都在争论「到底谁的 Excel 数字准」。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>NexusClaw 的经营解法：让范围隔离在幕后静默生效</h3>
+            <ul class="clean-list">
+              <li><strong>角色即视界：</strong>销售代表天然只能诊断本人战区数据；大区总监天然拥有所辖多省汇总与异常钻取视角，无需一线反复申请临时权限。</li>
+              <li><strong>静默拦截不打断合规流：</strong>在 FLG-21 O2 <code>1,175</code> 次多区域数仓评估中，<code>1,000</code> 次合规业务诊断毫秒直通，<span class="val-ok">175 次跨区探查静默拦截、0 次越界暴露</span>。</li>
+              <li><strong>统一业务口径对象：</strong>所有商业诊断均引用数仓单一权威指标并自动生成时间戳快照，管理层经营会直接讨论「怎么干」，不再争论「数对不对」。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="metric-strip">
+          <div class="metric-tile metric-tile-ok">
+            <span class="metric-num metric-num-ok">1,000 / 1,000</span>
+            <span class="metric-lbl">FLG-21 O2 合规战区商业诊断放行率</span>
+          </div>
+          <div class="metric-tile metric-tile-ok">
+            <span class="metric-num metric-num-ok">175 / 175</span>
+            <span class="metric-lbl">跨战区越界探查静默拦截（0 泄露）</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-num">39.7% → 0.1%</span>
+            <span class="metric-lbl">O2 跨部门商业诊断交接上下文丢失</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-num">2.72x</span>
+            <span class="metric-lbl">O2 销售管理者有效管理幅宽提升</span>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>高管视角定位：</strong>区域边界隔离不是单独买来应付检查的「工具插件」，而是让 CEO 敢把实时数仓能力直接交到 300 名一线销售手里的<strong>组织放权前提</strong>。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>让一线快跑、让总部放心 · 数据来自 FLG-21 O2 合成基准实测</span>
+        <span>04 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HOTL COMMERCIAL FLOW -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · HOTL 商业自主流转 + 例外人工拍板</span>
+          <h2>87.5% 常规动销提醒与补货动作自主流转，大区总只拍板 12.5% 关键例外</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>HOTL 自主商业流（政策边界内 · 零打扰）</h3>
+            <ul class="clean-list">
+              <li><strong>晨间战区健康体检：</strong>数字员工每日自动扫描库存周转、回款进度与耗材复购节奏，生成战区优先级清单推送给对应销售。</li>
+              <li><strong>常规补货与催款跟进：</strong>在既定信用额度与返利规则内的标准补货提醒、渠道对账单核对自动完成并归档到 <code>DealerOrder__c</code>。</li>
+              <li><strong>管理层免于例行批阅：</strong>FLG-21 O2 中每千条商业流转的管理者触碰次数从 <code>665</code> 次降至 <span class="val-ok">125</span> 次（<span class="val-ok">-81.20%</span>）。</li>
+            </ul>
+          </div>
+          <div class="card card-amber">
+            <h3>例外人工拍板（高风险 / 高情绪 / 战略关系）</h3>
+            <ul class="clean-list">
+              <li><strong>超政策返利与特批价：</strong>经销商申请超标季度返利或非标账期，系统立即暂停自动执行并向 <code>vp_commercial</code> 递交完整决策包与回滚凭证。</li>
+              <li><strong>跨战区大客户资源权衡：</strong>全国连锁医院集团跨省采购归属与资源倾斜，自动升级事业部总经理（<code>bu_general_manager</code>）。</li>
+              <li><strong>新型经销法律条款：</strong>涉及非标违约责任或排他经销协议，100% 升级法务顾问（<code>legal_counsel</code>），绝不越权自动签发。</li>
+            </ul>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>商业动作场景</th>
+              <th>触发条件</th>
+              <th>执行模式</th>
+              <th>人类介入方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>战区动销健康诊断与 Top3 拜访建议</td>
+              <td>每日定时或代表随时触发（本区授权范围）</td>
+              <td><span class="pill pill-ok">HOTL 自主执行</span></td>
+              <td>一线直接执行，管理层 0 打扰</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>常规信用额度内经销商补货核对</td>
+              <td>未超信用额、标准目录价</td>
+              <td><span class="pill pill-ok">HOTL 自主执行</span></td>
+              <td>自动归档 + 可一键回滚快照</td>
+            </tr>
+            <tr>
+              <td>非标 25% 战略折扣或特殊账期申请</td>
+              <td>超出政策底线阈值</td>
+              <td><span class="pill pill-amber">例外升级 HITL</span></td>
+              <td>商业 VP 收到证据包一键批准或回滚</td>
+            </tr>
+            <tr>
+              <td>三甲医院新建高层合作或新型法律条款</td>
+              <td>不可替代人类关系与法务判断</td>
+              <td><span class="pill pill-amber">必须人类主导</span></td>
+              <td>高管与法务主导，AI 仅提供资料辅助</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>HOTL-First + Exception-Only HITL · 借鉴全球标杆运营范式</span>
+        <span>05 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: FLG-21 O2 BENCHMARK PROOF + SVG 2 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · FLG-21 O2 合成队列基准实测证据</span>
+          <h2>从「等 6 天收周报」到「37 分钟完成商业诊断到行动」的队列压缩实证</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-wide-left">
+          <div class="svg-figure">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 228" role="img" aria-label="FLG-21 O2 BI 洞察耗时与端到端商业行动周期对比图">
+              <rect x="4" y="4" width="552" height="220" rx="8" class="svg-bg"/>
+              <text x="18" y="25" class="svg-title">FLG-21 O2 商业数据到行动中位耗时对比（小时 · 合成基准）</text>
+
+              <text x="18" y="52" class="svg-label">1. 中位 BI 商业洞察获取时间（Time-to-Insight）</text>
+              <text x="18" y="74" class="svg-sub">传统运营周报模式</text>
+              <rect x="132" y="62" width="310" height="16" rx="3" class="svg-bar-human"/>
+              <text x="450" y="74" class="svg-mono">144.70 h</text>
+
+              <text x="18" y="96" class="svg-sub">个人 Copilot 辅助</text>
+              <rect x="132" y="84" width="270" height="16" rx="3" class="svg-bar-copilot"/>
+              <text x="410" y="96" class="svg-mono-bad">126.22 h</text>
+
+              <text x="18" y="118" class="svg-sub">NexusClaw 行动系统</text>
+              <rect x="132" y="106" width="5" height="16" rx="3" class="svg-bar-orgos"/>
+              <text x="145" y="118" class="svg-mono-ok">0.62 h（约 37 分钟）</text>
+
+              <text x="18" y="148" class="svg-label">2. 端到端发现→诊断→行动派发中位周期</text>
+              <text x="18" y="170" class="svg-sub">传统运营周报模式</text>
+              <rect x="132" y="158" width="356" height="16" rx="3" class="svg-bar-human"/>
+              <text x="496" y="170" class="svg-mono">166.52 h</text>
+
+              <text x="18" y="192" class="svg-sub">个人 Copilot 辅助</text>
+              <rect x="132" y="180" width="310" height="16" rx="3" class="svg-bar-copilot"/>
+              <text x="450" y="192" class="svg-mono-bad">145.07 h</text>
+
+              <text x="18" y="214" class="svg-sub">NexusClaw 行动系统</text>
+              <rect x="132" y="202" width="6" height="16" rx="3" class="svg-bar-orgos"/>
+              <text x="146" y="214" class="svg-mono-ok">0.73 h（227.5x 压缩）</text>
+            </svg>
+            <p class="svg-caption">图 2：FLG-21 O2（1,000 条多区域商业诊断流程 × 3 运行模式）中位耗时压缩实测</p>
+          </div>
+          <div class="card">
+            <h3>O2 等待时间构成拆解（均值）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>耗时构成</th>
+                  <th class="num-cell">传统人肉</th>
+                  <th class="num-cell">个人Copilot</th>
+                  <th class="num-cell">NexusClaw</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>有效作业时间</td>
+                  <td class="num-cell">4.15 h</td>
+                  <td class="num-cell">2.94 h</td>
+                  <td class="num-cell val-ok">0.82 h</td>
+                </tr>
+                <tr>
+                  <td>周报批处理等待</td>
+                  <td class="num-cell val-bad">58.96 h</td>
+                  <td class="num-cell val-bad">54.24 h</td>
+                  <td class="num-cell val-ok">0.00 h</td>
+                </tr>
+                <tr>
+                  <td>跨班次/周末空等</td>
+                  <td class="num-cell val-bad">87.57 h</td>
+                  <td class="num-cell val-bad">74.92 h</td>
+                  <td class="num-cell val-ok">1.39 h</td>
+                </tr>
+                <tr>
+                  <td>人工提数队列排队</td>
+                  <td class="num-cell val-bad">21.63 h</td>
+                  <td class="num-cell val-bad">18.18 h</td>
+                  <td class="num-cell val-ok">0.30 h</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td>总计人工等待均值</td>
+                  <td class="num-cell">168.16 h</td>
+                  <td class="num-cell">147.35 h</td>
+                  <td class="num-cell val-ok">1.69 h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="paradox-box">
+          <strong>诚实长尾说明：</strong>O2 在 NexusClaw 下的 P95 周期为 <code>19.08 h</code>（vs 传统 <code>286.08 h</code>），这正是因为 <code>12.5%</code> 涉及大区特批返利或跨区协调的例外案件诚实保留了工作时段人类高管的审慎拍板时间。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>FLG-21 O2 合成队列基准 · 队列利用率严格稳态</span>
+        <span>06 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: COEXISTENCE WITH EXISTING STACK -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 不推倒现有 IT 投资：与国内主流数仓、ERP、CRM、IM 和平共存</span>
+          <h2>把既有记录系统变成「实时燃料」，用行动层补齐最后一公里执行闭环</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>既有系统层</th>
+              <th>典型产品</th>
+              <th>原有定位（完整保留）</th>
+              <th>NexusClaw 叠加后的组织增益</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>企业云数仓 / BI</strong></td>
+              <td>阿里云数仓 / FineBI / Tableau</td>
+              <td>存储历史明细、出财务月报与高管大屏</td>
+              <td>按战区角色实时转化为商业诊断对象与一线行动卡，消除周报延迟</td>
+            </tr>
+            <tr>
+              <td><strong>CRM 与销售管理</strong></td>
+              <td>纷享销客 / Salesforce</td>
+              <td>记录拜访表单、客户主档与商机阶段</td>
+              <td>消灭手工回填报表负担，诊断与行动自动归档并反推商机推进</td>
+            </tr>
+            <tr>
+              <td><strong>ERP 与财务系统</strong></td>
+              <td>金蝶 / 用友 / SAP</td>
+              <td>财务总账、进销存核算、合法税务凭证</td>
+              <td>保持核心账套不动，常规补货与例外返利审核结果受控回写</td>
+            </tr>
+            <tr>
+              <td><strong>协同办公 IM/OA</strong></td>
+              <td>飞书 / 钉钉 / 企微 / 泛微</td>
+              <td>日常沟通、人事考勤、行政用印</td>
+              <td>一线直接在常用 IM 入口收到每日商业诊断与例外审批决策包</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="insight-box">
+          <strong>CIO 最看重的三句话：</strong>不重构数仓、不替换 ERP、不让一线装新 App；以只读受控范围视图起步，先跑通商业诊断再按需开通例外回写。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>与现有 IT 资产共存共赢 · 零推倒重来</span>
+        <span>07 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 90-DAY ROLLOUT & HUMAN BOUNDARIES -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · 90 天多区域商业行动落地蓝图与决策边界</span>
+          <h2>先用 1 个大区 30 天验证「只读商业诊断」，90 天跑通全域例外行动台</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-indigo">
+            <h3>第 1–30 天：单大区只读诊断试点</h3>
+            <ul class="clean-list">
+              <li>对接既有阿里云数仓 1–2 个核心销售主题表（只读模式，零写回风险）。</li>
+              <li>配置华东/华南单一试点大区的角色与战区范围边界。</li>
+              <li><strong>验收标尺：</strong>试点销售随时 1 分钟获取本区动销健康诊断，跨区探查 100% 静默拦截。</li>
+            </ul>
+          </div>
+          <div class="card card-teal">
+            <h3>第 31–60 天：多战区铺开与行动归档</h3>
+            <ul class="clean-list">
+              <li>扩展至全部区域销售与大区总监，区分一线明细视角与总监汇总视角。</li>
+              <li>上线 <code>TerritoryDiagnosis__c</code> 与 <code>DealerAction__c</code> 对象，让诊断自动落地为拜访动作。</li>
+              <li><strong>验收标尺：</strong>周报人工提数排队显著缓解，经营会口径统一。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>第 61–90 天：HOTL 例外审批台</h3>
+            <ul class="clean-list">
+              <li>接入常规渠道补货校验与超额返利例外升级通道。</li>
+              <li>所有例外决策附带完整数据证据包与一键回滚机制。</li>
+              <li><strong>验收标尺：</strong>销售副总裁专注关键例外与大客关系，常规巡检自主运行。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card card-amber">
+          <h3>明确人类主权边界：机器加速商业判断，但以下关键决策始终由人主宰</h3>
+          <p>
+            三甲医院与大客户高层信任建立（<code>net_new_executive_relationship</code>）、超政策战略定价与返利让步（<code>strategic_pricing_exception</code>）、跨省大区资源倾斜（<code>ambiguous_cross_bu_resource_tradeoff</code>）、新型经销法律条款（<code>novel_legal_clause_negotiation</code>）以及医疗器械法定注册与合规申报，均 100% 保留在人类高管与专业法务/注册团队手中。
+          </p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>下一步建议：在五幕董事会实景演练中体验 Act 3（切换区域代表与大区副总裁视角实时验证）</span>
+        <span>08 / 08</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

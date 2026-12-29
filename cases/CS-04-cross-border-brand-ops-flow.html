@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」 | NexusClaw</title>
+  <meta name="description" content="多站点跨境品牌在突破亿级营收后，组织很快被时差、语种和割裂的平台后台撕成几块：海外或外包多语种客服守着 Zendesk、Amazon、Shopify 和邮件工单；国内站点运营盯着各平台库存与大促活动；海外仓用独立的 WMS 跑尾程物流；国内财务守着收款平台和 ERP 核算退款与差评赔付。">
+  <link rel="canonical" href="https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」 | NexusClaw">
+  <meta property="og:description" content="多站点跨境品牌在突破亿级营收后，组织很快被时差、语种和割裂的平台后台撕成几块：海外或外包多语种客服守着 Zendesk、Amazon、Shopify 和邮件工单；国内站点运营盯着各平台库存与大促活动；海外仓用独立的 WMS 跑尾程物流；国内财务守着收款平台和 ERP 核算退款与差评赔付。">
+  <meta property="og:url" content="https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」",
+      "description": "多站点跨境品牌在突破亿级营收后，组织很快被时差、语种和割裂的平台后台撕成几块：海外或外包多语种客服守着 Zendesk、Amazon、Shopify 和邮件工单；国内站点运营盯着各平台库存与大促活动；海外仓用独立的 WMS 跑尾程物流；国内财务守着收款平台和 ERP 核算退款与差评赔付。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "url": "https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "脱敏组织提速案例库",
+          "item": "https://nexusclaw.cn/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」",
+          "item": "https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与软件对比</a>
+        <a class="nav-link" href="../tools-v10/index.html">高管算账与沙盘</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../cases/index.html" aria-current="page">脱敏案例</a>
+        <a class="nav-link" href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a class="nav-link" href="../decks/index.html">6 套 CxO 提案</a>
+        <a class="nav-link" href="../reports/index.html">FLG-21 实证</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../cases/index.html">脱敏组织提速案例库</a></li>
+        <li aria-current="page">CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#一-人肉接力卡点诊断-一笔-68-美元的破损补发-为什么跨过四个时区走了五天">一、人肉接力卡点诊断：一笔 68 美元的破损补发，为什么跨过四个时区走了五天</a></li>
+        <li><a href="#二-soa-对象脊柱-hotl-跨站点闭环-对标-klarna-sierra-的结果导向自主流转">二、SoA 对象脊柱 + HOTL 跨站点闭环：对标 Klarna/Sierra 的结果导向自主流转</a></li>
+        <li><a href="#三-队列提速参考口径-flg-21-合成基准说明">三、队列提速参考口径（FLG-21 合成基准说明）</a></li>
+        <li><a href="#四-真实落地暗坑与踩坑复盘">四、真实落地暗坑与踩坑复盘</a></li>
+        <li><a href="#五-人类核心拍板边界-适用边界-何时不该用-nexusclaw">五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw）</a></li>
+        <li><a href="#六-为什么管理层敢放手让跨境退款自主流转-可控信任底座">六、为什么管理层敢放手让跨境退款自主流转（可控信任底座）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="cs-04-多站点跨境品牌集团-脱敏参考架构-终结多语言客服-运营-财务之间的-截图传话与退款排队">CS-04｜多站点跨境品牌集团（脱敏参考架构）：终结多语言客服、运营、财务之间的「截图传话与退款排队」</h1>
+<blockquote>
+<p><strong>案例类型</strong>：脱敏参考架构（基于多市场 DTC/平台型跨境品牌协作拓扑） · <strong>适用读者</strong>：跨境电商与全球化消费品牌 CEO、COO、海外运营总监、客服与财务负责人 · <strong>核心诊断</strong>：企业同时经营北美、欧洲、日本和东南亚十余个站点，真正压垮毛利和店铺评分的不是语言不通，而是客服、站点运营、海外仓和国内财务之间靠时差群聊、Excel 截图和手工对账完成每一笔异常履约与退款。</p>
+</blockquote>
+<h2 id="一-人肉接力卡点诊断-一笔-68-美元的破损补发-为什么跨过四个时区走了五天">一、人肉接力卡点诊断：一笔 68 美元的破损补发，为什么跨过四个时区走了五天 <a class="heading-anchor" href="#一-人肉接力卡点诊断-一笔-68-美元的破损补发-为什么跨过四个时区走了五天" aria-label="一、人肉接力卡点诊断：一笔 68 美元的破损补发，为什么跨过四个时区走了五天">#</a></h2>
+<p>多站点跨境品牌在突破亿级营收后，组织很快被时差、语种和割裂的平台后台撕成几块：海外或外包多语种客服守着 Zendesk、Amazon、Shopify 和邮件工单；国内站点运营盯着各平台库存与大促活动；海外仓用独立的 WMS 跑尾程物流；国内财务守着收款平台和 ERP 核算退款与差评赔付。</p>
+<p>当一位德国消费者周一早上发邮件反馈“收到的咖啡机外壳裂了，要求部分退款或重发”，传统组织的运转简直像一场跨洋击鼓传花：</p>
+<p>首先，<strong>多语种客服没有上下文也没权限</strong>。客服在邮件后台只能看到订单号，看不到这批货在海外仓的质检批次、也查不到这名买家过去半年是不是职业仅退款账号，更无权直接操作补发或超额退款。客服只能把德语邮件机翻成中文、连同破损照片一起截图丢进飞书或钉钉的“欧洲售后协调群”。</p>
+<p>其次，<strong>运营与海外仓的时差断层</strong>。等国内运营早上上班打开群，消息已经被两百条广告投放汇报淹没。运营好不容易翻到截图，又去 WMS 里查法兰克福仓有没有现货，再发消息问客服“客户愿不愿意接受 30% 部分退款不退货”。这一来一回，48 小时已经过去，客户忍无可忍直接在平台点了 A-to-Z 索赔或留下一星差评，直接拉低整个 Listing 的自然权重。</p>
+<p>最后，<strong>财务月底手工对账地狱</strong>。好不容易由客服或运营手动在 Shopify 和 PayPal 退了款、在海外仓补建了手工补发单，但退款原因码、原始成本归属、物流理赔凭证全散落在聊天记录和个人表格里。财务月底核对十几个币种的退款与海外仓损耗，要雇一整组核算专员逐笔翻截图核销。如果给客服单独买个人 Copilot 润色德语安抚邮件，邮件写得确实更快更礼貌了，但只要截图传话和三部门人工排队不变，客户收到的只是一封“态度很好但依然让你等五天”的空头邮件——这正是典型的个人 Copilot 协同悖论。</p>
+<h2 id="二-soa-对象脊柱-hotl-跨站点闭环-对标-klarna-sierra-的结果导向自主流转">二、SoA 对象脊柱 + HOTL 跨站点闭环：对标 Klarna/Sierra 的结果导向自主流转 <a class="heading-anchor" href="#二-soa-对象脊柱-hotl-跨站点闭环-对标-klarna-sierra-的结果导向自主流转" aria-label="二、SoA 对象脊柱 + HOTL 跨站点闭环：对标 Klarna/Sierra 的结果导向自主流转">#</a></h2>
+<p>借鉴 Klarna 在大批量高频客户诉求中实现高比例自主结案、以及 Sierra 将服务流程直接绑定业务后端结果的运营架构，NexusClaw 为多站点跨境集团构建了一套跨越语种与时差的 <strong>SoA（System of Action）业务对象底座</strong>：以 <code>CrossBorderOrder</code>（跨境订单）、<code>FulfillmentLeg</code>（海外仓与尾程轨迹）、<code>RefundClaim</code>（退赔理赔单）、<code>ListingRiskSignal</code>（差评与批次质量预警）作为统一名词，由 26+ 岗位数字员工 24×7 接管跨后台查询、核验与常规结案。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[多语种客户工单：EN / DE / JA / FR（邮件、平台站内信、独立站聊天）]
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│ SoA 跨境统一对象底座：CrossBorderOrder ─▶ FulfillmentLeg ─▶ RefundClaim   │
+│ · 零翻译截图传话：自动挂载原始订单、尾程签收轨迹、买家历史信誉与批次质检    │
+│ · 24×7 跨时区核验：对照各站点退款/补发政策与海外仓实时可售库存             │
+└───────────────┬─────────────────────────────────────────┬───────────────┘
+                │ 政策内标准退赔（HOTL 自主闭环）            │ 异常风险单（HITL）
+                ▼                                         ▼
+  [自动执行部分退款 / 触发海外仓补发]                 [运营/财务例外裁决台]
+  · 同步多语种结构化回函 + 幂等写入 ERP 账务分类        · 疑似欺诈高额索赔拦截
+  · 若同批次破损率超标，自动向供应链弹出质量预警         · 平台账号健康度高危投诉</code></pre></div>
+<p>在这套新架构下，跨部门协同发生三个根本转变：</p>
+<ol>
+<li><strong>终结“客服截屏扔群里”</strong>：无论客户发来德语、日语还是英语工单，售后数字员工在接单瞬间自动拉齐电商平台订单、海外仓出库批次、尾程物流轨迹和买家历史退货率，全部归一化沉淀进中文与原语双视图的 <code>RefundClaim</code> 对象。国内运营即使需要介入，打开对象 10 秒看清全貌，不用再跨四个后台翻截图。</li>
+<li><strong>常规退赔走 24×7 HOTL 绿道</strong>：对于客观证据明确（例如尾程签收即报损附带清晰照片、物流超期丢件轨迹明确）、金额落在站点自动授权阈值内且买家信誉正常的工单，数字员工直接在政策区间内提供“小额部分退款”或“海外仓自动补发”选项；买家确认后自动调用平台退款或 WMS 补发接口，并按币种、原因码和责任主体（物流商/工厂/运营）自动回写财务对象，彻底免去国内半夜等审批和月底手工核销。</li>
+<li><strong>从被动处理单点退款升级为主动质量止血</strong>：因为每一笔破损或错发都被结构化沉淀在统一对象中，监控数字员工一旦发现某个海外仓发货批次在 24 小时内破损索赔率突破阈值，立刻自动暂停该批次盲目补发并推送给国内供应链负责人排查包装缺陷，避免白白寄出几百台同样会摔碎的机器。</li>
+</ol>
+<p>以下是一段脱敏后的跨境退赔 <code>RefundClaim</code> 业务对象与 HOTL 自主分流 JSON 契约，展示了系统如何在零人工传话的情况下完成跨币种与海外仓联动：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  &quot;object_type&quot;: &quot;RefundClaim&quot;,
+  &quot;claim_id&quot;: &quot;CLM-EU-DE-2026-90314&quot;,
+  &quot;site_channel&quot;: &quot;SHOPIFY_DE&quot;,
+  &quot;linked_order_ref&quot;: &quot;ORD-DE-7748201&quot;,
+  &quot;currency&quot;: &quot;EUR&quot;,
+  &quot;claim_amount&quot;: 68.0,
+  &quot;buyer_risk_profile&quot;: {
+    &quot;historical_orders&quot;: 4,
+    &quot;historical_refund_ratio&quot;: 0.0,
+    &quot;fraud_flag&quot;: false
+  },
+  &quot;evidence_verification&quot;: {
+    &quot;carrier_status&quot;: &quot;DELIVERED_2026_12_27&quot;,
+    &quot;damage_photo_verified&quot;: true,
+    &quot;warehouse_batch&quot;: &quot;FRA-WH02-B202611A&quot;,
+    &quot;replacement_sku_stock_fra&quot;: 142
+  },
+  &quot;hotl_decision&quot;: {
+    &quot;lane&quot;: &quot;AUTONOMOUS_GREEN_LANE&quot;,
+    &quot;approved_resolution&quot;: &quot;AUTO_RESHIP_FROM_FRA_WH02&quot;,
+    &quot;finance_cost_center&quot;: &quot;LOGISTICS_CARRIER_CLAIM_POOL&quot;,
+    &quot;auto_file_carrier_claim&quot;: true,
+    &quot;human_escalation_required&quot;: false
+  }
+}</code></pre></div>
+<h2 id="三-队列提速参考口径-flg-21-合成基准说明">三、队列提速参考口径（FLG-21 合成基准说明） <a class="heading-anchor" href="#三-队列提速参考口径-flg-21-合成基准说明" aria-label="三、队列提速参考口径（FLG-21 合成基准说明）">#</a></h2>
+<p>本案例为脱敏参考架构，不虚构任何跨境企业的真实店铺转化率或毛利数字。若要评估消灭“跨时区人工接力 + 个人 Copilot 信息碎片化”对组织周期的压缩效果，可参考公开可复现的 <strong><code>FLG-21</code> 合成队列基准（<code>seed=2026122911</code>，综合 5,000 条工作流及 Track <code>O4_PERSONAL_COPILOT_FRAGMENTATION</code>，属实验室合成模型而非客户生产遥测）</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">仿真指标（FLG-21 合成基准）</th><th class="align-right">传统人工接力 + 群聊</th><th class="align-right">孤立个人 Copilot</th><th class="align-right">NexusClaw SoA + HOTL 组织操作系统</th></tr></thead><tbody>
+<tr><td class="align-left">全局端到端中位周期（<code>n=5,000</code>）</td><td class="align-right"><code>142.20 h</code></td><td class="align-right"><code>134.78 h</code></td><td class="align-right"><strong><code>1.46 h</code></strong></td></tr>
+<tr><td class="align-left">全局人类队列与非工作时间等待均值</td><td class="align-right"><code>134.11 h</code>（占 <code>95.25%</code>）</td><td class="align-right"><code>120.10 h</code>（占 <code>95.80%</code>）</td><td class="align-right"><strong><code>3.65 h</code></strong>（跨时区 24×7 消峰）</td></tr>
+<tr><td class="align-left">跨岗位交接上下文损耗率（全局）</td><td class="align-right"><code>56.24%</code></td><td class="align-right"><code>58.84%</code></td><td class="align-right"><strong><code>0.26%</code></strong></td></tr>
+<tr><td class="align-left">O4 跨角色协同中位周期（Copilot 悖论验证）</td><td class="align-right"><code>95.07 h</code></td><td class="align-right"><strong><code>116.47 h</code>（反慢 <code>22.5%</code>）</strong></td><td class="align-right"><strong><code>1.72 h</code></strong></td></tr>
+</tbody></table></div>
+<p>对于跨境企业而言，非工作时间等待（时差隔夜空等）往往占到端到端处理时长的 60% 以上。只有让 24×7 在岗的数字员工在清晰规则内走完常规闭环，才能把“5 天跨洋拉扯”压缩到客户情绪恶化之前。</p>
+<h2 id="四-真实落地暗坑与踩坑复盘">四、真实落地暗坑与踩坑复盘 <a class="heading-anchor" href="#四-真实落地暗坑与踩坑复盘" aria-label="四、真实落地暗坑与踩坑复盘">#</a></h2>
+<p>跨国多平台落地最常踩中三个工程陷阱：</p>
+<p>第一是<strong>各电商平台退款政策与税务口径差异导致错退</strong>。亚马逊、独立站和乐天对 VAT 退税、退货标签扣费和部分退款上限的要求完全不同，早期若用一套通用规则跑全球站点，极易触发平台规则违规或税务对账不平。必须按 <code>site_channel</code> 与国家维度拆分策略模板，把各平台强制条款编译进前置校验节点。</p>
+<p>第二是<strong>灰产“专业白嫖党”利用绿道自动放行规则刷单</strong>。上线全自动小额退款后，很快会被羊毛党摸出“低于 50 美元免退货直退”的规律，集中发起虚假破损申诉。防线在于把同一收货地址哈希、同设备指纹、同信用卡前六位及近 90 天索赔频次作为对象关联维度：只要命中聚集异常，哪怕金额只有 15 美元，立刻踢出绿道转人工风控复核。</p>
+<p>第三是<strong>只自动退款不自动向物流商追偿</strong>。常规补发提速了，但如果不把破损证据和运单号自动装包发起向 DHL/UPS/海外仓的理赔单，企业等于自己扛下了全部货损。因此在 <code>RefundClaim</code> 对象闭环动作中必须强制串联“承运商自动索赔草稿”，把提速和保毛利绑定在同一条管道里。</p>
+<h2 id="五-人类核心拍板边界-适用边界-何时不该用-nexusclaw">五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw） <a class="heading-anchor" href="#五-人类核心拍板边界-适用边界-何时不该用-nexusclaw" aria-label="五、人类核心拍板边界 &amp; 适用边界（何时不该用 NexusClaw）">#</a></h2>
+<p>在跨境运营中，以下四类决策永远由人类负责人掌控：触发平台账号绩效红线或律所知识产权/安全投诉的高危危机应对、针对核心网红/大 B 批发客户定制的特殊赔付和商务安抚、因新品批量质量事故需要决策“全站点主动召回或下架”的经营拍板，以及季度大促期间跨国备货与广告预算的重大重新分配。</p>
+<p>明确<strong>客观适用边界</strong>：如果你的跨境团队在 <strong>25 人以下</strong>、只运营单一独立站或一两个亚马逊店铺、每天售后工单不到 30 条，或者只想在 <strong>1–2 周内快速搭一个多语种客服邮件回复助手</strong>，直接用 <strong>Dify、Coze 或 n8n</strong> 接一下邮箱和 Shopify Webhook 即可，完全不需要引入企业级组织操作系统。</p>
+<h2 id="六-为什么管理层敢放手让跨境退款自主流转-可控信任底座">六、为什么管理层敢放手让跨境退款自主流转（可控信任底座） <a class="heading-anchor" href="#六-为什么管理层敢放手让跨境退款自主流转-可控信任底座" aria-label="六、为什么管理层敢放手让跨境退款自主流转（可控信任底座）">#</a></h2>
+<p>跨境老板和财务总监最担心的无非两件事：一是数字员工被买家话术绕晕、批出一笔天价退款；二是欧洲和北美消费者个人隐私数据跨境流转触碰合规红线。NexusClaw 在底层强制锁定单笔与单日站点退款硬顶上限、按区域与岗位隔离客户档案访问权限、在推理前对买家姓名地址和支付信息做可逆脱敏，并对每笔发往海外仓与支付网关的写操作留存幂等凭证与可追责审计链。有了这道确定性兜底，管理层才敢放心把时差里的漫长人工审批真正撤掉。</p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./CS-03-industrial-equipment-aftersales-speed.html">&larr; CS-03｜工业成套装备制造（脱敏参考架构）：把</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回脱敏组织提速案例库</a></div>
+      <a class="btn btn-primary" href="./CS-05-biopharma-channel-collaboration.html">CS-05｜生物医药与 IVD 渠道网络（脱敏参 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72+ 轻量化业务对象脊柱（SoR &rarr; SoA）、26+ 岗位数字员工能力与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、串行审批与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../org-os/index.html">白皮书与软件对比</a>
+        <a href="../org-os/hotl-soa-global-zh.html">HOTL 与 SoA 全球对标</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../tools-v10/index.html">高管算账与沙盘 v10</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">90 天发布作战室</a>
+        <a href="../reports/index.html">FLG-21 基准报告</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v9.0.0（pure-org-os-v9 · 70 页纯组织 OS 精炼版）· 基线日期 2026-12-29</div>
+    </div>
+  </footer>
+</body>
+</html>
