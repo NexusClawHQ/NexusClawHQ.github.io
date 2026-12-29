@@ -1003,6 +1003,72 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://nexusclaw.cn/org-os/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/ceo-coo-faq-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/ceo-coo-faq-zh.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/comparisons-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/vs-copilot-dify-coze.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/vs-crm-salesforce-fxiaoke.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/vs-erp-bi-kingdee-yonyou.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/vs-im-feishu-dingtalk.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/vs-oa-weaver-seeyon.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/whitepaper-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/org-os/whitepaper-zh.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://nexusclaw.cn/oss-releases/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -1245,188 +1311,200 @@
   <url>
     <loc>https://nexusclaw.cn/reports/</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/c11-php8-five-language-parity-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/c11-php8-five-language-parity-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/cross-sdk-20k-fuzz-redteam-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/cross-sdk-20k-fuzz-redteam-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg11-multi-agent-5k-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg11-multi-agent-5k-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg13-rag-acl-5k-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg13-rag-acl-5k-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg15-multimodal-redaction-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg15-multimodal-redaction-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg17-coding-agent-sandbox-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg17-coding-agent-sandbox-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg18-finops-dow-breaker-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg18-finops-dow-breaker-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/flg19-browser-agent-sandbox-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-zh.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/gateway-proxy-10k-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/gateway-proxy-10k-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/nine-runtime-parity-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/nine-runtime-parity-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/sdk-v1-1-hardening-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/sdk-v1-1-hardening-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/seven-language-parity-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/seven-language-parity-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/siem-otel-forensics-50k-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/siem-otel-forensics-50k-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/sqlite-live-governance-proof-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/sqlite-live-governance-proof.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/ten-runtime-parity-en.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/reports/ten-runtime-parity-zh.html</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/research/</loc>
@@ -1457,6 +1535,96 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-01-store-guide-retail.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-02-designer-solution-architect.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-03-regional-sales-rep.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-04-sales-vp-regional-director.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-05-after-sales-field-engineer.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-06-finance-deal-desk.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-07-supply-chain-ops-planner.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-08-customer-success-manager.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-09-cio-it-director.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/role-10-ceo-coo-founder.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/roles/ten-roles-en.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/tools-v10/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/tools-v10/human-relay-vs-ai-org-simulator.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://nexusclaw.cn/tools-v10/org-wait-cost-calculator.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
   </url>
   <url>
     <loc>https://nexusclaw.cn/tools-v2/</loc>

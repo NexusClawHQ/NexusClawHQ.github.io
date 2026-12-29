@@ -6,6 +6,12 @@ User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /org-os/
+Allow: /tools-v10/
+Allow: /roles/
+Allow: /reports/
+Allow: /cases/
+Allow: /blueprints/
 Allow: /tools-v9/
 Allow: /launch-kit/
 Allow: /tools-v8/
@@ -14,7 +20,6 @@ Allow: /global-atlas/
 Allow: /newsletters/
 Allow: /handbook/
 Allow: /compare/
-Allow: /blueprints/
 Allow: /en-verticals/
 Allow: /regional-compliance/
 Allow: /migrations-v2/
@@ -24,8 +29,6 @@ Allow: /troubleshooting/
 Allow: /pillars/
 Allow: /glossary/
 Allow: /migrations/
-Allow: /cases/
-Allow: /reports/
 Allow: /advisory/
 Allow: /research/
 Allow: /oss-releases/

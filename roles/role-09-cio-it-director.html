@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛 | NexusClaw</title>
+  <meta name="description" content="任何一位带过 300 人以上企业信息化团队的 CIO 或 IT 总监，这两年都在承受同一种撕裂：">
+  <link rel="canonical" href="https://nexusclaw.cn/roles/role-09-cio-it-director.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛 | NexusClaw">
+  <meta property="og:description" content="任何一位带过 300 人以上企业信息化团队的 CIO 或 IT 总监，这两年都在承受同一种撕裂：">
+  <meta property="og:url" content="https://nexusclaw.cn/roles/role-09-cio-it-director.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛 | NexusClaw">
+  <meta name="twitter:description" content="任何一位带过 300 人以上企业信息化团队的 CIO 或 IT 总监，这两年都在承受同一种撕裂：">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/roles/role-09-cio-it-director.html#role",
+      "url": "https://nexusclaw.cn/roles/role-09-cio-it-director.html",
+      "headline": "ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛",
+      "name": "ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛",
+      "description": "任何一位带过 300 人以上企业信息化团队的 CIO 或 IT 总监，这两年都在承受同一种撕裂：",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Organizational Architecture Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大核心岗位的一天对照剧场",
+          "item": "https://nexusclaw.cn/roles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ROLE-09 CIO / 信息总监",
+          "item": "https://nexusclaw.cn/roles/role-09-cio-it-director.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+          <a class="nav-link" href="../org-os/index.html">Org-OS 白皮书</a>
+          <a class="nav-link" href="../tools-v10/index.html">高管诊断 v10</a>
+          <a class="nav-link" href="../roles/index.html" aria-current="page">10 岗位剧场</a>
+          <a class="nav-link" href="../reports/index.html">FLG-21 &amp; 32 报告</a>
+          <a class="nav-link" href="../cases/index.html">脱敏样板间</a>
+          <a class="nav-link" href="../blueprints/index.html">30 行业蓝图</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 工程工具</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 开源仓 v4</a>
+          <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+          <a class="nav-link" href="../decks/index.html">6 CxO 提案</a>
+          <a class="nav-link" href="../handbook/zh/index.html">12 章专著</a>
+          <a class="nav-link" href="../launch-kit/index.html">发售作战室</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+          <li><a href="../roles/index.html">10 大核心岗位的一天对照剧场</a></li>
+          <li aria-current="page">ROLE-09 CIO / 信息总监</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#一-核心病灶-cio-为什么被夹在-业务天天催-ai-和-安全审计追责-的钢丝中间">一、核心病灶：CIO 为什么被夹在「业务天天催 AI」和「安全审计追责」的钢丝中间？</a></li>
+          <li><a href="#二-09-00-18-00-小时级对照剧场-工作流设计推演模型">二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型）</a></li>
+          <li><a href="#三-核心技术契约-存量系统叠层策略绑定-agentpolicybinding-c">三、核心技术契约：存量系统叠层策略绑定（AgentPolicyBinding__c）</a></li>
+          <li><a href="#四-真实生产踩坑与失效边界-failure-modes">四、真实生产踩坑与失效边界（Failure Modes）</a></li>
+          <li><a href="#五-哪些判断仍然必须由人来做">五、哪些判断仍然必须由人来做？</a></li>
+          <li><a href="#六-什么时候别用-nexusclaw">六、什么时候别用 NexusClaw？</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="role-09-cio-信息总监的一天-不推倒存量数仓与-erp-用统一对象与审计底座收编-copilot-孤岛">ROLE-09｜CIO / 信息总监的一天：不推倒存量数仓与 ERP，用统一对象与审计底座收编 Copilot 孤岛</h1>
+<blockquote>
+<p><strong>架构锚点</strong>：存量棕地（Brownfield）企业 IT 治理蓝图——对接现有阿里云数仓、ERP、OA 与 CRM，不推倒重来，通过统一业务对象层、权限集、ShareFence 脱敏与审计账本收编散装 AI 工具。 <strong>口径说明</strong>：下表 <code>09:00 → 18:00</code> 对照为<strong>工作流设计推演模型</strong>，还原 CIO 从「天天封堵影子 AI、疲于救火」转向「统一策略编排与沙盒灰度发布」的日常治理节奏，不代表特定企业的保密 IT 预算降幅。</p>
+</blockquote>
+<hr>
+<h2 id="一-核心病灶-cio-为什么被夹在-业务天天催-ai-和-安全审计追责-的钢丝中间">一、核心病灶：CIO 为什么被夹在「业务天天催 AI」和「安全审计追责」的钢丝中间？ <a class="heading-anchor" href="#一-核心病灶-cio-为什么被夹在-业务天天催-ai-和-安全审计追责-的钢丝中间" aria-label="一、核心病灶：CIO 为什么被夹在「业务天天催 AI」和「安全审计追责」的钢丝中间？">#</a></h2>
+<p>任何一位带过 300 人以上企业信息化团队的 CIO 或 IT 总监，这两年都在承受同一种撕裂：</p>
+<ul>
+<li><strong>业务部门已经等不及了，影子 AI 满地开花</strong>：销售代表偷偷把导出的大区业绩表粘进公网聊天框做分析，财务有人自建免费工作流跑合同比对，门店导购用个人账号传客户户型图和手机号——十几个部门攒出十几个互不连通的个人 Copilot 孤岛，没有统一权限，没有敏感脱敏，也没有审计日志，一旦发生客户数据或成本底价泄露，背锅的永远是信息部。</li>
+<li><strong>厂商总劝你「推倒重构」，但现实根本推不动</strong>：公司过去十年在 ERP、OA 和阿里云数仓里沉淀了海量核心交易流程。要求为了上 AI 而把整个 ERP 或数仓推倒重写，既拿不到预算，也承担不起业务停机风险。IT 真正缺的不是第 15 个聊天机器人，而是一层<strong>架在存量系统之上、把权限、对象归档、写回护栏与回滚审计管死的企业级治理底座</strong>。</li>
+</ul>
+<hr>
+<h2 id="二-09-00-18-00-小时级对照剧场-工作流设计推演模型">二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型） <a class="heading-anchor" href="#二-09-00-18-00-小时级对照剧场-工作流设计推演模型" aria-label="二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型）">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">时间段</th><th class="align-left">传统人驱动低效组织（封堵影子 AI + 胶水脚本救火）</th><th class="align-left">NexusClaw AI 原生组织（存量叠层治理 + 策略统一收编）</th><th class="align-left">读写业务对象 / 治理动作</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>09:00</strong></td><td class="align-left">刚到公司，安全运维告警：某业务部员工疑似用非授权个人脚本批量拉取数仓客户清单喂给外部模型；IT 紧急封端口、发全员严禁通知，结果业务 VP 立刻打来电话投诉“IT 卡业务脖子”</td><td class="align-left">打开统一治理台，所有业务部门的数仓分析与 AI 助手均已收编至 <code>AgentPolicyBinding__c</code>；昨晚 2 次越权跨区查询和 5 次含手机号出域尝试已被 ShareFence 与 <code>TerritoryScope__c</code> 在毫秒级自动拦截脱敏，业务正常流转且零泄密</td><td class="align-left">读取 <code>AuditLedgerEntry__c</code>、<code>ShareFenceRule__c</code> 拦截摘要</td></tr>
+<tr><td class="align-left"><strong>10:00</strong></td><td class="align-left">市场与设计部门同时提出要接新模型能力，每个部门都要 IT 单独写一套 ERP/CRM 接口鉴权胶水代码，维护成本随 Agent 数量指数级膨胀</td><td class="align-left">IT 架构师只需在统一业务对象层复用已建好的 <code>Customer__c</code>、<code>FloorPlanDraft__c</code> 与阿里云数仓受控连接器，为新数字员工绑定最小权限 <code>PermissionSet__c</code>，无需为每个部门重复开发高危直连脚本</td><td class="align-left">配置 <code>AgentPolicyBinding__c</code> 与只读 <code>PermissionSet__c</code></td></tr>
+<tr><td class="align-left"><strong>11:30</strong></td><td class="align-left">销售部申请把 ROLE-03 区域商业诊断开放给新并购的华北子公司，传统模式要找 DBA 建库、改 BI 账号、逐人核对 80 个字段权限，排期排到两周后</td><td class="align-left">在权限矩阵里新增华北子公司 <code>TerritoryScope__c</code> 边界并复用现有行级谓词模板，在沙盒用模拟越权用例（跨区查询、Prompt 注入绕过测试）跑通自动回归后，半小时完成安全放行</td><td class="align-left">更新 <code>TerritoryScope__c</code>，执行沙盒越权回归校验</td></tr>
+<tr><td class="align-left"><strong>13:30</strong></td><td class="align-left">研发团队修改了 ROLE-06（Deal Desk）合同核验的提示词与规则阈值，传统模式下直接线上热更新，下午就出现把一笔超限账期误判为标准单的事故</td><td class="align-left">所有 Prompt、策略与写回护栏变更强制走「沙盒回归门禁」：用历史 200 条真实脱敏边界样本跑一遍确定性校验，确认 0 越权、0 错放行、写回回滚演练通过后才生成版本标签推进生产</td><td class="align-left">执行沙盒回归套件，记录版本指纹至 <code>AuditLedgerEntry__c</code></td></tr>
+<tr><td class="align-left"><strong>15:00</strong></td><td class="align-left">财务与业务对某笔 ERP 异常改单互相甩锅，查不到到底是销售改的、计划员改的还是某个自动化脚本半夜写脏的，IT 翻 6 个系统日志翻到晚上</td><td class="align-left">通过统一 <code>AuditLedgerEntry__c</code> 关联 ID，10 秒拉出完整因果血缘：触发人、所用数字员工版本、入参脱敏哈希、HITL 审批签名、写回前快照哈希一字不差，责任归属与一键回滚清清楚楚</td><td class="align-left">按关联追踪 ID 调阅不可篡改审计账本与快照</td></tr>
+<tr><td class="align-left"><strong>16:30</strong></td><td class="align-left">收到某业务主管提出“想做一个 1 周内看效果的内部公开知识库问答小工具”，传统模式下 IT 要么一刀切禁止、要么花一个月立项重做</td><td class="align-left">CIO 按明确的架构分层准入标准批复：“不涉及核心业务对象写回、不触碰分区域敏感数据，直接批给该团队用 <code>Dify</code> / <code>Coze</code> / <code>n8n</code> 做轻量验证；只有需要对接数仓权限隔离或 ERP 写回时再迁入 NexusClaw 治理底座”</td><td class="align-left">明确分层选型边界，防止过度治理拖慢轻量创新</td></tr>
+<tr><td class="align-left"><strong>18:00</strong></td><td class="align-left">月底迎接内审与客户合规尽调，CIO 带着三个架构师熬夜补文档、截日志、手写“我们怎么防止大模型泄密”的说明材料</td><td class="align-left">导出本周期 <code>AgentPolicyBinding__c</code> 生效策略快照、ShareFence 拦截计数、HITL 人工拍板覆盖率与回滚演练记录，直接构成可核验的工程审计证据包</td><td class="align-left">生成周期治理合规证明与 <code>AuditLedgerEntry__c</code> 归档</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="三-核心技术契约-存量系统叠层策略绑定-agentpolicybinding-c">三、核心技术契约：存量系统叠层策略绑定（<code>AgentPolicyBinding__c</code>） <a class="heading-anchor" href="#三-核心技术契约-存量系统叠层策略绑定-agentpolicybinding-c" aria-label="三、核心技术契约：存量系统叠层策略绑定（AgentPolicyBinding__c）">#</a></h2>
+<p>CIO 在企业里落地 AI 治理，最核心的原则是 <strong>「代码即策略、默认最小权限、所有写操作必须带门禁与回滚」</strong>。下面是一份把存量阿里云数仓与 ERP 统一纳入 NexusClaw 治理层的声明式策略绑定：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">apiVersion: governance.nexusclaw.io/v1
+kind: AgentPolicyBinding__c
+metadata:
+  bindingId: APB-PROD-CORE-2026Q4
+  ownerRole: CIO_IT_DIRECTOR
+  brownfieldConnectors:
+    - id: conn-aliyun-dw-prod
+      mode: READ_ONLY_WITH_MANDATORY_RLS
+      rlsScopeObject: TerritoryScope__c
+    - id: conn-erp-order-staging
+      mode: WRITE_GATED_WITH_ROLLBACK_SNAPSHOT
+      allowDirectSchemaDdl: false
+shareFenceProfile:
+  profileId: SF-ENTERPRISE-DEFAULT-V2
+  redactBeforeModelCall:
+    - CN_MOBILE_PHONE
+    - NATIONAL_ID
+    - BANK_ACCOUNT_NUMBER
+    - CUSTOMER_HOME_DETAIL_ADDRESS
+    - INTERNAL_UNIT_COST_FLOOR
+  blockCrossTerritorySql: true
+writeBackGate:
+  requireHitlSignatureFor:
+    - DealQuote__c.OVERRIDE_MARGIN_FLOOR
+    - ProductionOrder__c.MUTATE_FROZEN_HORIZON
+    - PermissionSet__c.GRANT_ADMIN_SCOPE
+  preWriteRollbackSnapshot: REQUIRED
+  auditLedgerSink: immutable-siem-otel-stream
+promotionGate:
+  sandboxRegressionRequired: true
+  zeroCrossTenantLeakRequired: true</code></pre></div>
+<p>注意这份配置里一个非常务实的工程细节：<strong>不推倒旧 ERP 和旧阿里云数仓，而是通过连接器边界锁死 <code>READ_ONLY_WITH_MANDATORY_RLS</code> 与 <code>WRITE_GATED_WITH_ROLLBACK_SNAPSHOT</code></strong>。业务部门继续用熟悉的前端或数字员工，IT 牢牢握住权限、脱敏与回滚的闸门。</p>
+<hr>
+<h2 id="四-真实生产踩坑与失效边界-failure-modes">四、真实生产踩坑与失效边界（Failure Modes） <a class="heading-anchor" href="#四-真实生产踩坑与失效边界-failure-modes" aria-label="四、真实生产踩坑与失效边界（Failure Modes）">#</a></h2>
+<ol>
+<li><strong>「过度治理」把业务逼回影子 AI</strong>：如果 CIO 要求连写一段公众号草稿、翻译一封公开英文邮件都要走 5 级审批和对象建模，员工第二天就会用手机流量绕过内网继续用野生工具，安全防线名存实亡。<strong>解法</strong>：坚持「敏感数据与核心系统重治理、公开信息与个人效率轻放行」的双轨红线，给足业务快速试验通道，把重型护栏精准落在数仓、客户资产与 ERP 写回上。</li>
+<li><strong>存量系统主数据（MDM）主键不统一导致对象拼不起来</strong>：很多老牌企业的 CRM 客户编号是 <code>C-00812</code>，ERP 里却是 <code>ERP_CUST_9914</code>，阿里云数仓里又是中文公司简称。如果不先做一层轻量主键映射表，统一业务对象骨架会出现“一个客户三条孤立档案”。<strong>解法</strong>：上线第一周先锁定 3–5 个核心实体（客户、订单、SKU、区域）的交叉索引映射表，不追求一次性治理全公司 200 张表，先把主链路主键打通。</li>
+<li><strong>只审计「大模型输出」，漏审「工具调用参数」</strong>：攻击者或错误工作流往往不是在回复文本里泄密，而是在调用 Webhook / SQL 工具的入参里把敏感字段带了出去。<strong>解法</strong>：ShareFence 与审计账本必须挂载在<strong>每一次模型调用前与每一次外部工具执行前</strong>的双重拦截点上。</li>
+</ol>
+<hr>
+<h2 id="五-哪些判断仍然必须由人来做">五、哪些判断仍然必须由人来做？ <a class="heading-anchor" href="#五-哪些判断仍然必须由人来做" aria-label="五、哪些判断仍然必须由人来做？">#</a></h2>
+<ul>
+<li><strong>企业数据分级与风险容忍度底线</strong>：哪些字段属于绝对禁止出私有域的一级机密、哪些脱敏后允许调用商用大模型，这是 CIO 与法务、业务负责人共同承担的治理决断。</li>
+<li><strong>架构演进路线与预算取舍</strong>：哪些存量系统只需加装治理网关延寿三年，哪些确实到了非替换不可的周期，靠的是技术领导者对组织债务的通盘权衡。</li>
+<li><strong>紧急安全事件熔断与问责拍板</strong>：一旦监测到异常凭证泄露或上游模型供应商故障，什么时候拉下全局只读熔断开关、如何组织复盘与密钥轮换，永远必须由具名技术负责人决策。</li>
+</ul>
+<hr>
+<h2 id="六-什么时候别用-nexusclaw">六、什么时候别用 NexusClaw？ <a class="heading-anchor" href="#六-什么时候别用-nexusclaw" aria-label="六、什么时候别用 NexusClaw？">#</a></h2>
+<p>如果你的团队处于 20 人以下初创期，全公司还没有独立的 ERP、多区域数仓或复杂的权限合规要求，或者你只需要做几个个人提效、公开知识库问答与轻量 SaaS 串联脚本，<strong>直接选 <code>Dify</code>、<code>Coze</code> 或 <code>n8n</code> 效率更高、心智负担更小</strong>。当你的企业开始面临<strong>存量系统不能推倒、多部门影子 AI 失控、数据权限与写回审计成为上线硬门槛</strong>时，才是 NexusClaw 发挥架构价值的主战场。</p>
+      </div>
+    </article>
+    <nav class="chapter-nav" aria-label="10 大岗位剧场导航">
+      <a class="btn btn-subtle" href="./role-08-customer-success-manager.html">&larr; ROLE-08 客户成功与交付</a>
+      <div class="chapter-nav-center">
+        <a class="btn btn-subtle" href="./index.html">10 岗位对照总纲</a>
+        <a class="btn btn-subtle" href="./ten-roles-en.html">Pure-EN Anthology</a>
+        <a class="btn btn-subtle" href="../tools-v10/human-relay-vs-ai-org-simulator.html">Tool #22 组织流转沙盘</a>
+      </div>
+      <a class="btn btn-primary" href="./role-10-ceo-coo-founder.html">ROLE-10 CEO / COO / 创始人 &rarr;</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw — AI 原生企业组织操作系统</strong>
+        <p>以结构化业务对象脊柱 + 岗位数字员工 + 例外驱动人类治理，消除人盯人、人传话、人等审批的组织低效；底层可控底座保障数据隔离、写回审批与一键回滚。若当前仅为 1–2 周 POC 验证或个人轻量提效任务，建议优先使用 Dify / Coze / n8n。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../org-os/index.html">Org-OS 白皮书与 5 大软件对比</a>
+        <a href="../org-os/ceo-coo-faq-zh.html">CEO/COO 组织效率 50 问</a>
+        <a href="../tools-v10/index.html">高管诊断与沙盘 v10 (Tool #21/#22)</a>
+        <a href="../roles/index.html">10 大核心岗位剧场</a>
+        <a href="../roles/ten-roles-en.html">10 Roles Anthology (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-zh.html">FLG-21 组织瓶颈基准</a>
+        <a href="../cases/index.html">脱敏样板间</a>
+        <a href="../blueprints/index.html">30 行业组织与安全蓝图</a>
+        <a href="../tools-v9/index.html">20 工程工具总枢 v9</a>
+        <a href="../launch-kit/index.html">十轮全景与发售作战室</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Press &amp; Analyst Fact Sheet</a>
+        <a href="../launch-kit/board-investor-brief-zh.html">董事会 GEO 护城河简报</a>
+        <a href="../tools-v8/index.html">18 工具 v8</a>
+        <a href="../decks/index.html">6 套 CxO 行业提案</a>
+        <a href="../global-atlas/index.html">全球 25+ 法域合规图谱</a>
+        <a href="../newsletters/zh/index.html">24 期开发者双周报</a>
+        <a href="../handbook/zh/index.html">12 章中文专著</a>
+        <a href="../handbook/en/index.html">12-Ch EN Handbook</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+        <a href="../tools-v7/index.html">16 工具 v7</a>
+        <a href="../migrations-v2/index.html">8 大云/开源护栏对比</a>
+        <a href="../regional-compliance/index.html">12 全球区域合规</a>
+        <a href="../integrations/index-zh.html">12 框架集成套件</a>
+        <a href="../faq/index.html">100 问技术治理 FAQ</a>
+        <a href="../oss-releases/index.html">6 大开源仓 v4 (v1.4.0)</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/good-first-issues.html">30 贡献任务</a>
+        <a href="../oss-releases/workshops.html">12 期工作坊</a>
+        <a href="../pr-outreach/index.html">PR/KOL 零骚扰传播</a>
+        <a href="../ctf/index.html">12 关安全 CTF</a>
+        <a href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a href="../verify-pack/index.html">中文验证包</a>
+        <a href="../verify-pack-en/index.html">EN Verify-Pack</a>
+        <a href="../en-verticals/index.html">10 全球英文行业蓝图</a>
+        <a href="../advisory/index.html">SDK v1.1 安全公告</a>
+        <a href="../research/index.html">学术论文与标准白皮书</a>
+        <a href="../reports/index.html">FLG-21 &amp; 32 篇实测报告</a>
+        <a href="../certification/index.html">NCGA-101 认证</a>
+        <a href="../partners/index.html">SI/ISV 伙伴与云市场</a>
+        <a href="../cover-studio/index.html">双比例封面工坊</a>
+        <a href="../benchmark/index.html">FLG-04 v2 基准榜单</a>
+        <a href="../pitch-sandbox/index.html">离线演示沙箱</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>NexusClaw AI 原生企业组织操作系统 GEO 门户 Strategic Re-Anchor v8.0.0 · 构建日期 2026-12-29 · 100% 脱敏 · 零外部 CDN · 严格 CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

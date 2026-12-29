@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool #21：企业组织等待成本与人效损耗诊断计算器 | NexusClaw Executive Org-OS Studio v10</title>
+  <meta name="description" content="面向 CEO、COO、创始人与运营 VP 的离线组织等待成本与人效损耗诊断计算器：拆解跨岗接力等待、层层审批拥堵、人工拉数对齐与聊天框知识断层四大隐性成本，诊断个人 Copilot 提速悖论并导出 760×340 矢量 SVG 与高管报告。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v10/org-wait-cost-calculator.html">
+  <link rel="stylesheet" href="./shared/tools-v10.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool #21：企业组织等待成本与人效损耗诊断计算器",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "isAccessibleForFree": true,
+    "description": "面向 CEO、COO 与企业运营负责人的离线组织摩擦成本测算工具，量化跨部门接力等待、多级审批排队、人工拉数对齐与人员流动知识断层成本，内置个人 Copilot 提速悖论诊断与 25 人以下诚实轻量建议。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Org-OS Studio v10 · Tool #21</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">← 组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">Org-OS 白皮书</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="./index.html">组织重构总控台</a>
+        <a class="nav-link" href="./org-wait-cost-calculator.html" aria-current="page">Tool #21 等待成本计算器</a>
+        <a class="nav-link" href="./human-relay-vs-ai-org-simulator.html">Tool #22 组织流转沙盘</a>
+        <a class="nav-link" href="../tools-v9/index.html">Tools #1–#20 工程工具箱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <span class="editorial-kicker">Executive Org Efficiency Diagnostic · Tool #21 · 100% Offline</span>
+      <h1 class="page-title">企业组织等待成本与人效损耗诊断计算器</h1>
+      <p class="page-lead">
+        很多企业在人手翻倍后反而觉得「交付越来越慢、群聊越来越多、审批越堵越长」。本工具面向 <strong>CEO、COO、创始人与运营负责人</strong>，在浏览器本地离线拆解四大隐性组织摩擦账单，识别「个人 Copilot 写得越快、主管审得越堵」的结构性悖论，并给出基于排队论的 90 天人效释放估算区间。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若贵司处于 <strong>25 人以下扁平小团队</strong>，或当前仅需做 <strong>1–2 周局部概念验证（POC）</strong> 与单人效率自动化，请直接选用 <strong>Dify / Coze / n8n</strong> 等轻量编排工具，上线更快、投入更轻，无需引入重型组织级业务底座。切换到下方「25 人以下初创/轻量试点」或调低人数至 25 人以内时，工具会自动弹出诚实建议横幅。
+    </aside>
+
+    <div class="workspace-grid">
+      <!-- Left Input Desk -->
+      <section class="panel no-print" aria-label="组织参数配置面板">
+        <h2 class="panel-heading">
+          <span>一、选择行业原型与组织参数</span>
+          <span class="badge badge-accent">实时离线测算</span>
+        </h2>
+
+        <div class="preset-stack" role="group" aria-label="快速行业原型选择">
+          <button id="preset-btn-furniture" type="button" class="btn btn-preset">
+            1. 定制家居连锁（导购→设计→交付→售后，280 人）
+          </button>
+          <button id="preset-btn-medical" type="button" class="btn btn-preset">
+            2. 多区域医疗设备销售与数仓协同（180 人）
+          </button>
+          <button id="preset-btn-b2b" type="button" class="btn btn-preset">
+            3. B2B 制造业非标报价→合同→排产交付（450 人）
+          </button>
+          <button id="preset-btn-poc" type="button" class="btn btn-preset">
+            4. 25 人以下初创 / 轻量试点团队（触发轻量建议）
+          </button>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="preset-select">行业原型下拉切换</label>
+          </div>
+          <select id="preset-select" class="input-control">
+            <option value="custom_furniture_chain">定制家居连锁（导购→设计→交付→售后 · 280人）</option>
+            <option value="medical_device_regions">多区域医疗设备销售与数仓协同（180人）</option>
+            <option value="b2b_manufacturing_quote">B2B 制造业非标报价→合同→排产交付（450人）</option>
+            <option value="small_team_poc">25 人以下初创 / 轻量试点团队（18人）</option>
+          </select>
+          <div id="preset-reference-note" class="field-hint"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-headcount">参与跨岗协同员工规模（10–5000 人）</label>
+            <span id="val-headcount" class="field-val">280 人</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-headcount" type="range" min="10" max="5000" step="10" value="280" aria-label="员工规模滑块">
+            <input id="input-headcount" type="number" class="input-control" min="10" max="5000" step="1" value="280">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-handoffs">核心业务链平均跨岗接力次数（1–12 跳）</label>
+            <span id="val-handoffs" class="field-val">6 跳</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-handoffs" type="range" min="1" max="12" step="1" value="6" aria-label="跨岗接力滑块">
+            <input id="input-handoffs" type="number" class="input-control" min="1" max="12" step="1" value="6">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-layers">串行审批层级（1–6 级）</label>
+            <span id="val-layers" class="field-val">4 级</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-layers" type="range" min="1" max="6" step="1" value="4" aria-label="审批层级滑块">
+            <input id="input-layers" type="number" class="input-control" min="1" max="6" step="1" value="4">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-chasing">人均每周催办 / 拉数 / 拼周报 / 返工耗时（1–25 h）</label>
+            <span id="val-chasing" class="field-val">8.5 h/周</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-chasing" type="range" min="1" max="25" step="0.5" value="8.5" aria-label="每周催办耗时滑块">
+            <input id="input-chasing" type="number" class="input-control" min="1" max="25" step="0.5" value="8.5">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-monthly-cost">人均综合月人力成本（含社保/工位/管理摊销）</label>
+            <span id="val-monthly-cost" class="field-val">¥18,000 / 月</span>
+          </div>
+          <div class="segmented">
+            <button id="btn-currency-cny" type="button" class="btn btn-sm btn-active">人民币 (CNY ¥)</button>
+            <button id="btn-currency-usd" type="button" class="btn btn-sm">美元 (USD $)</button>
+          </div>
+          <div class="field-hint">切换币种自动按参考汇率换算，也可直接输入贵司真实月综合成本：</div>
+          <input id="input-monthly-cost" type="number" class="input-control" min="400" max="350000" step="500" value="18000">
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label>当前团队 AI 使用形态</label>
+          </div>
+          <div class="segmented-3" role="radiogroup" aria-label="当前 AI 使用形态">
+            <label class="radio-pill" for="ai-mode-oa">
+              <input id="ai-mode-oa" type="radio" name="ai-usage-mode" value="none_oa_chat">
+              <span>
+                <span class="radio-pill-title">传统 OA + 微信/企微群人工接力</span>
+                <span class="radio-pill-desc">靠人工拉群、表格汇总与层层签字推进</span>
+              </span>
+            </label>
+            <label class="radio-pill" for="ai-mode-copilot">
+              <input id="ai-mode-copilot" type="radio" name="ai-usage-mode" value="personal_copilot_silo" checked>
+              <span>
+                <span class="radio-pill-title">个人 Copilot / 独立对话框孤岛使用</span>
+                <span class="radio-pill-desc">单人写方案快，但草稿不入业务对象库、涌入主管审批队</span>
+              </span>
+            </label>
+            <label class="radio-pill" for="ai-mode-scripts">
+              <input id="ai-mode-scripts" type="radio" name="ai-usage-mode" value="partial_workflow_scripts">
+              <span>
+                <span class="radio-pill-title">局部轻量工作流脚本（未建业务对象底座）</span>
+                <span class="radio-pill-desc">已有部分自动提醒或报表脚本，跨岗仍断层</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Diagnostic Board -->
+      <section aria-label="诊断结果与高管导出面板">
+        <!-- Honest POC Banner -->
+        <aside id="poc-recommendation-banner" class="poc-banner is-hidden" role="status" aria-live="polite">
+          <h3 id="poc-banner-title">无需上重型组织操作系统，建议直接用 Dify / Coze / n8n 轻量提效</h3>
+          <p id="poc-banner-body"></p>
+        </aside>
+
+        <!-- KPI Strip -->
+        <div class="grid-4" aria-label="核心组织摩擦指标">
+          <div class="kpi-card kpi-card-danger">
+            <div class="kpi-label">年度隐性组织摩擦总成本</div>
+            <div id="kpi-total-friction" class="kpi-val">—</div>
+            <div id="kpi-payroll-share" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi-card kpi-card-warn">
+            <div class="kpi-label">折合隐性空转人力（FTE）</div>
+            <div id="kpi-lost-fte" class="kpi-val">—</div>
+            <div id="kpi-lost-hours" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi-card kpi-card-teal">
+            <div class="kpi-label">90 天年化释放估算区间</div>
+            <div id="kpi-90d-range" class="kpi-val">—</div>
+            <div id="kpi-90d-sub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">管理者有效管理跨度指数</div>
+            <div id="kpi-span-index" class="kpi-val">—</div>
+            <div id="kpi-health-grade" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <!-- Copilot Paradox Diagnostic -->
+        <article id="paradox-card" class="paradox-card section-gap" aria-label="个人 Copilot 提速悖论诊断">
+          <div class="flex-row">
+            <span id="paradox-badge" class="badge badge-danger">诊断状态</span>
+          </div>
+          <h2 id="paradox-title" class="paradox-title"></h2>
+          <p id="paradox-body" class="paradox-body"></p>
+        </article>
+
+        <!-- 4-Bucket Breakdown Table -->
+        <section class="panel section-gap" aria-labelledby="buckets-heading">
+          <h2 id="buckets-heading" class="panel-heading">
+            <span>二、四大透明组织摩擦成本分项拆解</span>
+            <span class="badge badge-accent">无黑箱加总</span>
+          </h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>隐性摩擦分项</th>
+                  <th>年度损耗估值</th>
+                  <th>占比</th>
+                  <th>年损耗工时</th>
+                  <th>核心机制与驱动因素</th>
+                </tr>
+              </thead>
+              <tbody id="buckets-tbody"></tbody>
+            </table>
+          </div>
+          <div id="methodology-disclaimer" class="disclaimer-box"></div>
+        </section>
+
+        <!-- Vector SVG Stage -->
+        <section class="panel section-gap" aria-labelledby="svg-heading">
+          <h2 id="svg-heading" class="panel-heading">
+            <span>三、董事会汇报用 760×340 矢量瓶颈诊断图（可直接下载 SVG / A4 打印）</span>
+            <span class="badge badge-teal">纯矢量 XML · 零外链</span>
+          </h2>
+          <div id="wait-cost-svg-stage" class="svg-stage" aria-label="组织等待成本矢量图预览"></div>
+        </section>
+
+        <!-- Export Panel -->
+        <section class="panel section-gap" aria-labelledby="export-heading">
+          <h2 id="export-heading" class="panel-heading">
+            <span>四、一键导出高管诊断简报（Markdown / JSON / SVG / A4 打印）</span>
+          </h2>
+          <div class="btn-row no-print">
+            <button id="btn-download-svg" type="button" class="btn btn-teal">下载矢量图 (.svg)</button>
+            <button id="btn-download-md" type="button" class="btn btn-primary">下载高管简报 (.md)</button>
+            <button id="btn-download-json" type="button" class="btn">下载结构化数据 (.json)</button>
+            <button id="btn-copy-export" type="button" class="btn">复制当前预览</button>
+            <button id="btn-print-report" type="button" class="btn">A4 打印 / 另存 PDF</button>
+          </div>
+          <div id="wait-cost-status" class="status-line" role="status" aria-live="polite"></div>
+
+          <div class="tab-bar no-print section-gap" role="tablist">
+            <button id="tab-export-md" type="button" class="tab-btn tab-btn-active" role="tab">高管 Markdown 简报</button>
+            <button id="tab-export-json" type="button" class="tab-btn" role="tab">结构化 JSON 报告</button>
+          </div>
+
+          <div id="panel-export-md">
+            <pre id="code-export-md" class="code-preview"></pre>
+          </div>
+          <div id="panel-export-json" class="is-hidden">
+            <pre id="code-export-json" class="code-preview"></pre>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>NexusClaw Executive Org-OS Studio v10 · Tool #21 组织等待成本与人效损耗诊断计算器 · 100% 本地离线运行</span>
+      <span><a href="./index.html">返回组织重构总控台</a> · <a href="./human-relay-vs-ai-org-simulator.html">下一步：进入 Tool #22 实时组织流转沙盘</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/wait-cost-ui.mjs"></script>
+</body>
+</html>

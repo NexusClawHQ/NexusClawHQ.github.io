@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool #22：人类串联组织 vs AI 原生自主流转实时沙盘模拟器 | NexusClaw Executive Org-OS Studio v10</title>
+  <meta name="description" content="面向 CEO、COO 与企业运营负责人的三模式组织流转实时沙盘：基于定制家居、医疗设备区域数仓、非标报价审批与关键员工离职接盘四大真实脱敏原型，并排对比传统 OA 群聊、个人 Copilot 孤岛与 NexusClaw 业务对象自主流转，支持分步回放与高危异常人工接管验证。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v10/human-relay-vs-ai-org-simulator.html">
+  <link rel="stylesheet" href="./shared/tools-v10.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool #22：人类串联组织 vs AI 原生自主流转实时沙盘模拟器",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "isAccessibleForFree": true,
+    "description": "离线三模式组织流转对比沙盘，覆盖定制家居全链、医疗设备多区域数仓异动、非标报价审批与关键人员离职无损接盘四大原型，支持分步回放、异常注入人工熔断验证与 760×360 矢量时间轴导出。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Org-OS Studio v10 · Tool #22</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">← 组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">Org-OS 白皮书</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="./index.html">组织重构总控台</a>
+        <a class="nav-link" href="./org-wait-cost-calculator.html">Tool #21 等待成本计算器</a>
+        <a class="nav-link" href="./human-relay-vs-ai-org-simulator.html" aria-current="page">Tool #22 组织流转沙盘</a>
+        <a class="nav-link" href="../tools-v9/index.html">Tools #1–#20 工程工具箱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <span class="editorial-kicker">Interactive Org-Flow Sandbox · Tool #22 · 100% Offline</span>
+      <h1 class="page-title">人类串联组织 vs AI 原生自主流转实时沙盘模拟器</h1>
+      <p class="page-lead">
+        同一笔订单、同一次业绩异动、同一次核心骨干休假接盘，在 <strong>传统 OA + 微信群聊</strong>、<strong>个人 Copilot / Dify 孤岛工具</strong> 与 <strong>NexusClaw 业务对象底座 + 数字员工自主流转</strong> 三种组织架构下究竟差在哪里？点击下方场景即可分步回放，并可随时注入「高风险业务异常」检验系统如何在越权瞬间自动刹车并移交人类决策。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前处于 <strong>25 人以下初创期</strong>、仅验证 <strong>1–2 周内部概念原型（POC）</strong> 或个人问答任务，直接用 <strong>Dify / Coze / n8n</strong> 搭建单点工作流上线更快、维护更轻。本沙盘展示的是跨多部门接力、权限隔离、多级审批与关键员工异动场景下的组织级结构差异。
+    </aside>
+
+    <!-- Scenario Selector Panel -->
+    <section class="panel no-print" aria-label="业务场景选择">
+      <h2 class="panel-heading">
+        <span>一、选择 4 大真实企业脱敏协同原型</span>
+        <span id="scen-reference-note" class="badge badge-accent">脱敏业务原型</span>
+      </h2>
+      <div class="grid-4">
+        <button id="scen-btn-furniture" type="button" class="btn btn-preset">
+          1. 定制家居全链（导购→VR精修→归档→AI视频售后）
+        </button>
+        <button id="scen-btn-medical" type="button" class="btn btn-preset">
+          2. 医疗设备区域业绩异动（数仓→分权诊断→一线建议）
+        </button>
+        <button id="scen-btn-quote" type="button" class="btn btn-preset">
+          3. 非标报价与阶梯折扣审批（常规自动 vs 超限冒泡）
+        </button>
+        <button id="scen-btn-turnover" type="button" class="btn btn-preset">
+          4. 关键老员工离职 / 休假接盘（5 分钟全链无损接管）
+        </button>
+      </div>
+      <div class="field section-gap">
+        <label for="scen-select">场景下拉快捷切换</label>
+        <select id="scen-select" class="input-control">
+          <option value="custom_furniture_order_aftersales">定制家居全链（基于某头部定制家居企业脱敏原型）</option>
+          <option value="medical_bi_regional_alert">医疗设备区域业绩异动（基于某医疗设备企业脱敏原型）</option>
+          <option value="nonstandard_quote_approval">非标报价与阶梯折扣审批（常规放行 vs 超限例外冒泡）</option>
+          <option value="key_staff_turnover_handover">关键老员工离职 / 休假接盘（业务对象 5 分钟无损接管）</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Replay Transport & Exception Injection Bar -->
+    <section class="sim-toolbar section-gap no-print" aria-label="沙盘回放与异常注入控制栏">
+      <div class="btn-row">
+        <button id="btn-sim-step" type="button" class="btn btn-primary">单步推进 (Step)</button>
+        <button id="btn-sim-play" type="button" class="btn btn-teal">自动播放 (Play)</button>
+        <button id="btn-sim-reset" type="button" class="btn">重置起点 (Reset)</button>
+        <button id="btn-sim-full" type="button" class="btn">直达全链全景</button>
+        <span id="step-indicator" class="step-indicator">推演进度：Step 5 / 5</span>
+      </div>
+      <label id="exception-toggle-label" class="exception-toggle-box" for="toggle-exception">
+        <input id="toggle-exception" type="checkbox">
+        <span>注入高风险业务异常（测试自动刹车、人类例外接管与回滚票据）</span>
+      </label>
+    </section>
+
+    <!-- Top KPI Strip -->
+    <section class="grid-4 section-gap" aria-label="核心对比指标">
+      <div class="kpi-card kpi-card-teal">
+        <div class="kpi-label">消除人类排队等待时间</div>
+        <div id="sim-kpi-wait-saved" class="kpi-val">—</div>
+        <div id="sim-kpi-wait-pct" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">跨岗上下文保留率跃升</div>
+        <div id="sim-kpi-context-lift" class="kpi-val">—</div>
+        <div id="sim-kpi-context-sub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card kpi-card-warn">
+        <div class="kpi-label">人类无谓催办与打断</div>
+        <div id="sim-kpi-interruptions" class="kpi-val">—</div>
+        <div id="sim-kpi-interruptions-sub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card kpi-card-danger">
+        <div class="kpi-label">例外可控边界状态</div>
+        <div id="sim-kpi-boundary" class="kpi-val">—</div>
+        <div id="sim-kpi-boundary-sub" class="kpi-sub">—</div>
+      </div>
+    </section>
+
+    <!-- Structured Escalation & Rollback Ticket (shown when Exception is active in Mode C) -->
+    <aside id="escalation-ticket-box" class="escalation-ticket section-gap is-hidden" role="status" aria-live="polite">
+      <h3 id="ticket-title">高危异常已拦截：已暂停下游写回并移交人类决策</h3>
+      <p id="ticket-summary"></p>
+      <div class="ticket-grid">
+        <div class="ticket-kv">
+          <span class="ticket-k">锁定业务对象编号</span>
+          <span id="ticket-obj-id" class="ticket-v">—</span>
+        </div>
+        <div class="ticket-kv">
+          <span class="ticket-k">指定人类审批角色</span>
+          <span id="ticket-approver" class="ticket-v">—</span>
+        </div>
+        <div class="ticket-kv">
+          <span class="ticket-k">预留一键回滚票据</span>
+          <span id="ticket-rollback-id" class="ticket-v">—</span>
+        </div>
+      </div>
+      <ul id="ticket-evidence-list" class="clean-list"></ul>
+    </aside>
+
+    <!-- 3-Mode Side-by-Side Comparison Lanes -->
+    <section class="section-gap" aria-labelledby="lanes-heading">
+      <h2 id="lanes-heading" class="panel-title">二、三种组织运作模式实时并排推演</h2>
+      <div class="mode-grid">
+        <!-- Mode A -->
+        <article id="lane-a-card" class="mode-lane mode-lane-a">
+          <div class="flex-row">
+            <span class="badge badge-danger">Mode A</span>
+            <span id="lane-a-status" class="badge">—</span>
+          </div>
+          <h3 class="mode-title">传统人盯人 OA + 微信群聊</h3>
+          <div class="mode-metrics">
+            <div class="mini-stat">
+              <div class="mini-stat-label">有效作业时间</div>
+              <div id="lane-a-active" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类等待耗时</div>
+              <div id="lane-a-wait" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">上下文保留率</div>
+              <div id="lane-a-retention" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类打断次数</div>
+              <div id="lane-a-interrupts" class="mini-stat-val">—</div>
+            </div>
+          </div>
+          <ul id="lane-a-log" class="lane-log"></ul>
+        </article>
+
+        <!-- Mode B -->
+        <article id="lane-b-card" class="mode-lane mode-lane-b">
+          <div class="flex-row">
+            <span class="badge badge-warn">Mode B</span>
+            <span id="lane-b-status" class="badge">—</span>
+          </div>
+          <h3 class="mode-title">个人 Copilot / Dify 孤岛工具</h3>
+          <div class="mode-metrics">
+            <div class="mini-stat">
+              <div class="mini-stat-label">有效作业时间</div>
+              <div id="lane-b-active" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类等待耗时</div>
+              <div id="lane-b-wait" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">上下文保留率</div>
+              <div id="lane-b-retention" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类打断次数</div>
+              <div id="lane-b-interrupts" class="mini-stat-val">—</div>
+            </div>
+          </div>
+          <ul id="lane-b-log" class="lane-log"></ul>
+        </article>
+
+        <!-- Mode C -->
+        <article id="lane-c-card" class="mode-lane mode-lane-c">
+          <div class="flex-row">
+            <span class="badge badge-teal">Mode C</span>
+            <span id="lane-c-status" class="badge badge-ok">—</span>
+          </div>
+          <h3 class="mode-title">NexusClaw 业务对象底座 + 数字员工自主流转（人只做例外决策）</h3>
+          <div class="mode-metrics">
+            <div class="mini-stat">
+              <div class="mini-stat-label">有效作业时间</div>
+              <div id="lane-c-active" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类等待耗时</div>
+              <div id="lane-c-wait" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">上下文保留率</div>
+              <div id="lane-c-retention" class="mini-stat-val">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">人类打断次数</div>
+              <div id="lane-c-interrupts" class="mini-stat-val">—</div>
+            </div>
+          </div>
+          <ul id="lane-c-log" class="lane-log"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stage-by-Stage Table -->
+    <section class="panel section-gap" aria-labelledby="stage-table-heading">
+      <h2 id="stage-table-heading" class="panel-heading">
+        <span>三、逐阶段：有效作业 vs 人类等待、上下文留存与打断对照明细</span>
+        <span class="badge badge-accent">5 阶段全链追踪</span>
+      </h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>业务阶段与责任角色</th>
+              <th>Mode A · 传统 OA + 微信群聊</th>
+              <th>Mode B · 个人 Copilot / Dify 孤岛</th>
+              <th>Mode C · NexusClaw 业务对象底座</th>
+            </tr>
+          </thead>
+          <tbody id="stages-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 760x360 Comparison Timeline SVG -->
+    <section class="panel section-gap" aria-labelledby="sim-svg-heading">
+      <h2 id="sim-svg-heading" class="panel-heading">
+        <span>四、760×360 三模式时间轴对比矢量图（可下载 SVG / A4 汇报打印）</span>
+        <span class="badge badge-teal">XML 严格校验 · 零外链</span>
+      </h2>
+      <div id="org-sim-svg-stage" class="svg-stage" aria-label="组织流转时间轴矢量图预览"></div>
+    </section>
+
+    <!-- Export Panel -->
+    <section class="panel section-gap" aria-labelledby="sim-export-heading">
+      <h2 id="sim-export-heading" class="panel-heading">
+        <span>五、导出高管沙盘简报、对比矢量图与结构化推演轨迹</span>
+      </h2>
+      <div class="btn-row no-print">
+        <button id="btn-sim-dl-svg" type="button" class="btn btn-teal">下载对比时间轴 (.svg)</button>
+        <button id="btn-sim-dl-md" type="button" class="btn btn-primary">下载高管简报 (.md)</button>
+        <button id="btn-sim-dl-json" type="button" class="btn">下载推演轨迹 (.json)</button>
+        <button id="btn-sim-copy" type="button" class="btn">复制当前预览</button>
+        <button id="btn-sim-print" type="button" class="btn">A4 打印 / 另存 PDF</button>
+      </div>
+      <div id="org-sim-status" class="status-line" role="status" aria-live="polite"></div>
+
+      <div class="tab-bar no-print section-gap" role="tablist">
+        <button id="tab-sim-md" type="button" class="tab-btn tab-btn-active" role="tab">高管 Markdown 简报</button>
+        <button id="tab-sim-json" type="button" class="tab-btn" role="tab">JSON 推演轨迹</button>
+      </div>
+
+      <div id="panel-sim-md">
+        <pre id="code-sim-md" class="code-preview"></pre>
+      </div>
+      <div id="panel-sim-json" class="is-hidden">
+        <pre id="code-sim-json" class="code-preview"></pre>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Executive Org-OS Studio v10 · Tool #22 人类串联组织 vs AI 原生自主流转实时沙盘 · 100% 本地离线运行</span>
+      <span><a href="./index.html">返回组织重构总控台</a> · <a href="./org-wait-cost-calculator.html">返回 Tool #21 等待成本计算器</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/org-sim-ui.mjs"></script>
+</body>
+</html>

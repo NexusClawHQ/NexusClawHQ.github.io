@@ -412,6 +412,37 @@ a:hover {
   color: var(--ink-muted);
 }
 
+.tier-banner {
+  margin: 2.5rem 0 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+}
+
+.tier-banner-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  margin-bottom: 0.3rem;
+}
+
+.tier-banner h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.38rem;
+  color: var(--ink-primary);
+}
+
+.tier-banner p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

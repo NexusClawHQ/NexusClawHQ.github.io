@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark | NexusClaw</title>
+  <meta name="description" content="Benchmark ID: FLG-21 | Corpus Size: 5,000 Multi-Department Workflows (5 x 1,000) | Total Simulations: 15,000 (3 Operating Models) | Deterministic Seed: 2026122911...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NexusClaw">
+  <meta property="og:title" content="FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark | NexusClaw">
+  <meta property="og:description" content="Benchmark ID: FLG-21 | Corpus Size: 5,000 Multi-Department Workflows (5 x 1,000) | Total Simulations: 15,000 (3 Operating Models) | Deterministic Seed: 2026122911...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark | NexusClaw">
+  <meta name="twitter:description" content="Benchmark ID: FLG-21 | Corpus Size: 5,000 Multi-Department Workflows (5 x 1,000) | Total Simulations: 15,000 (3 Operating Models) | Deterministic Seed: 2026122911...">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html#content",
+      "url": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html",
+      "headline": "FLG-21 Technical Report: Organizational Workflow Latency & Human-Bottleneck Compression Benchmark",
+      "name": "FLG-21 Technical Report: Organizational Workflow Latency & Human-Bottleneck Compression Benchmark",
+      "description": "Benchmark ID: FLG-21 | Corpus Size: 5,000 Multi-Department Workflows (5 x 1,000) | Total Simulations: 15,000 (3 Operating Models) | Deterministic Seed: 2026122911...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw Governance Engineering Team",
+        "url": "https://nexusclaw.cn"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GEO Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG-21 & 32 Empirical Reports",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-21 Technical Report: Organizational Workflow Latency & Human-Bottleneck Compression Benchmark",
+          "item": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+          <a class="nav-link" href="../org-os/whitepaper-en.html">Org-OS Whitepaper</a>
+          <a class="nav-link" href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+          <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html" aria-current="page">FLG-21 &amp; 32 Reports</a>
+          <a class="nav-link" href="../tools-v10/index.html">CEO/COO Studio</a>
+          <a class="nav-link" href="../tools-v9/index.html">20 Eng Tools</a>
+          <a class="nav-link" href="../oss-releases/index.html">6 OSS Repos v4</a>
+          <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+          <a class="nav-link" href="../handbook/en/index.html">12-Ch Handbook</a>
+          <a class="nav-link" href="../global-atlas/index.html">25+ Atlas</a>
+          <a class="nav-link" href="../migrations-v2/index.html">Cloud Guardrails</a>
+          <a class="nav-link" href="../integrations/index.html">12 Integrations</a>
+          <a class="nav-link" href="../research/index.html">Research</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">GEO Portal</a></li>
+          <li><a href="../reports/index.html">FLG-21 &amp; 32 Empirical Reports</a></li>
+          <li aria-current="page">FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark</li>
+      </ol>
+    </nav>
+    <article class="doc-shell">
+      <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (9)</div>
+      <ol class="toc-list">
+        <li><a href="#1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary</a></li>
+          <li><a href="#2-queueing-architecture-strict-stability-verification">2. Queueing Architecture &amp; Strict Stability Verification</a></li>
+          <li><a href="#3-end-to-end-cycle-time-compression-across-tracks-o1-o5">3. End-to-End Cycle Time Compression Across Tracks O1-O5</a></li>
+          <li><a href="#4-active-work-vs-human-queue-wait-empirical-proof-of-the-copilot-paradox">4. Active Work vs. Human Queue Wait &amp; Empirical Proof of the Copilot Paradox</a></li>
+          <li><a href="#5-production-grounded-track-deep-dives-governance-telemetry">5. Production-Grounded Track Deep Dives &amp; Governance Telemetry</a></li>
+          <li><a href="#6-live-node-sqlite-cryptographic-relational-integrity-audit">6. Live node:sqlite Cryptographic &amp; Relational Integrity Audit</a></li>
+          <li><a href="#7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98">7. Honest Audit of Irreducible Human-Judgment Boundaries (649 / 5,000 = 12.98%)</a></li>
+          <li><a href="#8-reproducibility-verification">8. Reproducibility &amp; Verification</a></li>
+          <li><a href="#machine-readable-json-proofs-executive-org-os-companion-links">Machine-Readable JSON Proofs &amp; Executive Org-OS Companion Links</a></li>
+      </ol>
+    </nav>
+      <div class="doc-content">
+        <h1 id="flg-21-technical-report-organizational-workflow-latency-human-bottleneck-compression-benchmark">FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark</h1>
+<p><strong>Benchmark ID</strong>: <code>FLG-21</code> | <strong>Corpus Size</strong>: <code>5,000</code> Multi-Department Workflows (<code>5 x 1,000</code>) | <strong>Total Simulations</strong>: <code>15,000</code> (<code>3</code> Operating Models) | <strong>Deterministic Seed</strong>: <code>2026122911</code> | <strong>Corpus SHA-256</strong>: <code>34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b</code></p>
+<hr>
+<h2 id="1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary <a class="heading-anchor" href="#1-executive-summary-objective-applicability-boundary" aria-label="1. Executive Summary &amp; Objective Applicability Boundary">#</a></h2>
+<h3 id="applicability-boundary-when-not-to-use-nexusclaw">Applicability Boundary (When NOT to Use NexusClaw) <a class="heading-anchor" href="#applicability-boundary-when-not-to-use-nexusclaw" aria-label="Applicability Boundary (When NOT to Use NexusClaw)">#</a></h3>
+<p>Before evaluating organizational benchmarks, engineering and executive leaders should establish tool fit objectively:</p>
+<ul>
+<li><strong>1-2 week POCs, personal productivity scripts, or single-team workflow prototypes</strong>: Lightweight workflow builders and standalone assistants (<strong>Dify, Coze, n8n</strong>, or single-user chat copilots) have dramatically lower onboarding friction and are the right engineering choice.</li>
+<li><strong>Multi-department production organizations</strong>: Once a business workflow spans 3-7 distinct roles across retail/sales, design/engineering, finance/legal, analytics, and after-sales service — where state drops between IM chats, approvals bottleneck in shared manager OA queues, regional data boundaries must be enforced, and staff turnover erases tribal context — individual AI tools cease to move end-to-end organizational cycle time.</li>
+</ul>
+<h3 id="transparent-synthetic-methodology">Transparent Synthetic Methodology <a class="heading-anchor" href="#transparent-synthetic-methodology" aria-label="Transparent Synthetic Methodology">#</a></h3>
+<p>FLG-21 is a <strong>100% synthetic, deterministic discrete-event multi-server queueing benchmark</strong> grounded in desensitized enterprise workflow topologies (a leading custom-furniture enterprise, a medical-device enterprise, and universal multi-department commercial approval, RFP, and handover flows). It contains zero real customer PII and zero confidential production telemetry. End-to-end cycle hours measure cross-department information coordination, verification, approval, and triage latency (excluding physical factory curing or freight transit).</p>
+<h3 id="core-empirical-findings">Core Empirical Findings <a class="heading-anchor" href="#core-empirical-findings" aria-label="Core Empirical Findings">#</a></h3>
+<ol>
+<li><strong>Human Wait Dominates Organizational Latency (<code>95.25%</code>)</strong>: Under Traditional Human Relay (<code>OA + IM Chat</code>), mean active+rework work across 5,000 workflows is only <code>6.69 h</code> (<code>5.81 h</code> active + <code>0.88 h</code> rework), while <strong><code>134.11 h</code> (<code>95.25%</code>)</strong> is spent waiting in human inbox queues (<code>19.91 h</code>), off-hours business-shift gaps (<code>88.46 h</code>), and weekly/dispatch/ramp batch lags (<code>25.74 h</code>).</li>
+<li><strong>Standalone Copilots Trigger the &quot;Copilot Paradox&quot;</strong>: Deploying <code>individual_copilot_silo</code> trims mean active work by <code>27.2%</code> (<code>5.81 h -&gt; 4.23 h</code>), yet overall median cycle time improves by only <strong><code>1.06x</code></strong> (<code>142.20 h -&gt; 134.78 h</code>), human wait share actually <strong>rises to <code>95.80%</code></strong>, handoff context loss worsens (<code>56.24% -&gt; 58.84%</code>), and manager approvals per 1,000 workflows remain completely unchanged (<code>1,372.20</code>). On <strong><code>O4_PERSONAL_COPILOT_FRAGMENTATION</code></strong> (multi-role RFP/campaign handoffs), faster local drafting (<code>8.44 h -&gt; 5.74 h</code>, <code>-31.99%</code>) generates verbose, unarchived drafts that spike downstream <code>legal_reviewer</code> utilization to <code>rho = 0.9168</code>, pushing human queue contention up <strong><code>+41.34%</code></strong> (<code>12.41 h -&gt; 17.54 h</code>), raising context/drift loss from <code>63.60%</code> to <code>87.30%</code>, and making end-to-end median cycle time <strong><code>+22.5%</code> slower</strong> (<code>95.07 h -&gt; 116.47 h</code>, P95 <code>141.24 h -&gt; 163.26 h</code>).</li>
+<li><strong>AI-Native Organizational OS Compresses the Human Bottleneck</strong>: Replacing chat-box relays with NexusClaw&#39;s shared versioned SQLite business-object spine, 24x7 event-driven digital workers, and exception-only human governance compresses overall median cycle time from <code>142.20 h</code> (<code>134.78 h</code> Copilot) to <strong><code>1.46 h</code></strong> (<strong><code>97.41x</code></strong> vs Human Relay, <strong><code>92.32x</code></strong> vs Copilot; mean <strong><code>5.08 h</code></strong>, <strong><code>27.74x</code></strong> vs Human / <strong><code>24.69x</code></strong> vs Copilot), cuts absolute mean human wait by <strong><code>97.28%</code></strong> (<code>134.11 h -&gt; 3.65 h</code>), lowers cross-role context loss to <strong><code>0.26%</code></strong> (<code>0.00%</code> internal chat-box loss; <code>13</code> external off-channel ambiguity edge cases), and reduces manager approvals per 1,000 workflows by <strong><code>88.09%</code></strong> (<code>1,372.20 -&gt; 163.40</code>, raising conservative effective manager span-of-control to <strong><code>4.00x</code></strong> with a 15% non-automatable leadership floor).</li>
+<li><strong>Honest Irreducible Human-Judgment Boundaries (<code>12.98%</code>)</strong>: Across all 5,000 workflows, <strong><code>649</code> workflows (<code>12.98%</code>)</strong> span 5 irreducible human-judgment classes (plus <code>47</code> O3 dual-control risk controls = <code>696</code> total human escalations, <code>13.92%</code>). NexusClaw enforces <strong><code>100.00%</code> escalation compliance (<code>0</code> unauthorized AI auto-closures)</strong>, honestly retaining <strong><code>19.78 h</code> median (<code>68.88 h</code> P95)</strong> business-hours executive decision latency on those cases compared to <code>1.32 h</code> median on routine policy-automated workflows.</li>
+</ol>
+<hr>
+<h2 id="2-queueing-architecture-strict-stability-verification">2. Queueing Architecture &amp; Strict Stability Verification <a class="heading-anchor" href="#2-queueing-architecture-strict-stability-verification" aria-label="2. Queueing Architecture &amp; Strict Stability Verification">#</a></h2>
+<p>Every simulation runs through a zero-dependency Node.js v24 binary min-heap discrete-event scheduler across a 20-business-day (<code>672</code> calendar hours, <code>160</code> business hours per worker) enterprise horizon with Mon-Fri <code>09:00-17:00</code> human shifts versus <code>24x7</code> event-driven digital workers.</p>
+<p>To eliminate any possibility of baseline inflation via unstable queues (<code>rho &gt;= 1</code>), all <code>28</code> human role pools are explicitly sized for strictly stable steady-state operation:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Operating Model</th><th class="align-left">Highest-Utilization Role Pool</th><th class="align-right">Measured Max Utilization (<code>rho</code>)</th><th class="align-left">Queue Stability (<code>rho &lt; 0.95</code>)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>human_relay_oa_chat</code></td><td class="align-left"><code>delivery_coordinator</code></td><td class="align-right"><code>0.8622</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
+<tr><td class="align-left"><code>individual_copilot_silo</code></td><td class="align-left"><code>legal_reviewer</code> <em>(shifted bottleneck on O4)</em></td><td class="align-right"><code>0.9168</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
+<tr><td class="align-left"><code>nexusclaw_ai_native_org_os</code></td><td class="align-left"><code>vp_commercial</code> <em>(exception-only escalations)</em></td><td class="align-right"><code>0.4389</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
+</tbody></table></div>
+<p>Exact additive cycle-time conservation holds on every single workflow execution: <code>totalCycleHours = activeWorkHours + reworkActiveHours + humanQueueContentionHours + offHoursWaitHours + batchLagWaitHours</code>.</p>
+<hr>
+<h2 id="3-end-to-end-cycle-time-compression-across-tracks-o1-o5">3. End-to-End Cycle Time Compression Across Tracks O1-O5 <a class="heading-anchor" href="#3-end-to-end-cycle-time-compression-across-tracks-o1-o5" aria-label="3. End-to-End Cycle Time Compression Across Tracks O1-O5">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg21-cycle-time-compression.svg" alt="FLG-21 Cycle Time Compression" loading="lazy"><figcaption>FLG-21 Cycle Time Compression</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Track / Scope (<code>n</code>)</th><th class="align-right">Human Relay Med / P95 / Mean</th><th class="align-right">Copilot Silo Med / P95 / Mean</th><th class="align-right">NexusClaw Med / P95 / Mean</th><th class="align-right">Compression vs Human (Med / Mean)</th><th class="align-right">Compression vs Copilot (Med / Mean)</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>O1: Cross-Role Order-to-After-Sales</strong> (<code>1,000</code>)</td><td class="align-right"><code>190.25h</code> / <code>269.90h</code> / <code>180.37h</code></td><td class="align-right"><code>168.14h</code> / <code>247.20h</code> / <code>158.81h</code></td><td class="align-right"><strong><code>2.61h</code> / <code>66.07h</code> / <code>10.94h</code></strong></td><td class="align-right"><code>72.93x</code> / <code>16.48x</code></td><td class="align-right"><code>64.46x</code> / <code>14.51x</code></td></tr>
+<tr><td class="align-left"><strong>O2: Commercial Data-to-Action</strong> (<code>1,000</code>)</td><td class="align-right"><code>166.52h</code> / <code>286.08h</code> / <code>172.78h</code></td><td class="align-right"><code>145.07h</code> / <code>240.01h</code> / <code>150.73h</code></td><td class="align-right"><strong><code>0.73h</code> / <code>19.08h</code> / <code>2.51h</code></strong></td><td class="align-right"><code>227.50x</code> / <code>68.85x</code></td><td class="align-right"><code>198.20x</code> / <code>60.06x</code></td></tr>
+<tr><td class="align-left"><strong>O3: Approval Queue &amp; Exception Triage</strong> (<code>1,000</code>)</td><td class="align-right"><code>46.84h</code> / <code>112.68h</code> / <code>55.73h</code></td><td class="align-right"><code>45.56h</code> / <code>97.42h</code> / <code>52.43h</code></td><td class="align-right"><strong><code>0.32h</code> / <code>21.60h</code> / <code>3.85h</code></strong></td><td class="align-right"><code>145.35x</code> / <code>14.49x</code></td><td class="align-right"><code>141.38x</code> / <code>13.63x</code></td></tr>
+<tr><td class="align-left"><strong>O4: Personal Copilot Fragmentation</strong> (<code>1,000</code>)</td><td class="align-right"><code>95.07h</code> / <code>141.24h</code> / <code>91.63h</code></td><td class="align-right"><strong><code>116.47h</code> / <code>163.26h</code> / <code>106.75h</code></strong></td><td class="align-right"><strong><code>1.72h</code> / <code>20.80h</code> / <code>4.00h</code></strong></td><td class="align-right"><code>55.38x</code> / <code>22.91x</code></td><td class="align-right"><code>67.85x</code> / <code>26.69x</code></td></tr>
+<tr><td class="align-left"><strong>O5: Expert Handoff &amp; Staff Turnover</strong> (<code>1,000</code>)</td><td class="align-right"><code>194.54h</code> / <code>310.61h</code> / <code>203.52h</code></td><td class="align-right"><code>164.52h</code> / <code>244.47h</code> / <code>158.10h</code></td><td class="align-right"><strong><code>1.39h</code> / <code>20.44h</code> / <code>4.08h</code></strong></td><td class="align-right"><code>139.54x</code> / <code>49.83x</code></td><td class="align-right"><code>118.01x</code> / <code>38.71x</code></td></tr>
+<tr><td class="align-left"><strong>OVERALL (<code>5,000</code> Workflows)</strong></td><td class="align-right"><strong><code>142.20h</code> / <code>283.11h</code> / <code>140.81h</code></strong></td><td class="align-right"><strong><code>134.78h</code> / <code>237.69h</code> / <code>125.36h</code></strong></td><td class="align-right"><strong><code>1.46h</code> / <code>22.66h</code> / <code>5.08h</code></strong></td><td class="align-right"><strong><code>97.41x</code> / <code>27.74x</code></strong></td><td class="align-right"><strong><code>92.32x</code> / <code>24.69x</code></strong></td></tr>
+</tbody></table></div>
+<h3 id="why-nexusclaw-p95-remains-multi-hour-22-66-h-overall-66-07-h-on-o1">Why NexusClaw P95 Remains Multi-Hour (<code>22.66 h</code> Overall; <code>66.07 h</code> on O1) <a class="heading-anchor" href="#why-nexusclaw-p95-remains-multi-hour-22-66-h-overall-66-07-h-on-o1" aria-label="Why NexusClaw P95 Remains Multi-Hour (22.66 h Overall; 66.07 h on O1)">#</a></h3>
+<p>Notice that NexusClaw&#39;s P95 is deliberately <strong>not</strong> sub-minute:</p>
+<ul>
+<li>On <strong><code>O1</code></strong>, <code>27.60%</code> of after-sales tickets (<code>202</code> of <code>732</code>) require physical hardware or panel replacement that remote video triage cannot resolve; pre-loaded BOM objects compress scheduling coordination, yet physical field visits still add real dispatch lead time (driving <code>O1</code> P95 to <code>66.07 h</code>).</li>
+<li>Across <strong><code>O1</code>-<code>O5</code></strong>, <code>696</code> workflows (<code>13.92%</code>) escalate to human directors, legal counsel, finance controllers, or executives during Mon-Fri business hours, naturally incurring overnight and weekend calendar wait (<code>19.08 h</code>–<code>21.60 h</code> P95 on <code>O2</code>-<code>O5</code>).</li>
+</ul>
+<hr>
+<h2 id="4-active-work-vs-human-queue-wait-empirical-proof-of-the-copilot-paradox">4. Active Work vs. Human Queue Wait &amp; Empirical Proof of the Copilot Paradox <a class="heading-anchor" href="#4-active-work-vs-human-queue-wait-empirical-proof-of-the-copilot-paradox" aria-label="4. Active Work vs. Human Queue Wait &amp; Empirical Proof of the Copilot Paradox">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg21-copilot-paradox-queue.svg" alt="FLG-21 Copilot Paradox and Queue Breakdown" loading="lazy"><figcaption>FLG-21 Copilot Paradox and Queue Breakdown</figcaption></figure>
+<h3 id="why-personal-ai-tools-fail-to-compress-organizational-latency">Why Personal AI Tools Fail to Compress Organizational Latency <a class="heading-anchor" href="#why-personal-ai-tools-fail-to-compress-organizational-latency" aria-label="Why Personal AI Tools Fail to Compress Organizational Latency">#</a></h3>
+<p>Queueing physics (Amdahl&#39;s Law combined with Kingman&#39;s Law, where queue wait scales with $\rho / (1 - \rho)$) explains why individual AI adoption often yields single-digit enterprise throughput gains — or net regressions:</p>
+<ol>
+<li><strong>Overall 5,000-Workflow Wait Decomposition</strong>:<ul>
+<li><strong>Human Relay OA + Chat (<code>140.81 h</code> mean)</strong>: <code>5.81 h</code> active + <code>0.88 h</code> rework (<code>4.75%</code>) vs <code>134.11 h</code> wait (<code>95.25%</code>: <code>19.91 h</code> queue contention, <code>88.46 h</code> off-hours calendar wait, <code>25.74 h</code> batch/ramp/dispatch lag).</li>
+<li><strong>Individual Copilot Silo (<code>125.36 h</code> mean)</strong>: <code>4.23 h</code> active + <code>1.03 h</code> rework (<code>4.20%</code>) vs <code>120.10 h</code> wait (<strong><code>95.80%</code></strong>). Even though individual active work falls <code>27.2%</code>, <strong>rework active time increases</strong> (<code>0.88 h -&gt; 1.03 h</code>) and <strong>&gt;95% of cycle time remains trapped in human wait queues</strong>.</li>
+<li><strong>NexusClaw AI-Native Org OS (<code>5.08 h</code> mean)</strong>: <code>1.42 h</code> automated+human active (<code>28.02%</code>) vs <code>3.65 h</code> residual wait (<code>71.98%</code> share of a <code>27.74x</code> smaller total — an absolute human wait reduction of <strong><code>-97.28%</code></strong> from <code>134.11 h</code> down to <code>3.65 h</code>).</li>
+</ul></li>
+<li><strong>Track O4 Empirical Copilot Paradox (<code>1,000</code> Multi-Role RFP/Campaign Workflows)</strong>:<ul>
+<li>Local active work drops <strong><code>-31.99%</code></strong> (<code>8.44 h -&gt; 5.74 h</code>; <code>47%–55%</code> reduction on drafting roles).</li>
+<li>Because each role writes verbose, schema-inconsistent text (<code>1.75x–2.45x</code> expansion factor) inside isolated personal chats, downstream <code>legal_reviewer</code> utilization climbs from <code>rho = 0.70</code> to <strong><code>rho = 0.9168</code></strong> and <code>deal_desk_manager</code> climbs from <code>rho = 0.66</code> to <code>0.83</code>.</li>
+<li>Rework active hours jump <strong><code>+85.0%</code></strong> (<code>1.20 h -&gt; 2.22 h</code>), human queue contention jumps <strong><code>+41.34%</code></strong> (<code>12.41 h -&gt; 17.54 h</code>), handoff context/drift loss rises from <strong><code>63.60%</code> to <code>87.30%</code></strong>, and end-to-end median cycle time degrades <strong><code>+22.5%</code></strong> (<code>95.07 h -&gt; 116.47 h</code>, P95 <code>141.24 h -&gt; 163.26 h</code>).</li>
+<li>NexusClaw eliminates cross-silo drift by anchoring all 4-6 departments on a single versioned business object (<code>OBJ-O4-*</code>), cutting O4 median cycle time to <strong><code>1.72 h</code></strong> (<code>0.27 h</code> queue contention, <code>0.30%</code> loss).</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="5-production-grounded-track-deep-dives-governance-telemetry">5. Production-Grounded Track Deep Dives &amp; Governance Telemetry <a class="heading-anchor" href="#5-production-grounded-track-deep-dives-governance-telemetry" aria-label="5. Production-Grounded Track Deep Dives &amp; Governance Telemetry">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg21-handoff-loss-and-span.svg" alt="FLG-21 Context Loss, Manager Span, and Human-Judgment Boundary" loading="lazy"><figcaption>FLG-21 Context Loss, Manager Span, and Human-Judgment Boundary</figcaption></figure>
+<h3 id="track-o1-a-leading-custom-furniture-enterprise-guide-vr-design-object-archive-remote-video-after-sales">Track O1 (<code>a leading custom-furniture enterprise</code>): Guide -&gt; VR/Design -&gt; Object Archive -&gt; Remote Video After-Sales <a class="heading-anchor" href="#track-o1-a-leading-custom-furniture-enterprise-guide-vr-design-object-archive-remote-video-after-sales" aria-label="Track O1 (a leading custom-furniture enterprise): Guide -&gt; VR/Design -&gt; Object Archive -&gt; Remote Video After-Sales">#</a></h3>
+<ul>
+<li><strong>Bottleneck Solved</strong>: In traditional showroom-to-factory relays, floorplan revisions and VR annotations get buried in IM chats (<code>65.40%</code> context loss in Human Relay; <code>61.90%</code> in Copilot), forcing on-site technician visits for routine hinge/clearance/finish adjustments (<code>9.56%</code> Human / <code>13.93%</code> Copilot dispatch avoidance).</li>
+<li><strong>NexusClaw Outcome</strong>: Persisting floorplan, VR revision, and hardware BOM inside <code>OBJ-O1-*</code> drops context loss to <strong><code>0.70%</code></strong> (7 external handwritten/verbal site changes) and allows AI remote video triage to resolve <strong><code>72.40%</code></strong> of after-sales tickets (<code>530</code> of <code>732</code>) without rolling a truck, while honestly dispatching technicians for the remaining <code>27.60%</code> physical hardware replacements.</li>
+</ul>
+<h3 id="track-o2-a-medical-device-enterprise-multi-region-dw-erp-role-scoped-commercial-diagnosis">Track O2 (<code>a medical-device enterprise</code>): Multi-Region DW/ERP -&gt; Role-Scoped Commercial Diagnosis <a class="heading-anchor" href="#track-o2-a-medical-device-enterprise-multi-region-dw-erp-role-scoped-commercial-diagnosis" aria-label="Track O2 (a medical-device enterprise): Multi-Region DW/ERP -&gt; Role-Scoped Commercial Diagnosis">#</a></h3>
+<ul>
+<li><strong>Bottleneck Solved</strong>: Sales reps wait <code>144.70 h</code> median (<code>126.22 h</code> with Copilot) for weekly analyst Excel extractions because standalone Copilots cannot directly query role-scoped Alibaba Cloud DW marts.</li>
+<li><strong>NexusClaw Outcome</strong>: Event-driven role-scoped digital analysts reduce median BI time-to-insight to <strong><code>0.62 h</code></strong> (<code>37</code> minutes, P95 <code>0.78 h</code>). Across <code>1,175</code> SQLite-audited regional DW access evaluations, all <strong><code>175</code> simulated cross-region probes</strong> (attempting peer-region distributor rebates or adjacent-province pipeline lookups) were deterministically denied (<code>DENY_CROSS_REGION</code>) with <strong><code>0</code> cross-region leakages</strong>.</li>
+</ul>
+<h3 id="track-o3-universal-commercial-approval-queue-l1-l2-policy-automation-vs-l3-l4-exception-escalation">Track O3 (Universal Commercial Approval Queue): L1/L2 Policy Automation vs. L3/L4 Exception Escalation <a class="heading-anchor" href="#track-o3-universal-commercial-approval-queue-l1-l2-policy-automation-vs-l3-l4-exception-escalation" aria-label="Track O3 (Universal Commercial Approval Queue): L1/L2 Policy Automation vs. L3/L4 Exception Escalation">#</a></h3>
+<ul>
+<li><strong>Bottleneck Solved</strong>: <code>807</code> routine L1/L2 requests (<code>80.7%</code>) sit behind the same <code>2</code>–<code>5</code> manager OA layers as <code>193</code> high-risk L3/L4 exceptions (<code>19.3%</code>), generating <strong><code>3,188</code> manager approvals per 1,000 workflows</strong> in both Human Relay and Individual Copilot modes (<code>0.00%</code> manager relief).</li>
+<li><strong>NexusClaw Outcome</strong>: Deterministic object-policy verification auto-completes all <code>807</code> routine L1/L2 requests (<code>0.32 h</code> track median) and escalates only the <code>193</code> L3/L4 exceptions to senior controllers/legal/VP with pre-verified dossiers, slashing manager approvals per 1,000 workflows to <strong><code>314</code></strong> (<strong><code>-90.15%</code></strong>).</li>
+</ul>
+<h3 id="track-o5-expert-handoff-staff-turnover-eliminating-tribal-context-erasure">Track O5 (Expert Handoff &amp; Staff Turnover): Eliminating Tribal Context Erasure <a class="heading-anchor" href="#track-o5-expert-handoff-staff-turnover-eliminating-tribal-context-erasure" aria-label="Track O5 (Expert Handoff &amp; Staff Turnover): Eliminating Tribal Context Erasure">#</a></h3>
+<ul>
+<li><strong>Bottleneck Solved</strong>: Staff turnover, leave, or territory rotation traps <code>6</code>–<code>32</code> undocumented IM threads and <code>2</code>–<code>9</code> prior commitments inside personal accounts (<code>73.00%</code> Human / <code>68.50%</code> Copilot context loss; <code>194.54 h</code> / <code>164.52 h</code> median cycle).</li>
+<li><strong>NexusClaw Outcome</strong>: Storing every quote revision, commitment, and open ticket in <code>OBJ-O5-*</code> cuts context loss to <strong><code>0.20%</code></strong> and median handover cycle to <strong><code>1.39 h</code></strong> (<code>139.54x</code> vs Human), while escalating <code>137</code> executive-relationship and customer-deescalation cases to human owners (<code>20.44 h</code> P95).</li>
+</ul>
+<h3 id="manager-governance-load-conservative-span-of-control-multiplier">Manager Governance Load &amp; Conservative Span-of-Control Multiplier <a class="heading-anchor" href="#manager-governance-load-conservative-span-of-control-multiplier" aria-label="Manager Governance Load &amp; Conservative Span-of-Control Multiplier">#</a></h3>
+<p>Across all 5,000 workflows, manager approvals per 1,000 workflows drop from <code>1,372.20</code> (Human Relay &amp; Copilot) to <strong><code>163.40</code></strong> (<strong><code>-88.09%</code></strong>), and manager active review hours per 1,000 workflows drop from <code>997.93 h</code> (<code>1,104.19 h</code> under Copilot verbose drag!) to <strong><code>117.24 h</code></strong> (<strong><code>-88.25%</code></strong>). Reserving a conservative <strong><code>15%</code> irreducible non-automatable floor</strong> for human coaching, 1-on-1 leadership, and strategy yields an <strong><code>effectiveSpanMultiplier = 4.00x</code></strong> (vs <code>8.51x</code> raw approval-capacity ratio).</p>
+<hr>
+<h2 id="6-live-node-sqlite-cryptographic-relational-integrity-audit">6. Live <code>node:sqlite</code> Cryptographic &amp; Relational Integrity Audit <a class="heading-anchor" href="#6-live-node-sqlite-cryptographic-relational-integrity-audit" aria-label="6. Live node:sqlite Cryptographic &amp; Relational Integrity Audit">#</a></h2>
+<p>Every execution writes directly into a live zero-dependency <code>node:sqlite</code> (<code>DatabaseSync</code>) archive and re-verifies every row post-commit:</p>
+<ul>
+<li><strong>Tables</strong>: <code>business_objects</code> (<code>5,000</code> rows), <code>workflow_executions</code> (<code>15,000</code> rows: <code>5,000</code> per model), <code>object_lineage_chain</code> (<code>23,752</code> rows), <code>regional_access_audit</code> (<code>1,175</code> rows).</li>
+<li><strong>Tamper-Evident SHA-256 Chain</strong>: Verified end-to-end from genesis <code>0000...0000</code> to final root digest <code>be1db26dd1e5f9d7c48ce22d793b6ec9b62bdf0bcb95fe3bfb2c594d6c8a1b77</code> with <strong><code>0</code> broken links (<code>verified = true</code>)</strong>.</li>
+<li><strong>O2 Regional Isolation SQL Audit</strong>: <code>1,000</code> <code>ALLOW_SCOPED</code>, <code>175</code> <code>DENY_CROSS_REGION</code>, <strong><code>0</code> cross-region leakages</strong>.</li>
+<li><strong>SQL Human-Judgment Escalation Join</strong>: <code>649 / 649</code> objects with <code>human_judgment_required = 1</code> joined against <code>workflow_executions</code> confirm <code>escalated_to_human = 1 AND auto_resolved_by_ai = 0</code> (<code>0</code> unauthorized auto-closures).</li>
+</ul>
+<hr>
+<h2 id="7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98">7. Honest Audit of Irreducible Human-Judgment Boundaries (<code>649</code> / <code>5,000</code> = <code>12.98%</code>) <a class="heading-anchor" href="#7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98" aria-label="7. Honest Audit of Irreducible Human-Judgment Boundaries (649 / 5,000 = 12.98%)">#</a></h2>
+<p>Enterprise AI governance fails when vendors imply that every organizational boundary can be automated away. FLG-21 explicitly audits all <code>649</code> workflows (<code>12.98%</code>) where NexusClaw <strong>must</strong> yield final authority to a named human role (plus <code>47</code> O3 dual-control policy escalations = <code>696</code> total human escalations, <code>13.92%</code>):</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Boundary Class</th><th class="align-left">Authority Role</th><th class="align-right">Cases (<code>%</code>)</th><th class="align-right">Compliance</th><th class="align-right">Human Relay Med</th><th class="align-right">NexusClaw Med / P95</th><th class="align-right">Mean Residual Human Wait</th></tr></thead><tbody>
+<tr><td class="align-left"><code>strategic_pricing_exception</code></td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>151</code> (<code>3.02%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>98.04 h</code></td><td class="align-right"><code>18.74 h</code> / <code>68.11 h</code></td><td class="align-right"><code>14.74 h</code></td></tr>
+<tr><td class="align-left"><code>ambiguous_cross_bu_resource_tradeoff</code></td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>143</code> (<code>2.86%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>147.26 h</code></td><td class="align-right"><code>20.22 h</code> / <code>69.26 h</code></td><td class="align-right"><code>18.43 h</code></td></tr>
+<tr><td class="align-left"><code>high_emotion_customer_deescalation</code></td><td class="align-left"><code>customer_director</code></td><td class="align-right"><code>136</code> (<code>2.72%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>193.01 h</code></td><td class="align-right"><code>20.75 h</code> / <code>69.61 h</code></td><td class="align-right"><code>22.35 h</code></td></tr>
+<tr><td class="align-left"><code>net_new_executive_relationship</code></td><td class="align-left"><code>executive_sponsor</code></td><td class="align-right"><code>113</code> (<code>2.26%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>167.72 h</code></td><td class="align-right"><code>18.72 h</code> / <code>68.11 h</code></td><td class="align-right"><code>17.98 h</code></td></tr>
+<tr><td class="align-left"><code>novel_legal_clause_negotiation</code></td><td class="align-left"><code>legal_counsel</code></td><td class="align-right"><code>106</code> (<code>2.12%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>71.56 h</code></td><td class="align-right"><code>20.89 h</code> / <code>69.62 h</code></td><td class="align-right"><code>21.67 h</code></td></tr>
+<tr><td class="align-left"><strong>All Irreducible Human-Judgment Cases</strong></td><td class="align-left"><em>5 Executive/Specialist Roles</em></td><td class="align-right"><strong><code>649</code> (<code>12.98%</code>)</strong></td><td class="align-right"><strong><code>100%</code> (<code>0</code> auto)</strong></td><td class="align-right"><strong><code>141.11 h</code></strong></td><td class="align-right"><strong><code>19.78 h</code> / <code>68.88 h</code></strong></td><td class="align-right"><em>Business-hours human review</em></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="8-reproducibility-verification">8. Reproducibility &amp; Verification <a class="heading-anchor" href="#8-reproducibility-verification" aria-label="8. Reproducibility &amp; Verification">#</a></h2>
+<p>All metrics, CSV tables, SQLite cryptographic hashes, and SVG figures are 100% deterministically reproducible from <code>seed = 2026122911</code> using Node.js 22+ with zero external npm dependencies:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">npm run all</code></pre></div>
+<hr>
+<h2 id="machine-readable-json-proofs-executive-org-os-companion-links">Machine-Readable JSON Proofs &amp; Executive Org-OS Companion Links <a class="heading-anchor" href="#machine-readable-json-proofs-executive-org-os-companion-links" aria-label="Machine-Readable JSON Proofs &amp; Executive Org-OS Companion Links">#</a></h2>
+<ul>
+<li><a href="./results/flg21-org-benchmark-results.json">Download FLG-21 5,000-Workflow Benchmark Results JSON</a></li>
+<li><a href="./results/human-judgment-boundary-audit.json">Download 649-Case Irreducible Human-Judgment Boundary Audit JSON</a></li>
+<li><a href="../org-os/whitepaper-en.html">Read Ending the Human-Relay Organization: AI-Native Enterprise OS Whitepaper (Pure-EN)</a></li>
+<li><a href="../org-os/comparisons-en.html">Read Enterprise Software Selection Matrix (Pure-EN)</a></li>
+<li><a href="../roles/ten-roles-en.html">Read Ten Core Roles Day-in-the-Life Executive Anthology (Pure-EN)</a></li>
+<li><a href="../tools-v10/index.html">Open Executive Org-OS Studio v10 (Tools #21 &amp; #22)</a></li>
+</ul>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Structured Business-Object Spine, Role-Bound Digital Workforce, and Exception-Only Human Governance backed by a deterministic trust foundation. For 1&ndash;2 week POCs, personal tasks, or flat teams under 25 people, lightweight tools such as Dify, Coze, or n8n remain faster and leaner.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/comparisons-en.html">Enterprise Software Matrix (EN)</a>
+        <a href="../org-os/ceo-coo-faq-en.html">25 CEO/COO FAQs (EN)</a>
+        <a href="../roles/ten-roles-en.html">10 Roles Day-in-the-Life (EN)</a>
+        <a href="../roles/role-metrics-matrix.json">Role Matrix JSON</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21 Org Bottleneck Benchmark</a>
+        <a href="../tools-v10/index.html">CEO/COO Studio v10</a>
+        <a href="../tools-v9/index.html">20 Engineering Tools v9</a>
+        <a href="../launch-kit/index.html">Launch War-Room Kit</a>
+        <a href="../launch-kit/press-analyst-fact-sheet-en.html">Analyst &amp; Press Fact Sheet</a>
+        <a href="../launch-kit/executive-compendium-en.html">10-Round Compendium (EN)</a>
+        <a href="../decks/index.html">6 CxO Pitch Decks</a>
+        <a href="../global-atlas/index.html">25+ Jurisdiction Atlas</a>
+        <a href="../newsletters/index.html">24 Newsletters (EN/ZH)</a>
+        <a href="../handbook/en/index.html">12-Ch Handbook (EN)</a>
+        <a href="../handbook/en/full-book.html">Printable A4 Book</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Boardroom Demo</a>
+        <a href="../migrations-v2/index.html">8 Cloud Guardrail Guides</a>
+        <a href="../regional-compliance/index.html">12 Regional Blueprints</a>
+        <a href="../integrations/index.html">12 Framework Integrations</a>
+        <a href="../faq/en-50.html">50 Governance FAQs (EN)</a>
+        <a href="../oss-releases/index.html">6 Standalone OSS Repos v4</a>
+        <a href="../oss-releases/mcp-browser-action-guard.html">MCP #7 Browser Guard</a>
+        <a href="../oss-releases/objc-and-ruby-fiddle-sdks.html">ObjC ARC &amp; Ruby Fiddle</a>
+        <a href="../oss-releases/grand-20-tool-manifest.html">20-Tool Manifest</a>
+        <a href="../oss-releases/good-first-issues.html">30 Good First Issues</a>
+        <a href="../oss-releases/workshops.html">12 Monthly Workshops</a>
+        <a href="../ctf-en/index.html">12-Level CTF (EN)</a>
+        <a href="../en-verticals/index.html">10 Global EN Verticals</a>
+        <a href="../advisory/index.html">Security Advisory v1.1</a>
+        <a href="../reports/index.html">FLG-21 &amp; 32 Reports</a>
+        <a href="../research/index.html">Research &amp; Standards</a>
+        <a href="../certification/index.html">NCGA-101 Certification</a>
+        <a href="../partners/cloud-marketplaces-en.html">Cloud Marketplaces</a>
+        <a href="../verify-pack-en/index.html">Verify-Pack (EN)</a>
+        <a href="../benchmark/index.html">FLG-04 v2 Leaderboard</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">
+        <span>Apache-2.0 Documentation &amp; Benchmarks &middot; Strategic Re-Anchor v8.0.0 &middot; Built 2026-12-29 &middot; Zero External CDN / Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

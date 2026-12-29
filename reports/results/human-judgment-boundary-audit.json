@@ -1,0 +1,120 @@
+{
+  "benchmarkId": "FLG-21",
+  "totalWorkflowsEvaluated": 5000,
+  "totalIrreducibleHumanJudgmentCases": 649,
+  "irreducibleHumanJudgmentSharePct": 12.98,
+  "additionalPolicyDualControlEscalations": 47,
+  "totalNexusHumanEscalations": 696,
+  "totalNexusHumanEscalationSharePct": 13.92,
+  "escalationComplianceRatePct": 100,
+  "unauthorizedAutoClosures": 0,
+  "latencyComparison": {
+    "automatedRoutineWorkflowsMedianHours": 1.32,
+    "irreducibleHumanJudgmentHumanRelayMedianHours": 141.11,
+    "irreducibleHumanJudgmentNexusMedianHours": 19.78,
+    "irreducibleHumanJudgmentNexusP95Hours": 68.88,
+    "honestTakeaway": "NexusClaw never auto-closes irreducible human-judgment workflows. It compresses surrounding data assembly and handoff latency, while honestly retaining business-hours human decision latency on all escalated boundary cases."
+  },
+  "boundaryClasses": {
+    "strategic_pricing_exception": {
+      "count": 151,
+      "shareOfAllWorkflowsPct": 3.02,
+      "authorityRole": "vp_commercial",
+      "rationale": "Below-floor margin concession or multi-year strategic rebate requires human executive P&L trade-off authority.",
+      "nexusEscalatedCount": 151,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "humanRelayMedianCycleHours": 98.04,
+      "nexusMedianCycleHours": 18.74,
+      "nexusP95CycleHours": 68.11,
+      "nexusMeanResidualHumanWaitHours": 14.74,
+      "sampleWorkflowIds": [
+        "O1-0012",
+        "O1-0072",
+        "O1-0104",
+        "O1-0138",
+        "O1-0162"
+      ]
+    },
+    "novel_legal_clause_negotiation": {
+      "count": 106,
+      "shareOfAllWorkflowsPct": 2.12,
+      "authorityRole": "legal_counsel",
+      "rationale": "Non-standard indemnity, IP ownership, or uncapped liability wording requires qualified human legal judgment.",
+      "nexusEscalatedCount": 106,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "humanRelayMedianCycleHours": 71.56,
+      "nexusMedianCycleHours": 20.89,
+      "nexusP95CycleHours": 69.62,
+      "nexusMeanResidualHumanWaitHours": 21.67,
+      "sampleWorkflowIds": [
+        "O3-0017",
+        "O3-0023",
+        "O3-0029",
+        "O3-0038",
+        "O3-0042"
+      ]
+    },
+    "high_emotion_customer_deescalation": {
+      "count": 136,
+      "shareOfAllWorkflowsPct": 2.72,
+      "authorityRole": "customer_director",
+      "rationale": "Escalated customer trust crisis or executive complaint requires empathetic human de-escalation and accountability.",
+      "nexusEscalatedCount": 136,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "humanRelayMedianCycleHours": 193.01,
+      "nexusMedianCycleHours": 20.75,
+      "nexusP95CycleHours": 69.61,
+      "nexusMeanResidualHumanWaitHours": 22.35,
+      "sampleWorkflowIds": [
+        "O1-0011",
+        "O1-0018",
+        "O1-0024",
+        "O1-0026",
+        "O1-0029"
+      ]
+    },
+    "ambiguous_cross_bu_resource_tradeoff": {
+      "count": 143,
+      "shareOfAllWorkflowsPct": 2.86,
+      "authorityRole": "bu_general_manager",
+      "rationale": "Competing capacity or quota allocation across independent business units lacks a single deterministic rule.",
+      "nexusEscalatedCount": 143,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "humanRelayMedianCycleHours": 147.26,
+      "nexusMedianCycleHours": 20.22,
+      "nexusP95CycleHours": 69.26,
+      "nexusMeanResidualHumanWaitHours": 18.43,
+      "sampleWorkflowIds": [
+        "O1-0321",
+        "O1-0377",
+        "O1-0403",
+        "O1-0444",
+        "O1-0482"
+      ]
+    },
+    "net_new_executive_relationship": {
+      "count": 113,
+      "shareOfAllWorkflowsPct": 2.26,
+      "authorityRole": "executive_sponsor",
+      "rationale": "First-time C-suite stakeholder alignment or sponsor-to-sponsor commitment requires human relationship ownership.",
+      "nexusEscalatedCount": 113,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "humanRelayMedianCycleHours": 167.72,
+      "nexusMedianCycleHours": 18.72,
+      "nexusP95CycleHours": 68.11,
+      "nexusMeanResidualHumanWaitHours": 17.98,
+      "sampleWorkflowIds": [
+        "O2-0016",
+        "O2-0079",
+        "O2-0203",
+        "O2-0315",
+        "O2-0321"
+      ]
+    }
+  }
+}

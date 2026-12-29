@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "71-ten-roles-day-in-the-life-theater-and-org-blueprints",
+  "title": "Ten Core Enterprise Roles: Human-Relay Bottleneck vs. NexusClaw AI-Native Organization",
+  "generatedDate": "2026-12-29",
+  "modelDisclaimer": "Illustrative workflow-design model for enterprise architecture evaluation. All timing comparisons and wait-reduction notes describe structural handoff mechanics (queue elimination, pre-archived context, exception-only escalation) and do NOT represent audited or confidential customer ROI percentages.",
+  "localePolicy": {
+    "jsonLocale": "en-US",
+    "cjkAllowedInThisFile": false,
+    "localizedChineseIndex": "roles-zh/index.md",
+    "englishExecutiveAnthology": "roles-en/ten-roles-ai-native-org-en.md"
+  },
+  "applicabilityBoundary": {
+    "whenNotToUseNexusClaw": "For solo productivity, personal copywriting, ad-hoc webhook glue, or a 1-to-2-week throwaway POC, lightweight tools such as Dify, Coze, or n8n are faster and simpler. Adopt NexusClaw only when agents must archive structured business objects across roles, enforce territory/role permission isolation over existing warehouses or ERPs, and gate write-backs with auditable rollback.",
+    "referenceLightweightAlternatives": [
+      "Dify",
+      "Coze",
+      "n8n"
+    ]
+  },
+  "roles": [
+    {
+      "id": "ROLE-01",
+      "slug": "store-guide-retail",
+      "roleEn": "Retail Store Sales Guide",
+      "zhTitleRef": "roles-zh/index.md#role-01",
+      "department": "Retail Sales & Showroom Operations",
+      "productionPrototype": "Anonymized leading custom-furniture enterprise (production)",
+      "primaryHumanBottleneck": "Frontline store guides lack design training and structured objection scripts, wait hours or days for designers to produce first-pass room concepts, and lose conversation history inside scattered chat windows that never archive back to customer records.",
+      "businessObjects": [
+        "Customer__c",
+        "ConsultationLog__c",
+        "FloorPlanDraft__c",
+        "CaseRecommendation__c"
+      ],
+      "digitalWorkforceActions": [
+        "Surface contextual objection-handling playbooks from the Store Guide Brain during live walk-ins and follow-ups",
+        "Match customer floor-plan uploads and room constraints against verified reference cases for instant first-pass visual inspiration",
+        "Auto-archive customer preferences, budget signals, conversation summaries, and recommended cases directly onto Customer__c and ConsultationLog__c"
+      ],
+      "humanJudgmentRetained": [
+        "Reading in-store family dynamics, unstated taste preferences, and budget sensitivity during face-to-face discovery",
+        "Deciding when to push for a home-measurement deposit versus letting a hesitant buyer cool off",
+        "Confirming whether a requested non-standard cabinet layout is commercially worth escalating to senior design"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: removes the 24-to-72-hour initial inspiration handoff gap between showroom inquiry and first visual reference, and eliminates end-of-shift manual CRM re-typing by archiving during conversation.",
+      "zhDocPath": "roles-zh/role-01-store-guide-retail.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-01-retail-store-sales-guide"
+    },
+    {
+      "id": "ROLE-02",
+      "slug": "designer-solution-architect",
+      "roleEn": "Solution Designer / Pre-Sales Architect",
+      "zhTitleRef": "roles-zh/index.md#role-02",
+      "department": "Design Engineering & Pre-Sales",
+      "productionPrototype": "Anonymized leading custom-furniture enterprise (production handoff extension)",
+      "primaryHumanBottleneck": "Designers burn half their day hunting through ten chat groups and voice notes to reconstruct customer room requirements, redrawing repetitive baseline layouts before doing any real spatial or aesthetic engineering.",
+      "businessObjects": [
+        "Customer__c",
+        "FloorPlanDraft__c",
+        "DesignRevision__c",
+        "VRRenderAsset__c"
+      ],
+      "digitalWorkforceActions": [
+        "Pre-load structured customer brief, floor-plan annotations, and prior store-guide case selections directly from the Business-Object Spine",
+        "Generate editable baseline layout adjustments and AI-assisted VR render drafts linked to versioned DesignRevision__c records",
+        "Record every revision diff, material substitution, and client feedback note back into the unified design history"
+      ],
+      "humanJudgmentRetained": [
+        "Resolving structural site constraints (load-bearing walls, plumbing clearances, door swing ergonomics) that 2D photos obscure",
+        "Balancing visual coherence, millwork manufacturability, and margin targets on high-ticket bespoke rooms",
+        "Signing off final production drawings before downstream BOM explosion and factory scheduling"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: eliminates multi-group requirement archaeology and repetitive first-draft setup so designer capacity shifts from mechanical intake to bespoke refinement and VR presentation.",
+      "zhDocPath": "roles-zh/role-02-designer-solution-architect.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-02-solution-designer-pre-sales-architect"
+    },
+    {
+      "id": "ROLE-03",
+      "slug": "regional-sales-rep",
+      "roleEn": "Frontline Regional Sales Representative",
+      "zhTitleRef": "roles-zh/index.md#role-03",
+      "department": "Regional Commercial Sales",
+      "productionPrototype": "Anonymized medical-device enterprise running Alibaba Cloud Data Warehouse (production)",
+      "primaryHumanBottleneck": "Warehouse numbers sit in static BI tables without commercial interpretation; frontline reps wait days for sales ops weekly digests because direct LLM access to the warehouse risks cross-territory data leakage.",
+      "businessObjects": [
+        "TerritoryScope__c",
+        "SalesDiagnosticSnapshot__c",
+        "AccountActivity__c",
+        "Opportunity__c"
+      ],
+      "digitalWorkforceActions": [
+        "Enforce deterministic territory and role-based row-level predicates before any query touches the Alibaba Cloud Data Warehouse",
+        "Translate raw SKU movement, account repurchase cadence, and quota variance into plain commercial diagnostics (good vs. at-risk signals)",
+        "Archive each diagnostic snapshot and planned field action against Opportunity__c and AccountActivity__c"
+      ],
+      "humanJudgmentRetained": [
+        "Validating whether a hospital or distributor order slowdown stems from tender timing, competitor displacement, or inventory overhang",
+        "Sequencing field visits and clinical demo priorities across accounts with political or procurement nuances",
+        "Negotiating commercial terms and relationship commitments with regional channel partners"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: collapses multi-day waiting for regional sales-ops spreadsheet digests into governed on-demand commercial diagnostics strictly bounded to the rep's authorized territory.",
+      "zhDocPath": "roles-zh/role-03-regional-sales-rep.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-03-frontline-regional-sales-representative"
+    },
+    {
+      "id": "ROLE-04",
+      "slug": "sales-vp-regional-director",
+      "roleEn": "Regional Sales Director / Sales VP",
+      "zhTitleRef": "roles-zh/index.md#role-04",
+      "department": "Commercial Leadership",
+      "productionPrototype": "Reference enterprise org blueprint extending medical-device regional analytics",
+      "primaryHumanBottleneck": "Directors spend Mondays stitching regional Excel rollups, chasing reps for stale pipeline updates, and rubber-stamping routine approval queues while true forecast slippage hides inside buried rows.",
+      "businessObjects": [
+        "TerritoryScope__c",
+        "ForecastCommit__c",
+        "ApprovalException__c",
+        "AccountRiskSignal__c"
+      ],
+      "digitalWorkforceActions": [
+        "Aggregate live territory warehouse deltas and structured CRM activity logs without manual Monday spreadsheet collation",
+        "Auto-clear routine in-policy requests while surfacing only high-risk anomalies (stalled strategic accounts, margin breaches, coverage gaps) as ApprovalException__c packets",
+        "Attach verifiable source-object lineage to every escalated risk alert so leadership audits evidence rather than opinions"
+      ],
+      "humanJudgmentRetained": [
+        "Deciding whether to grant a strategic territory discount or walk away from an unprofitable bid",
+        "Coaching underperforming reps based on field reality rather than raw conversion ratios",
+        "Reallocating quota, headcount, or executive sponsorship across competing regional battles"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: replaces manual weekly rollup assembly and low-signal approval fatigue with exception-only executive queues backed by verifiable territory evidence.",
+      "zhDocPath": "roles-zh/role-04-sales-vp-regional-director.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-04-regional-sales-director-sales-vp"
+    },
+    {
+      "id": "ROLE-05",
+      "slug": "after-sales-field-engineer",
+      "roleEn": "After-Sales Field Service Engineer",
+      "zhTitleRef": "roles-zh/index.md#role-05",
+      "department": "After-Sales Service & Field Engineering",
+      "productionPrototype": "Anonymized leading custom-furniture enterprise (production remote-video triage loop)",
+      "primaryHumanBottleneck": "Field engineers get dispatched on expensive onsite trips for minor adjustment or usage issues, and arrive blind without original design drawings, installation notes, or prior troubleshooting history.",
+      "businessObjects": [
+        "Customer__c",
+        "DesignRevision__c",
+        "RemoteDiagSession__c",
+        "AfterSalesTicket__c"
+      ],
+      "digitalWorkforceActions": [
+        "Run AI-guided remote video troubleshooting first to resolve entry-level usage, alignment, or setup issues without truck rolls",
+        "Structure and archive every remote video finding, photo artifact, and symptom code onto RemoteDiagSession__c and AfterSalesTicket__c",
+        "Assemble a single pre-dispatch field packet linking original DesignRevision__c specs, hardware SKUs, and remote-triage results when onsite repair is confirmed"
+      ],
+      "humanJudgmentRetained": [
+        "Performing physical root-cause diagnosis on concealed structural, humidity, or installation defects onsite",
+        "Deciding warranty coverage edge cases when physical wear overlaps with manufacturing tolerance issues",
+        "De-escalating frustrated homeowners or clinical facility managers face-to-face"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: filters preventable Level-1 dispatches through archived remote video triage and removes repeat onsite visits caused by missing part specs or lost design history.",
+      "zhDocPath": "roles-zh/role-05-after-sales-field-engineer.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-05-after-sales-field-service-engineer"
+    },
+    {
+      "id": "ROLE-06",
+      "slug": "finance-deal-desk",
+      "roleEn": "Finance & Commercial Deal Desk Reviewer",
+      "zhTitleRef": "roles-zh/index.md#role-06",
+      "department": "Finance, Pricing & Revenue Operations",
+      "productionPrototype": "Reference enterprise org blueprint for deterministic CPQ and contract governance",
+      "primaryHumanBottleneck": "Deal Desk reviewers manually cross-check hundreds of standard quotes, payment terms, and SKU margin floors across ERP and PDF attachments, creating end-of-quarter closing bottlenecks.",
+      "businessObjects": [
+        "DealQuote__c",
+        "ContractClause__c",
+        "ApprovalException__c",
+        "AuditLedgerEntry__c"
+      ],
+      "digitalWorkforceActions": [
+        "Deterministically validate SKU list prices, gross-margin floors, tax codes, and standard payment schedules against policy thresholds",
+        "Auto-release compliant quotes with immutable audit records while gating out-of-policy clauses behind HITL write-gates",
+        "Attach full structured object evidence (historical customer payment behavior, margin impact delta, redline diff) to each escalated ApprovalException__c"
+      ],
+      "humanJudgmentRetained": [
+        "Approving non-standard credit terms, multi-year price locks, or custom liability caps",
+        "Weighing revenue-recognition impact and bad-debt risk on strategic but cash-constrained accounts",
+        "Authorizing emergency policy overrides with named accountability in the audit ledger"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: clears standard in-policy quotes automatically so Deal Desk capacity concentrates on high-variance exceptions instead of acting as a quarter-end rubber-stamp bottleneck.",
+      "zhDocPath": "roles-zh/role-06-finance-deal-desk.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-06-finance-commercial-deal-desk-reviewer"
+    },
+    {
+      "id": "ROLE-07",
+      "slug": "supply-chain-ops-planner",
+      "roleEn": "Supply Chain & Production Schedule Planner",
+      "zhTitleRef": "roles-zh/index.md#role-07",
+      "department": "Supply Chain, Manufacturing & Fulfillment",
+      "productionPrototype": "Reference enterprise org blueprint for order-change and MRP exception orchestration",
+      "primaryHumanBottleneck": "Planners react to late sales design edits via ad-hoc chat pings, manually re-running lead-time spreadsheets while factory floor capacity and supplier allocations go out of sync.",
+      "businessObjects": [
+        "ProductionOrder__c",
+        "ChangeOrder__c",
+        "CapacitySlot__c",
+        "FulfillmentAlert__c"
+      ],
+      "digitalWorkforceActions": [
+        "Listen to approved DesignRevision__c and ChangeOrder__c state transitions and automatically trigger deterministic lead-time and material-availability recalculations",
+        "Flag slot collisions, long-lead component shortages, and promised-date breaches as structured FulfillmentAlert__c exceptions",
+        "Propose candidate re-sequencing plans with rollback snapshots before any ERP production-schedule write-back occurs"
+      ],
+      "humanJudgmentRetained": [
+        "Deciding which strategic customer order gets expedited when two priority orders compete for the same constrained line",
+        "Negotiating rush allocations or alternate vendor substitutions directly with key suppliers",
+        "Authorizing overtime shifts or split-shipment commitments that affect factory cost structure"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: replaces reactive cross-department chat chasing with event-driven object recalculation so planners resolve true capacity conflicts hours earlier.",
+      "zhDocPath": "roles-zh/role-07-supply-chain-ops-planner.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-07-supply-chain-production-schedule-planner"
+    },
+    {
+      "id": "ROLE-08",
+      "slug": "customer-success-manager",
+      "roleEn": "Customer Success & Enterprise Delivery Manager",
+      "zhTitleRef": "roles-zh/index.md#role-08",
+      "department": "Customer Success & Key Account Delivery",
+      "productionPrototype": "Reference enterprise org blueprint unifying retail, design, fulfillment, and after-sales archive",
+      "primaryHumanBottleneck": "Every handoff between sales, design, fulfillment, and after-sales drops context, forcing CSMs to re-interview customers about promises made months earlier and causing surprise churn at renewal.",
+      "businessObjects": [
+        "AccountLifecycle__c",
+        "Customer__c",
+        "AfterSalesTicket__c",
+        "RenewalHealth__c"
+      ],
+      "digitalWorkforceActions": [
+        "Synthesize an unbroken object timeline spanning consultation logs, design commitments, delivery milestones, and remote/onsite service tickets",
+        "Detect silent churn precursors (unresolved repeat tickets, stalled adoption milestones, key-sponsor turnover) into RenewalHealth__c",
+        "Prepare pre-meeting QBR briefs with exact citations to signed objects rather than stale slide templates"
+      ],
+      "humanJudgmentRetained": [
+        "Owning executive sponsor alignment and rebuilding trust after a bumpy deployment or service miss",
+        "Designing multi-quarter expansion roadmaps tailored to customer organizational politics",
+        "Deciding when to invoke executive escalation or commercial goodwill concessions to save a renewal"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: eliminates post-sale context-reconstruction meetings across four siloed teams by reading one continuous archived object timeline.",
+      "zhDocPath": "roles-zh/role-08-customer-success-manager.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-08-customer-success-enterprise-delivery-manager"
+    },
+    {
+      "id": "ROLE-09",
+      "slug": "cio-it-director",
+      "roleEn": "CIO / Enterprise IT Director",
+      "zhTitleRef": "roles-zh/index.md#role-09",
+      "department": "Enterprise IT, Data Platform & Security",
+      "productionPrototype": "Reference enterprise org blueprint for brownfield ERP/OA/warehouse governance",
+      "primaryHumanBottleneck": "IT is caught between departments demanding AI tools and shadow copilots leaking PII into unmanaged prompts, while legacy ERP, OA, and warehouse stacks cannot be ripped out and rebuilt.",
+      "businessObjects": [
+        "AgentPolicyBinding__c",
+        "PermissionSet__c",
+        "ShareFenceRule__c",
+        "AuditLedgerEntry__c"
+      ],
+      "digitalWorkforceActions": [
+        "Overlay unified Business-Object schemas, RBAC/ABAC permission boundaries, and ShareFence PII redaction atop existing Alibaba Cloud warehouses, ERPs, and OA systems without rip-and-replace",
+        "Intercept every agent tool call through deterministic write-gates and emit tamper-evident audit ledger entries",
+        "Run sandbox regression suites before promoting prompt, policy, or schema changes into production"
+      ],
+      "humanJudgmentRetained": [
+        "Setting enterprise risk appetite, data classification tiers, and cross-border or regulatory compliance policies",
+        "Deciding build-vs-buy boundaries between lightweight department tools (Dify/Coze/n8n) and governed core-system agents",
+        "Authorizing incident kill-switches, key rotations, and architectural trade-offs with business unit heads"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: shifts IT from reactive shadow-AI whack-a-mole and bespoke point-connector maintenance to governed policy promotion across reusable object adapters.",
+      "zhDocPath": "roles-zh/role-09-cio-it-director.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-09-cio-enterprise-it-director"
+    },
+    {
+      "id": "ROLE-10",
+      "slug": "ceo-coo-founder",
+      "roleEn": "CEO / COO / Founder",
+      "zhTitleRef": "roles-zh/index.md#role-10",
+      "department": "Executive Management",
+      "productionPrototype": "Reference enterprise org blueprint dismantling the human-router executive bottleneck",
+      "primaryHumanBottleneck": "Founders and COOs become the company's human router—trapped in approval traffic jams, conflicting departmental PowerPoints, and daily firefighting because ground truth is trapped in people's chat histories.",
+      "businessObjects": [
+        "ApprovalException__c",
+        "ForecastCommit__c",
+        "FulfillmentAlert__c",
+        "OrgPulseSnapshot__c"
+      ],
+      "digitalWorkforceActions": [
+        "Compile real-time object-level operating pulses directly from archived commercial, design, fulfillment, and service records with zero manual PowerPoint theater",
+        "Filter routine operational noise so only policy-breaching, capital-impacting, or cross-functional deadlock items enter the executive exception queue",
+        "Trace any headline metric down to its underlying Customer__c, ProductionOrder__c, or AfterSalesTicket__c audit lineage on demand"
+      ],
+      "humanJudgmentRetained": [
+        "Setting strategic bets, capital allocation, organizational structure, and product-market pivots",
+        "Resolving values-level or cross-VP incentive conflicts that no deterministic policy rule can arbitrate",
+        "Leading key customer relationships, hiring executive talent, and owning existential risk decisions"
+      ],
+      "modeledWaitReductionNote": "Illustrative workflow model: removes the executive human-router queue on routine approvals and cuts multi-day status-reporting latency down to direct object-level visibility.",
+      "zhDocPath": "roles-zh/role-10-ceo-coo-founder.md",
+      "enAnchor": "roles-en/ten-roles-ai-native-org-en.md#role-10-ceo-coo-founder"
+    }
+  ]
+}

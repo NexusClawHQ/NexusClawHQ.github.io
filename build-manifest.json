@@ -1,21 +1,21 @@
 {
   "generator": "nexusclaw-geo-static-bundle/scripts/build-geo-site.mjs",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "generatedAt": "2026-12-29",
   "baseUrl": "https://nexusclaw.cn",
-  "totalHtmlPages": 281,
-  "sitemapUrlCount": 281,
-  "searchIndexEntryCount": 281,
-  "totalFilesExcludingManifest": 446,
-  "totalBytesExcludingManifest": 11946589,
+  "totalHtmlPages": 309,
+  "sitemapUrlCount": 309,
+  "searchIndexEntryCount": 309,
+  "totalFilesExcludingManifest": 487,
+  "totalBytesExcludingManifest": 13455635,
   "assetCountsByExtension": {
-    ".html": 281,
-    ".mjs": 64,
-    ".css": 29,
-    ".json": 32,
+    ".html": 309,
+    ".mjs": 68,
+    ".css": 30,
+    ".json": 37,
     ".txt": 4,
     ".csv": 1,
-    ".svg": 34,
+    ".svg": 37,
     ".xml": 1
   },
   "sectionHtmlPageCounts": {
@@ -26,7 +26,7 @@
     "glossary": 1,
     "migrations": 4,
     "cases": 9,
-    "reports": 31,
+    "reports": 33,
     "advisory": 3,
     "research": 5,
     "en-verticals": 11,
@@ -43,6 +43,9 @@
     "global-atlas": 11,
     "newsletters": 26,
     "launch-kit": 6,
+    "org-os": 11,
+    "roles": 12,
+    "tools-v10": 3,
     "tools-v9": 3,
     "tools-v8": 3,
     "boardroom-demo": 1,
@@ -63,5 +66,5 @@
     "pitch-sandbox": 1,
     "portal": 1
   },
-  "contentSha256": "a49c6f16e07be11354bd9acf6c102402eabb570ba018c7942349ca5e7a9adb88"
+  "contentSha256": "33ca777dac4b77a9d584df2c3c63877866992123ee508529006603846134d6ad"
 }
