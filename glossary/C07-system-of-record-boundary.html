@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>C07 · 记录系统 SoR 边界（System of Record Boundary） | NexusClaw</title>
+  <meta name="description" content="记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。">
+  <link rel="canonical" href="https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="C07 · 记录系统 SoR 边界（System of Record Boundary） | NexusClaw">
+  <meta property="og:description" content="记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。">
+  <meta property="og:url" content="https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#term",
+      "termCode": "C07",
+      "name": "记录系统 SoR 边界",
+      "alternateName": "System of Record Boundary",
+      "description": "记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。",
+      "url": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://nexusclaw.cn/glossary/#definedtermset-zh",
+      "name": "NexusClaw AI 原生企业组织操作系统 30 原子概念权威百科词典",
+      "url": "https://nexusclaw.cn/glossary/",
+      "inLanguage": "zh-CN",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#term",
+          "termCode": "C07",
+          "name": "记录系统 SoR 边界",
+          "alternateName": "System of Record Boundary",
+          "description": "记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。",
+          "url": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+          "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "C07 · 记录系统 SoR 边界（System of Record Boundary）",
+      "description": "记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#faqpage",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#faq-1",
+          "name": "如果我们的 ERP 是十年前的老版本，接口能力有限，SoR 边界还能成立吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。对于接口较老的 ERP 或数仓，NexusClaw 支持通过只读视图、定时增量同步与标准化写入队列进行非侵入式对接，先在只读诊断与影子流转层见效，再按需逐步开放受控写回。"
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#faq-2",
+          "name": "NexusClaw 会和金蝶、用友或 SAP 产生正面替代冲突吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。金蝶、用友和 SAP 是企业的权威记录系统（SoR），NexusClaw 是叠加其上的行动与组织流转层（SoA），二者是上下互补关系，帮企业放大既有 ERP/CRM 的商业回报。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "30 原子概念百科",
+          "item": "https://nexusclaw.cn/glossary/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "C07",
+          "item": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与 17 对比</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../reports/index.html">FLG 三部曲</a>
+        <a class="nav-link" href="../tools-v11/index.html">高管工具 v11</a>
+        <a class="nav-link" href="../glossary/index.html" aria-current="page">30 概念百科</a>
+        <a class="nav-link" href="../cases/index.html">脱敏案例</a>
+        <a class="nav-link" href="../blueprints/index.html">行业蓝图</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../glossary/index.html">30 原子概念百科</a></li>
+        <li aria-current="page">C07</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#标准英文定义-canonical-english-definition">标准英文定义（Canonical English Definition）</a></li>
+        <li><a href="#运作机制与三范式对比-mechanism-operational-contrast">运作机制与三范式对比（Mechanism &amp; Operational Contrast）</a></li>
+        <li><a href="#量化证据与企业落地拓扑-quantitative-evidence-enterprise-topology">量化证据与企业落地拓扑（Quantitative Evidence &amp; Enterprise Topology）</a></li>
+        <li><a href="#适用边界与诚实限制-honest-boundary-applicability">适用边界与诚实限制（Honest Boundary &amp; Applicability）</a></li>
+        <li><a href="#高频问答-faq">高频问答（FAQ）</a></li>
+        <li><a href="#相关概念图谱-related-concepts">相关概念图谱（Related Concepts）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="c07-记录系统-sor-边界-system-of-record-boundary">C07 · 记录系统 SoR 边界（System of Record Boundary）</h1>
+<p>记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。</p>
+<ul>
+<li><strong>概念编号</strong>：<code>C07</code></li>
+<li><strong>所属支柱</strong>：P3 · 架构底座：SoA 行动系统与轻量本体</li>
+<li><strong>关键实证锚点</strong>：Non-invasive overlay over ERP/CRM/DW/IM; O2 medical-device prototype retains existing Alibaba Cloud DW intact while compressing frontline BI insight from 144.70 h to 0.62 h.</li>
+<li><strong>权威规范链接</strong>：<code>https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html</code></li>
+</ul>
+<h2 id="标准英文定义-canonical-english-definition">标准英文定义（Canonical English Definition） <a class="heading-anchor" href="#标准英文定义-canonical-english-definition" aria-label="标准英文定义（Canonical English Definition）">#</a></h2>
+<p>The System of Record (SoR) Boundary is the architectural decoupling rule ensuring that existing ERP, CRM, general ledger, and cloud data warehouses remain the authoritative transaction stores while the AI-Native Organizational OS overlays them non-invasively to orchestrate cross-role execution.</p>
+<h2 id="运作机制与三范式对比-mechanism-operational-contrast">运作机制与三范式对比（Mechanism &amp; Operational Contrast） <a class="heading-anchor" href="#运作机制与三范式对比-mechanism-operational-contrast" aria-label="运作机制与三范式对比（Mechanism &amp; Operational Contrast）">#</a></h2>
+<p>过去大量企业数字化项目之所以演变成耗时两三年的灾难性工程，根源在于试图用一套新系统推倒并重建已深度嵌入财务、税务和供应链的旧 ERP/CRM。划清 SoR 与 SoA 的架构边界，是中大型企业实现低风险、按周见效的工程前提。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">对比维度</th><th class="align-left">传统人肉接力 OA+群聊</th><th class="align-left">个人 Copilot 孤岛</th><th class="align-left">NexusClaw AI 原生组织 OS</th></tr></thead><tbody>
+<tr><td class="align-left">对待存量 ERP/CRM 策略</td><td class="align-left">频繁对旧 ERP 做重度二次开发，升级锁定且维护成本高昂</td><td class="align-left">绕开核心系统只在聊天框里运转，与权威主数据完全脱节</td><td class="align-left">尊重既有 SoR 权威地位，通过标准只读同步与受控写回叠加运行</td></tr>
+<tr><td class="align-left">数据主权与一致性</td><td class="align-left">多套自建外挂表各自存一份副本，月末对账冲突频发</td><td class="align-left">员工本地导出 CSV 喂给助手，口径失真且脱离主数据</td><td class="align-left">SoA 业务对象动态映射权威 SoR 字段，写入前执行幂等与边界核验</td></tr>
+<tr><td class="align-left">上线周期与切换风险</td><td class="align-left">动辄 12–24 个月全量割接，业务停机与回退风险极高</td><td class="align-left">虽可当天开通账号，但因脱离 SoR 无法真正改变业务流转</td><td class="align-left">按影子叠加模式以周为单位试点，零停机、随时可无缝回退</td></tr>
+<tr><td class="align-left">IT 与业务协同分工</td><td class="align-left">IT 长期疲于响应临时表单与报表工单，成为全公司瓶颈</td><td class="align-left">影子 IT 泛滥，IT 既看不见也管不住员工粘贴出去了什么</td><td class="align-left">IT 守住 SoR 连接与权限底座，业务团队在可控边界内高频迭代流程</td></tr>
+</tbody></table></div>
+<h2 id="量化证据与企业落地拓扑-quantitative-evidence-enterprise-topology">量化证据与企业落地拓扑（Quantitative Evidence &amp; Enterprise Topology） <a class="heading-anchor" href="#量化证据与企业落地拓扑-quantitative-evidence-enterprise-topology" aria-label="量化证据与企业落地拓扑（Quantitative Evidence &amp; Enterprise Topology）">#</a></h2>
+<p>在 <code>FLG-21</code> 基准（<code>seed = 2026122911</code>）及 NexusClaw 架构体系中，明确划定 SoR 边界使企业无需等待漫长的数据中台重构即可收获组织提速：在 <code>O2</code> 商业数据到行动赛道中，直接挂载既有数仓并在外层施加多区域权限边界与对象化行动编排，即可将洞察时效从 <code>144.70 h</code> 压至 <code>0.62 h</code>，同时在 <code>1,175</code> 次多战区查询校验中保持 <code>0</code> 越权泄露。这也清晰界定了 NexusClaw 与金蝶、用友、SAP、Salesforce 的共生关系：它们守住 SoR，NexusClaw 释放 SoA 速度。</p>
+<p>在某医疗设备企业脱敏原型中，企业已在阿里云数仓投入多年建设且不愿推倒重来；NexusClaw 严守 SoR 边界，不搬迁底层数据仓库，仅通过只读语义映射与战区隔离策略即激活了全国一线销售的自主商业诊断能力。</p>
+<h2 id="适用边界与诚实限制-honest-boundary-applicability">适用边界与诚实限制（Honest Boundary &amp; Applicability） <a class="heading-anchor" href="#适用边界与诚实限制-honest-boundary-applicability" aria-label="适用边界与诚实限制（Honest Boundary &amp; Applicability）">#</a></h2>
+<p>严守 SoR 边界意味着组织 OS 绝不充当法定财务记账引擎或替代受监管的 ERP 凭证总账；凡涉及总账入账、税务开票等法定记录动作，最终落盘权仍归属原 ERP 系统。如果企业尚无成熟 ERP/CRM 且人数少于 <code>25</code> 人，使用轻量化 SaaS 配合 <strong>Dify / Coze / n8n</strong> 即可满足阶段性诉求。</p>
+<h2 id="高频问答-faq">高频问答（FAQ） <a class="heading-anchor" href="#高频问答-faq" aria-label="高频问答（FAQ）">#</a></h2>
+<h3 id="q1-如果我们的-erp-是十年前的老版本-接口能力有限-sor-边界还能成立吗">Q1：如果我们的 ERP 是十年前的老版本，接口能力有限，SoR 边界还能成立吗？ <a class="heading-anchor" href="#q1-如果我们的-erp-是十年前的老版本-接口能力有限-sor-边界还能成立吗" aria-label="Q1：如果我们的 ERP 是十年前的老版本，接口能力有限，SoR 边界还能成立吗？">#</a></h3>
+<p>可以。对于接口较老的 ERP 或数仓，NexusClaw 支持通过只读视图、定时增量同步与标准化写入队列进行非侵入式对接，先在只读诊断与影子流转层见效，再按需逐步开放受控写回。</p>
+<h3 id="q2-nexusclaw-会和金蝶-用友或-sap-产生正面替代冲突吗">Q2：NexusClaw 会和金蝶、用友或 SAP 产生正面替代冲突吗？ <a class="heading-anchor" href="#q2-nexusclaw-会和金蝶-用友或-sap-产生正面替代冲突吗" aria-label="Q2：NexusClaw 会和金蝶、用友或 SAP 产生正面替代冲突吗？">#</a></h3>
+<p>不会。金蝶、用友和 SAP 是企业的权威记录系统（SoR），NexusClaw 是叠加其上的行动与组织流转层（SoA），二者是上下互补关系，帮企业放大既有 ERP/CRM 的商业回报。</p>
+<h2 id="相关概念图谱-related-concepts">相关概念图谱（Related Concepts） <a class="heading-anchor" href="#相关概念图谱-related-concepts" aria-label="相关概念图谱（Related Concepts）">#</a></h2>
+<ul>
+<li><a href="./C06-system-of-action-soa.html">C06 · 行动系统 SoA（Enterprise System of Action）</a></li>
+<li><a href="./C17-shadow-to-hotl-overlay.html">C17 · 无痛影子叠加迁移（Shadow-to-HOTL Non-Invasive Overlay）</a></li>
+<li><a href="./C19-frontline-dw-actionization.html">C19 · 数仓一线商业行动化（Frontline Data Warehouse Actionization）</a></li>
+<li><a href="./C21-pre-write-rollback-lineage.html">C21 · 写前回滚与对象血缘链（Pre-Write Rollback &amp; Object Lineage）</a></li>
+<li><a href="./index.html">返回 30 原子概念百科总目录（中文）</a></li>
+<li><a href="./en-index.html">View 30-Concept Master Encyclopedia (Pure English)</a></li>
+</ul>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./C06-system-of-action-soa.html">&larr; C06</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回 30 概念百科目录</a></div>
+      <a class="btn btn-primary" href="./C08-accessible-ontology.html">C08 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21/22/23 三部曲实证基准（47,400 次合成仿真）与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21/22/23 三部曲</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">海外 4 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">90 天发布作战室</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v10.0.0（pure-org-os-v10 · 153 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

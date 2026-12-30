@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-22 Technical Report: Multi-Tier Approval Queue Collapse &amp; Manager Span-of-Control Benchmark | NexusClaw</title>
+  <meta name="description" content="FLG-22 is a deterministic, zero-dependency synthetic discrete-event queueing benchmark (6,000 enterprise approval requests across 5 tracks and 4 approval tier dep...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLG-22 Technical Report: Multi-Tier Approval Queue Collapse &amp; Manager Span-of-Control Benchmark | NexusClaw">
+  <meta property="og:description" content="FLG-22 is a deterministic, zero-dependency synthetic discrete-event queueing benchmark (6,000 enterprise approval requests across 5 tracks and 4 approval tier dep...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "FLG-22 Technical Report: Multi-Tier Approval Queue Collapse & Manager Span-of-Control Benchmark",
+      "description": "FLG-22 is a deterministic, zero-dependency synthetic discrete-event queueing benchmark (6,000 enterprise approval requests across 5 tracks and 4 approval tier dep...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "FLG-22 Multi-Tier Approval Collapse & Manager Span Synthetic Benchmark Dataset",
+      "description": "Reproducible synthetic multi-tier approval queueing dataset (seed=2026123022, 6,000 approval requests x 3 operating models = 18,000 simulations) quantifying Tier-1 to Tier-5 collapse (25.18h -> 189.44h), Serial OA (84.18h) & Copilot Surge (142.83h) vs NexusClaw HOTL (0.16h), 85.60% green lane, 3.80x span, and 797 irreducible human judgments.",
+      "version": "10.0.0",
+      "inLanguage": "en",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html",
+      "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/flg22-approval-benchmark-results.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/exception-governance-audit.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG Benchmark Trilogy",
+          "item": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-22 Report (EN)",
+          "item": "https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html" aria-current="page">FLG Trilogy</a>
+        <a class="nav-link" href="../glossary/en-index.html">30-Concept Glossary</a>
+        <a class="nav-link" href="../cases-en/index.html">Cases (EN)</a>
+        <a class="nav-link" href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a class="nav-link" href="../markets/index.html">Global Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+        <a class="nav-link" href="../verify-pack-en/index.html">30s Verify Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Benchmark Trilogy</a></li>
+        <li aria-current="page">FLG-22 Report (EN)</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary</a></li>
+        <li><a href="#2-headline-benchmark-results-6-000-requests-x-3-models-18-000-canonical-runs">2. Headline Benchmark Results (6,000 Requests x 3 Models = 18,000 Canonical Runs)</a></li>
+        <li><a href="#3-tier-depth-approval-collapse-1-2-3-5-serial-tiers">3. Tier-Depth Approval Collapse (1 / 2 / 3 / 5 Serial Tiers)</a></li>
+        <li><a href="#4-manager-inbox-fatigue-rubber-stamping-error-span-of-control">4. Manager Inbox Fatigue, Rubber-Stamping Error &amp; Span-of-Control</a></li>
+        <li><a href="#5-five-track-enterprise-performance-irreducible-human-judgment-boundaries">5. Five-Track Enterprise Performance &amp; Irreducible Human-Judgment Boundaries</a></li>
+        <li><a href="#6-controllable-trust-foundation-node-sqlite-sha-256-lineage-pre-write-rollback">6. Controllable Trust Foundation: node:sqlite SHA-256 Lineage &amp; Pre-Write Rollback</a></li>
+        <li><a href="#7-reproducibility-verification-commands">7. Reproducibility &amp; Verification Commands</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="flg-22-technical-report-multi-tier-approval-queue-collapse-manager-span-of-control-benchmark">FLG-22 Technical Report: Multi-Tier Approval Queue Collapse &amp; Manager Span-of-Control Benchmark</h1>
+<p>FLG-22 is a deterministic, zero-dependency synthetic discrete-event queueing benchmark (<code>6,000</code> enterprise approval requests across <code>5</code> tracks and <code>4</code> approval tier depths, <code>18,000</code> canonical simulation runs, <code>seed = 2026123022</code>) built to measure how multi-tier serial approvals, manager meeting calendars, PTO absences, and personal Copilot draft surges trigger approval-queue collapse and rubber-stamping fatigue — and how <strong>NexusClaw&#39;s AI-Native Enterprise Organizational Operating System</strong> compresses approval lead time by more than <code>96%</code> while expanding conservative manager span-of-control to <code>3.80x</code>.</p>
+<p><strong>Benchmark ID</strong>: <code>FLG-22</code> | <strong>Corpus Size</strong>: <code>6,000</code> Approval Workflows (<code>5 x 1,200</code>) | <strong>Canonical Runs</strong>: <code>18,000</code> (<code>+2,100</code> Copilot Surge Background Load) | <strong>Seed</strong>: <code>2026123022</code> | <strong>Corpus SHA-256</strong>: <code>9a51aca32e6ee4acac8dd7b2beb11c36cf5afbea12f1f02a5527bd55636c2273</code></p>
+<hr>
+<h2 id="1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary <a class="heading-anchor" href="#1-executive-summary-objective-applicability-boundary" aria-label="1. Executive Summary &amp; Objective Applicability Boundary">#</a></h2>
+<h3 id="why-multi-tier-approval-queues-limit-organizational-speed">Why Multi-Tier Approval Queues Limit Organizational Speed <a class="heading-anchor" href="#why-multi-tier-approval-queues-limit-organizational-speed" aria-label="Why Multi-Tier Approval Queues Limit Organizational Speed">#</a></h3>
+<p>Across mid-to-large enterprises, operational velocity rarely stalls because frontline staff cannot draft requests quickly. It stalls because routine commercial discounts, change orders, regional promo quotas, engineering BOM substitutions, and budget reallocations must pass sequentially through <code>1</code> to <code>5</code> human manager sign-offs inside Mon-Fri business windows fragmented by meetings and PTO.</p>
+<p>Deploying standalone employee Copilots paired with IM approval reminders (<strong>the MIT/DORA Personal Copilot Coordination Paradox</strong>) makes the bottleneck worse rather than better: employees draft roughly <code>1.35x</code> more requests with verbose AI-generated justifications and push them into the <strong>exact same human manager bottleneck</strong>, escalating queue contention, inbox fatigue, and rubber-stamping error rates while shrinking effective manager span-of-control.</p>
+<p><strong>NexusClaw</strong> resolves this structural bottleneck as an <strong>AI-Native Enterprise Organizational Operating System</strong> built on two synergistic pillars:</p>
+<ul>
+<li><strong>HOTL-First Green-Lane + Exception-Only HITL (Klarna / Ramp / Sierra operational pattern)</strong>: Within-policy approval requests (<code>85.60%</code> of corpus volume) clear autonomously <code>24x7</code> in minutes (<code>9.34</code> minutes median), while true policy exceptions and irreducible human-judgment decisions (<code>14.40%</code> combined) route directly to accountable executives with pre-assembled structured dossiers.</li>
+<li><strong>System of Action (SoA) / Accessible Ontology (Palantir pattern)</strong>: <code>72</code> standardized enterprise business objects (nouns) paired with <code>26</code> role-bound digital employees (verbs) operate as a non-invasive overlay over existing ERP, CRM, data warehouses, and IM suites — closing the structural whitespace left by collaboration and static workflow platforms (<strong>Feishu, DingTalk, Weaver, Kingdee</strong>), which accelerate messaging or route sequential OA forms but lack an ontology-grounded autonomous execution layer.</li>
+<li><strong>Controllable Trust Foundation</strong>: Role-scoped boundaries, <code>5,136</code> pre-write rollback snapshots (<code>100%</code> of autonomous green-lane writes), and a <code>12,017</code>-entry SHA-256 hash-chained <code>node:sqlite</code> approval lineage ledger give CEOs and CIOs operational confidence to run HOTL autonomous workflows without surrendering auditability or human fiduciary control.</li>
+</ul>
+<h3 id="honest-applicability-boundary-when-not-to-choose-nexusclaw">Honest Applicability Boundary (When NOT to Choose NexusClaw) <a class="heading-anchor" href="#honest-applicability-boundary-when-not-to-choose-nexusclaw" aria-label="Honest Applicability Boundary (When NOT to Choose NexusClaw)">#</a></h3>
+<p>Before reading any metric, engineering leaders should apply a clear boundary test:</p>
+<ul>
+<li><strong>Small teams (<code>&lt;25</code> staff), <code>1-2</code> week POCs, or single-team workflow prototypes</strong>: Lightweight workflow and agent builders such as <strong>Dify, Coze, or n8n</strong> require far less architectural investment and are the practical choice.</li>
+<li><strong>Multi-tier enterprise organizations (<code>100+</code> staff, <code>2-5</code> serial approval layers, multi-system ERP/CRM/DW/IM landscapes)</strong>: Once approval queues span regional directors, finance controllers, legal reviewers, and executive committees, lightweight prompt chains cannot clear organizational approval collapse — an ontology-grounded Organizational Operating System is required.</li>
+</ul>
+<h3 id="transparent-synthetic-simulation-disclosure">Transparent Synthetic Simulation Disclosure <a class="heading-anchor" href="#transparent-synthetic-simulation-disclosure" aria-label="Transparent Synthetic Simulation Disclosure">#</a></h3>
+<p>FLG-22 is a <strong>100% synthetic, reproducible discrete-event queueing simulation</strong> implemented with zero external dependencies on Node.js 24 (<code>node:sqlite</code>, <code>node:test</code>, <code>node:crypto</code>). All <code>5</code> enterprise approval tracks are grounded in desensitized structural topologies — including a <strong>Leading Custom Home Furnishing Enterprise</strong> (<code>A1</code>) and a <strong>Leading Medical Device Enterprise</strong> (<code>A2</code>) — and contain zero real customer PII, zero confidential telemetry, and zero fabricated client ROI figures.</p>
+<hr>
+<h2 id="2-headline-benchmark-results-6-000-requests-x-3-models-18-000-canonical-runs">2. Headline Benchmark Results (<code>6,000</code> Requests x <code>3</code> Models = <code>18,000</code> Canonical Runs) <a class="heading-anchor" href="#2-headline-benchmark-results-6-000-requests-x-3-models-18-000-canonical-runs" aria-label="2. Headline Benchmark Results (6,000 Requests x 3 Models = 18,000 Canonical Runs)">#</a></h2>
+<p>All <code>18</code> manager server pools operate in mathematically verified <strong>strictly stable</strong> steady-state queueing regimes (<code>max rho = 0.5210</code> in Traditional Serial OA, <code>0.8402</code> in IM + Copilot Surge, and <code>0.4576</code> in NexusClaw HOTL Org-OS), confirming that queue collapse stems from real multi-tier serial contention, meeting calendars, and PTO pauses rather than unstable queue blow-up.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Headline Metric (Overall <code>6,000</code> Requests)</th><th class="align-right">Traditional Serial OA</th><th class="align-right">IM + Copilot Surge (<code>1.35x</code>)</th><th class="align-right">NexusClaw HOTL Org-OS</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Median Approval Lead Time</strong></td><td class="align-right"><code>84.18 h</code></td><td class="align-right"><code>142.83 h</code> (<code>+69.67%</code> worse)</td><td class="align-right"><strong><code>0.16 h</code></strong> (<code>9.34 min</code> green-lane; <code>-99.80%</code> vs OA)</td></tr>
+<tr><td class="align-left"><strong>Mean Approval Lead Time</strong></td><td class="align-right"><code>94.59 h</code></td><td class="align-right"><code>155.84 h</code> (<code>+64.75%</code> worse)</td><td class="align-right"><strong><code>3.25 h</code></strong> (<code>-96.56%</code> vs OA / <code>-97.91%</code> vs Surge)</td></tr>
+<tr><td class="align-left"><strong>P95 Tail Lead Time</strong></td><td class="align-right"><code>213.17 h</code></td><td class="align-right"><code>335.77 h</code></td><td class="align-right"><strong><code>21.83 h</code></strong> <em>(retains exception-only human review)</em></td></tr>
+<tr><td class="align-left"><strong>Non-Active Wait Share (Queue + Meeting + PTO + Off-Hrs)</strong></td><td class="align-right"><code>99.24%</code> (<code>93.87 h</code>)</td><td class="align-right"><code>99.46%</code> (<code>154.99 h</code>)</td><td class="align-right"><code>93.66%</code> (<strong><code>3.05 h</code></strong>, <code>-96.75%</code> absolute wait)</td></tr>
+<tr><td class="align-left"><strong>Mean Concurrent Inbox Backlog at Review</strong></td><td class="align-right"><code>4.62</code> items</td><td class="align-right"><code>6.94</code> items (<code>+50.2%</code>)</td><td class="align-right"><strong><code>0.13</code> items</strong> <em>(unclogged executive queue)</em></td></tr>
+<tr><td class="align-left"><strong>Fatigued Human Sign-Off Rate</strong></td><td class="align-right"><code>31.78%</code></td><td class="align-right"><code>52.14%</code></td><td class="align-right"><strong><code>2.38%</code></strong> <em>(exception-only dossier review)</em></td></tr>
+<tr><td class="align-left"><strong>Rubber-Stamping Error Rate</strong></td><td class="align-right"><code>10.72%</code> (<code>643</code>)</td><td class="align-right"><code>17.42%</code> (<code>1,045</code>, <code>+6.70 pp</code>)</td><td class="align-right"><strong><code>0.42%</code></strong> (<code>25</code> external ambiguity edge cases)</td></tr>
+<tr><td class="align-left"><strong>Manager Sign-Offs per <code>1,000</code> Requests</strong></td><td class="align-right"><code>2,671.50</code></td><td class="align-right"><code>3,606.53</code> (<code>+35.00%</code> load)</td><td class="align-right"><strong><code>146.83</code></strong> (<code>-94.50%</code> sign-off reduction)</td></tr>
+<tr><td class="align-left"><strong>Manager Approval Hours per <code>1,000</code> Requests</strong></td><td class="align-right"><code>719.61 h</code></td><td class="align-right"><code>1,143.30 h</code> (<code>+58.88%</code> load)</td><td class="align-right"><strong><code>56.75 h</code></strong> (<strong><code>92.11%</code> hours saved</strong>)</td></tr>
+<tr><td class="align-left"><strong>Conservative Effective Span Multiplier</strong> <em>(20% leadership floor)</em></td><td class="align-right"><code>1.00x</code></td><td class="align-right"><strong><code>0.68x</code></strong> <em>(<code>-32%</code> span erosion)</em></td><td class="align-right"><strong><code>3.80x</code></strong> <em>(raw approval capacity: <code>12.68x</code>)</em></td></tr>
+<tr><td class="align-left"><strong>HOTL Green-Lane Auto-Clear Share</strong></td><td class="align-right"><code>0.00%</code> (<code>0</code>)</td><td class="align-right"><code>0.00%</code> (<code>0</code>)</td><td class="align-right"><strong><code>85.60%</code></strong> (<code>5,136</code> requests, rollback-logged)</td></tr>
+<tr><td class="align-left"><strong>Irreducible Human Judgment Escalation Compliance</strong></td><td class="align-right"><code>100.00%</code> (all manual)</td><td class="align-right"><code>100.00%</code> (all manual)</td><td class="align-right"><strong><code>100.00%</code></strong> (<code>797 / 797</code>; <code>0</code> auto-closed)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-tier-depth-approval-collapse-1-2-3-5-serial-tiers">3. Tier-Depth Approval Collapse (<code>1 / 2 / 3 / 5</code> Serial Tiers) <a class="heading-anchor" href="#3-tier-depth-approval-collapse-1-2-3-5-serial-tiers" aria-label="3. Tier-Depth Approval Collapse (1 / 2 / 3 / 5 Serial Tiers)">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg22-tier-depth-collapse.svg" alt="FLG-22 Multi-Tier Approval Queue Collapse" loading="lazy"><figcaption>FLG-22 Multi-Tier Approval Queue Collapse</figcaption></figure>
+<p>Adding serial human approval layers multiplies lead time super-linearly because every hop re-enters a meeting-fragmented Mon-Fri <code>09:00-17:00</code> business calendar, incurs async inbox batching lag, and introduces independent approver PTO risk (<code>6%–13%</code> per hop). Exact additive lead-time conservation (<code>activeReview + queueContention + meetingBlock + ptoDeferral + offHours === totalLeadHours</code>) holds across every single request.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Tier Depth (<code>n</code>)</th><th class="align-right">Serial OA Med / Mean / P95</th><th class="align-right">IM + Copilot Med / Mean / P95</th><th class="align-right">NexusClaw Med / Mean / P95</th><th class="align-right">Mean Cut vs Serial OA / Surge</th><th class="align-right">Green-Lane %</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>1-Tier (<code>1,365</code>)</strong></td><td class="align-right"><code>25.18h</code> / <code>34.25h</code> / <code>86.48h</code></td><td class="align-right"><code>48.35h</code> / <code>58.67h</code> / <code>96.22h</code></td><td class="align-right"><strong><code>0.16h</code> / <code>1.43h</code> / <code>5.33h</code></strong></td><td class="align-right"><strong><code>-95.83%</code> / <code>-97.56%</code></strong></td><td class="align-right"><code>93.19%</code></td></tr>
+<tr><td class="align-left"><strong>2-Tier (<code>1,727</code>)</strong></td><td class="align-right"><code>68.32h</code> / <code>69.55h</code> / <code>116.64h</code></td><td class="align-right"><code>124.61h</code> / <code>115.61h</code> / <code>145.41h</code></td><td class="align-right"><strong><code>0.16h</code> / <code>2.68h</code> / <code>21.04h</code></strong></td><td class="align-right"><strong><code>-96.15%</code> / <code>-97.69%</code></strong></td><td class="align-right"><code>88.13%</code></td></tr>
+<tr><td class="align-left"><strong>3-Tier (<code>1,665</code>)</strong></td><td class="align-right"><code>117.02h</code> / <code>104.57h</code> / <code>146.41h</code></td><td class="align-right"><code>175.51h</code> / <code>173.51h</code> / <code>236.95h</code></td><td class="align-right"><strong><code>0.17h</code> / <code>3.98h</code> / <code>22.90h</code></strong></td><td class="align-right"><strong><code>-96.20%</code> / <code>-97.71%</code></strong></td><td class="align-right"><code>83.42%</code></td></tr>
+<tr><td class="align-left"><strong>5-Tier (<code>1,243</code>)</strong></td><td class="align-right"><code>189.44h</code> / <code>182.26h</code> / <code>258.21h</code></td><td class="align-right"><code>315.49h</code> / <code>294.76h</code> / <code>355.60h</code></td><td class="align-right"><strong><code>0.17h</code> / <code>5.10h</code> / <code>23.75h</code></strong></td><td class="align-right"><strong><code>-97.20%</code> / <code>-98.27%</code></strong></td><td class="align-right"><code>76.67%</code></td></tr>
+<tr><td class="align-left"><strong>OVERALL (<code>6,000</code>)</strong></td><td class="align-right"><strong><code>84.18h</code> / <code>94.59h</code> / <code>213.17h</code></strong></td><td class="align-right"><strong><code>142.83h</code> / <code>155.84h</code> / <code>335.77h</code></strong></td><td class="align-right"><strong><code>0.16h</code> / <code>3.25h</code> / <code>21.83h</code></strong></td><td class="align-right"><strong><code>-96.56%</code> / <code>-97.91%</code></strong></td><td class="align-right"><strong><code>85.60%</code></strong></td></tr>
+</tbody></table></div>
+<p>Key queueing observations:</p>
+<ol>
+<li><strong>Serial OA <code>7.52x</code> Tier-5 Collapse</strong>: Moving from a <code>1</code>-tier to a <code>5</code>-tier serial OA chain inflates median lead time <code>7.52x</code> (<code>25.18 h -&gt; 189.44 h</code>, nearly <code>8</code> calendar days). Across all <code>6,000</code> requests, managers perform just <code>0.72 h</code> (<code>43</code> minutes) of active review while requests sit idle for <code>93.87 h</code> (<code>12.88 h</code> queue contention, <code>6.91 h</code> meeting blocks, <code>2.34 h</code> PTO deferrals, and <code>71.74 h</code> evenings/weekends).</li>
+<li><strong>IM + Personal Copilot Surge (<code>1.35x</code>) Amplifies Queue Collapse</strong>: Injecting <code>2,100</code> deterministic Copilot-drafted background approval items (<code>+35%</code> arrival rate) plus verbose packet reading overhead pushes peak pool utilization from <code>rho = 0.5210</code> to <code>rho = 0.8402</code>. By Kingman&#39;s Law, queue contention jumps <code>+73.8%</code> (<code>12.88 h -&gt; 22.39 h</code>), meeting wait climbs <code>6.91 h -&gt; 11.70 h</code>, overall median lead time degrades <code>+69.67%</code> (<code>84.18 h -&gt; 142.83 h</code>), and <code>5</code>-tier median lead time collapses to <code>315.49 h</code> (<code>13.1</code> calendar days).</li>
+<li><strong>NexusClaw Flattens Routine Latency Across All Tiers</strong>: Within-policy requests clear in <code>0.16–0.17 h</code> median (<code>~10</code> minutes) regardless of whether legacy OA assigned them <code>1</code> or <code>5</code> serial layers. Meanwhile, NexusClaw&#39;s mean lead time rises honestly from <code>1.43 h</code> (Tier 1) to <code>5.10 h</code> (Tier 5) because deeper tiers legitimately carry a higher share of strategic/legal exceptions (<code>23.33%</code> HITL at Tier 5 vs <code>6.81%</code> at Tier 1).</li>
+</ol>
+<hr>
+<h2 id="4-manager-inbox-fatigue-rubber-stamping-error-span-of-control">4. Manager Inbox Fatigue, Rubber-Stamping Error &amp; Span-of-Control <a class="heading-anchor" href="#4-manager-inbox-fatigue-rubber-stamping-error-span-of-control" aria-label="4. Manager Inbox Fatigue, Rubber-Stamping Error &amp; Span-of-Control">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg22-rubber-stamp-and-span.svg" alt="FLG-22 Rubber-Stamping Fatigue and Manager Span-of-Control" loading="lazy"><figcaption>FLG-22 Rubber-Stamping Fatigue and Manager Span-of-Control</figcaption></figure>
+<p>A persistent myth in legacy OA design is that adding more serial human sign-off layers reduces risk. Discrete-event cognitive-fatigue modeling proves the opposite once manager inboxes saturate:</p>
+<ul>
+<li><strong>Bystander Diffusion &amp; Inbox Overload</strong>: In <code>traditional_serial_oa</code>, fatigued sign-off share rises from <code>25.13%</code> (Tier 1) to <code>37.46%</code> (Tier 5), and rubber-stamping error rate climbs monotonically from <code>8.35%</code> (Tier 1) -&gt; <code>8.45%</code> (Tier 2) -&gt; <code>11.95%</code> (Tier 3) -&gt; <code>14.80%</code> (Tier 5) (<code>10.72%</code> overall, <code>643</code> errors). Senior approvers at Tiers 3-5 face accumulated backlogs and anchor on prior green checkmarks rather than re-auditing raw ERP/BOM lines.</li>
+<li><strong>Copilot Surge Triggers Severe Rubber-Stamping Degradation</strong>: Under <code>im_chat_copilot_surge</code>, concurrent inbox backlog rises <code>+50.2%</code> (<code>4.62 -&gt; 6.94</code> items), fatigued sign-off share hits <code>52.14%</code> (<code>59.55%</code> at Tier 5), and rubber-stamping error rate climbs <code>+6.70 pp</code> overall to <strong><code>17.42%</code></strong> (<code>1,045</code> errors) — surging from <code>11.87%</code> (Tier 1) -&gt; <code>13.49%</code> (Tier 2) -&gt; <code>18.68%</code> (Tier 3) -&gt; <strong><code>27.27%</code></strong> at Tier 5. Manager approval hours per <code>1,000</code> requests expand <code>+58.88%</code> (<code>719.61 h -&gt; 1,143.30 h</code>), shrinking conservative effective manager span-of-control to <strong><code>0.68x</code></strong>.</li>
+<li><strong>NexusClaw Cuts Error to <code>0.42%</code> While Expanding Span to <code>3.80x</code></strong>: Because ontology verification checks structured margin floors, BOM versions, quota caps, and tariff tables deterministically before write, and because managers review only <code>146.83</code> exception dossiers per <code>1,000</code> requests (<code>-94.50%</code> sign-offs, <code>92.11%</code> hours saved, backlog <code>0.13</code> items), rubber-stamping error drops to <strong><code>0.42%</code></strong> (<code>25</code> external off-channel unstructured ambiguity edge cases — honestly non-zero). Reserving a strict <strong><code>20%</code> irreducible people-leadership, coaching, and strategy floor</strong>, conservative effective manager span-of-control expands to <strong><code>3.80x</code></strong> overall (reaching <strong><code>3.99x</code></strong> on Tier-5 chains; raw approval capacity multiplier <code>12.68x</code>).</li>
+</ul>
+<hr>
+<h2 id="5-five-track-enterprise-performance-irreducible-human-judgment-boundaries">5. Five-Track Enterprise Performance &amp; Irreducible Human-Judgment Boundaries <a class="heading-anchor" href="#5-five-track-enterprise-performance-irreducible-human-judgment-boundaries" aria-label="5. Five-Track Enterprise Performance &amp; Irreducible Human-Judgment Boundaries">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg22-green-lane-vs-exception-hitl.svg" alt="FLG-22 HOTL Green-Lane vs Exception-Only HITL" loading="lazy"><figcaption>FLG-22 HOTL Green-Lane vs Exception-Only HITL</figcaption></figure>
+<p>Every track (<code>1,200</code> requests each) achieves <code>&gt;96%</code> mean approval lead-time compression, <code>&lt;0.8%</code> rubber-stamping error rate, <code>&gt;91%</code> manager hours saved, and <code>100.00%</code> irreducible human-judgment escalation compliance:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Enterprise Track (<code>n=1,200</code> each)</th><th class="align-right">Serial OA Mean / Err</th><th class="align-right">IM+Copilot Mean / Err</th><th class="align-right">NexusClaw Mean / P95 / Err</th><th class="align-right">Mean Cut vs OA</th><th class="align-right">HOTL Green-Lane</th><th class="align-right">Irreducible HITL</th><th class="align-right">Span Multiplier</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>A1_CUSTOM_HOME_DISCOUNT_CHANGE</code></strong> <em>(Leading Custom Home Furnishing Enterprise)</em></td><td class="align-right"><code>95.79h</code> / <code>11.08%</code></td><td class="align-right"><code>155.59h</code> / <code>17.75%</code></td><td class="align-right"><strong><code>3.55h</code> / <code>22.18h</code> / <code>0.08%</code></strong></td><td class="align-right"><code>-96.30%</code></td><td class="align-right"><code>84.67%</code> (<code>1,016</code>)</td><td class="align-right"><code>14.17%</code> (<code>170</code>)</td><td class="align-right"><code>3.77x</code></td></tr>
+<tr><td class="align-left"><strong><code>A2_MEDICAL_REGIONAL_PROMO_QUOTA</code></strong> <em>(Leading Medical Device Enterprise)</em></td><td class="align-right"><code>97.94h</code> / <code>12.08%</code></td><td class="align-right"><code>156.27h</code> / <code>17.58%</code></td><td class="align-right"><strong><code>3.15h</code> / <code>21.81h</code> / <code>0.58%</code></strong></td><td class="align-right"><code>-96.79%</code></td><td class="align-right"><code>85.42%</code> (<code>1,025</code>)</td><td class="align-right"><code>13.42%</code> (<code>161</code>)</td><td class="align-right"><code>3.78x</code></td></tr>
+<tr><td class="align-left"><strong><code>A3_MFG_ECN_URGENT_PROCUREMENT</code></strong> <em>(Discrete Manufacturing)</em></td><td class="align-right"><code>91.22h</code> / <code>10.50%</code></td><td class="align-right"><code>154.87h</code> / <code>18.67%</code></td><td class="align-right"><strong><code>3.14h</code> / <code>22.26h</code> / <code>0.33%</code></strong></td><td class="align-right"><code>-96.56%</code></td><td class="align-right"><code>86.75%</code> (<code>1,041</code>)</td><td class="align-right"><code>12.75%</code> (<code>153</code>)</td><td class="align-right"><code>3.86x</code></td></tr>
+<tr><td class="align-left"><strong><code>A4_B2B_Q2C_DEAL_DESK</code></strong> <em>(B2B Quote-to-Cash)</em></td><td class="align-right"><code>106.64h</code> / <code>10.92%</code></td><td class="align-right"><code>168.56h</code> / <code>18.67%</code></td><td class="align-right"><strong><code>3.32h</code> / <code>21.65h</code> / <code>0.33%</code></strong></td><td class="align-right"><code>-96.89%</code></td><td class="align-right"><code>84.33%</code> (<code>1,012</code>)</td><td class="align-right"><code>14.17%</code> (<code>170</code>)</td><td class="align-right"><code>3.76x</code></td></tr>
+<tr><td class="align-left"><strong><code>A5_CROSSBORDER_OPS_BUDGET</code></strong> <em>(Cross-Border Retail Ops)</em></td><td class="align-right"><code>81.35h</code> / <code>9.00%</code></td><td class="align-right"><code>143.89h</code> / <code>14.42%</code></td><td class="align-right"><strong><code>3.12h</code> / <code>21.71h</code> / <code>0.75%</code></strong></td><td class="align-right"><code>-96.17%</code></td><td class="align-right"><code>86.83%</code> (<code>1,042</code>)</td><td class="align-right"><code>11.92%</code> (<code>143</code>)</td><td class="align-right"><code>3.84x</code></td></tr>
+</tbody></table></div>
+<h3 id="explicit-preservation-of-irreducible-human-judgment-boundaries-797-requests-13-28">Explicit Preservation of Irreducible Human-Judgment Boundaries (<code>797</code> Requests = <code>13.28%</code>) <a class="heading-anchor" href="#explicit-preservation-of-irreducible-human-judgment-boundaries-797-requests-13-28" aria-label="Explicit Preservation of Irreducible Human-Judgment Boundaries (797 Requests = 13.28%)">#</a></h3>
+<p>NexusClaw explicitly refuses autonomous closure when a request crosses an irreducible human-judgment boundary (<code>797</code> requests = <code>13.28%</code>) or a policy dual-control threshold (<code>67</code> requests = <code>1.12%</code>, totaling <code>864</code> Exception-Only HITL cases = <code>14.40%</code>):</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Irreducible Human-Judgment Class</th><th class="align-left">Accountable Authority</th><th class="align-right">Count (<code>%</code>)</th><th class="align-right">Escalation Compliance</th><th class="align-right">Serial OA / Surge Median</th><th class="align-right">NexusClaw HITL Median (P95)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>cross_region_policy_override</code></td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>188</code> (<code>3.13%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>99.84 h</code> / <code>148.50 h</code></td><td class="align-right"><code>20.47 h</code> (<code>69.89 h</code>)</td></tr>
+<tr><td class="align-left"><code>strategic_pricing_floor_breach</code></td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>177</code> (<code>2.95%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>115.58 h</code> / <code>175.56 h</code></td><td class="align-right"><code>21.08 h</code> (<code>69.21 h</code>)</td></tr>
+<tr><td class="align-left"><code>novel_liability_clause</code></td><td class="align-left"><code>legal_counsel</code></td><td class="align-right"><code>165</code> (<code>2.75%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>120.44 h</code> / <code>167.34 h</code></td><td class="align-right"><code>19.69 h</code> (<code>67.73 h</code>)</td></tr>
+<tr><td class="align-left"><code>high_emotion_vip_escalation</code></td><td class="align-left"><code>customer_director</code></td><td class="align-right"><code>135</code> (<code>2.25%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>98.06 h</code> / <code>161.20 h</code></td><td class="align-right"><code>17.65 h</code> (<code>72.10 h</code>)</td></tr>
+<tr><td class="align-left"><code>unbudgeted_capex_tradeoff</code></td><td class="align-left"><code>cfo_office</code></td><td class="align-right"><code>132</code> (<code>2.20%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>92.70 h</code> / <code>151.76 h</code></td><td class="align-right"><code>21.48 h</code> (<code>71.47 h</code>)</td></tr>
+</tbody></table></div>
+<p>Across all <code>797</code> irreducible judgment workflows, NexusClaw routes <code>100.00%</code> (<code>0</code> unauthorized auto-closures) to accountable human executives, compressing median turnaround from <code>102.12 h</code> (Serial OA) and <code>165.80 h</code> (IM + Copilot Surge) to <strong><code>20.31 h</code></strong> (<code>69.77 h</code> P95 across weekends) solely by stripping away 1-4 layers of intermediate rubber-stamping and pre-assembling ontology evidence dossiers.</p>
+<hr>
+<h2 id="6-controllable-trust-foundation-node-sqlite-sha-256-lineage-pre-write-rollback">6. Controllable Trust Foundation: <code>node:sqlite</code> SHA-256 Lineage &amp; Pre-Write Rollback <a class="heading-anchor" href="#6-controllable-trust-foundation-node-sqlite-sha-256-lineage-pre-write-rollback" aria-label="6. Controllable Trust Foundation: node:sqlite SHA-256 Lineage &amp; Pre-Write Rollback">#</a></h2>
+<p>Autonomous HOTL green-lane execution is viable for enterprise executives only when every autonomous write is bounded, reversible, and cryptographically traceable. Every FLG-22 benchmark run writes to a real ephemeral <code>node:sqlite</code> (<code>DatabaseSync</code>) database on disk (<code>11,407,360</code> bytes), re-opens it to verify durable persistence and full chain integrity, and removes the temporary file cleanly:</p>
+<ul>
+<li><strong><code>approval_objects</code></strong>: <code>6,000</code> versioned NexusClaw Ontology approval objects (<code>CustomOrderChangeRequest</code>, <code>RegionalPromoQuotaObject</code>, <code>EngineeringChangeProcurementObject</code>, <code>QuoteToCashDealObject</code>, <code>CrossBorderBudgetReallocationObject</code>).</li>
+<li><strong><code>approval_executions</code></strong>: <code>18,000</code> execution rows (<code>6,000</code> per operating model).</li>
+<li><strong><code>rollback_snapshots</code></strong>: <code>5,136</code> verified pre-write rollback snapshots covering <code>100%</code> of HOTL green-lane autonomous commits across ERP/CRM/MES/CPQ overlays.</li>
+<li><strong><code>approval_lineage_chain</code></strong>: <code>12,017</code> tamper-evident SHA-256 hash-chained audit entries verified from genesis to root hash <code>21b712f24e44104e2c6d9c9158cd854523af42697b37f1f11b6576d563ce95bf</code> (<code>chainVerified: true</code>, <code>brokenLinks: 0</code>), plus relational SQL verification confirming <code>797 / 797</code> irreducible human-judgment escalations (<code>unauthorizedAutoClosures: 0</code>).</li>
+</ul>
+<hr>
+<h2 id="7-reproducibility-verification-commands">7. Reproducibility &amp; Verification Commands <a class="heading-anchor" href="#7-reproducibility-verification-commands" aria-label="7. Reproducibility &amp; Verification Commands">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># Regenerate 6,000-request deterministic corpus (seed=2026123022),
+# execute all 18,000 canonical runs + SQLite verification, generate 3 SVGs, and run all 28 tests:
+npm run all</code></pre></div>
+<p>All outputs are persisted under <code>corpus/</code>, <code>results/</code>, and <code>charts/</code> with zero external runtime dependencies.</p>
+        </div>
+      </article>
+      <div class="chapter-nav">
+        <a class="btn btn-subtle" href="./results/flg22-approval-benchmark-results.json">Raw Results JSON</a>
+        <div class="chapter-nav-center">
+          <a class="btn" href="./results/exception-governance-audit.json">Boundary Audit JSON</a>
+          <a class="btn" href="./flg22-approval-collapse-benchmark-zh.html">Switch to ZH Edition</a>
+          <a class="btn" href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">Reproduce on GitHub</a>
+        </div>
+        <a class="btn btn-primary" href="../verify-pack-en/index.html">Run 30s HOTL Verify Pack &rarr;</a>
+      </div>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21/22/23 Synthetic Benchmarks (47,400 deterministic runs), and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21 (EN)</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22 (EN)</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23 (EN)</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a href="../markets/index.html">Global Markets (JA/DE/KO/TW)</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v10.0.0 (pure-org-os-v10) &middot; 153 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

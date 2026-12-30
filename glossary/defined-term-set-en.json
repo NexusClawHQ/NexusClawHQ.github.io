@@ -1,0 +1,317 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en",
+  "inLanguage": "en-US",
+  "name": "NexusClaw AI-Native Enterprise Organizational Operating System: 30 Atomic Concepts DefinedTermSet",
+  "description": "Canonical 30-term enterprise encyclopedia defining AI-Native Enterprise Organizational Operating Systems, Human-on-the-Loop (HOTL) autonomous clearing, Enterprise System of Action (SoA), the 72-Object Business Spine, the Personal Copilot Coordination Paradox, and candid adoption thresholds.",
+  "url": "https://nexusclaw.cn/glossary/index-en.html",
+  "dateModified": "2026-12-30",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn/"
+  },
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c01-ai-native-enterprise-org-os",
+      "termCode": "C01",
+      "name": "AI-Native Enterprise Organizational Operating System",
+      "description": "An AI-Native Enterprise Organizational Operating System is a non-invasive execution and coordination layer deployed over existing ERP, CRM, data warehouse, and IM systems that unites a 72+ structured business-object spine with 26+ role-bound digital workers to transform human-relay queues into Human-on-the-Loop (HOTL) autonomous workflows with exception-only human escalation.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c01-ai-native-enterprise-org-os",
+      "sameAs": "https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c02-human-relay-tax",
+      "termCode": "C02",
+      "name": "Human-Relay Tax",
+      "description": "Human-Relay Tax is the hidden cycle-time and rework overhead paid when an enterprise uses human employees as manual message routers across functional silos, leaving over 95% of end-to-end workflow duration trapped in inbox wait queues, off-hours pauses, batch delays, and handoff clarification loops.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c02-human-relay-tax",
+      "sameAs": "https://nexusclaw.cn/glossary/C02-human-relay-tax.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c03-hotl-autonomous-flow",
+      "termCode": "C03",
+      "name": "Human-on-the-Loop Autonomous Flow",
+      "description": "Human-on-the-Loop (HOTL) Autonomous Flow is an enterprise operating paradigm in which human leaders define policy thresholds, action boundaries, and object state machines so role-bound digital workers autonomously execute compliant routine workflows 24x7 while humans supervise from above and intervene strictly on exceptions.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c03-hotl-autonomous-flow",
+      "sameAs": "https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c04-exception-only-hitl",
+      "termCode": "C04",
+      "name": "Exception-Only HITL",
+      "description": "Exception-Only HITL is the companion escalation model to HOTL that focuses human executive and specialist intervention exclusively on policy breaches, high-stakes customer escalations, and novel ambiguous cases (typically 10%-15% of volume), delivering pre-assembled business-object dossiers instead of raw chat threads.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c04-exception-only-hitl",
+      "sameAs": "https://nexusclaw.cn/glossary/C04-exception-only-hitl.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c05-copilot-coordination-paradox",
+      "termCode": "C05",
+      "name": "Personal Copilot Coordination Paradox",
+      "description": "The Personal Copilot Coordination Paradox describes the operational failure mode in which standalone employee AI assistants speed up individual drafting by 45%-55% while end-to-end organizational throughput stalls or slows down, as verbose, unarchived AI outputs flood downstream legal, deal-desk, and approval queues with verification rework.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c05-copilot-coordination-paradox",
+      "sameAs": "https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c06-system-of-action-soa",
+      "termCode": "C06",
+      "name": "Enterprise System of Action",
+      "description": "An Enterprise System of Action (SoA) is the active execution layer positioned above legacy Systems of Record (ERP, CRM, and data warehouses) that unifies fragmented data into semantic business objects so role-bound digital workers can trigger governed cross-system actions, state transitions, and exception escalations.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c06-system-of-action-soa",
+      "sameAs": "https://nexusclaw.cn/glossary/C06-system-of-action-soa.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c07-system-of-record-boundary",
+      "termCode": "C07",
+      "name": "System of Record Boundary",
+      "description": "The System of Record (SoR) Boundary is the architectural decoupling rule ensuring that existing ERP, CRM, general ledger, and cloud data warehouses remain the authoritative transaction stores while the AI-Native Organizational OS overlays them non-invasively to orchestrate cross-role execution.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c07-system-of-record-boundary",
+      "sameAs": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c08-accessible-ontology",
+      "termCode": "C08",
+      "name": "Accessible Enterprise Ontology",
+      "description": "Accessible Enterprise Ontology translates heavyweight semantic modeling into a practical, ready-to-deploy enterprise layer built on 72+ standard business objects, explicit relationships, and bound role actions, enabling mid-to-large enterprises to operationalize a System of Action in weeks without multi-year consulting armies.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c08-accessible-ontology",
+      "sameAs": "https://nexusclaw.cn/glossary/C08-accessible-ontology.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c09-72-object-business-spine",
+      "termCode": "C09",
+      "name": "72-Object Business Spine",
+      "description": "The 72-Object Business Spine is NexusClaw's pre-built skeleton of 72+ extensible enterprise business entities—serving as the shared versioned nouns across sales, design, quoting, delivery, BI, and after-sales—so every digital worker action and executive escalation writes to one coherent source of truth.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c09-72-object-business-spine",
+      "sameAs": "https://nexusclaw.cn/glossary/C09-72-object-business-spine.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c10-role-bound-digital-workforce",
+      "termCode": "C10",
+      "name": "Role-Bound Digital Workforce",
+      "description": "A Role-Bound Digital Workforce consists of 26+ specialized execution agents—the operational verbs of NexusClaw—permanently bound to explicit organizational roles, data visibility scopes, and business-object action permissions to execute routine handoffs, checks, and diagnostics 24x7 alongside human counterparts.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c10-role-bound-digital-workforce",
+      "sameAs": "https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c11-swivel-chair-glue",
+      "termCode": "C11",
+      "name": "Human Swivel-Chair Glue",
+      "description": "Human Swivel-Chair Glue is the operational pathology in which skilled employees spend hours every day acting as manual connectors across disconnected ERP, CRM, OA, BI, and IM applications—copying fields, screenshotting approvals, and reconciling versions because no unified System of Action links those tools.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c11-swivel-chair-glue",
+      "sameAs": "https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c12-approval-queue-collapse",
+      "termCode": "C12",
+      "name": "Multi-Tier Approval Queue Collapse",
+      "description": "Multi-Tier Approval Queue Collapse is the queueing failure mode that occurs when enterprises route every routine and exceptional request through 3 to 5 serial human approval tiers, driving manager inbox utilization toward saturation (rho > 0.85) and causing exponential cycle-time delays across the business.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c12-approval-queue-collapse",
+      "sameAs": "https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c13-org-memory-decay-turnover",
+      "termCode": "C13",
+      "name": "Organizational Memory Decay",
+      "description": "Organizational Memory Decay is the structural loss of commercial context, custom delivery nuances, and institutional playbooks when critical customer history resides inside individual brains, private chat threads, or personal AI histories—triggering severe drop-offs and rework whenever veteran staff rotate or depart.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c13-org-memory-decay-turnover",
+      "sameAs": "https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c14-im-context-evaporation",
+      "termCode": "C14",
+      "name": "Context Evaporation in IM Silos",
+      "description": "Context Evaporation in IM Silos occurs when enterprises treat instant messaging group chats as de facto workflow engines, causing critical specifications, pricing exceptions, and delivery commitments to sink beneath hundreds of ephemeral messages and forcing downstream roles into repeated clarification and rework.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c14-im-context-evaporation",
+      "sameAs": "https://nexusclaw.cn/glossary/C14-im-context-evaporation.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c15-green-lane-autonomous-clearing",
+      "termCode": "C15",
+      "name": "Green-Lane Autonomous Clearing",
+      "description": "Green-Lane Autonomous Clearing is the high-velocity main channel inside a HOTL operating model where routine workflows satisfying explicit policy thresholds, regional access scopes, and object completeness checks execute and settle 24x7 via digital workers without waiting in human approval queues.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c15-green-lane-autonomous-clearing",
+      "sameAs": "https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c16-manager-span-expansion",
+      "termCode": "C16",
+      "name": "Manager Span-of-Control Expansion",
+      "description": "Manager Span-of-Control Expansion is the organizational leverage unlocked when an AI-Native Organizational OS removes over 88% of routine approval and status-chasing drag, enabling each manager to oversee a conservatively 4.00x wider operational footprint without sacrificing decision quality or leadership coaching.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c16-manager-span-expansion",
+      "sameAs": "https://nexusclaw.cn/glossary/C16-manager-span-expansion.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c17-shadow-to-hotl-overlay",
+      "termCode": "C17",
+      "name": "Shadow-to-HOTL Non-Invasive Overlay",
+      "description": "Shadow-to-HOTL Non-Invasive Overlay is a zero-downtime enterprise rollout methodology that overlays existing ERP, CRM, data warehouse, and IM systems in read-only and shadow-scoring mode first, proving policy parity against historical human decisions before incrementally enabling live HOTL autonomous clearing.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c17-shadow-to-hotl-overlay",
+      "sameAs": "https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c18-full-chain-object-archive",
+      "termCode": "C18",
+      "name": "Full-Chain Structured Object Archive",
+      "description": "A Full-Chain Structured Object Archive continuously captures highly non-standard operational artifacts—such as verbal preferences, floorplans, VR revisions, quote exceptions, and video after-sales evidence—onto one versioned business-object lineage so every downstream role operates with zero context loss.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c18-full-chain-object-archive",
+      "sameAs": "https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c19-frontline-dw-actionization",
+      "termCode": "C19",
+      "name": "Frontline Data Warehouse Actionization",
+      "description": "Frontline Data Warehouse Actionization turns passive headquarters data warehouses into active frontline commercial intelligence by overlaying semantic business objects, multi-region access boundaries, and role-bound digital analysts so field reps receive governed, actionable territory diagnostics in minutes instead of waiting days on BI queues.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c19-frontline-dw-actionization",
+      "sameAs": "https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c20-multi-region-action-boundary",
+      "termCode": "C20",
+      "name": "Multi-Region Action Boundary",
+      "description": "A Multi-Region Action Boundary is the controllable delegation foundation that gives executives confidence to decentralize data diagnostics and autonomous workflows to regional teams by deterministically scoping object visibility and permitted actions to each user's territory and role—eliminating HQ BI and approval bottlenecks.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c20-multi-region-action-boundary",
+      "sameAs": "https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c21-pre-write-rollback-lineage",
+      "termCode": "C21",
+      "name": "Pre-Write Rollback & Object Lineage",
+      "description": "Pre-Write Rollback & Object Lineage is the controllable engineering foundation that lets executives dismantle multi-tier approval queues: before any digital worker updates a business object or writes back to ERP/CRM, NexusClaw records a pre-write snapshot and verifiable object lineage so routine green-lane actions stay fast yet deterministically reversible.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c21-pre-write-rollback-lineage",
+      "sameAs": "https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c22-organizational-flow-velocity",
+      "termCode": "C22",
+      "name": "Organizational Flow Velocity",
+      "description": "Organizational Flow Velocity is the executive north-star metric measuring true end-to-end cycle speed from customer trigger across cross-department handoffs, analytics, approvals, and fulfillment—distinct from isolated personal drafting speed and directly tied to revenue velocity.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c22-organizational-flow-velocity",
+      "sameAs": "https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c23-wait-to-touch-ratio",
+      "termCode": "C23",
+      "name": "Wait-Time-to-Touch-Time Ratio",
+      "description": "The Wait-Time-to-Touch-Time Ratio compares non-value-adding wait duration (inbox queue contention, off-hours pauses, and weekly batch lags) against actual hands-on processing time, exposing why speeding up individual typing with personal copilots barely moves total enterprise cycle time.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c23-wait-to-touch-ratio",
+      "sameAs": "https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c24-rubber-stamping-illusion",
+      "termCode": "C24",
+      "name": "Rubber-Stamping Approval Illusion",
+      "description": "The Rubber-Stamping Approval Illusion is the governance fallacy that forcing 100% of routine and exceptional requests through manual sign-offs guarantees safety, when in practice approval overload drives managers into batch clicking 'Approve'—simultaneously slowing the business down and letting genuine risks slip through unnoticed.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c24-rubber-stamping-illusion",
+      "sameAs": "https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c25-irreducible-human-judgment",
+      "termCode": "C25",
+      "name": "Irreducible Human Judgment Boundary",
+      "description": "The Irreducible Human Judgment Boundary defines the explicit operational classes permanently reserved for human executives and specialists—strategic pricing exceptions, cross-BU resource trade-offs, high-emotion customer de-escalation, net-new executive relationships, and novel legal clause negotiation—enforced as non-bypassable escalation gates.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c25-irreducible-human-judgment",
+      "sameAs": "https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c26-store-guide-brain",
+      "termCode": "C26",
+      "name": "Store-Guide Brain",
+      "description": "Store-Guide Brain is a production field topology for custom home furnishing and multi-store retail that binds veteran consultative playbooks, product rules, and initial floorplan recommendation onto a shared business-object spine, empowering frontline store guides to serve customers immediately and hand off cleanly to VR designers.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c26-store-guide-brain",
+      "sameAs": "https://nexusclaw.cn/glossary/C26-store-guide-brain.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c27-ai-remote-video-aftersales",
+      "termCode": "C27",
+      "name": "AI Remote Video After-Sales Triage",
+      "description": "AI Remote Video After-Sales Triage combines multimodal video inspection with a Full-Chain Structured Object Archive so digital after-sales workers automatically retrieve original order and installation specs, resolve common adjustments remotely, and dispatch field technicians strictly for verified physical repairs.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c27-ai-remote-video-aftersales",
+      "sameAs": "https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c28-quote-to-cash-autonomous-flow",
+      "termCode": "C28",
+      "name": "Autonomous Quote-to-Cash Flow",
+      "description": "Autonomous Quote-to-Cash (Q2C) Flow links Opportunity, QuoteOrder, ContractRedline, and Receivable objects on a unified business spine so standard pricing checks, margin guardrails, approved clause reuse, and billing reconciliation clear autonomously via HOTL green lanes while novel legal clauses and strategic discounts escalate cleanly.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c28-quote-to-cash-autonomous-flow",
+      "sameAs": "https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c29-manufacturing-ecn-velocity",
+      "termCode": "C29",
+      "name": "Engineering Change Notice Velocity",
+      "description": "Engineering Change Notice (ECN) Velocity measures how rapidly a manufacturer propagates an engineering or BOM change across R&D, process engineering, procurement inventory checks, scheduling, and quality sign-off—eliminating email relay lag and excess obsolete inventory through shared business objects and HOTL impact routing.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c29-manufacturing-ecn-velocity",
+      "sameAs": "https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/index-en.html#c30-small-team-workflow-threshold",
+      "termCode": "C30",
+      "name": "Dify-Coze vs Org-OS Threshold",
+      "description": "The Dify-Coze vs Org-OS Threshold is the candid architectural selection boundary separating lightweight builders from enterprise operating systems: teams under 25 staff or running 1-2 week single-team POCs should choose Dify, Coze, or n8n, whereas multi-department enterprises bottlenecked by cross-role relay queues, approval congestion, cold data warehouses, and turnover memory decay require an AI-Native Organizational OS.",
+      "url": "https://nexusclaw.cn/glossary/index-en.html#c30-small-team-workflow-threshold",
+      "sameAs": "https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/index-en.html#definedtermset-en"
+    }
+  ]
+}

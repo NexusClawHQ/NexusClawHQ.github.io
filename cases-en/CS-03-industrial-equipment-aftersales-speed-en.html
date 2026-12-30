@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop | NexusClaw</title>
+  <meta name="description" content="This desensitized reference architecture shows how industrial equipment and automation-line manufacturers replace six-hop serial OA spare-parts approvals and frag...">
+  <link rel="canonical" href="https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop | NexusClaw">
+  <meta property="og:description" content="This desensitized reference architecture shows how industrial equipment and automation-line manufacturers replace six-hop serial OA spare-parts approvals and frag...">
+  <meta property="og:url" content="https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop",
+      "description": "This desensitized reference architecture shows how industrial equipment and automation-line manufacturers replace six-hop serial OA spare-parts approvals and frag...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Desensitized Org-Velocity Cases (EN)",
+          "item": "https://nexusclaw.cn/cases-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop",
+          "item": "https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Trilogy</a>
+        <a class="nav-link" href="../glossary/en-index.html">30-Concept Glossary</a>
+        <a class="nav-link" href="../cases-en/index.html" aria-current="page">Cases (EN)</a>
+        <a class="nav-link" href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a class="nav-link" href="../markets/index.html">Global Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+        <a class="nav-link" href="../verify-pack-en/index.html">30s Verify Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../cases-en/index.html">Desensitized Org-Velocity Cases (EN)</a></li>
+        <li aria-current="page">CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-human-relay-bottleneck-diagnosis-idle-customer-lines-frozen-oa-inboxes">1. Human-Relay Bottleneck Diagnosis: Idle Customer Lines, Frozen OA Inboxes</a></li>
+        <li><a href="#2-soa-object-spine-hotl-autonomous-loop-freeing-routine-dispatch-from-serial-oa">2. SoA Object Spine &amp; HOTL Autonomous Loop: Freeing Routine Dispatch from Serial OA</a></li>
+        <li><a href="#3-queue-compression-reference-synthetic-flg-21-benchmark">3. Queue Compression Reference: Synthetic FLG-21 Benchmark</a></li>
+        <li><a href="#4-real-world-deployment-pitfalls-engineering-mitigations">4. Real-World Deployment Pitfalls &amp; Engineering Mitigations</a></li>
+        <li><a href="#5-irreducible-human-owned-judgments-honest-applicability-boundaries">5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries</a></li>
+        <li><a href="#6-controllable-trust-foundation-why-cfos-service-vps-authorize-autonomous-dispatch">6. Controllable Trust Foundation: Why CFOs &amp; Service VPs Authorize Autonomous Dispatch</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="cs-03-industrial-equipment-manufacturer-desensitized-reference-architecture-compressing-multi-day-spare-parts-approvals-into-an-hotl-autonomous-loop">CS-03: Industrial Equipment Manufacturer (Desensitized Reference Architecture) - Compressing Multi-Day Spare-Parts Approvals into an HOTL Autonomous Loop</h1>
+<p>This desensitized reference architecture shows how industrial equipment and automation-line manufacturers replace six-hop serial OA spare-parts approvals and fragmented chat chases with a NexusClaw System of Action (SoA) object spine and HOTL-first autonomous dispatch. By overlaying existing ERP, PLM, and warranty records with <code>EquipmentAsset</code>, <code>WarrantyPolicy</code>, <code>FieldDiagnostic</code>, and <code>SparePartOrder</code> objects, policy-compliant in-warranty replacements ship automatically while service directors focus strictly on high-value or out-of-policy exceptions.</p>
+<blockquote>
+<p><strong>Case Tier</strong>: Desensitized Reference Architecture (Industrial After-Sales Queueing Topology) | <strong>Target Audience</strong>: Industrial Equipment, Heavy Machinery &amp; Automation-Line COOs, Service VPs, Supply Chain Directors, CIOs | <strong>Core Diagnosis</strong>: Every hour a customer factory line stands idle costs tens of thousands in lost output, yet an in-warranty standard servo module routinely stalls across six serial human handoffs before a warehouse ever picks the part.</p>
+</blockquote>
+<h2 id="1-human-relay-bottleneck-diagnosis-idle-customer-lines-frozen-oa-inboxes">1. Human-Relay Bottleneck Diagnosis: Idle Customer Lines, Frozen OA Inboxes <a class="heading-anchor" href="#1-human-relay-bottleneck-diagnosis-idle-customer-lines-frozen-oa-inboxes" aria-label="1. Human-Relay Bottleneck Diagnosis: Idle Customer Lines, Frozen OA Inboxes">#</a></h2>
+<p>After-sales maintenance contracts and spare-parts SLAs drive high-margin recurring revenue across industrial equipment manufacturing. Yet field reality is painfully inverted: a field engineer diagnoses a failed spindle drive or valve block at 2:00 AM inside a customer plant, physical overnight courier transit from the regional hub takes only 12 hours, and internal approval drag consumes two to four full working days before shipping starts.</p>
+<p>Auditing legacy OA and ERP approval logs across industrial manufacturers reveals three chronic human-relay bottlenecks:</p>
+<ol>
+<li><strong>Fragmented asset history turning engineers into form clerks</strong>: A production line delivered three years earlier has undergone two engineering retrofits. Its as-built BOM sits in PLM, warranty terms sit in scanned legal PDFs, and prior service visits hide in personal chat messages and legacy ticket logs. To request one free warranty part, the engineer spends an hour gathering six screenshots for an OA form; missing one serial revision causes a rejection three days later.</li>
+<li><strong>Undifferentiated six-hop serial OA sign-off trees</strong>: Whether requesting a low-cost standard sensor or a high-value custom pump assembly, the legacy OA workflow routes sequentially through Regional Service Manager -&gt; HQ Warranty Desk -&gt; Spare-Parts Planner -&gt; Finance Reviewer -&gt; Warehouse Release. If a single approver is traveling or in a quarterly review, a 100% policy-compliant request with stock on the shelf freezes in place. Giving engineers a personal AI Copilot trims fault-report drafting from 30 minutes to 8 minutes while leaving the serial queue completely untouched - the exact MIT/DORA Personal Copilot Coordination Paradox.</li>
+<li><strong>Inter-hub stock rebalancing via group-chat escalation</strong>: When the Beijing regional hub is out of stock while the Wuxi central hub holds plenty, the local warehouse marks the ticket &quot;local stockout - rejected&quot; rather than triggering transfer. The engineer opens a group chat tagging planners, managers, and warehouse clerks across sites; context degrades across replies, triggering wrong-part shipments and repeat downtime.</li>
+</ol>
+<h2 id="2-soa-object-spine-hotl-autonomous-loop-freeing-routine-dispatch-from-serial-oa">2. SoA Object Spine &amp; HOTL Autonomous Loop: Freeing Routine Dispatch from Serial OA <a class="heading-anchor" href="#2-soa-object-spine-hotl-autonomous-loop-freeing-routine-dispatch-from-serial-oa" aria-label="2. SoA Object Spine &amp; HOTL Autonomous Loop: Freeing Routine Dispatch from Serial OA">#</a></h2>
+<p>NexusClaw leaves core ERP, PLM, and legacy OA ledgers intact and layers a <strong>System of Action (SoA)</strong> object spine on top (<code>72+</code> business objects including <code>EquipmentAsset</code>, <code>WarrantyPolicy</code>, <code>FieldDiagnostic</code>, and <code>SparePartOrder</code>) operated 24x7 by <code>26+</code> role-bound digital employees under <strong>HOTL (Human-on-the-Loop)</strong> execution.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[Field Engineer Voice Note + Equipment Nameplate Photo]
+            | (Asset &amp; Diagnostics Digital Employee: joins PLM BOM + Warranty + Service History)
+            v
++-------------------------------------------------------------------------+
+| SoA Object Spine: EquipmentAsset -&gt; FieldDiagnostic -&gt; SparePartOrder   |
+| * Deterministic check in &lt;30s: active warranty, BOM fit, nearest stock  |
++-------------------+-------------------------------------+---------------+
+                    | Policy-compliant green lane (HOTL)  | Exception (HITL)
+                    v                                     v
+  [Auto-Trigger Nearest Hub Pick / Cross-Hub Transfer]  [One-Page Director Dossier]
+  * Idempotent ERP issue with pre-write snapshot        * Post-warranty goodwill waivers
+  * Waybill auto-attached &amp; pushed to customer/engineer * High-value assemblies / line pulls</code></pre></div>
+<p>Aligned with global AI-native operational benchmarks such as Ramp - where policy-bounded financial and procurement flows execute deterministically while executives review only anomalies - this architecture dismantles four manual relays:</p>
+<ol>
+<li><strong>Nameplate-to-order population</strong>: The engineer snaps a photo of the machine nameplate and dictates the fault code. The diagnostics digital employee joins PLM as-built BOM revisions, retrofit records, and active warranty clauses to populate <code>SparePartOrder</code> automatically without PDF hunting.</li>
+<li><strong>HOTL green-lane dispatch for routine warranty parts</strong>: When unit cost and order total sit inside policy limits, warranty status is active, BOM compatibility verifies cleanly, and wear-abuse flags are clear, the dispatch digital employee issues an idempotent ERP release or nearest-hub transfer automatically without waiting for four manual clicks.</li>
+<li><strong>Automated cross-hub rebalancing</strong>: If the primary hub falls below safety stock, the supply digital employee compares East, North, and Southwest hub inventory and next-morning air cutoffs in seconds, locking optimal stock and updating customer ETA automatically.</li>
+<li><strong>Exception-only human escalation</strong>: Only true commercial or operational tradeoffs - such as a 30-day post-warranty goodwill concession, a core assembly exceeding value limits, or pulling a part off an active assembly line for a P0 outage - pause green-lane release and push a one-page decision dossier (customer annual contract value, failure MTBF history, gross margin impact) to the service director.</li>
+</ol>
+<p>Below is a desensitized YAML HOTL routing policy encoding executive intuition into deterministic dispatch rules:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: &quot;industrial-sparepart-hotl-dispatch-v3&quot;
+object_type: &quot;SparePartOrder&quot;
+execution_mode: &quot;HOTL_GREEN_LANE_FIRST&quot;
+
+autonomous_green_lane:
+  require_warranty_status: &quot;ACTIVE&quot;
+  max_unit_cost_cny: 15000
+  max_order_total_cny: 30000
+  require_bom_compatibility_verified: true
+  allow_cross_hub_auto_rebalance: true
+  auto_commit_with_rollback_snapshot: true
+
+exception_hitl_routes:
+  - rule_id: &quot;EX_WARRANTY_GRACE_CONCESSION&quot;
+    condition: &quot;order.warranty_expired_days &gt; 0 &amp;&amp; order.warranty_expired_days &lt;= 45&quot;
+    assign_to: &quot;regional_service_director&quot;
+    sla_minutes: 90
+    attach_dossier: [&quot;customer_annual_contract_value&quot;, &quot;equipment_mtbf_history&quot;, &quot;part_gross_margin&quot;]
+
+  - rule_id: &quot;EX_HIGH_VALUE_CORE_ASSEMBLY&quot;
+    condition: &quot;order.total_cost_cny &gt; 30000&quot;
+    assign_to: &quot;vp_aftersales_and_supply_chain&quot;
+    require_dual_signoff: true
+    sla_minutes: 120
+
+  - rule_id: &quot;EX_LINE_PULL_EMERGENCY&quot;
+    condition: &quot;inventory.all_service_hubs_qty == 0 &amp;&amp; customer.downtime_severity == &#39;P0_LINE_STOP&#39;&quot;
+    assign_to: &quot;plant_production_planner&quot;
+    sla_minutes: 30</code></pre></div>
+<h2 id="3-queue-compression-reference-synthetic-flg-21-benchmark">3. Queue Compression Reference: Synthetic FLG-21 Benchmark <a class="heading-anchor" href="#3-queue-compression-reference-synthetic-flg-21-benchmark" aria-label="3. Queue Compression Reference: Synthetic FLG-21 Benchmark">#</a></h2>
+<p>As a desensitized reference architecture, this case fabricates zero client deployment metrics. To evaluate the structural effect of replacing multi-tier serial OA approvals with HOTL green-lane routing and exception-only escalation, reference the public reproducible <strong><code>FLG-21</code> synthetic discrete-event queueing benchmark (<code>seed=2026122911</code>, Track <code>O3_APPROVAL_QUEUE_AND_EXCEPTION_TRIAGE</code>, <code>n=1,000</code> simulated approval tickets; synthetic laboratory model, not live client telemetry)</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Metric (<code>FLG-21</code> Synthetic Benchmark - Track <code>O3</code>)</th><th class="align-right">Serial OA + Chat Relay</th><th class="align-right">Personal Copilot Silo</th><th class="align-right">NexusClaw Org OS (HOTL)</th></tr></thead><tbody>
+<tr><td class="align-left">Median Approval &amp; Dispatch Cycle Time</td><td class="align-right"><code>46.84 h</code></td><td class="align-right"><code>45.56 h</code></td><td class="align-right"><strong><code>0.32 h</code></strong></td></tr>
+<tr><td class="align-left">Human Manager Sign-Offs per 1,000 Tickets</td><td class="align-right"><code>3,188</code></td><td class="align-right"><code>3,188</code></td><td class="align-right"><strong><code>314</code> (<code>-90.15%</code>)</strong></td></tr>
+<tr><td class="align-left">Exception-Only Human Intervention Share</td><td class="align-right"><code>100%</code> (all manual)</td><td class="align-right"><code>100%</code> (all manual)</td><td class="align-right"><strong><code>19.3%</code></strong> (high-risk/over-limit only)</td></tr>
+<tr><td class="align-left">Cross-Department Context Loss Rate</td><td class="align-right"><code>39.5%</code></td><td class="align-right"><code>39.9%</code></td><td class="align-right"><strong><code>0.0%</code></strong></td></tr>
+</tbody></table></div>
+<p>Serial approvals create an illusion of control while drowning managers in thousands of identical routine forms, diluting scrutiny on genuine anomalies. Draining routine volume simultaneously accelerates customer line recovery and sharpens executive oversight.</p>
+<h2 id="4-real-world-deployment-pitfalls-engineering-mitigations">4. Real-World Deployment Pitfalls &amp; Engineering Mitigations <a class="heading-anchor" href="#4-real-world-deployment-pitfalls-engineering-mitigations" aria-label="4. Real-World Deployment Pitfalls &amp; Engineering Mitigations">#</a></h2>
+<p>Three factory-floor operational traps regularly emerge during industrial spare-parts rollouts:</p>
+<ol>
+<li><strong>Phantom ERP book stock vs. physical shelf reality</strong>: The digital employee sees two units on paper in Wuxi and issues a transfer, only to discover maintenance borrowed them off-book months earlier. Mitigation: add inventory-age checks and require a 15-minute barcode shelf verification whenever remaining book stock falls to two units or fewer.</li>
+<li><strong>Non-idempotent legacy ERP APIs causing duplicate shipments</strong>: Nighttime network jitter during write-back retries can ship two expensive servo assemblies for one fault. Mitigation: enforce globally unique object-derived <code>idempotency_key</code> tokens and read-before-retry verification in the ERP connector.</li>
+<li><strong>Regional managers reviving shadow approvals in private chat</strong>: Accustomed to tracking field activity through sign-off clicks, managers quietly tell engineers to &quot;message me before shipping,&quot; resurrecting the human bottleneck. Mitigation: deliver a daily HOTL morning digest with one-click audit inspection and cancellation authority so managers transition smoothly from pre-blocking to live visibility and exception governance.</li>
+</ol>
+<h2 id="5-irreducible-human-owned-judgments-honest-applicability-boundaries">5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries <a class="heading-anchor" href="#5-irreducible-human-owned-judgments-honest-applicability-boundaries" aria-label="5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries">#</a></h2>
+<p>Four decisions in industrial after-sales must remain permanently human-owned: executive crisis de-escalation during catastrophic customer line-stop penalty claims; commercial goodwill waivers breaching contractual warranty terms; cross-BU tradeoffs when cannibalizing parts from active OEM assembly lines; and engineering determinations regarding industrial safety incidents or batch recalls.</p>
+<p><strong>Honest Applicability Boundary</strong>: Equipment teams with <strong>fewer than 25 staff</strong>, a single central warehouse shipping a few dozen parts monthly, or teams needing a <strong>1-2 week proof-of-concept</strong> service manual Q&amp;A assistant should use <strong>Dify</strong>, <strong>Coze</strong>, or <strong>n8n</strong> directly instead of an enterprise Organizational Operating System.</p>
+<h2 id="6-controllable-trust-foundation-why-cfos-service-vps-authorize-autonomous-dispatch">6. Controllable Trust Foundation: Why CFOs &amp; Service VPs Authorize Autonomous Dispatch <a class="heading-anchor" href="#6-controllable-trust-foundation-why-cfos-service-vps-authorize-autonomous-dispatch" aria-label="6. Controllable Trust Foundation: Why CFOs &amp; Service VPs Authorize Autonomous Dispatch">#</a></h2>
+<p>Manufacturing CFOs and service VPs rightly ask how to prevent fraudulent high-value part claims or unrecoverable ERP inventory corruption. NexusClaw enforces role-and-region scoping, per-order and monthly hard spend circuit breakers, idempotent ERP writes paired with reversible state snapshots, and tamper-evident action logs beneath every green-lane dispatch. With financial and operational bounds locked deterministically, executives can safely dismantle the multi-day OA bottleneck.</p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./CS-02-medical-device-commercial-action-en.html">&larr; CS-02: Leading Medical Dev</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Back to Desensitized Org-Velocity Cases (EN)</a></div>
+      <a class="btn btn-primary" href="./CS-04-cross-border-brand-ops-flow-en.html">CS-04: Multi-Site Cross-Bo &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21/22/23 Synthetic Benchmarks (47,400 deterministic runs), and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21 (EN)</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22 (EN)</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23 (EN)</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a href="../markets/index.html">Global Markets (JA/DE/KO/TW)</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v10.0.0 (pure-org-os-v10) &middot; 153 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

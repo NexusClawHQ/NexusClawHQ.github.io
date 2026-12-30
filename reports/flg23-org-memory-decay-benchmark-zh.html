@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-23 基准测试技术报告：企业组织记忆衰减与员工离职知识连续性评估 | NexusClaw</title>
+  <meta name="description" content="在规模化企业中，一个全屋定制家居订单（含三年售后质保）、一家区域医院与经销商账号、一台工业设备的备件维保周期或一份 B2B 企业客户续约链，往往跨越 24–36 个月甚至更长，远超一线员工的平均在岗周期。当客户的尺寸微调、VR 方案批注、招投标历史承诺、BOM 变更记录与过往故障排查过程都沉淀在微信/飞书群聊、个人文档和零...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLG-23 基准测试技术报告：企业组织记忆衰减与员工离职知识连续性评估 | NexusClaw">
+  <meta property="og:description" content="在规模化企业中，一个全屋定制家居订单（含三年售后质保）、一家区域医院与经销商账号、一台工业设备的备件维保周期或一份 B2B 企业客户续约链，往往跨越 24–36 个月甚至更长，远超一线员工的平均在岗周期。当客户的尺寸微调、VR 方案批注、招投标历史承诺、BOM 变更记录与过往故障排查过程都沉淀在微信/飞书群聊、个人文档和零...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "FLG-23 基准测试技术报告：企业组织记忆衰减与员工离职知识连续性评估",
+      "description": "在规模化企业中，一个全屋定制家居订单（含三年售后质保）、一家区域医院与经销商账号、一台工业设备的备件维保周期或一份 B2B 企业客户续约链，往往跨越 24–36 个月甚至更长，远超一线员工的平均在岗周期。当客户的尺寸微调、VR 方案批注、招投标历史承诺、BOM 变更记录与过往故障排查过程都沉淀在微信/飞书群聊、个人文档和零...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "FLG-23 Organizational Memory Decay & Staff Turnover Continuity Synthetic Benchmark Dataset",
+      "description": "Reproducible synthetic 36-month lifecycle dataset (seed=2026123023, 4,800 customer lifecycles x 3 architectures = 14,400 simulations, 9,589 turnover events) comparing IM Chat (21.69%), Legacy CRM (46.61%), and NexusClaw 72-Object Spine (95.17%), new-hire ramp (61.70d -> 7.89d), and 499 irreducible tacit relationship cases.",
+      "version": "10.0.0",
+      "inLanguage": "zh-CN",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html",
+      "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/flg23-memory-benchmark-results.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/tacit-knowledge-boundary-audit.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG-21/22/23 三部曲",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-23 中文完整报告",
+          "item": "https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与 17 对比</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 三部曲</a>
+        <a class="nav-link" href="../tools-v11/index.html">高管工具 v11</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../cases/index.html">脱敏案例</a>
+        <a class="nav-link" href="../blueprints/index.html">行业蓝图</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../reports/index.html">FLG-21/22/23 三部曲</a></li>
+        <li aria-current="page">FLG-23 中文完整报告</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#一-执行摘要-适用边界与合成方法声明">一、执行摘要、适用边界与合成方法声明</a></li>
+        <li><a href="#二-36-个月组织记忆衰减曲线与-crm-填表税剖析">二、36 个月组织记忆衰减曲线与 CRM 填表税剖析</a></li>
+        <li><a href="#三-15-25-35-年化离职率压力测试与单调性验证">三、15% / 25% / 35% 年化离职率压力测试与单调性验证</a></li>
+        <li><a href="#四-四条企业赛道深度拆解-m1-m4">四、四条企业赛道深度拆解（M1–M4）</a></li>
+        <li><a href="#五-诚实的不可替代隐性人际关系边界审计-499-4-800-10-40">五、诚实的不可替代隐性人际关系边界审计（499 / 4,800 = 10.40%）</a></li>
+        <li><a href="#六-可控信任底座-实时-node-sqlite-血缘快照与新人首日权限边界审计">六、可控信任底座：实时 node:sqlite 血缘快照与新人首日权限边界审计</a></li>
+        <li><a href="#七-零外部依赖一键复现">七、零外部依赖一键复现</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="flg-23-基准测试技术报告-企业组织记忆衰减与员工离职知识连续性评估">FLG-23 基准测试技术报告：企业组织记忆衰减与员工离职知识连续性评估</h1>
+<p><strong>基准编号</strong>：<code>FLG-23</code> | <strong>语料规模</strong>：<code>4,800</code> 条合成 36 个月客户与资产全生命周期（<code>4</code> 条赛道 × <code>1,200</code> 条）| <strong>纵向仿真总次数</strong>：<code>14,400</code> 次（<code>3</code> 种组织记忆架构）| <strong>确定性随机种子</strong>：<code>2026123023</code> | <strong>语料 SHA-256</strong>：<code>f005deedcc16650ea21e36d5b21e1e4d77ad6913012279417b472e4813207dd9</code></p>
+<hr>
+<h2 id="一-执行摘要-适用边界与合成方法声明">一、执行摘要、适用边界与合成方法声明 <a class="heading-anchor" href="#一-执行摘要-适用边界与合成方法声明" aria-label="一、执行摘要、适用边界与合成方法声明">#</a></h2>
+<h3 id="1-1-为什么-老员工一离职就断档-是典型的组织操作系统问题">1.1 为什么“老员工一离职就断档”是典型的组织操作系统问题 <a class="heading-anchor" href="#1-1-为什么-老员工一离职就断档-是典型的组织操作系统问题" aria-label="1.1 为什么“老员工一离职就断档”是典型的组织操作系统问题">#</a></h3>
+<p>在规模化企业中，一个全屋定制家居订单（含三年售后质保）、一家区域医院与经销商账号、一台工业设备的备件维保周期或一份 B2B 企业客户续约链，往往跨越 <code>24–36</code> 个月甚至更长，远超一线员工的平均在岗周期。当客户的尺寸微调、VR 方案批注、招投标历史承诺、BOM 变更记录与过往故障排查过程都沉淀在微信/飞书群聊、个人文档和零散表格里时，每一次人员离职或岗位轮动都会立刻引发组织记忆断崖：新人接手后不得不花费数周从零翻找已过期文件与刷屏群聊，客户被迫反复重复历史需求，团队在交接停滞与信息偏差中承受持续的续约与返工损耗。FLG-23 将这一痛点定位为 <strong>AI 原生企业组织操作系统（AI-Native Enterprise Organizational Operating System）</strong> 的核心连续性问题，而非单点聊天机器人或个人笔记工具问题。</p>
+<h3 id="1-2-客观适用边界-什么时候不该选-nexusclaw">1.2 客观适用边界：什么时候不该选 NexusClaw <a class="heading-anchor" href="#1-2-客观适用边界-什么时候不该选-nexusclaw" aria-label="1.2 客观适用边界：什么时候不该选 NexusClaw">#</a></h3>
+<p>在参考任何仿真数据之前，管理者与技术负责人应先对齐工具的适用边界：</p>
+<ul>
+<li><strong>小于 <code>25</code> 人的小型团队、1–2 周快速概念验证（POC）、个人办公提效或单团队轻量原型</strong>：直接采用 <strong>Dify、Coze、n8n</strong> 等轻量工作流编排工具上线更快、成本更低、维护负担更轻，无需引入企业级组织操作系统。</li>
+<li><strong>大于 <code>25</code> 人且具备跨部门长周期业务链的成长型与中大型企业</strong>：当业务横跨导购/销售、设计/工程、合规/交付、客服/续约等多角色，且痛点集中在<strong>离职交接断档、IM 群聊上下文蒸发、传统 CRM 手工录入税过重导致记录陈旧、新人上手周期漫长</strong>时，才需要采用 <strong>NexusClaw</strong> 作为非侵入式组织记忆与行动覆盖层。</li>
+</ul>
+<h3 id="1-3-透明的合成仿真方法说明">1.3 透明的合成仿真方法说明 <a class="heading-anchor" href="#1-3-透明的合成仿真方法说明" aria-label="1.3 透明的合成仿真方法说明">#</a></h3>
+<p>FLG-23 是一套<strong>完全确定性、零外部依赖、可独立复现的 36 个月纵向合成仿真基准（<code>seed = 2026123023</code>）</strong>，基于 Node.js 24 原生 ESM 与内置 <code>node:sqlite</code> 构建。四条行业赛道均脱敏自真实企业业务拓扑——覆盖<strong>某头部定制家居企业</strong>、<strong>某医疗设备企业</strong>、工业设备售后维保及 B2B 企业客户续约场景。报告中所有的上下文保真度、交接停滞时长、新人爬坡天数及估算运营损耗降幅均为本合成离散月度仿真模型的确定性计算输出，而非未经核验的客户保密 ROI 指标，语料内不包含任何真实客户隐私信息。</p>
+<h3 id="1-4-flg-23-验证的四大架构支柱">1.4 FLG-23 验证的四大架构支柱 <a class="heading-anchor" href="#1-4-flg-23-验证的四大架构支柱" aria-label="1.4 FLG-23 验证的四大架构支柱">#</a></h3>
+<ol>
+<li><strong>HOTL 优先自主绿道 + 仅例外人类介入（Klarna / Ramp / Sierra 范式）</strong>：常规跨角色结构化归档、对象血缘快照与新人入职首日卷宗生成由数字员工自主执行（Human-on-the-Loop），人类管理者仅聚焦高风险例外与 <strong><code>10.40%</code>（<code>499 / 4,800</code>）不可替代的隐性人际关系边界</strong>，执行强制的人工温情引荐交接。</li>
+<li><strong>行动系统（System of Action）与可用本体论（72 业务对象名词 + 26 岗位数字员工动词）</strong>：参考 Palantir 行动系统范式，NexusClaw 以<strong>非侵入覆盖层</strong>挂载在企业现有 ERP、CRM、数仓与 IM 之上（无需推倒重来），通过 <code>72</code> 个结构化业务对象（名词）与 <code>26</code> 个岗位绑定数字员工（动词），使组织知识脱离个人账号生命周期持久演进。</li>
+<li><strong>打破 MIT / DORA 个人 Copilot 协同悖论</strong>：个人 AI 助手虽能加快单人写纪要的速度，但会话记录随员工离职流失，无法沉淀为跨角色共享的组织级事实主线。</li>
+<li><strong>填补国内主流办公与管理套件空白（飞书、钉钉、泛微、金蝶）</strong>：飞书与钉钉擅长即时沟通但群聊消息快速刷屏、文件易过期；泛微与金蝶擅长静态流程审批与财务核算但高度依赖人工填表（本基准传统 CRM 手工录入税高达 <code>240.95 h/人/年</code>）。两者之间缺乏一层能够横跨 <code>36</code> 个月自动捕获、持续活化的结构化业务对象记忆主线。</li>
+</ol>
+<h3 id="1-5-核心实测结果汇总-4-800-条-36-个月生命周期-3-种架构-14-400-次仿真">1.5 核心实测结果汇总（<code>4,800</code> 条 36 个月生命周期 × <code>3</code> 种架构 = <code>14,400</code> 次仿真） <a class="heading-anchor" href="#1-5-核心实测结果汇总-4-800-条-36-个月生命周期-3-种架构-14-400-次仿真" aria-label="1.5 核心实测结果汇总（4,800 条 36 个月生命周期 × 3 种架构 = 14,400 次仿真）">#</a></h3>
+<p>在涵盖 <code>15%</code>、<code>25%</code>、<code>35%</code> 三档年化离职率、共计 <code>9,589</code> 次模拟人员流动事件的纵向仿真中，<strong>IM 群聊与个人文档孤岛（<code>im_chat_personal_silos</code>）</strong> 到第 <code>36</code> 个月仅保留 <strong><code>21.69%</code></strong> 的可执行上下文，单次离职交接上下文蒸发率达 <strong><code>47.70%</code></strong>，单次交接停滞 <strong><code>46.11 h</code></strong>，新人爬坡至满产需 <strong><code>61.70</code> 天</strong>，客户重复解释历史需求率高达 <strong><code>73.44%</code></strong>。<strong>传统 CRM 手工表单（<code>legacy_crm_manual_forms</code>）</strong> 依靠静态合同与账户字段将 36 个月留存提升至 <strong><code>46.61%</code></strong>，但付出了最高的人工填表税（<strong><code>240.95 h/人/年</code></strong>），且因表单疲劳导致单次离职仍蒸发 <strong><code>37.07%</code></strong> 的关键业务上下文。相比之下，<strong>NexusClaw 72 对象活态主线（<code>nexusclaw_72_object_spine</code>）</strong> 在 36 个月后依然保持 <strong><code>95.17%</code></strong> 的整体上下文保真度（其中结构化保真度 <strong><code>96.02%</code></strong>），将单次交接蒸发压降至 <strong><code>1.45%</code></strong>、单次停滞压缩至 <strong><code>3.18 h</code></strong>（较 IM 减少 <strong><code>93.11%</code></strong>，较 CRM 减少 <strong><code>88.96%</code></strong>）、新人爬坡缩短至 <strong><code>7.89</code> 天</strong>（较 IM 提速 <strong><code>7.82×</code></strong>，较 CRM 提速 <strong><code>5.38×</code></strong>）、客户重复解释率压低至 <strong><code>4.88%</code></strong>、合成估算运营损耗从 <code>14.82%</code>（IM）与 <code>9.52%</code>（CRM）降至 <strong><code>1.73%</code></strong>（降幅分别达 <strong><code>88.31%</code></strong> 与 <strong><code>81.80%</code></strong>），同时每人每年较传统 CRM 节省 <strong><code>217.48 h</code></strong> 手工录入时长（较 IM 群聊翻找汇总节省 <strong><code>120.59 h</code></strong>）。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">核心指标（全部 <code>4,800</code> 条生命周期 / <code>9,589</code> 次离职事件汇总）</th><th class="align-right">IM 群聊与个人孤岛</th><th class="align-right">传统 CRM 手工表单</th><th class="align-right">NexusClaw 72 对象活态主线</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>36 个月留存上下文保真度（综合 / 结构化）</strong></td><td class="align-right"><code>21.69%</code> / <code>21.80%</code></td><td class="align-right"><code>46.61%</code> / <code>47.00%</code></td><td class="align-right"><strong><code>95.17%</code> / <code>96.02%</code></strong></td></tr>
+<tr><td class="align-left"><strong>36 个月累计上下文蒸发率</strong></td><td class="align-right"><code>78.31%</code></td><td class="align-right"><code>53.39%</code></td><td class="align-right"><strong><code>4.83%</code></strong> <em>（含隐性边界与极少量线下口头变更）</em></td></tr>
+<tr><td class="align-left"><strong>单次离职交接上下文蒸发率</strong></td><td class="align-right"><code>47.70%</code></td><td class="align-right"><code>37.07%</code></td><td class="align-right"><strong><code>1.45%</code></strong></td></tr>
+<tr><td class="align-left"><strong>单次离职交接停滞时长</strong></td><td class="align-right"><code>46.11 h</code></td><td class="align-right"><code>28.78 h</code></td><td class="align-right"><strong><code>3.18 h</code></strong>（较 IM <code>-93.11%</code> / 较 CRM <code>-88.96%</code>）</td></tr>
+<tr><td class="align-left"><strong>36 个月单客户累计交接停滞时长</strong></td><td class="align-right"><code>92.11 h</code></td><td class="align-right"><code>57.50 h</code></td><td class="align-right"><strong><code>6.35 h</code></strong></td></tr>
+<tr><td class="align-left"><strong>新人爬坡至满产天数（均值 / 中位 / P95）</strong></td><td class="align-right"><code>61.70 d</code> / <code>61.15 d</code> / <code>78.86 d</code></td><td class="align-right"><code>42.46 d</code> / <code>41.90 d</code> / <code>55.55 d</code></td><td class="align-right"><strong><code>7.89 d</code> / <code>7.32 d</code> / <code>13.91 d</code></strong>（<code>7.82×</code> vs IM / <code>5.38×</code> vs CRM）</td></tr>
+<tr><td class="align-left"><strong>客户被迫重复解释历史需求率</strong></td><td class="align-right"><code>73.44%</code></td><td class="align-right"><code>47.77%</code></td><td class="align-right"><strong><code>4.88%</code></strong></td></tr>
+<tr><td class="align-left"><strong>估算运营/续约/返工损耗率</strong> <em>（合成仿真估算）</em></td><td class="align-right"><code>14.82%</code></td><td class="align-right"><code>9.52%</code></td><td class="align-right"><strong><code>1.73%</code></strong>（较 IM <code>-88.31%</code> / 较 CRM <code>-81.80%</code>）</td></tr>
+<tr><td class="align-left"><strong>每人每年手工录入与翻找耗时</strong></td><td class="align-right"><code>144.06 h/年</code> <em>（群聊考古）</em></td><td class="align-right"><code>240.95 h/年</code> <em>（高填表税）</em></td><td class="align-right"><strong><code>23.47 h/年</code></strong>（较 CRM 省 <strong><code>217.48 h</code></strong> / 较 IM 省 <strong><code>120.59 h</code></strong>）</td></tr>
+<tr><td class="align-left"><strong>不可替代隐性人际边界温情交接合规率（<code>499</code> 例）</strong></td><td class="align-right">无约束 / 凭经验</td><td class="align-right">无约束 / 凭经验</td><td class="align-right"><strong><code>100.00%</code>（<code>499 / 499</code>，<code>0</code> 冷启动 AI 硬接管）</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="二-36-个月组织记忆衰减曲线与-crm-填表税剖析">二、36 个月组织记忆衰减曲线与 CRM 填表税剖析 <a class="heading-anchor" href="#二-36-个月组织记忆衰减曲线与-crm-填表税剖析" aria-label="二、36 个月组织记忆衰减曲线与 CRM 填表税剖析">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg23-memory-retention-36m.svg" alt="FLG-23 36 个月组织记忆留存曲线" loading="lazy"><figcaption>FLG-23 36 个月组织记忆留存曲线</figcaption></figure>
+<p>FLG-23 揭示了一个在企业经营中极易被低估的规律：组织记忆并非匀速缓慢下滑，而是由<strong>高频消息刷屏与文件过期、跨部门阶段交接损耗、以及员工离职断崖</strong>三重叠加驱动的复合衰减。在 IM 群聊孤岛模式下，仅运行到第 <code>6</code> 个月上下文留存便滑落至 <code>62.11%</code>，第 <code>12</code> 个月跌破半数至 <code>45.21%</code>，第 <code>36</code> 个月仅余 <code>21.69%</code>（在 <code>35%</code> 高流动群体中更是跌至 <code>16.00%</code>）。传统 CRM 虽然守住了合同金额与客户编号等静态底盘（第 <code>12</code> 个月 <code>66.93%</code>、第 <code>36</code> 个月 <code>46.61%</code>），但高昂的手工填表成本（<code>240.95 h/人/年</code>，折合每周约 <code>4.6</code> 小时）直接诱发一线人员表单疲劳，将真正的折扣理由、非标尺寸与售后排查经验留在聊天框内，导致离职交接时关键操作上下文仍大规模蒸发。NexusClaw 通过 <code>26</code> 个岗位数字员工自动捕获多源业务事件并沉淀至 <code>72</code> 个活态对象，使全周期留存在第 <code>6</code>、<code>12</code>、<code>24</code>、<code>36</code> 个月稳定保持在 <code>98.80%</code>、<code>97.90%</code>、<code>96.35%</code> 与 <strong><code>95.17%</code></strong>。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">36 个月关键观测节点（<code>n=4,800</code>）</th><th class="align-right">M0</th><th class="align-right">M6</th><th class="align-right">M12</th><th class="align-right">M18</th><th class="align-right">M24</th><th class="align-right">M30</th><th class="align-right">M36 全样本留存</th><th class="align-right">M36（35% 高离职率组）</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>im_chat_personal_silos</code>（IM 群聊孤岛）</strong></td><td class="align-right"><code>100.00%</code></td><td class="align-right"><code>62.11%</code></td><td class="align-right"><code>45.21%</code></td><td class="align-right"><code>35.53%</code></td><td class="align-right"><code>28.59%</code></td><td class="align-right"><code>24.60%</code></td><td class="align-right"><code>21.69%</code></td><td class="align-right"><code>16.00%</code></td></tr>
+<tr><td class="align-left"><strong><code>legacy_crm_manual_forms</code>（传统 CRM 表单）</strong></td><td class="align-right"><code>100.00%</code></td><td class="align-right"><code>78.43%</code></td><td class="align-right"><code>66.93%</code></td><td class="align-right"><code>59.46%</code></td><td class="align-right"><code>53.47%</code></td><td class="align-right"><code>49.59%</code></td><td class="align-right"><code>46.61%</code></td><td class="align-right"><code>39.56%</code></td></tr>
+<tr><td class="align-left"><strong><code>nexusclaw_72_object_spine</code>（NexusClaw 72 对象主线）</strong></td><td class="align-right"><code>100.00%</code></td><td class="align-right"><code>98.80%</code></td><td class="align-right"><code>97.90%</code></td><td class="align-right"><code>97.12%</code></td><td class="align-right"><code>96.35%</code></td><td class="align-right"><code>95.72%</code></td><td class="align-right"><strong><code>95.17%</code></strong></td><td class="align-right"><strong><code>93.76%</code></strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="三-15-25-35-年化离职率压力测试与单调性验证">三、15% / 25% / 35% 年化离职率压力测试与单调性验证 <a class="heading-anchor" href="#三-15-25-35-年化离职率压力测试与单调性验证" aria-label="三、15% / 25% / 35% 年化离职率压力测试与单调性验证">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg23-turnover-ramp-and-stall.svg" alt="FLG-23 三档离职率下的交接停滞与新人爬坡对比" loading="lazy"><figcaption>FLG-23 三档离职率下的交接停滞与新人爬坡对比</figcaption></figure>
+<p>四条赛道均按 <code>15%</code>、<code>25%</code>、<code>35%</code> 三档年化离职率均匀分层（每档 <code>1,600</code> 条生命周期，每条赛道每档 <code>400</code> 条），在 36 个月内分别对应均值 <code>1.13</code>、<code>1.92</code>、<code>2.94</code> 次人员变动事件。自动化测试证实，三种架构在全部六项压力指标上均严格满足 <strong><code>15% -&gt; 25% -&gt; 35%</code> 单调恶化规律</strong>——当组织流动率升高时，二次、三次转手的“传话筒叠加衰减”不仅拉低最终留存率，也拉长了单次交接停滞时长与新人满产爬坡天数。然而架构间的韧性差异极为悬殊：在 <code>35%</code> 高离职率压力下，IM 群聊孤岛的新人爬坡攀升至 <code>69.71</code> 天、客户重复解释飙升至 <code>81.78%</code>；而 NexusClaw 72 对象活态主线将 36 个月留存稳守在 <strong><code>93.76%</code></strong>、单次停滞控制在 <strong><code>3.25 h</code></strong>、新人爬坡稳定在 <strong><code>8.58</code> 天</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">年化离职率分组（每组 <code>n=1,600</code>）</th><th class="align-left">组织记忆架构</th><th class="align-right">均值变动次数/36m</th><th class="align-right">36m 留存保真</th><th class="align-right">单次交接蒸发</th><th class="align-right">单次交接停滞</th><th class="align-right">新人爬坡天数</th><th class="align-right">客户重复解释率</th><th class="align-right">估算运营损耗</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>15% 年化离职率</strong></td><td class="align-left"><code>im_chat_personal_silos</code></td><td class="align-right"><code>1.13</code></td><td class="align-right"><code>27.64%</code></td><td class="align-right"><code>42.89%</code></td><td class="align-right"><code>41.61 h</code></td><td class="align-right"><code>53.81 d</code></td><td class="align-right"><code>65.26%</code></td><td class="align-right"><code>12.83%</code></td></tr>
+<tr><td class="align-left"><strong>15% 年化离职率</strong></td><td class="align-left"><code>legacy_crm_manual_forms</code></td><td class="align-right"><code>1.13</code></td><td class="align-right"><code>53.57%</code></td><td class="align-right"><code>33.41%</code></td><td class="align-right"><code>26.07 h</code></td><td class="align-right"><code>35.96 d</code></td><td class="align-right"><code>40.49%</code></td><td class="align-right"><code>7.85%</code></td></tr>
+<tr><td class="align-left"><strong>15% 年化离职率</strong></td><td class="align-left"><code>nexusclaw_72_object_spine</code></td><td class="align-right"><code>1.13</code></td><td class="align-right"><strong><code>96.46%</code></strong></td><td class="align-right"><strong><code>1.18%</code></strong></td><td class="align-right"><strong><code>2.92 h</code></strong></td><td class="align-right"><strong><code>7.18 d</code></strong></td><td class="align-right"><strong><code>4.04%</code></strong></td><td class="align-right"><strong><code>1.45%</code></strong></td></tr>
+<tr><td class="align-left"><strong>25% 年化离职率</strong></td><td class="align-left"><code>im_chat_personal_silos</code></td><td class="align-right"><code>1.92</code></td><td class="align-right"><code>21.44%</code></td><td class="align-right"><code>46.47%</code></td><td class="align-right"><code>44.80 h</code></td><td class="align-right"><code>61.59 d</code></td><td class="align-right"><code>73.29%</code></td><td class="align-right"><code>14.78%</code></td></tr>
+<tr><td class="align-left"><strong>25% 年化离职率</strong></td><td class="align-left"><code>legacy_crm_manual_forms</code></td><td class="align-right"><code>1.92</code></td><td class="align-right"><code>46.69%</code></td><td class="align-right"><code>36.08%</code></td><td class="align-right"><code>27.88 h</code></td><td class="align-right"><code>42.34 d</code></td><td class="align-right"><code>47.57%</code></td><td class="align-right"><code>9.47%</code></td></tr>
+<tr><td class="align-left"><strong>25% 年化离职率</strong></td><td class="align-left"><code>nexusclaw_72_object_spine</code></td><td class="align-right"><code>1.92</code></td><td class="align-right"><strong><code>95.29%</code></strong></td><td class="align-right"><strong><code>1.43%</code></strong></td><td class="align-right"><strong><code>3.22 h</code></strong></td><td class="align-right"><strong><code>7.90 d</code></strong></td><td class="align-right"><strong><code>4.84%</code></strong></td><td class="align-right"><strong><code>1.72%</code></strong></td></tr>
+<tr><td class="align-left"><strong>35% 年化离职率</strong></td><td class="align-left"><code>im_chat_personal_silos</code></td><td class="align-right"><code>2.94</code></td><td class="align-right"><code>16.00%</code></td><td class="align-right"><code>50.35%</code></td><td class="align-right"><code>48.70 h</code></td><td class="align-right"><code>69.71 d</code></td><td class="align-right"><code>81.78%</code></td><td class="align-right"><code>16.86%</code></td></tr>
+<tr><td class="align-left"><strong>35% 年化离职率</strong></td><td class="align-left"><code>legacy_crm_manual_forms</code></td><td class="align-right"><code>2.94</code></td><td class="align-right"><code>39.56%</code></td><td class="align-right"><code>39.12%</code></td><td class="align-right"><code>30.42 h</code></td><td class="align-right"><code>49.08 d</code></td><td class="align-right"><code>55.24%</code></td><td class="align-right"><code>11.23%</code></td></tr>
+<tr><td class="align-left"><strong>35% 年化离职率</strong></td><td class="align-left"><code>nexusclaw_72_object_spine</code></td><td class="align-right"><code>2.94</code></td><td class="align-right"><strong><code>93.76%</code></strong></td><td class="align-right"><strong><code>1.57%</code></strong></td><td class="align-right"><strong><code>3.25 h</code></strong></td><td class="align-right"><strong><code>8.58 d</code></strong></td><td class="align-right"><strong><code>5.77%</code></strong></td><td class="align-right"><strong><code>2.03%</code></strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="四-四条企业赛道深度拆解-m1-m4">四、四条企业赛道深度拆解（M1–M4） <a class="heading-anchor" href="#四-四条企业赛道深度拆解-m1-m4" aria-label="四、四条企业赛道深度拆解（M1–M4）">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg23-track-continuity-and-tacit-boundary.svg" alt="FLG-23 四大赛道连续性与隐性知识边界审计" loading="lazy"><figcaption>FLG-23 四大赛道连续性与隐性知识边界审计</figcaption></figure>
+<p>四条赛道各包含 <code>1,200</code> 条 36 个月完整生命周期，精准对应跨角色交付、区域经营、工程维保与企业续约四大真实痛点场景：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">赛道编号（每赛道 <code>n=1,200</code>）</th><th class="align-left">脱敏企业拓扑与角色链路</th><th class="align-right">36m 保真（IM / CRM / NexusClaw）</th><th class="align-right">单次停滞（IM / CRM / NexusClaw）</th><th class="align-right">新人爬坡（IM / CRM / NexusClaw）</th><th class="align-right">较 CRM 省录入工时</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>M1_CUSTOM_HOME_LIFECYCLE</code></strong></td><td class="align-left">某头部定制家居企业：门店导购 → 上门量尺 → VR 设计 → 工厂排产 → 现场安装 → 3 年远程视频售后</td><td class="align-right"><code>19.79%</code> / <code>44.70%</code> / <strong><code>94.85%</code></strong></td><td class="align-right"><code>46.15 h</code> / <code>28.97 h</code> / <strong><code>3.31 h</code></strong></td><td class="align-right"><code>54.40 d</code> / <code>37.50 d</code> / <strong><code>7.02 d</code></strong></td><td class="align-right"><code>207.67 h/年</code></td></tr>
+<tr><td class="align-left"><strong><code>M2_MEDICAL_REGIONAL_ACCOUNT</code></strong></td><td class="align-left">某医疗设备企业：区域医院/经销商招投标 → 合规资质文档 → 渠道指标与商业诊断连续性</td><td class="align-right"><code>22.99%</code> / <code>47.93%</code> / <strong><code>95.30%</code></strong></td><td class="align-right"><code>46.11 h</code> / <code>28.68 h</code> / <strong><code>3.10 h</code></strong></td><td class="align-right"><code>68.86 d</code> / <code>47.30 d</code> / <strong><code>8.74 d</code></strong></td><td class="align-right"><code>227.74 h/年</code></td></tr>
+<tr><td class="align-left"><strong><code>M3_INDUSTRIAL_EQUIPMENT_SERVICE</code></strong></td><td class="align-left">工业设备售后：售前选型 → 现场调试 → 36 个月 BOM 修订 → 历史故障模式 → 现场维保续约</td><td class="align-right"><code>22.15%</code> / <code>46.30%</code> / <strong><code>95.27%</code></strong></td><td class="align-right"><code>45.96 h</code> / <code>28.98 h</code> / <strong><code>3.09 h</code></strong></td><td class="align-right"><code>64.22 d</code> / <code>44.31 d</code> / <strong><code>8.16 d</code></strong></td><td class="align-right"><code>210.44 h/年</code></td></tr>
+<tr><td class="align-left"><strong><code>M4_B2B_ENTERPRISE_RENEWAL</code></strong></td><td class="align-left">B2B 企业客户：销售商机 → 方案架构 → 项目实施 → 季度复盘 → CS 续约与增购交接</td><td class="align-right"><code>21.84%</code> / <code>47.49%</code> / <strong><code>95.27%</code></strong></td><td class="align-right"><code>46.21 h</code> / <code>28.50 h</code> / <strong><code>3.20 h</code></strong></td><td class="align-right"><code>59.35 d</code> / <code>40.73 d</code> / <strong><code>7.62 d</code></strong></td><td class="align-right"><code>224.07 h/年</code></td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>M1 定制家居全生命周期（某头部定制家居企业拓扑）</strong>：单笔订单横跨 <code>6</code> 类岗位、持续 <code>36</code> 个月质保期。在 IM 群聊模式下，门店导购与设计师流动导致三年后留存保真度跌至 <code>19.79%</code>，业主在第二、三年远程售后报修时有 <code>74.75%</code> 的概率需要重新拍照、复述五金型号与改图经过。接入 NexusClaw 72 对象活态主线后，户型量尺、VR 修订与五金 BOM 统一锚定至 <code>CustomHomeOrderLifecycle</code> 对象链，36 个月综合留存达到 <strong><code>94.85%</code></strong>（结构化 <strong><code>95.78%</code></strong>），新人爬坡从 <code>54.40</code> 天压缩至 <strong><code>7.02</code> 天</strong>。</li>
+<li><strong>M2 医疗设备区域大客户（某医疗设备企业拓扑）</strong>：区域销售、招投标专员、合规专员、商业分析师与区域经理围绕医院与经销商的三年指标及资质文档协作。IM 孤岛下新人熟悉区域格局需 <code>68.86</code> 天，传统 CRM 虽压至 <code>47.30</code> 天却带来高达 <code>252.74 h/人/年</code> 的手工录入负担。NexusClaw 将 36 个月保真度维持在 <strong><code>95.30%</code></strong>、新人爬坡压缩至 <strong><code>8.74</code> 天</strong>，并较 CRM 每人每年节省 <strong><code>227.74 h</code></strong> 填表时间。</li>
+<li><strong>M3 工业设备 36 个月工程维保</strong>：设备交付后经历多次工程 BOM 变更、校准认证与故障处理，个人微信群记录一旦随工程师离职蒸发，现场排障就会反复试错。NexusClaw 将 <code>EquipmentAssetTwin</code> 与 <code>FailureModeHistory</code> 全链路留痕，将客户重复解释故障史的比例由 <code>73.21%</code>（IM）与 <code>47.86%</code>（CRM）降至 <strong><code>4.82%</code></strong>，合成估算运营损耗较 IM 下降 <strong><code>88.44%</code></strong>。</li>
+<li><strong>M4 B2B 企业客户续约与增购</strong>：销售阶段口头承诺与合同非标条款若未结构化同步给实施与客户成功（CS），续约期极易爆发预期落差。NexusClaw 将 <code>SolutionCommitmentLog</code>、<code>MSAClauseSnapshot</code> 与 <code>RenewalExpansionPlan</code> 自动串联，使 36 个月留存达 <strong><code>95.27%</code></strong>，单次人员交接停滞从 <code>46.21 h</code>（IM）/ <code>28.50 h</code>（CRM）压缩至 <strong><code>3.20 h</code></strong>。</li>
+</ol>
+<hr>
+<h2 id="五-诚实的不可替代隐性人际关系边界审计-499-4-800-10-40">五、诚实的不可替代隐性人际关系边界审计（<code>499</code> / <code>4,800</code> = <code>10.40%</code>） <a class="heading-anchor" href="#五-诚实的不可替代隐性人际关系边界审计-499-4-800-10-40" aria-label="五、诚实的不可替代隐性人际关系边界审计（499 / 4,800 = 10.40%）">#</a></h2>
+<p>任何宣称“AI 可以 <code>100%</code> 无缝替代离职员工人际关系”的说法，都不符合真实 B2B 与高端消费服务的运行规律。FLG-23 在全量 <code>4,800</code> 条生命周期中显式标注了 <strong><code>499</code> 条（<code>10.40%</code>）</strong> 具有不可压缩隐性人际关系边界的高敏感账户，覆盖五大具体类别：高管赞助人信任纽带、多方委员会隐性博弈、重大客诉修复期情绪好感、定制家居家庭审美与生活方式默契、以及渠道经销商长期非正式忠诚度。</p>
+<p>在这 <code>499</code> 条隐性边界账户上，NexusClaw 72 对象活态主线虽能在入职首日完整交付 <strong><code>95.97%</code></strong> 的结构化业务事实，但系统<strong>严格禁止 AI 单独冷启动接管</strong>，而是 <code>100.00%</code> 强制触发人类负责人温情引荐交接协议（经 SQL 关联校验 <code>499 / 499</code> 合规、<code>0</code> 违规冷接管）。同时，基准如实保留了两项现实代价：隐性边界账户的 36 个月综合上下文留存为 <strong><code>87.79%</code></strong>（低于纯结构化账户的 <code>96.03%</code>），且单次人员变动需保留 <strong><code>12.22 h</code></strong> 的人工温情引荐协调停滞与 <strong><code>13.84</code> 天</strong>的信任建立爬坡期（纯结构化 <code>4,301</code> 条账户仅需 <code>2.10 h</code> 停滞与 <code>7.20</code> 天爬坡）。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">不可替代隐性人际边界类别</th><th class="align-left">强制温情引荐角色</th><th class="align-right">样本量（占比）</th><th class="align-right">人工引荐合规率</th><th class="align-right">IM 36m 留存</th><th class="align-right">NexusClaw 结构化 / 综合留存</th><th class="align-right">温情交接停滞</th><th class="align-right">新人信任爬坡</th></tr></thead><tbody>
+<tr><td class="align-left"><code>executive_sponsor_trust_bond</code>（高管赞助人信任纽带）</td><td class="align-left"><code>executive_account_sponsor</code></td><td class="align-right"><code>132</code>（<code>2.75%</code>）</td><td class="align-right"><code>100%</code>（<code>0</code> 冷接管）</td><td class="align-right"><code>22.08%</code></td><td class="align-right"><code>96.35%</code> / <code>88.62%</code></td><td class="align-right"><code>12.28 h</code></td><td class="align-right"><code>13.95 d</code></td></tr>
+<tr><td class="align-left"><code>post_escalation_emotional_goodwill</code>（重大客诉修复情绪好感）</td><td class="align-left"><code>customer_care_director</code></td><td class="align-right"><code>128</code>（<code>2.67%</code>）</td><td class="align-right"><code>100%</code>（<code>0</code> 冷接管）</td><td class="align-right"><code>19.75%</code></td><td class="align-right"><code>95.82%</code> / <code>87.38%</code></td><td class="align-right"><code>12.24 h</code></td><td class="align-right"><code>13.52 d</code></td></tr>
+<tr><td class="align-left"><code>stakeholder_committee_dynamics</code>（多方决策委员会动态默契）</td><td class="align-left"><code>regional_director</code></td><td class="align-right"><code>117</code>（<code>2.44%</code>）</td><td class="align-right"><code>100%</code>（<code>0</code> 冷接管）</td><td class="align-right"><code>21.13%</code></td><td class="align-right"><code>95.90%</code> / <code>87.77%</code></td><td class="align-right"><code>11.99 h</code></td><td class="align-right"><code>14.28 d</code></td></tr>
+<tr><td class="align-left"><code>family_aesthetic_and_lifestyle_nuance</code>（家庭审美与生活默契）</td><td class="align-left"><code>senior_design_consultant</code></td><td class="align-right"><code>62</code>（<code>1.29%</code>）</td><td class="align-right"><code>100%</code>（<code>0</code> 冷接管）</td><td class="align-right"><code>18.53%</code></td><td class="align-right"><code>95.47%</code> / <code>86.74%</code></td><td class="align-right"><code>12.36 h</code></td><td class="align-right"><code>13.04 d</code></td></tr>
+<tr><td class="align-left"><code>channel_partner_informal_loyalty</code>（渠道经销商长期默契）</td><td class="align-left"><code>channel_vp</code></td><td class="align-right"><code>60</code>（<code>1.25%</code>）</td><td class="align-right"><code>100%</code>（<code>0</code> 冷接管）</td><td class="align-right"><code>20.96%</code></td><td class="align-right"><code>96.07%</code> / <code>88.01%</code></td><td class="align-right"><code>12.39 h</code></td><td class="align-right"><code>14.27 d</code></td></tr>
+<tr><td class="align-left"><strong>隐性人际边界账户总计</strong></td><td class="align-left"><em>5 类指定人类负责人</em></td><td class="align-right"><strong><code>499</code>（<code>10.40%</code>）</strong></td><td class="align-right"><strong><code>100%</code>（<code>0</code> 冷接管）</strong></td><td class="align-right"><em>均值约 <code>20.8%</code></em></td><td class="align-right"><strong><code>95.97%</code> / <code>87.79%</code></strong></td><td class="align-right"><strong><code>12.22 h</code></strong></td><td class="align-right"><strong><code>13.84 d</code></strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="六-可控信任底座-实时-node-sqlite-血缘快照与新人首日权限边界审计">六、可控信任底座：实时 <code>node:sqlite</code> 血缘快照与新人首日权限边界审计 <a class="heading-anchor" href="#六-可控信任底座-实时-node-sqlite-血缘快照与新人首日权限边界审计" aria-label="六、可控信任底座：实时 node:sqlite 血缘快照与新人首日权限边界审计">#</a></h2>
+<p>让新员工在入职首日即可继承跨越三年的结构化业务对象，前提是 CEO 与 CIO 能够确信客户敏感信息与跨区域底价不会越权暴露。作为支撑 HOTL 自主流转的可控信任底座，FLG-23 每次运行均在零依赖 <code>node:sqlite</code>（<code>DatabaseSync</code>）中写入并逐行核验四张审计表：</p>
+<ul>
+<li><strong><code>living_objects</code>（<code>4,800</code> 行）</strong>与 <strong><code>memory_architecture_runs</code>（<code>14,400</code> 行）</strong>：完整落盘 36 个月对象元数据与三种架构仿真明细。</li>
+<li><strong><code>object_lineage_snapshots</code>（<code>34,789</code> 行）</strong>：以防篡改 SHA-256 哈希链串联每次对象创建、跨角色交接与离职交接快照，从创世哈希逐条重算至终态根摘要 <code>10b3e41a595c20d84e933e44e00f1cc2039dbfab65f26e5851f4ef4fde3a7378</code>，<strong>断链数 = <code>0</code>（<code>verified = true</code>）</strong>，支持任意时点状态追溯与回滚核查。</li>
+<li><strong><code>rbac_continuity_audit</code>（<code>5,522</code> 次校验）</strong>：放行全部 <code>4,800</code> 次岗位与区域合规的新人首日继承请求，同时拦截全部 <strong><code>722</code> 次模拟跨区底价探测与越权客户 PII 批量导出企图</strong>（<code>DENY_UNAUTHORIZED_SCOPE</code>，<strong>跨边界泄露 = <code>0</code></strong>）。</li>
+<li><strong>隐性边界 SQL 关联校验</strong>：核验 <code>499 / 499</code> 例隐性边界对象全部完成人类温情引荐交接（<code>0</code> 违规冷接管）。</li>
+</ul>
+<hr>
+<h2 id="七-零外部依赖一键复现">七、零外部依赖一键复现 <a class="heading-anchor" href="#七-零外部依赖一键复现" aria-label="七、零外部依赖一键复现">#</a></h2>
+<p>本模块仅使用 Node.js 22+ 原生内置能力（在 Node.js v24.10.0 验证通过）与 Python 3 标准库 XML 校验器，执行单条命令即可完整重跑 <code>4,800</code> 条生命周期生成、<code>14,400</code> 次 36 个月仿真、<code>node:sqlite</code> 哈希链审计、3 张纯英文 SVG 图表生成与全量自动化测试：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">npm run all</code></pre></div>
+        </div>
+      </article>
+      <div class="chapter-nav">
+        <a class="btn btn-subtle" href="./results/flg23-memory-benchmark-results.json">下载原始结果 JSON</a>
+        <div class="chapter-nav-center">
+          <a class="btn" href="./results/tacit-knowledge-boundary-audit.json">下载人类边界审计 JSON</a>
+          <a class="btn" href="./flg23-org-memory-decay-benchmark-en.html">切换纯英文版 (EN)</a>
+          <a class="btn" href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 一键复现</a>
+        </div>
+        <a class="btn btn-primary" href="../tools-v11/turnover-knowledge-decay-calculator.html">打开 Tool #25 离职知识蒸发计算器 &rarr;</a>
+      </div>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21/22/23 三部曲实证基准（47,400 次合成仿真）与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21/22/23 三部曲</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">海外 4 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">90 天发布作战室</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v10.0.0（pure-org-os-v10 · 153 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

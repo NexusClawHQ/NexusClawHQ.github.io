@@ -1,4 +1,4 @@
-/* NexusClaw Static GEO Portal & Documentation Stylesheet (v9.0.0 Pure Org-OS Edition)
+/* NexusClaw Static GEO Portal & Documentation Stylesheet (v10.0.0 Pure Org-OS Edition)
  * Zero external dependencies, strict CSP (style-src 'self'), responsive & A4 @media print ready.
  */
 
@@ -47,7 +47,7 @@
   --radius-lg: 12px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
-  --max-width: 1180px;
+  --max-width: 1200px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -100,10 +100,10 @@ a:hover { text-decoration: underline; color: var(--accent-hover); }
 .brand-name { font-weight: 700; font-size: 1rem; color: var(--ink-primary); }
 .brand-sub { font-size: 0.74rem; color: var(--ink-muted); }
 
-.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.22rem; }
 .nav-link {
-  padding: 0.34rem 0.62rem; border-radius: var(--radius-sm);
-  font-size: 0.84rem; font-weight: 500; color: var(--ink-secondary);
+  padding: 0.32rem 0.56rem; border-radius: var(--radius-sm);
+  font-size: 0.82rem; font-weight: 500; color: var(--ink-secondary);
   transition: background 0.15s ease, color 0.15s ease;
 }
 .nav-link:hover { background: var(--bg-subtle); color: var(--ink-primary); text-decoration: none; }
@@ -127,8 +127,8 @@ a:hover { text-decoration: underline; color: var(--accent-hover); }
   background: rgba(99, 102, 241, 0.24); border: 1px solid rgba(165, 180, 252, 0.38);
   color: #e0e7ff; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 0.75rem;
 }
-.hero-card h1 { margin: 0 0 0.75rem; font-size: 1.92rem; line-height: 1.28; color: #ffffff; }
-.hero-lead { margin: 0 0 1.25rem; max-width: 900px; color: #cbd5e1; font-size: 0.98rem; }
+.hero-card h1 { margin: 0 0 0.75rem; font-size: 1.9rem; line-height: 1.28; color: #ffffff; }
+.hero-lead { margin: 0 0 1.25rem; max-width: 920px; color: #cbd5e1; font-size: 0.98rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.5rem; }
 
 .boundary-box {
@@ -169,7 +169,7 @@ a:hover { text-decoration: underline; color: var(--accent-hover); }
   border-radius: var(--radius-md); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm);
 }
 .kpi-label { font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-.kpi-value { font-size: 1.45rem; font-weight: 800; color: var(--accent); margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+.kpi-value { font-size: 1.42rem; font-weight: 800; color: var(--accent); margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
 .kpi-value-warn { color: var(--rose); }
 .kpi-value-teal { color: var(--teal); }
 .kpi-desc { font-size: 0.82rem; color: var(--ink-secondary); }

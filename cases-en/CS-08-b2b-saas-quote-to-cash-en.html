@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox | NexusClaw</title>
+  <meta name="description" content="This desensitized reference architecture details how mid-to-large B2B SaaS and enterprise software vendors collapse quarter-end Quote-to-Cash (Q2C) gridlock acros...">
+  <link rel="canonical" href="https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox | NexusClaw">
+  <meta property="og:description" content="This desensitized reference architecture details how mid-to-large B2B SaaS and enterprise software vendors collapse quarter-end Quote-to-Cash (Q2C) gridlock acros...">
+  <meta property="og:url" content="https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox",
+      "description": "This desensitized reference architecture details how mid-to-large B2B SaaS and enterprise software vendors collapse quarter-end Quote-to-Cash (Q2C) gridlock acros...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Desensitized Org-Velocity Cases (EN)",
+          "item": "https://nexusclaw.cn/cases-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox",
+          "item": "https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Trilogy</a>
+        <a class="nav-link" href="../glossary/en-index.html">30-Concept Glossary</a>
+        <a class="nav-link" href="../cases-en/index.html" aria-current="page">Cases (EN)</a>
+        <a class="nav-link" href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a class="nav-link" href="../markets/index.html">Global Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+        <a class="nav-link" href="../verify-pack-en/index.html">30s Verify Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../cases-en/index.html">Desensitized Org-Velocity Cases (EN)</a></li>
+        <li aria-current="page">CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-human-relay-bottleneck-diagnosis-ready-to-sign-buyers-stuck-in-seven-days-of-internal-friction">1. Human-Relay Bottleneck Diagnosis: Ready-to-Sign Buyers Stuck in Seven Days of Internal Friction</a></li>
+        <li><a href="#2-soa-object-spine-hotl-quote-to-cash-clearing-compliant-deals-automatically">2. SoA Object Spine &amp; HOTL Quote-to-Cash: Clearing Compliant Deals Automatically</a></li>
+        <li><a href="#3-breaking-the-copilot-paradox-synthetic-flg-21-benchmark">3. Breaking the Copilot Paradox: Synthetic FLG-21 Benchmark</a></li>
+        <li><a href="#4-real-world-deployment-pitfalls-engineering-mitigations">4. Real-World Deployment Pitfalls &amp; Engineering Mitigations</a></li>
+        <li><a href="#5-irreducible-human-owned-judgments-honest-applicability-boundaries">5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries</a></li>
+        <li><a href="#6-controllable-trust-foundation-why-cfos-general-counsel-authorize-green-lane-closing">6. Controllable Trust Foundation: Why CFOs &amp; General Counsel Authorize Green-Lane Closing</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="cs-08-b2b-enterprise-software-vendor-desensitized-reference-architecture-breaking-four-stage-quote-to-cash-queues-and-the-copilot-paradox">CS-08: B2B Enterprise Software Vendor (Desensitized Reference Architecture) - Breaking Four-Stage Quote-to-Cash Queues and the Copilot Paradox</h1>
+<p>This desensitized reference architecture details how mid-to-large B2B SaaS and enterprise software vendors collapse quarter-end Quote-to-Cash (Q2C) gridlock across sales, solutions engineering, deal desk, legal, finance, and customer success using a NexusClaw System of Action (SoA) object spine and HOTL-first standard clearance. Overlaying existing CRM, e-signature, and billing systems with <code>Opportunity</code>, <code>SolutionScope</code>, <code>QuoteOrder</code>, <code>ContractRedline</code>, and <code>BillingSchedule</code> objects clears policy-compliant deals in minutes while eliminating post-signature customer handover amnesia.</p>
+<blockquote>
+<p><strong>Case Tier</strong>: Desensitized Reference Architecture (B2B SaaS &amp; Enterprise Software Q2C Topology) | <strong>Target Audience</strong>: B2B SaaS &amp; Enterprise Software CEOs, CROs, RevOps Heads, General Counsel, CFOs | <strong>Core Diagnosis</strong>: During the final two weeks of every quarter, already-won enterprise deals stall for seven days inside a four-stage internal relay across SE scoping, broken Excel quote sheets, overloaded legal review, and manual billing handover.</p>
+</blockquote>
+<h2 id="1-human-relay-bottleneck-diagnosis-ready-to-sign-buyers-stuck-in-seven-days-of-internal-friction">1. Human-Relay Bottleneck Diagnosis: Ready-to-Sign Buyers Stuck in Seven Days of Internal Friction <a class="heading-anchor" href="#1-human-relay-bottleneck-diagnosis-ready-to-sign-buyers-stuck-in-seven-days-of-internal-friction" aria-label="1. Human-Relay Bottleneck Diagnosis: Ready-to-Sign Buyers Stuck in Seven Days of Internal Friction">#</a></h2>
+<p>For enterprise software vendors closing six- and seven-figure annual contracts, nothing frustrates CEOs and CROs more than watching a buyer ready to sign on Friday disappear into four sequential internal queues and slip into next quarter:</p>
+<ol>
+<li><strong>Sales-to-SE scope distortion</strong>: In a client meeting, an account executive verbally includes two extra connector modules and three months of complimentary onboarding, posting only rough notes in chat. Solutions engineers scope the standard suite; pricing later discovers missing services days and infrastructure needs, forcing full rework.</li>
+<li><strong>Broken pricing Excel spreadsheets</strong>: Subscription tiers, concurrency discounts, multi-year uplift caps, and services margins sit in a fragile macro spreadsheet. A rep clones a two-month-old workbook and edits discount cells, breaking margin formulas; deal desk spends a full day auditing cell by cell.</li>
+<li><strong>Standard MSA redlines flooding a two-person legal team</strong>: Rapidly growing software companies often operate with two or three counsel. At quarter end, dozens of agreements hit simultaneously - over 70% using the vendor&#39;s standard Master Services Agreement with minor payment-term or mutual NDA adjustments - yet legacy serial OA forces counsel to read every Word file end to end. This creates the textbook <strong>MIT/DORA Personal Copilot Coordination Paradox</strong>: reps deploy personal AI chatbots to crank out 40-page proposals packed with unauthorized SLA penalty promises in five minutes, flooding legal and finance queues and slowing end-to-end signing by over 20%.</li>
+<li><strong>Post-signature handover amnesia into Finance and Customer Success</strong>: Once countersigned, finance cannot see verbal milestone acceptance conditions, and the Customer Success Manager (CSM) knows nothing about the three implementation KPIs discussed during pre-sales, forcing a newly paying buyer to repeat an entire discovery workshop.</li>
+</ol>
+<h2 id="2-soa-object-spine-hotl-quote-to-cash-clearing-compliant-deals-automatically">2. SoA Object Spine &amp; HOTL Quote-to-Cash: Clearing Compliant Deals Automatically <a class="heading-anchor" href="#2-soa-object-spine-hotl-quote-to-cash-clearing-compliant-deals-automatically" aria-label="2. SoA Object Spine &amp; HOTL Quote-to-Cash: Clearing Compliant Deals Automatically">#</a></h2>
+<p>NexusClaw preserves existing CRM, e-signature, and general-ledger systems while deploying an end-to-end <strong>SoA (System of Action)</strong> Q2C object spine (<code>Opportunity</code>, <code>SolutionScope</code>, <code>QuoteOrder</code>, <code>ContractRedline</code>, <code>BillingSchedule</code>, <code>CSM_OnboardingKit</code>) run by <code>26+</code> role-bound digital employees under <strong>HOTL (Human-on-the-Loop)</strong> routing.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[AE Locks Commercial Scope / Buyer Returns Redlined MSA (Word/PDF)]
+                                  |
+                                  v
++------------------------------------------------------------------------------+
+| SoA Q2C Spine: Opportunity -&gt; SolutionScope -&gt; QuoteOrder -&gt; ContractRedline |
+|                             -&gt; BillingSchedule -&gt; CSM_OnboardingKit          |
+| * Versioned price book &amp; module dependencies eliminate broken Excel copies   |
+| * Clause engine diffs redlines against legal Fallback Playbook in seconds    |
++-------------------+--------------------------------------+-------------------+
+                    | Within discount &amp; playbook (HOTL)    | Breach / Novel IP (HITL)
+                    v                                      v
+  [Auto-Emit Quote + E-Sign Pack + Billing + CSM Kit]    [Commercial VP / GC Desk]
+  * Idempotent ERP billing schedule &amp; tenant provision   * Margin floor / net-60+ waivers
+  * Pre-sales KPIs &amp; boundaries transfer to CSM intact   * Uncapped liability / IP terms</code></pre></div>
+<p>Aligned with Ramp&#39;s deterministic policy-first operational architecture, four serial queues flatten into parallel green-lane execution:</p>
+<ol>
+<li><strong>Unified scope and quote eliminating spreadsheet drift</strong>: Sales and SE lock seats, connectors, and services hours inside one <code>SolutionScope</code> object. The quoting digital employee calculates margins, tiered pricing, and delivery days against the frozen price book. Whenever discounts and payment terms sit within policy, <code>QuoteOrder</code> clears automatically and generates the formal quote PDF with zero deal-desk wait.</li>
+<li><strong>Automated clause comparison reserving legal counsel for the risky 15%</strong>: When buyer counsel returns a redlined Word agreement, the legal-ops digital employee compares every edit against General Counsel&#39;s structured Fallback Playbook inside <code>ContractRedline</code>. Routine edits inside pre-approved fallbacks (such as extending Net-15 to Net-30 or harmonizing mutual confidentiality periods) auto-clear into e-signature; only uncapped liability, source-code escrow, IP ownership shifts, or non-standard penalties route to General Counsel with redline context attached.</li>
+<li><strong>Instant zero-amnesia handover to Finance and CSM</strong>: Within seconds of countersignature, <code>BillingSchedule</code> posts an idempotent receivable schedule to ERP, opens the sandbox provisioning ticket, and compiles pre-sales goals, technical integrations, and executive stakeholders into <code>CSM_OnboardingKit</code> automatically.</li>
+</ol>
+<p>Below is a desensitized YAML HOTL routing policy splitting quarter-end Q2C traffic cleanly into autonomous green-lane clearance and executive exception gates:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: &quot;b2b-saas-q2c-hotl-flow-v4&quot;
+objects: [&quot;QuoteOrder&quot;, &quot;ContractRedline&quot;]
+execution_mode: &quot;HOTL_AUTONOMOUS_STANDARD_LANE&quot;
+
+green_lane_auto_clear:
+  quote_rules:
+    max_discount_pct: 15.0
+    min_services_margin_pct: 32.0
+    payment_terms_max_days: 30
+    require_solution_scope_locked: true
+  contract_rules:
+    all_redlines_within_fallback_playbook: true
+    liability_cap_months_fees_max: 12
+    no_source_code_escrow_or_ip_transfer: true
+  post_sign_auto_actions:
+    - &quot;create_idempotent_erp_billing_schedule&quot;
+    - &quot;provision_sandbox_tenant_ticket&quot;
+    - &quot;generate_csm_zero_amnesia_handover_pack&quot;
+
+hitl_exception_escalations:
+  - code: &quot;EX_STRATEGIC_DISCOUNT_BREACH&quot;
+    condition: &quot;quote.discount_pct &gt; 15.0 || quote.payment_terms_days &gt; 45&quot;
+    route_to: &quot;vp_commercial_and_cfo&quot;
+    sla_minutes: 120
+
+  - code: &quot;EX_NOVEL_LEGAL_LIABILITY_CLAUSE&quot;
+    condition: &quot;contract.redline_severity == &#39;HIGH_NON_STANDARD&#39;&quot;
+    route_to: &quot;general_counsel&quot;
+    block_esign_dispatch: true
+    sla_minutes: 180</code></pre></div>
+<h2 id="3-breaking-the-copilot-paradox-synthetic-flg-21-benchmark">3. Breaking the Copilot Paradox: Synthetic FLG-21 Benchmark <a class="heading-anchor" href="#3-breaking-the-copilot-paradox-synthetic-flg-21-benchmark" aria-label="3. Breaking the Copilot Paradox: Synthetic FLG-21 Benchmark">#</a></h2>
+<p>As a desensitized reference architecture, this case cites zero fabricated software vendor close-rate or DSO metrics. To observe both the Personal Copilot slowdown and the SoA + HOTL compression quantitatively, examine the public reproducible <strong><code>FLG-21</code> synthetic benchmark (<code>seed=2026122911</code>, Track <code>O4_PERSONAL_COPILOT_FRAGMENTATION</code>; synthetic laboratory benchmark, not live client data)</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Metric (<code>FLG-21</code> Synthetic Benchmark - Track <code>O4</code>)</th><th class="align-right">Human-Relay OA + Chat</th><th class="align-right">Personal Copilot Silo (Paradox Proof)</th><th class="align-right">NexusClaw Org OS (SoA + HOTL)</th></tr></thead><tbody>
+<tr><td class="align-left">Median Multi-Role RFP / Quote / Legal Cycle</td><td class="align-right"><code>95.07 h</code></td><td class="align-right"><strong><code>116.47 h</code> (<code>+22.5%</code> slower than human)</strong></td><td class="align-right"><strong><code>1.72 h</code></strong></td></tr>
+<tr><td class="align-left">Mean Downstream Reviewer Queue Wait</td><td class="align-right"><code>12.41 h</code></td><td class="align-right"><strong><code>17.54 h</code> (draft surge clogs queue)</strong></td><td class="align-right"><strong><code>0.27 h</code></strong></td></tr>
+<tr><td class="align-left">Cross-Role Context Loss Rate</td><td class="align-right"><code>63.6%</code></td><td class="align-right"><strong><code>87.3%</code> (isolated chat drift)</strong></td><td class="align-right"><strong><code>0.3%</code></strong></td></tr>
+<tr><td class="align-left">Manager &amp; Legal Review Load Reduction</td><td class="align-right">Baseline</td><td class="align-right"><code>0.00%</code></td><td class="align-right"><strong><code>-93.11%</code></strong></td></tr>
+</tbody></table></div>
+<p>These numbers dismantle the myth that handing every rep a personal chatbot speeds up enterprise closing: without a shared object spine locking pricing and fallback clauses under HOTL rules, faster local drafting strictly worsens legal and finance gridlock.</p>
+<h2 id="4-real-world-deployment-pitfalls-engineering-mitigations">4. Real-World Deployment Pitfalls &amp; Engineering Mitigations <a class="heading-anchor" href="#4-real-world-deployment-pitfalls-engineering-mitigations" aria-label="4. Real-World Deployment Pitfalls &amp; Engineering Mitigations">#</a></h2>
+<p>Three deployment traps frequently appear in enterprise Q2C transformations:</p>
+<ol>
+<li><strong>Off-contract email promises bypassing formal MSA review</strong>: The standard contract auto-clears cleanly, yet a rep casually emailed &quot;we will build three custom connectors free in year one,&quot; triggering billing disputes later. Mitigation: attach commitment-signal detection to opportunity-linked email and external work channels; any unpriced custom-build promise pauses <code>QuoteOrder</code> green-lane release until SE and Deal Desk reconcile scope.</li>
+<li><strong>Prose-only legal fallback playbooks causing ambiguous routing</strong>: Playbooks written as vague prose (&quot;aim for Net-30, flexible for strategic accounts&quot;) cannot drive deterministic routing. Mitigation: spend two weeks prior to launch codifying the top 25 commercial clauses into explicit numeric bands (for example, Net-30 below 500k ACV, Net-45 at or above 500k ACV, CFO escalation above Net-45).</li>
+<li><strong>Handling new logos cleanly while ignoring mid-term proration and tiered renewals</strong>: Real SaaS billing complexity lives in mid-year seat expansions and multi-year uplifts. Mitigation: link expansion <code>QuoteOrder</code> objects natively to the parent <code>Contract</code> object&#39;s co-termination date and unit price baseline so proration stays exact.</li>
+</ol>
+<h2 id="5-irreducible-human-owned-judgments-honest-applicability-boundaries">5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries <a class="heading-anchor" href="#5-irreducible-human-owned-judgments-honest-applicability-boundaries" aria-label="5. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries">#</a></h2>
+<p>Five high-stakes decisions in B2B software sales stay permanently with human executives and specialists: strategic margin concessions to land marquee flagship logos; novel uncapped-liability, data-sovereignty, or core-IP legal negotiations; executive CxO relationship trust-building; cross-BU R&amp;D and delivery resource reallocations for complex rollouts; and executive retention saves for at-risk renewals.</p>
+<p><strong>Honest Applicability Boundary</strong>: Early-stage PLG or lightweight SaaS startups with <strong>fewer than 25 staff</strong>, selling self-serve credit-card plans without multi-role scoping or MSA redlines, or teams building a <strong>1-2 week proof-of-concept</strong> proposal drafter should choose <strong>Dify</strong>, <strong>Coze</strong>, or <strong>n8n</strong> directly.</p>
+<h2 id="6-controllable-trust-foundation-why-cfos-general-counsel-authorize-green-lane-closing">6. Controllable Trust Foundation: Why CFOs &amp; General Counsel Authorize Green-Lane Closing <a class="heading-anchor" href="#6-controllable-trust-foundation-why-cfos-general-counsel-authorize-green-lane-closing" aria-label="6. Controllable Trust Foundation: Why CFOs &amp; General Counsel Authorize Green-Lane Closing">#</a></h2>
+<p>CFOs and General Counsel retire routine approval clicks only when floor prices cannot be bypassed, sensitive buyer quotes remain isolated by region and deal team, contract PII is masked before model inference, and every ERP billing write executes idempotently with instant rollback snapshots and complete sign-off logs. Locking that deterministic floor underneath Q2C lets leadership return the last seven days of every quarter to revenue execution.</p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./CS-07-chain-retail-store-operations-en.html">&larr; CS-07: Nationwide Chain Re</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Back to Desensitized Org-Velocity Cases (EN)</a></div>
+      <span></span>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21/22/23 Synthetic Benchmarks (47,400 deterministic runs), and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21 (EN)</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22 (EN)</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23 (EN)</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">Blueprints (EN)</a>
+        <a href="../markets/index.html">Global Markets (JA/DE/KO/TW)</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v10.0.0 (pure-org-os-v10) &middot; 153 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

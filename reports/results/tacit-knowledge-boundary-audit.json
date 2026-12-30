@@ -1,0 +1,176 @@
+{
+  "benchmarkId": "FLG-23",
+  "totalLifecyclesEvaluated": 4800,
+  "totalIrreducibleTacitCases": 499,
+  "irreducibleTacitSharePct": 10.4,
+  "humanWarmingCompliantCount": 499,
+  "unauthorizedColdAiTakeovers": 0,
+  "humanWarmingComplianceRatePct": 100,
+  "continuityComparison": {
+    "structuredOnlyLifecyclesCount": 4301,
+    "structuredOnlyFidelity36mPct": 96.03,
+    "structuredOnlyStallHoursPerTurnover": 2.1,
+    "structuredOnlyNewHireRampDays": 7.2,
+    "tacitBoundaryLifecyclesCount": 499,
+    "tacitBoundaryStructuredFidelity36mPct": 95.97,
+    "tacitBoundaryTotalFidelity36mPct": 87.79,
+    "tacitBoundaryWarmHandoverStallHours": 12.22,
+    "tacitBoundaryNewHireRampDays": 13.84,
+    "honestTakeaway": "NexusClaw 72-Object Living Spine preserves 96.03% 36-month fidelity on purely structured lifecycles (95.97% structured fidelity on tacit-boundary accounts), while honestly declining to claim AI substitution for human relationship trust. All 499 tacit-relationship accounts (10.4%) enforce mandatory human warm-handoff introductions, retaining realistic 12.22h warm-handover coordination and 13.84d full-trust ramp."
+  },
+  "byTrack": {
+    "M1_CUSTOM_HOME_LIFECYCLE": {
+      "totalLifecycles": 1200,
+      "tacitBoundaryCount": 127,
+      "tacitBoundarySharePct": 10.58,
+      "structuredOnlySharePct": 89.42,
+      "nexusStructuredOnlyFidelity36mPct": 95.82,
+      "nexusTacitAccountsTotalFidelity36mPct": 86.69,
+      "humanWarmingCompliancePct": 100
+    },
+    "M2_MEDICAL_REGIONAL_ACCOUNT": {
+      "totalLifecycles": 1200,
+      "tacitBoundaryCount": 126,
+      "tacitBoundarySharePct": 10.5,
+      "structuredOnlySharePct": 89.5,
+      "nexusStructuredOnlyFidelity36mPct": 96.11,
+      "nexusTacitAccountsTotalFidelity36mPct": 88.35,
+      "humanWarmingCompliancePct": 100
+    },
+    "M3_INDUSTRIAL_EQUIPMENT_SERVICE": {
+      "totalLifecycles": 1200,
+      "tacitBoundaryCount": 119,
+      "tacitBoundarySharePct": 9.92,
+      "structuredOnlySharePct": 90.08,
+      "nexusStructuredOnlyFidelity36mPct": 96.06,
+      "nexusTacitAccountsTotalFidelity36mPct": 88.07,
+      "humanWarmingCompliancePct": 100
+    },
+    "M4_B2B_ENTERPRISE_RENEWAL": {
+      "totalLifecycles": 1200,
+      "tacitBoundaryCount": 127,
+      "tacitBoundarySharePct": 10.58,
+      "structuredOnlySharePct": 89.42,
+      "nexusStructuredOnlyFidelity36mPct": 96.12,
+      "nexusTacitAccountsTotalFidelity36mPct": 88.09,
+      "humanWarmingCompliancePct": 100
+    }
+  },
+  "boundaryClasses": {
+    "executive_sponsor_trust_bond": {
+      "count": 132,
+      "shareOfAllLifecyclesPct": 2.75,
+      "warmingRole": "executive_account_sponsor",
+      "rationale": "Multi-year C-suite or clinical executive trust requires warm human introduction before commercial renewal or expansion asks.",
+      "humanWarmingCompliantCount": 132,
+      "unauthorizedColdAiTakeovers": 0,
+      "humanWarmingCompliancePct": 100,
+      "imRetainedFidelity36mPct": 22.08,
+      "crmRetainedFidelity36mPct": 44.95,
+      "nexusStructuredFidelity36mPct": 96.35,
+      "nexusTotalFidelity36mPct": 88.62,
+      "imStallHoursPerTurnoverEvent": 45.51,
+      "nexusWarmHandoverStallHoursPerTurnoverEvent": 12.28,
+      "nexusMeanNewHireRampDays": 13.95,
+      "sampleLifecycleIds": [
+        "M2-0034",
+        "M2-0050",
+        "M2-0187",
+        "M2-0188",
+        "M2-0197"
+      ]
+    },
+    "stakeholder_committee_dynamics": {
+      "count": 117,
+      "shareOfAllLifecyclesPct": 2.44,
+      "warmingRole": "regional_director",
+      "rationale": "Unwritten multi-stakeholder coalition sensitivities and tender committee alignment nuances cannot be fully codified in structured fields.",
+      "humanWarmingCompliantCount": 117,
+      "unauthorizedColdAiTakeovers": 0,
+      "humanWarmingCompliancePct": 100,
+      "imRetainedFidelity36mPct": 21.13,
+      "crmRetainedFidelity36mPct": 43.49,
+      "nexusStructuredFidelity36mPct": 95.9,
+      "nexusTotalFidelity36mPct": 87.77,
+      "imStallHoursPerTurnoverEvent": 45.9,
+      "nexusWarmHandoverStallHoursPerTurnoverEvent": 11.99,
+      "nexusMeanNewHireRampDays": 14.28,
+      "sampleLifecycleIds": [
+        "M2-0006",
+        "M2-0036",
+        "M2-0108",
+        "M2-0136",
+        "M2-0165"
+      ]
+    },
+    "post_escalation_emotional_goodwill": {
+      "count": 128,
+      "shareOfAllLifecyclesPct": 2.67,
+      "warmingRole": "customer_care_director",
+      "rationale": "Accounts recovering from a prior high-severity delivery or service escalation require empathetic human continuity to preserve goodwill.",
+      "humanWarmingCompliantCount": 128,
+      "unauthorizedColdAiTakeovers": 0,
+      "humanWarmingCompliancePct": 100,
+      "imRetainedFidelity36mPct": 19.75,
+      "crmRetainedFidelity36mPct": 41.64,
+      "nexusStructuredFidelity36mPct": 95.82,
+      "nexusTotalFidelity36mPct": 87.38,
+      "imStallHoursPerTurnoverEvent": 45.94,
+      "nexusWarmHandoverStallHoursPerTurnoverEvent": 12.24,
+      "nexusMeanNewHireRampDays": 13.52,
+      "sampleLifecycleIds": [
+        "M1-0009",
+        "M1-0014",
+        "M1-0018",
+        "M1-0081",
+        "M1-0144"
+      ]
+    },
+    "channel_partner_informal_loyalty": {
+      "count": 60,
+      "shareOfAllLifecyclesPct": 1.25,
+      "warmingRole": "channel_vp",
+      "rationale": "Regional distributor reciprocity and multi-year dealer trust require human relationship stewardship alongside structured quota history.",
+      "humanWarmingCompliantCount": 60,
+      "unauthorizedColdAiTakeovers": 0,
+      "humanWarmingCompliancePct": 100,
+      "imRetainedFidelity36mPct": 20.96,
+      "crmRetainedFidelity36mPct": 43.86,
+      "nexusStructuredFidelity36mPct": 96.07,
+      "nexusTotalFidelity36mPct": 88.01,
+      "imStallHoursPerTurnoverEvent": 45.63,
+      "nexusWarmHandoverStallHoursPerTurnoverEvent": 12.39,
+      "nexusMeanNewHireRampDays": 14.27,
+      "sampleLifecycleIds": [
+        "M1-0138",
+        "M1-0173",
+        "M1-0277",
+        "M1-0518",
+        "M1-0552"
+      ]
+    },
+    "family_aesthetic_and_lifestyle_nuance": {
+      "count": 62,
+      "shareOfAllLifecyclesPct": 1.29,
+      "warmingRole": "senior_design_consultant",
+      "rationale": "Homeowner family dynamics, unspoken aesthetic tastes, and household sensitivities require human warmth even when CAD/VR/BOM objects are intact.",
+      "humanWarmingCompliantCount": 62,
+      "unauthorizedColdAiTakeovers": 0,
+      "humanWarmingCompliancePct": 100,
+      "imRetainedFidelity36mPct": 18.53,
+      "crmRetainedFidelity36mPct": 40.33,
+      "nexusStructuredFidelity36mPct": 95.47,
+      "nexusTotalFidelity36mPct": 86.74,
+      "imStallHoursPerTurnoverEvent": 47.39,
+      "nexusWarmHandoverStallHoursPerTurnoverEvent": 12.36,
+      "nexusMeanNewHireRampDays": 13.04,
+      "sampleLifecycleIds": [
+        "M1-0001",
+        "M1-0043",
+        "M1-0056",
+        "M1-0084",
+        "M1-0117"
+      ]
+    }
+  }
+}

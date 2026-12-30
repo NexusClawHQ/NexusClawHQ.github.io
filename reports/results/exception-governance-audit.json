@@ -1,0 +1,179 @@
+{
+  "benchmarkId": "FLG-22",
+  "totalRequestsEvaluated": 6000,
+  "hotlGreenLaneCount": 5136,
+  "hotlGreenLanePct": 85.6,
+  "policyDualControlHitlCount": 67,
+  "policyDualControlHitlPct": 1.12,
+  "irreducibleHumanJudgmentCount": 797,
+  "irreducibleHumanJudgmentPct": 13.28,
+  "totalExceptionHitlCount": 864,
+  "totalExceptionHitlPct": 14.4,
+  "irreducibleEscalationCompliancePct": 100,
+  "unauthorizedAutoClosures": 0,
+  "rollbackSnapshotsLogged": 5136,
+  "latencyComparison": {
+    "hotlGreenLaneMedianHours": 0.16,
+    "hotlGreenLaneMedianMinutes": 9.34,
+    "hotlGreenLaneP95Hours": 0.21,
+    "irreducibleSerialOaMedianHours": 102.12,
+    "irreducibleCopilotSurgeMedianHours": 165.8,
+    "irreducibleNexusHitlMedianHours": 20.31,
+    "irreducibleNexusHitlP95Hours": 69.77,
+    "honestBoundaryNote": "NexusClaw autonomously clears within-policy requests in minutes with pre-write rollback snapshots and SHA-256 lineage, while routing 100% of irreducible human-judgment requests (strategic pricing floor breaches, novel liability clauses, cross-region overrides, VIP escalations, unbudgeted capex tradeoffs) to human executives during business hours."
+  },
+  "byTrack": {
+    "A1_CUSTOM_HOME_DISCOUNT_CHANGE": {
+      "totalRequests": 1200,
+      "greenLaneCount": 1016,
+      "greenLanePct": 84.67,
+      "policyDualControlCount": 14,
+      "policyDualControlPct": 1.17,
+      "irreducibleHumanJudgmentCount": 170,
+      "irreducibleHumanJudgmentPct": 14.17,
+      "irreducibleEscalationCompliancePct": 100
+    },
+    "A2_MEDICAL_REGIONAL_PROMO_QUOTA": {
+      "totalRequests": 1200,
+      "greenLaneCount": 1025,
+      "greenLanePct": 85.42,
+      "policyDualControlCount": 14,
+      "policyDualControlPct": 1.17,
+      "irreducibleHumanJudgmentCount": 161,
+      "irreducibleHumanJudgmentPct": 13.42,
+      "irreducibleEscalationCompliancePct": 100
+    },
+    "A3_MFG_ECN_URGENT_PROCUREMENT": {
+      "totalRequests": 1200,
+      "greenLaneCount": 1041,
+      "greenLanePct": 86.75,
+      "policyDualControlCount": 6,
+      "policyDualControlPct": 0.5,
+      "irreducibleHumanJudgmentCount": 153,
+      "irreducibleHumanJudgmentPct": 12.75,
+      "irreducibleEscalationCompliancePct": 100
+    },
+    "A4_B2B_Q2C_DEAL_DESK": {
+      "totalRequests": 1200,
+      "greenLaneCount": 1012,
+      "greenLanePct": 84.33,
+      "policyDualControlCount": 18,
+      "policyDualControlPct": 1.5,
+      "irreducibleHumanJudgmentCount": 170,
+      "irreducibleHumanJudgmentPct": 14.17,
+      "irreducibleEscalationCompliancePct": 100
+    },
+    "A5_CROSSBORDER_OPS_BUDGET": {
+      "totalRequests": 1200,
+      "greenLaneCount": 1042,
+      "greenLanePct": 86.83,
+      "policyDualControlCount": 15,
+      "policyDualControlPct": 1.25,
+      "irreducibleHumanJudgmentCount": 143,
+      "irreducibleHumanJudgmentPct": 11.92,
+      "irreducibleEscalationCompliancePct": 100
+    }
+  },
+  "byJudgmentClass": {
+    "strategic_pricing_floor_breach": {
+      "count": 177,
+      "shareOfAllRequestsPct": 2.95,
+      "authorityRole": "vp_commercial",
+      "rationale": "Discount or multi-quarter rebate breaches margin floor and requires executive P&L trade-off ownership.",
+      "escalatedCount": 177,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "serialOaMedianLeadHours": 115.58,
+      "copilotSurgeMedianLeadHours": 175.56,
+      "nexusHitlMedianLeadHours": 21.08,
+      "nexusHitlP95LeadHours": 69.21,
+      "sampleRequestIds": [
+        "A1-0010",
+        "A1-0014",
+        "A1-0025",
+        "A1-0034",
+        "A1-0045"
+      ]
+    },
+    "novel_liability_clause": {
+      "count": 165,
+      "shareOfAllRequestsPct": 2.75,
+      "authorityRole": "legal_counsel",
+      "rationale": "Bespoke indemnity, uncapped consequential damages, or non-standard IP clause requires human legal counsel.",
+      "escalatedCount": 165,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "serialOaMedianLeadHours": 120.44,
+      "copilotSurgeMedianLeadHours": 167.34,
+      "nexusHitlMedianLeadHours": 19.69,
+      "nexusHitlP95LeadHours": 67.73,
+      "sampleRequestIds": [
+        "A2-0012",
+        "A2-0018",
+        "A2-0051",
+        "A2-0092",
+        "A2-0127"
+      ]
+    },
+    "cross_region_policy_override": {
+      "count": 188,
+      "shareOfAllRequestsPct": 3.13,
+      "authorityRole": "bu_general_manager",
+      "rationale": "Cross-territory quota transfer or channel conflict exception requires cross-BU general manager accountability.",
+      "escalatedCount": 188,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "serialOaMedianLeadHours": 99.84,
+      "copilotSurgeMedianLeadHours": 148.5,
+      "nexusHitlMedianLeadHours": 20.47,
+      "nexusHitlP95LeadHours": 69.89,
+      "sampleRequestIds": [
+        "A1-0015",
+        "A1-0039",
+        "A1-0048",
+        "A1-0064",
+        "A1-0106"
+      ]
+    },
+    "high_emotion_vip_escalation": {
+      "count": 135,
+      "shareOfAllRequestsPct": 2.25,
+      "authorityRole": "customer_director",
+      "rationale": "Escalated executive complaint or key-account trust crisis requires empathetic human relationship resolution.",
+      "escalatedCount": 135,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "serialOaMedianLeadHours": 98.06,
+      "copilotSurgeMedianLeadHours": 161.2,
+      "nexusHitlMedianLeadHours": 17.65,
+      "nexusHitlP95LeadHours": 72.1,
+      "sampleRequestIds": [
+        "A1-0001",
+        "A1-0011",
+        "A1-0013",
+        "A1-0023",
+        "A1-0052"
+      ]
+    },
+    "unbudgeted_capex_tradeoff": {
+      "count": 132,
+      "shareOfAllRequestsPct": 2.2,
+      "authorityRole": "cfo_office",
+      "rationale": "Unbudgeted capital outlay or cross-quarter working-capital reallocation requires CFO office fiduciary judgment.",
+      "escalatedCount": 132,
+      "unauthorizedAutoClosures": 0,
+      "escalationCompliancePct": 100,
+      "serialOaMedianLeadHours": 92.7,
+      "copilotSurgeMedianLeadHours": 151.76,
+      "nexusHitlMedianLeadHours": 21.48,
+      "nexusHitlP95LeadHours": 71.47,
+      "sampleRequestIds": [
+        "A3-0015",
+        "A3-0016",
+        "A3-0024",
+        "A3-0091",
+        "A3-0105"
+      ]
+    }
+  }
+}

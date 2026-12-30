@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>FLG-21 组织流转时延与人类瓶颈压缩实证基准中心 | NexusClaw</title>
-  <meta name="description" content="零水分可离线复现的 FLG-21 实验室合成离散事件排队仿真基准（seed=2026122911，5,000 工作流 x 3 模式）：实证 142.20h -&gt; 1.46h（97.41x）、O4 个人 Copilot 协同悖论（+22.5% 拥堵）、管理者审批 -88.09% 与 649/649 不可约减人工裁决 100% 上报。">
+  <title>FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw</title>
+  <meta name="description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -&gt; 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -&gt; 95.17% / 7.89 天爬坡）。">
   <link rel="canonical" href="https://nexusclaw.cn/reports/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FLG-21 组织流转时延与人类瓶颈压缩实证基准中心 | NexusClaw">
-  <meta property="og:description" content="零水分可离线复现的 FLG-21 实验室合成离散事件排队仿真基准（seed=2026122911，5,000 工作流 x 3 模式）：实证 142.20h -&gt; 1.46h（97.41x）、O4 个人 Copilot 协同悖论（+22.5% 拥堵）、管理者审批 -88.09% 与 649/649 不可约减人工裁决 100% 上报。">
+  <meta property="og:title" content="FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw">
+  <meta property="og:description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -&gt; 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -&gt; 95.17% / 7.89 天爬坡）。">
   <meta property="og:url" content="https://nexusclaw.cn/reports/">
   <meta property="og:site_name" content="NexusClaw">
   <link rel="stylesheet" href="../assets/site.css">
@@ -19,11 +19,25 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "FLG-21 组织流转时延与人类瓶颈压缩实证基准中心 | NexusClaw",
-      "description": "零水分可离线复现的 FLG-21 实验室合成离散事件排队仿真基准（seed=2026122911，5,000 工作流 x 3 模式）：实证 142.20h -> 1.46h（97.41x）、O4 个人 Copilot 协同悖论（+22.5% 拥堵）、管理者审批 -88.09% 与 649/649 不可约减人工裁决 100% 上报。",
+      "name": "FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw",
+      "description": "零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -> 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -> 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -> 95.17% / 7.89 天爬坡）。",
       "inLanguage": "zh-CN",
       "url": "https://nexusclaw.cn/reports/",
-      "dateModified": "2026-12-29"
+      "dateModified": "2026-12-30"
+    },
+    {
+      "@type": "Dataset",
+      "name": "NexusClaw FLG-21 / FLG-22 / FLG-23 Organizational Benchmark Trilogy",
+      "description": "Deterministic synthetic benchmark trilogy (47,400 runs across FLG-21 workflow latency, FLG-22 approval collapse, and FLG-23 memory decay) evaluating Human Relay, Personal Copilot Silos, and NexusClaw AI-Native Enterprise Org OS.",
+      "version": "10.0.0",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://nexusclaw.cn/reports/",
+      "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -37,7 +51,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "FLG-21 基准报告",
+          "name": "FLG-21/22/23 三部曲",
           "item": "https://nexusclaw.cn/reports/"
         }
       ]
@@ -59,14 +73,15 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link" href="../index.html">组织 OS 门户</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与软件对比</a>
-        <a class="nav-link" href="../tools-v10/index.html">高管算账与沙盘</a>
-        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与 17 对比</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 三部曲</a>
+        <a class="nav-link" href="../tools-v11/index.html">高管工具 v11</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
         <a class="nav-link" href="../cases/index.html">脱敏案例</a>
-        <a class="nav-link" href="../blueprints/index.html">10 行业提速蓝图</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕高管演示</a>
-        <a class="nav-link" href="../decks/index.html">6 套 CxO 提案</a>
-        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG-21 实证</a>
+        <a class="nav-link" href="../blueprints/index.html">行业蓝图</a>
+        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
       </nav>
     </div>
   </header>
@@ -74,72 +89,122 @@
     <nav class="breadcrumbs" aria-label="面包屑导航">
       <ol>
         <li><a href="../index.html">组织 OS 门户</a></li>
-        <li aria-current="page">FLG-21 基准报告</li>
+        <li aria-current="page">FLG-21/22/23 三部曲</li>
       </ol>
     </nav>
     
     <section class="hero-card">
-      <span class="hero-kicker">FLG-21 Empirical Org-Latency Benchmark &middot; seed=2026122911 &middot; 15,000 Simulations</span>
-      <h1>FLG-21：组织流转时延、个人 Copilot 协同悖论与 HOTL 瓶颈压缩实证</h1>
+      <span class="hero-kicker">FLG-21 / FLG-22 / FLG-23 Trilogy &middot; 47,400 Deterministic Synthetic Simulations &middot; Apache-2.0</span>
+      <h1>FLG-21 / FLG-22 / FLG-23：AI 原生组织效能实证基准三部曲</h1>
       <p class="hero-lead">
-        全部 28 个人力池通过数学稳态校验（<code>rho &lt; 0.95</code>），底层写入真实 <code>node:sqlite</code> 业务对象账本（23,752 条 SHA-256 血缘链，<code>brokenLinks = 0</code>）。公开完整中英技术报告、3 张高分辨率矢量图与 2 份原始 JSON 证据文件，供 CEO、COO、CIO 与行业分析师独立复核。
+        全部三套基准均为<strong>100% 确定性合成离散事件仿真</strong>（零真实客户隐私、零虚构财报 ROI），底层均写入真实 <code>node:sqlite</code> 业务对象账本与 SHA-256 血缘链（<code>brokenLinks = 0</code>），并在 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 开源基准仓</a> 中零依赖一键复现。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./flg21-org-bottleneck-benchmark-zh.html">阅读 FLG-21 中文完整报告</a>
-        <a class="btn btn-teal" href="./flg21-org-bottleneck-benchmark-en.html">Read FLG-21 Full Report (EN)</a>
-        <a class="btn" href="./results/flg21-org-benchmark-results.json">原始实测 JSON</a>
-        <a class="btn" href="./results/human-judgment-boundary-audit.json">人工判断边界审计 JSON</a>
+        <a class="btn btn-primary" href="./flg21-org-bottleneck-benchmark-zh.html">FLG-21 流转时延 (ZH)</a>
+        <a class="btn btn-teal" href="./flg22-approval-collapse-benchmark-zh.html">FLG-22 审批塌方 (ZH)</a>
+        <a class="btn btn-teal" href="./flg23-org-memory-decay-benchmark-zh.html">FLG-23 组织记忆 (ZH)</a>
+        <a class="btn" href="./flg21-org-bottleneck-benchmark-en.html">FLG-21 (EN)</a>
+        <a class="btn" href="./flg22-approval-collapse-benchmark-en.html">FLG-22 (EN)</a>
+        <a class="btn" href="./flg23-org-memory-decay-benchmark-en.html">FLG-23 (EN)</a>
       </div>
     </section>
 
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">全量中位流转周期压缩</div>
-        <div class="kpi-value">142.20h &rarr; 1.46h</div>
-        <div class="kpi-desc">相较人类接力 97.41x、相较个人 Copilot 孤岛 92.32x</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">O4 多角色协同悖论实证</div>
-        <div class="kpi-value kpi-value-warn">+22.5% 变慢</div>
-        <div class="kpi-desc">个人 Copilot 孤岛把 O4 中位周期从 95.07h 推慢至 116.47h</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">管理者常规审批负荷</div>
-        <div class="kpi-value kpi-value-teal">-88.09%</div>
-        <div class="kpi-desc">每千单由 1,372.2 次压降至 163.4 次，有效幅宽 4.00x</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">不可约减人工判断上报</div>
-        <div class="kpi-value">649 / 649</div>
-        <div class="kpi-desc">加 47 项双控共 696 项（13.92%）100% 上报人类决策</div>
-      </div>
+    <section class="card-grid">
+      <article class="card">
+        <div class="card-top"><span class="badge">FLG-21 · seed=2026122911</span><span class="badge badge-ok">15,000 次仿真</span></div>
+        <h3>组织流转时延与个人 Copilot 协同悖论</h3>
+        <p>5,000 条跨部门工作流 × 3 模式：中位周期 <strong>142.20h &rarr; 1.46h（97.41x）</strong>，Track O4 Copilot 悖论反慢 <strong>+22.5%</strong>（95.07h &rarr; 116.47h），上下文丢失 56.24% &rarr; 0.26%，649 例不可替代决策 100% 上报。</p>
+        <div class="card-footer">
+          <a href="./flg21-org-bottleneck-benchmark-zh.html">中文报告 &rarr;</a>
+          <a href="./flg21-org-bottleneck-benchmark-en.html">English</a>
+          <a href="./results/flg21-org-benchmark-results.json">JSON</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="badge">FLG-22 · seed=2026123022</span><span class="badge badge-ok">18,000 次仿真</span></div>
+        <h3>多层审批塌方、橡皮图章与管理幅宽</h3>
+        <p>6,000 笔审批请求 × 3 模式：5 级审批塌方 <strong>189.44h（7.52x）</strong>，Copilot 涌入推高至 <strong>142.83h</strong> 与 17.42% 误批；HOTL 绿通（85.60%）压至 <strong>0.16h</strong>、审批 -94.50%、幅宽 <strong>3.80x</strong>，797 例硬红线 100% 上报。</p>
+        <div class="card-footer">
+          <a href="./flg22-approval-collapse-benchmark-zh.html">中文报告 &rarr;</a>
+          <a href="./flg22-approval-collapse-benchmark-en.html">English</a>
+          <a href="./results/flg22-approval-benchmark-results.json">JSON</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="badge">FLG-23 · seed=2026123023</span><span class="badge badge-ok">14,400 次仿真</span></div>
+        <h3>组织记忆衰减与人员离职断档</h3>
+        <p>4,800 条 36 个月客户周期（9,589 次离职）：IM 群留存跌至 <strong>21.69%</strong>、CRM 46.61% 且年耗 240.95h 填表；72 对象脊柱留存 <strong>95.17%</strong>、新人爬坡 <strong>61.70d &rarr; 7.89d</strong>，499 例隐性关系 100% 人工交接。</p>
+        <div class="card-footer">
+          <a href="./flg23-org-memory-decay-benchmark-zh.html">中文报告 &rarr;</a>
+          <a href="./flg23-org-memory-decay-benchmark-en.html">English</a>
+          <a href="./results/flg23-memory-benchmark-results.json">JSON</a>
+        </div>
+      </article>
     </section>
 
     <div class="section-heading">
-      <h2>FLG-21 三大核心实证图表</h2>
+      <h2>FLG-21 核心矢量图表（端到端流速、Copilot 悖论与幅宽）</h2>
       <p>纯矢量 SVG，离线高清可缩放</p>
     </div>
     <section class="card-grid">
       <figure class="doc-figure">
         <img class="doc-img" src="./charts/flg21-cycle-time-compression.svg" alt="FLG-21 End-to-End Cycle Time Compression Across 5 Tracks" loading="lazy">
-        <figcaption>图 1：5 大企业业务赛道下人类接力、个人 Copilot 孤岛与 NexusClaw 组织 OS 的中位周期对照</figcaption>
+        <figcaption>FLG-21 图 1：5 大赛道下人类接力、个人 Copilot 孤岛与 NexusClaw 组织 OS 的中位周期对照</figcaption>
       </figure>
       <figure class="doc-figure">
         <img class="doc-img" src="./charts/flg21-copilot-paradox-queue.svg" alt="FLG-21 Track O4 Personal Copilot Coordination Paradox Queue Contention" loading="lazy">
-        <figcaption>图 2：赛道 O4 个人 Copilot 协同悖论（局部起草提速但法务审校队列拥堵 +41.34%、端到端变慢 +22.5%）</figcaption>
+        <figcaption>FLG-21 图 2：Track O4 个人 Copilot 协同悖论（排队拥堵 +41.34%、端到端反慢 +22.5%）</figcaption>
       </figure>
       <figure class="doc-figure">
         <img class="doc-img" src="./charts/flg21-handoff-loss-and-span.svg" alt="FLG-21 Handoff Context Loss and Manager Effective Span of Control" loading="lazy">
-        <figcaption>图 3：跨角色上下文丢失率（56.24% &rarr; 0.26%）与有效管理幅宽（1.00x &rarr; 4.00x）对照</figcaption>
+        <figcaption>FLG-21 图 3：跨角色上下文丢失（56.24% &rarr; 0.26%）与有效管理幅宽（1.00x &rarr; 4.00x）</figcaption>
+      </figure>
+    </section>
+
+    <div class="section-heading">
+      <h2>FLG-22 核心矢量图表（审批层深塌方、绿通例外分流与橡皮图章）</h2>
+      <p>6,000 笔多级审批请求的队列物理规律实证</p>
+    </div>
+    <section class="card-grid">
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg22-tier-depth-collapse.svg" alt="FLG-22 Multi-Tier Approval Depth Collapse From 1-Tier to 5-Tier" loading="lazy">
+        <figcaption>FLG-22 图 1：1 级至 5 级审批串行塌方（25.18h &rarr; 189.44h）与 HOTL 0.16h 稳态对比</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg22-green-lane-vs-exception-hitl.svg" alt="FLG-22 HOTL Green-Lane Clearing vs Exception-Only HITL Split" loading="lazy">
+        <figcaption>FLG-22 图 2：85.60% 常规绿通自主清障 vs 14.40% 例外 HITL 聚焦拍板</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg22-rubber-stamp-and-span.svg" alt="FLG-22 Rubber-Stamping Error Rate and Manager Span of Control" loading="lazy">
+        <figcaption>FLG-22 图 3：橡皮图章误批率（17.42% / 10.72% &rarr; 0.42%）与管理幅宽（0.68x / 1.00x &rarr; 3.80x）</figcaption>
+      </figure>
+    </section>
+
+    <div class="section-heading">
+      <h2>FLG-23 核心矢量图表（36 个月记忆衰减、新人爬坡与隐性关系边界）</h2>
+      <p>4,800 条客户全周期与 9,589 次员工流转实证</p>
+    </div>
+    <section class="card-grid">
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg23-memory-retention-36m.svg" alt="FLG-23 36-Month Organizational Memory Retention Curve" loading="lazy">
+        <figcaption>FLG-23 图 1：36 个月组织记忆留存曲线（IM 群 21.69% / CRM 46.61% / 72 对象脊柱 95.17%）</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg23-turnover-ramp-and-stall.svg" alt="FLG-23 New-Hire Ramp Days and Turnover Handover Stall Comparison" loading="lazy">
+        <figcaption>FLG-23 图 2：新人爬坡天数（61.70d &rarr; 7.89d）与离职交接停滞工时对照</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg23-track-continuity-and-tacit-boundary.svg" alt="FLG-23 Industry Track Continuity and Irreducible Tacit Boundary" loading="lazy">
+        <figcaption>FLG-23 图 3：四大业务赛道连续性与 10.40%（499 例）不可替代隐性关系温热交接守界</figcaption>
       </figure>
     </section>
 
     <section class="tier-banner">
       <span class="tier-banner-kicker">For CIOs &amp; Platform Engineers · Underlying Trust Foundation Proofs</span>
-      <h2>需复核底层多语言执行、入模前隔离与 MCP 回滚压测？</h2>
+      <h2>需独立复现三部曲仿真或审阅底层信任组件？</h2>
       <p>
-        本站 70 页聚焦 AI 原生企业组织操作系统的业务提速与高管决策主航道。负责底座评审的 CIO 与平台架构师，可前往
-        <a href="../org-os/trust-foundation-overview.html"><strong>CIO 底层可控信任底座速览</strong></a>，或直接访问 GitHub 上的 6 个 Apache-2.0 公开仓库（含 <a href="https://github.com/NexusClawHQ/nexusclaw-security-benchmarks" target="_blank" rel="noopener noreferrer">nexusclaw-security-benchmarks</a>）独立拉取复现。
+        请拉取组织效能三部曲开源仓库 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer"><strong>nexusclaw-org-flow-benchmark</strong></a> 离线一键运行全部 47,400 次仿真；需审阅底层多区域隔离与写前回滚组件的 CIO，可进入
+        <a href="../org-os/trust-foundation-overview.html"><strong>CIO 底层可控信任底座速览</strong></a>。
       </p>
     </section>
   
@@ -148,26 +213,29 @@
     <div class="site-footer-inner">
       <div class="footer-col">
         <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
-        <p>以 72+ 轻量化业务对象脊柱（SoR &rarr; SoA）、26+ 岗位数字员工能力与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、串行审批与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21/22/23 三部曲实证基准（47,400 次合成仿真）与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
         <a href="../index.html">组织 OS 门户</a>
-        <a href="../org-os/index.html">白皮书与软件对比</a>
-        <a href="../org-os/hotl-soa-global-zh.html">HOTL 与 SoA 全球对标</a>
-        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
-        <a href="../tools-v10/index.html">高管算账与沙盘 v10</a>
-        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21/22/23 三部曲</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
         <a href="../cases/index.html">8 大脱敏案例</a>
         <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">海外 4 大市场枢纽</a>
         <a href="../boardroom-demo/index.html">5 幕高管演示</a>
         <a href="../decks/index.html">6 套 CxO 提案</a>
         <a href="../verify-pack/index.html">30 秒交互验证包</a>
         <a href="../launch-kit/index.html">90 天发布作战室</a>
-        <a href="../reports/index.html">FLG-21 基准报告</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v9.0.0（pure-org-os-v9 · 70 页纯组织 OS 精炼版）· 基线日期 2026-12-29</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v10.0.0（pure-org-os-v10 · 153 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
 </body>

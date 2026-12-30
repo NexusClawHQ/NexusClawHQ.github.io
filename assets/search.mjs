@@ -1,5 +1,5 @@
 /**
- * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v9.0.0 Pure Org-OS Edition)
+ * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v10.0.0 Pure Org-OS Edition)
  * Zero inline scripts, zero innerHTML injection, pure DOM node construction.
  */
 
@@ -87,7 +87,7 @@ function initSearchPanel(root) {
   const basePrefix = root.getAttribute('data-base-prefix') || './';
   const initialScope = root.getAttribute('data-search-scope') || 'all';
   const lang = root.getAttribute('data-lang') || 'zh-CN';
-  const isEn = lang === 'en';
+  const isEn = !String(lang).toLowerCase().startsWith('zh');
 
   const input = root.querySelector('[data-search-input]');
   const clearBtn = root.querySelector('[data-search-clear]');
@@ -135,8 +135,8 @@ function initSearchPanel(root) {
         : 0;
       statusEl.textContent = entries
         ? isEn
-          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Try: HOTL, SoA, FLG-21, Copilot Paradox, Dify, or Ontology.`
-          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：HOTL、SoA、FLG-21、Copilot 悖论、等待成本、泛微、飞书、定制家居、阿里云数仓。`
+          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Try: HOTL, Ontology, FLG-21, FLG-22, FLG-23, Palantir, Klarna, Mittelstand, or Dify.`
+          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：HOTL、72×26 本体、FLG-21、FLG-22、FLG-23、Copilot 悖论、Palantir、飞书 Aily、钉钉、泛微、金蝶。`
         : '';
       return;
     }
@@ -144,8 +144,8 @@ function initSearchPanel(root) {
     const ranked = searchIndexEntries(entries || [], query, activeScope, 15);
     if (ranked.length === 0) {
       statusEl.textContent = isEn
-        ? `No matching pages for "${query}". Try switching scope to All 70 Pages or using shorter terms.`
-        : `未找到与「${query}」匹配的页面。可尝试切换至「全站 70 页」或输入更短关键词。`;
+        ? `No matching pages for "${query}". Try switching scope to All 153 Pages or using shorter terms.`
+        : `未找到与「${query}」匹配的页面。可尝试切换至「全站 153 页」或输入更短关键词。`;
       return;
     }
 
@@ -185,7 +185,7 @@ function initSearchPanel(root) {
     ensureLoaded().then(() => renderResults(input.value));
   } else {
     statusEl.textContent = isEn
-      ? 'Offline search ready when served over HTTP/HTTPS (e.g., npx serve dist-site or Cloudflare Pages).'
+      ? 'Offline search ready when served over HTTP/HTTPS (e.g., npx serve dist-site or GitHub Pages).'
       : '输入关键词即可检索（推荐通过本地 HTTP 服务或静态托管打开以加载 search-index.json）。';
   }
 }

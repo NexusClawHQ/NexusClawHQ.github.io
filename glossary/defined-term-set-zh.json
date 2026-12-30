@@ -1,0 +1,317 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": "https://nexusclaw.cn/glossary/#definedtermset-zh",
+  "inLanguage": "zh-CN",
+  "name": "NexusClaw AI 原生企业组织操作系统 30 原子概念权威百科词典",
+  "description": "系统界定 AI 原生企业组织操作系统、HOTL 规则上自主流转、行动系统 SoA、72+ 业务对象脊柱、个人 Copilot 协同悖论与企业选型分水岭的 30 个标准化企业级概念实体。",
+  "url": "https://nexusclaw.cn/glossary/",
+  "dateModified": "2026-12-30",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn/"
+  },
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html#term",
+      "termCode": "C01",
+      "name": "AI 原生企业组织操作系统",
+      "alternateName": "AI-Native Enterprise Organizational Operating System",
+      "description": "AI 原生企业组织操作系统（AI-Native Enterprise Organizational Operating System）是一套面向中大型企业的非侵入式协同与执行底座，通过统一业务对象脊柱（72+ 结构化业务对象）与岗位绑定数字员工（26+ 角色能力），在不推倒现有 ERP/CRM/数仓/IM 的前提下，把跨部门流转从人类接力排队升级为 HOTL 规则上自主闭环、仅例外人工拍板的组织运行范式。",
+      "url": "https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C02-human-relay-tax.html#term",
+      "termCode": "C02",
+      "name": "人肉接力税",
+      "alternateName": "Human-Relay Tax",
+      "description": "人肉接力税（Human-Relay Tax）是指企业跨部门业务流在缺乏共享业务对象底座时，被迫把人类员工充当信息路由器和状态中转站所付出的隐性时间与返工代价，通常表现为有效作业仅占个位数百分比、超过九成端到端周期消耗在等待、转述与重复核对中。",
+      "url": "https://nexusclaw.cn/glossary/C02-human-relay-tax.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html#term",
+      "termCode": "C03",
+      "name": "HOTL 规则上自主流转",
+      "alternateName": "Human-on-the-Loop Autonomous Flow",
+      "description": "HOTL 规则上自主流转（Human-on-the-Loop Autonomous Flow）是一种面向企业级生产环境的协同治理范式：人类管理者负责定义政策阈值、权限边界与对象状态机规则，符合规则的常规业务由岗位数字员工 24x7 自主执行并留痕，人类位于控制回路之上进行监督与例外裁决，而非逐单串联审批。",
+      "url": "https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C04-exception-only-hitl.html#term",
+      "termCode": "C04",
+      "name": "例外人工介入",
+      "alternateName": "Exception-Only HITL",
+      "description": "例外人工介入（Exception-Only HITL）是 HOTL 架构的配套人机分工机制，它将人类专家与管理者的审核动作严格收敛至触碰政策红线、存在高情绪冲突或缺乏历史先例的少数例外案件（典型占比 10%–15%），并在升级瞬间自动附带完整结构化业务对象案卷。",
+      "url": "https://nexusclaw.cn/glossary/C04-exception-only-hitl.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html#term",
+      "termCode": "C05",
+      "name": "个人 Copilot 协同悖论",
+      "alternateName": "Personal Copilot Coordination Paradox",
+      "description": "个人 Copilot 协同悖论（Personal Copilot Coordination Paradox）是指企业大规模采购独立员工 AI 助手后，个体文案与起草速度显著提升，但跨部门端到端交付周期几乎纹丝不动甚至反向变慢的现象——因为高速产出的非结构化草稿涌入下游人工核验与审批队列，加剧了返工、版本冲突与排队拥堵。",
+      "url": "https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C06-system-of-action-soa.html#term",
+      "termCode": "C06",
+      "name": "行动系统 SoA",
+      "alternateName": "Enterprise System of Action",
+      "description": "行动系统 SoA（Enterprise System of Action）是叠加在传统记录系统（ERP/CRM/数仓）之上的企业执行闭环层，它将分散在多套后台中的静态业务数据映射为统一的语义业务对象，并驱动岗位数字员工在权限边界内直接触发跨系统动作、状态更新与例外升级。",
+      "url": "https://nexusclaw.cn/glossary/C06-system-of-action-soa.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html#term",
+      "termCode": "C07",
+      "name": "记录系统 SoR 边界",
+      "alternateName": "System of Record Boundary",
+      "description": "记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。",
+      "url": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C08-accessible-ontology.html#term",
+      "termCode": "C08",
+      "name": "轻量可落地业务本体",
+      "alternateName": "Accessible Enterprise Ontology",
+      "description": "轻量可落地业务本体（Accessible Enterprise Ontology）是把复杂知识图谱工程降维为业务与 IT 皆可直接驾驭的结构化语义层：通过开箱即用的 72+ 标准业务对象模型、明确字段关系与绑定动作集，让中大型企业无需重型前线驻场咨询团队，即可在数周内建成可执行的统一业务语义底座。",
+      "url": "https://nexusclaw.cn/glossary/C08-accessible-ontology.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C09-72-object-business-spine.html#term",
+      "termCode": "C09",
+      "name": "72 业务对象脊柱",
+      "alternateName": "72-Object Business Spine",
+      "description": "72 业务对象脊柱（72-Object Business Spine）是 NexusClaw 面向企业跨部门运营预置的 72+ 核心结构化业务实体骨架（涵盖客户、商机、户型方案、报价单、合同条款、采购、生产变更、战区指标、售后工单等核心「名词」），作为全组织共享的版本化单一事实源承载一切数字员工动作与人类拍板记录。",
+      "url": "https://nexusclaw.cn/glossary/C09-72-object-business-spine.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html#term",
+      "termCode": "C10",
+      "name": "岗位绑定数字员工",
+      "alternateName": "Role-Bound Digital Workforce",
+      "description": "岗位绑定数字员工（Role-Bound Digital Workforce）是 NexusClaw 架构中直接绑定企业组织角色、数据权限范围与业务对象动作集的 26+ 专业执行单元（架构中的「动词」），负责 24x7 承接跨角色流转、规则核验、归档同步与战区诊断，并与对应人类岗位形成权责清晰的人机协同搭档。",
+      "url": "https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html#term",
+      "termCode": "C11",
+      "name": "人类转椅胶水",
+      "alternateName": "Human Swivel-Chair Glue",
+      "description": "人类转椅胶水（Human Swivel-Chair Glue）是指企业虽然采购了 ERP、CRM、OA、BI 与即时通讯等多套独立软件，却缺乏跨系统统一行动层，迫使高薪员工每天在多个浏览器标签页之间反复复制粘贴、截图搬运和人工核对的低效协同状态。",
+      "url": "https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html#term",
+      "termCode": "C12",
+      "name": "多层审批队列塌方",
+      "alternateName": "Multi-Tier Approval Queue Collapse",
+      "description": "多层审批队列塌方（Multi-Tier Approval Queue Collapse）是指当企业将常规合规业务与高风险例外单据无差别堆入三至五级串行人工审批流时，中高层管理者收件箱利用率逼近饱和（rho > 0.85），导致端到端等待时间呈指数级飙升并拖垮全组织响应速度的排队论失稳现象。",
+      "url": "https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html#term",
+      "termCode": "C13",
+      "name": "组织记忆衰减与离职断档",
+      "alternateName": "Organizational Memory Decay",
+      "description": "组织记忆衰减与离职断档（Organizational Memory Decay）是指企业的客户谈判背景、非标交付诀窍、历史承诺与实战话术过度寄居于老员工个人大脑、微信聊天记录或私人 AI 对话中，一旦核心人员调岗或离职，组织业务上下文瞬间蒸发并导致新接任者掉单、返工与服务质量断崖下滑。",
+      "url": "https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C14-im-context-evaporation.html#term",
+      "termCode": "C14",
+      "name": "聊天群上下文蒸发",
+      "alternateName": "Context Evaporation in IM Silos",
+      "description": "聊天群上下文蒸发（Context Evaporation in IM Silos）是指企业把即时通讯群聊（如微信、飞书、钉钉群）当作默认跨部门工作流引擎时，关键业务决策、图纸修改、折扣口径与承诺期限在海量碎片消息中被迅速刷屏淹没，导致下游岗位被迫爬楼猜意图或反复追问客户的结构性信息损耗。",
+      "url": "https://nexusclaw.cn/glossary/C14-im-context-evaporation.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html#term",
+      "termCode": "C15",
+      "name": "常规绿道自主清障",
+      "alternateName": "Green-Lane Autonomous Clearing",
+      "description": "常规绿道自主清障（Green-Lane Autonomous Clearing）是 HOTL 组织运行模型中的高吞吐主通道机制：凡同时满足权限边界、价格/风控阈值与对象字段完整性的常规业务单据，无需进入人工审批队列，由岗位数字员工 24x7 自动核验、执行并记录血缘快照。",
+      "url": "https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C16-manager-span-expansion.html#term",
+      "termCode": "C16",
+      "name": "管理幅宽倍增",
+      "alternateName": "Manager Span-of-Control Expansion",
+      "description": "管理幅宽倍增（Manager Span-of-Control Expansion）是指当 AI 原生组织操作系统清除了八成以上常规审批与催办负荷后，单个中高层管理者在不降低治理精度与团队辅导质量的前提下，能够稳定驾驭的业务单元或直属团队规模实现倍数级跃迁的组织杠杆效应。",
+      "url": "https://nexusclaw.cn/glossary/C16-manager-span-expansion.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html#term",
+      "termCode": "C17",
+      "name": "无痛影子叠加迁移",
+      "alternateName": "Shadow-to-HOTL Non-Invasive Overlay",
+      "description": "无痛影子叠加迁移（Shadow-to-HOTL Non-Invasive Overlay）是中大型企业引入 AI 原生组织操作系统的渐进式落地路径：不替换既有 ERP/CRM/数仓/IM，先以只读与影子并行模式验证业务对象建模及规则判定准确率，再按品类与风险阈值分阶段开启 HOTL 绿道自主清障，实现零停机切换。",
+      "url": "https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html#term",
+      "termCode": "C18",
+      "name": "非标业务全链结构化归档",
+      "alternateName": "Full-Chain Structured Object Archive",
+      "description": "非标业务全链结构化归档（Full-Chain Structured Object Archive）是指把高度非标准化的企业业务流（如客户口述需求、毛坯户型图、VR 修改记录、报价异议与现场视频售后）实时抽提并挂载到统一版本化业务对象链中，彻底消除长周期交付中的跨角色失忆与返工。",
+      "url": "https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html#term",
+      "termCode": "C19",
+      "name": "数仓一线商业行动化",
+      "alternateName": "Frontline Data Warehouse Actionization",
+      "description": "数仓一线商业行动化（Frontline Data Warehouse Actionization）是指在不推倒既有云数仓的前提下，通过语义对象映射、多区域权限边界与岗位数字员工，把沉睡在总部冷报表里的数仓指标实时转化为一线销售、战区经理与门店导购可直接执行的商业诊断与行动建议。",
+      "url": "https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html#term",
+      "termCode": "C20",
+      "name": "多区域权限行动边界",
+      "alternateName": "Multi-Region Action Boundary",
+      "description": "多区域权限行动边界是让企业高管敢于把数仓洞察与业务流转权下放给全国战区与门店一线的可控信任前提：它在业务对象与行动层按组织架构、战区归属与岗位职责强制限定可读范围与可执行动作，从而彻底拆除总部集中拉表与逐级人工审批的信任堵点。",
+      "url": "https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html#term",
+      "termCode": "C21",
+      "name": "写前回滚与对象血缘链",
+      "alternateName": "Pre-Write Rollback & Object Lineage",
+      "description": "写前回滚与对象血缘链（Pre-Write Rollback & Object Lineage）是让 CEO 与 COO 敢于拆除多层串行人工审批的可控工程底座：每次数字员工或跨部门流程更新业务对象并写回 ERP/CRM 前，系统自动留存写前状态快照并追加可验证的对象变更血缘，把「怕出错而不敢放权」转化为「规则内高速清障、异常可秒级复原」。",
+      "url": "https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html#term",
+      "termCode": "C22",
+      "name": "组织端到端流速",
+      "alternateName": "Organizational Flow Velocity",
+      "description": "组织端到端流速（Organizational Flow Velocity）是衡量企业从客户需求触发、跨部门协同、数据分析、审批决策到最终交付或回款全链路真实周转快慢的北极星指标，区别于单人打字速度或局部任务工时，直接决定企业营收周转率与客户响应竞争力。",
+      "url": "https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html#term",
+      "termCode": "C23",
+      "name": "等待时间与有效处理比",
+      "alternateName": "Wait-Time-to-Touch-Time Ratio",
+      "description": "等待时间与有效处理比（Wait-Time-to-Touch-Time Ratio）是将一条企业跨部门流程的总日历耗时拆分为「人类排队、非工时休眠与批量等待总时长」与「实际创造价值的动手处理时长」之比，用来精准揭示为什么单纯压缩员工动手时间（个人 Copilot）几乎无法改善组织总速度。",
+      "url": "https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html#term",
+      "termCode": "C24",
+      "name": "橡皮图章审批幻觉",
+      "alternateName": "Rubber-Stamping Approval Illusion",
+      "description": "橡皮图章审批幻觉（Rubber-Stamping Approval Illusion）是指企业误以为「把每一笔常规与异常业务都塞进多级人工审批箱」就等于建立了严密风控，实则管理者在海量低风险常规单的持续轰炸下陷入决策疲劳，习惯性批量盲点「同意」，结果既拖垮组织流速又放过了真正的高风险例外。",
+      "url": "https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html#term",
+      "termCode": "C25",
+      "name": "不可替代人工决策边界",
+      "alternateName": "Irreducible Human Judgment Boundary",
+      "description": "不可替代人工决策边界（Irreducible Human Judgment Boundary）是 AI 原生企业组织操作系统中以工程硬约束永久保留给人类的五大高阶治理与经营领地——包括战略定价特批、跨事业部资源权衡、高情绪客户安抚、全新高层关系建立与非标法务条款谈判，严禁数字员工越权自动结案。",
+      "url": "https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C26-store-guide-brain.html#term",
+      "termCode": "C26",
+      "name": "门店导购大脑",
+      "alternateName": "Store-Guide Brain",
+      "description": "门店导购大脑（Store-Guide Brain）是面向定制家居与多门店连锁零售的岗位绑定数字员工实战拓扑：它将金牌导购选品诀窍、实时库存工艺参数与户型初推能力沉淀到共享业务对象底座上，让全国门店普通导购与新入职员工在接待现场即可输出专业初案并与后端设计师 VR 微调无缝衔接。",
+      "url": "https://nexusclaw.cn/glossary/C26-store-guide-brain.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html#term",
+      "termCode": "C27",
+      "name": "AI 远程视频售后分诊",
+      "alternateName": "AI Remote Video After-Sales Triage",
+      "description": "AI 远程视频售后分诊（AI Remote Video After-Sales Triage）是将多模态视频识别与全链业务对象档案结合的售后服务提速拓扑：客户通过短视频或实时画面反馈问题时，售后数字员工自动调取原始订单与安装对象档案进行故障分诊，优先通过远程可视化指引解决常见问题，仅将确需硬件更换或复杂维修的工单精准派发技师上门。",
+      "url": "https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html#term",
+      "termCode": "C28",
+      "name": "报价到回款自主流转",
+      "alternateName": "Autonomous Quote-to-Cash Flow",
+      "description": "报价到回款自主流转（Autonomous Quote-to-Cash Flow，Q2C）是指以 `Opportunity`、`QuoteOrder`、`ContractRedline` 与 `Receivable` 等核心业务对象为脊柱，驱动销售、售前、财务与法务间的规则内核价、折扣校验、标准条款复用与回款对账进入 HOTL 绿道自主闭环，仅将超底线特批与非标红线条款路由至高管与法务例外拍板。",
+      "url": "https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html#term",
+      "termCode": "C29",
+      "name": "制造业 ECN 变更流速",
+      "alternateName": "Engineering Change Notice Velocity",
+      "description": "制造业 ECN 变更流速（Engineering Change Notice Velocity）是指制造企业在发生工程设计变更（ECN/ECO）时，跨研发、工艺、BOM 核对、采购在途核查、排产调整与质量审批的全链响应速度；通过把 `ECNOrder`、`BOMRevision` 与 `SupplierInventory` 挂载至统一业务对象脊柱，可消除邮件/微信传图造成的产线呆滞与串行签字延误。",
+      "url": "https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html#term",
+      "termCode": "C30",
+      "name": "小团队工作流与组织 OS 分水岭",
+      "alternateName": "Dify-Coze vs Org-OS Threshold",
+      "description": "小团队工作流与组织 OS 分水岭（Dify-Coze vs Org-OS Threshold）是企业选型 AI 架构的诚实决策标尺：凡员工规模小于 25 人、单团队扁平沟通或仅需 1–2 周验证单点创意的 POC，应直接选用 Dify、Coze 或 n8n；只有当跨部门人肉接力、审批队列积压、数仓孤岛与离职失忆成为实质营收瓶颈时，才应引入 NexusClaw AI 原生企业组织操作系统。",
+      "url": "https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html",
+      "inDefinedTermSet": "https://nexusclaw.cn/glossary/#definedtermset-zh"
+    }
+  ]
+}

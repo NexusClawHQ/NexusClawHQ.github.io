@@ -1,0 +1,550 @@
+{
+  "version": "1.0.0",
+  "generatedDate": "2026-12-30",
+  "benchmarkReference": "FLG-21 (5,000 synthetic workflows x 3 operating models, seed=2026122911)",
+  "totalConcepts": 30,
+  "pillars": [
+    {
+      "id": "P1",
+      "nameZh": "核心范式：组织操作系统与 HOTL 治理",
+      "nameEn": "Pillar 1: Core Org-OS & HOTL Operating Paradigm",
+      "conceptCount": 6
+    },
+    {
+      "id": "P2",
+      "nameZh": "瓶颈病理：人肉接力与 Copilot 协同悖论",
+      "nameEn": "Pillar 2: Human-Bottleneck Pathology & Copilot Paradox",
+      "conceptCount": 7
+    },
+    {
+      "id": "P3",
+      "nameZh": "架构底座：SoA 行动系统与轻量本体",
+      "nameEn": "Pillar 3: System of Action (SoA) & Accessible Ontology",
+      "conceptCount": 6
+    },
+    {
+      "id": "P4",
+      "nameZh": "流速度量：数据行动化与可控信任底座",
+      "nameEn": "Pillar 4: Velocity Metrics, Data Actionization & Trust Guardrails",
+      "conceptCount": 6
+    },
+    {
+      "id": "P5",
+      "nameZh": "实战拓扑：行业提速场景与选型边界",
+      "nameEn": "Pillar 5: Field Topologies & Honest Selection Thresholds",
+      "conceptCount": 5
+    }
+  ],
+  "concepts": [
+    {
+      "id": "C01",
+      "slug": "C01-ai-native-enterprise-org-os",
+      "termZh": "AI 原生企业组织操作系统",
+      "termEn": "AI-Native Enterprise Organizational Operating System",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "AI 原生企业组织操作系统（AI-Native Enterprise Organizational Operating System）是一套面向中大型企业的非侵入式协同与执行底座，通过统一业务对象脊柱（72+ 结构化业务对象）与岗位绑定数字员工（26+ 角色能力），在不推倒现有 ERP/CRM/数仓/IM 的前提下，把跨部门流转从人类接力排队升级为 HOTL 规则上自主闭环、仅例外人工拍板的组织运行范式。",
+      "canonicalDefinitionEn": "An AI-Native Enterprise Organizational Operating System is a non-invasive execution and coordination layer deployed over existing ERP, CRM, data warehouse, and IM systems that unites a 72+ structured business-object spine with 26+ role-bound digital workers to transform human-relay queues into Human-on-the-Loop (HOTL) autonomous workflows with exception-only human escalation.",
+      "keyMetricAnchor": "FLG-21 (5,000 workflows, seed 2026122911): median cycle time compressed from 142.20 h to 1.46 h (97.41x), human wait cut by -97.28%, context loss cut from 56.24% to 0.26% (0.00% internal chat loss).",
+      "relatedConceptIds": [
+        "C02",
+        "C03",
+        "C06",
+        "C09"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html"
+    },
+    {
+      "id": "C02",
+      "slug": "C02-human-relay-tax",
+      "termZh": "人肉接力税",
+      "termEn": "Human-Relay Tax",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "人肉接力税（Human-Relay Tax）是指企业跨部门业务流在缺乏共享业务对象底座时，被迫把人类员工充当信息路由器和状态中转站所付出的隐性时间与返工代价，通常表现为有效作业仅占个位数百分比、超过九成端到端周期消耗在等待、转述与重复核对中。",
+      "canonicalDefinitionEn": "Human-Relay Tax is the hidden cycle-time and rework overhead paid when an enterprise uses human employees as manual message routers across functional silos, leaving over 95% of end-to-end workflow duration trapped in inbox wait queues, off-hours pauses, batch delays, and handoff clarification loops.",
+      "keyMetricAnchor": "FLG-21 Human-Relay OA+Chat baseline: 134.11 h mean human wait (95.25% of 140.81 h mean cycle) and 56.24% cross-role handoff context loss; NexusClaw cuts human wait by -97.28%.",
+      "relatedConceptIds": [
+        "C11",
+        "C14",
+        "C22",
+        "C23"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C02-human-relay-tax.html"
+    },
+    {
+      "id": "C03",
+      "slug": "C03-hotl-autonomous-flow",
+      "termZh": "HOTL 规则上自主流转",
+      "termEn": "Human-on-the-Loop Autonomous Flow",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "HOTL 规则上自主流转（Human-on-the-Loop Autonomous Flow）是一种面向企业级生产环境的协同治理范式：人类管理者负责定义政策阈值、权限边界与对象状态机规则，符合规则的常规业务由岗位数字员工 24x7 自主执行并留痕，人类位于控制回路之上进行监督与例外裁决，而非逐单串联审批。",
+      "canonicalDefinitionEn": "Human-on-the-Loop (HOTL) Autonomous Flow is an enterprise operating paradigm in which human leaders define policy thresholds, action boundaries, and object state machines so role-bound digital workers autonomously execute compliant routine workflows 24x7 while humans supervise from above and intervene strictly on exceptions.",
+      "keyMetricAnchor": "FLG-21: 86.08% (4,304 / 5,000) routine policy workflows clear autonomously at 1.32 h median; manager approval load drops -88.09% with 100.00% escalation compliance on all 649 irreducible human-judgment cases.",
+      "relatedConceptIds": [
+        "C04",
+        "C15",
+        "C16",
+        "C25"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html"
+    },
+    {
+      "id": "C04",
+      "slug": "C04-exception-only-hitl",
+      "termZh": "例外人工介入",
+      "termEn": "Exception-Only HITL",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "例外人工介入（Exception-Only HITL）是 HOTL 架构的配套人机分工机制，它将人类专家与管理者的审核动作严格收敛至触碰政策红线、存在高情绪冲突或缺乏历史先例的少数例外案件（典型占比 10%–15%），并在升级瞬间自动附带完整结构化业务对象案卷。",
+      "canonicalDefinitionEn": "Exception-Only HITL is the companion escalation model to HOTL that focuses human executive and specialist intervention exclusively on policy breaches, high-stakes customer escalations, and novel ambiguous cases (typically 10%-15% of volume), delivering pre-assembled business-object dossiers instead of raw chat threads.",
+      "keyMetricAnchor": "FLG-21: only 13.92% of workflows (696 / 5,000) escalate to human authorities; exception-case median drops from 141.11 h to 19.78 h by eliminating pre-decision context chasing.",
+      "relatedConceptIds": [
+        "C03",
+        "C12",
+        "C24",
+        "C25"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C04-exception-only-hitl.html"
+    },
+    {
+      "id": "C05",
+      "slug": "C05-copilot-coordination-paradox",
+      "termZh": "个人 Copilot 协同悖论",
+      "termEn": "Personal Copilot Coordination Paradox",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "个人 Copilot 协同悖论（Personal Copilot Coordination Paradox）是指企业大规模采购独立员工 AI 助手后，个体文案与起草速度显著提升，但跨部门端到端交付周期几乎纹丝不动甚至反向变慢的现象——因为高速产出的非结构化草稿涌入下游人工核验与审批队列，加剧了返工、版本冲突与排队拥堵。",
+      "canonicalDefinitionEn": "The Personal Copilot Coordination Paradox describes the operational failure mode in which standalone employee AI assistants speed up individual drafting by 45%-55% while end-to-end organizational throughput stalls or slows down, as verbose, unarchived AI outputs flood downstream legal, deal-desk, and approval queues with verification rework.",
+      "keyMetricAnchor": "FLG-21 Track O4 proof: Individual Copilot Silo slows median RFP/campaign cycle by +22.5% (95.07 h -> 116.47 h) with queue contention rising 12.41 h -> 17.54 h and context loss spiking to 87.3%; NexusClaw achieves 1.72 h.",
+      "relatedConceptIds": [
+        "C02",
+        "C14",
+        "C22",
+        "C24"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html"
+    },
+    {
+      "id": "C06",
+      "slug": "C06-system-of-action-soa",
+      "termZh": "行动系统 SoA",
+      "termEn": "Enterprise System of Action",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "行动系统 SoA（Enterprise System of Action）是叠加在传统记录系统（ERP/CRM/数仓）之上的企业执行闭环层，它将分散在多套后台中的静态业务数据映射为统一的语义业务对象，并驱动岗位数字员工在权限边界内直接触发跨系统动作、状态更新与例外升级。",
+      "canonicalDefinitionEn": "An Enterprise System of Action (SoA) is the active execution layer positioned above legacy Systems of Record (ERP, CRM, and data warehouses) that unifies fragmented data into semantic business objects so role-bound digital workers can trigger governed cross-system actions, state transitions, and exception escalations.",
+      "keyMetricAnchor": "72+ structured business objects (nouns) + 26+ role-bound digital workers (verbs) + 161 workflow templates; FLG-21 Track O2 compresses data-to-action cycle from 166.52 h to 0.73 h (227.50x).",
+      "relatedConceptIds": [
+        "C07",
+        "C08",
+        "C09",
+        "C19"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C06-system-of-action-soa.html"
+    },
+    {
+      "id": "C07",
+      "slug": "C07-system-of-record-boundary",
+      "termZh": "记录系统 SoR 边界",
+      "termEn": "System of Record Boundary",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "记录系统 SoR 边界（System of Record Boundary）是企业引入 AI 组织操作系统时必须恪守的架构解耦原则：现有 ERP、CRM、财务总账与云数仓继续作为法定交易与主数据的权威记录源（SoR），而组织 OS 作为非侵入式行动层叠加其上，绝不强行替代或破坏存量核心账套。",
+      "canonicalDefinitionEn": "The System of Record (SoR) Boundary is the architectural decoupling rule ensuring that existing ERP, CRM, general ledger, and cloud data warehouses remain the authoritative transaction stores while the AI-Native Organizational OS overlays them non-invasively to orchestrate cross-role execution.",
+      "keyMetricAnchor": "Non-invasive overlay over ERP/CRM/DW/IM; O2 medical-device prototype retains existing Alibaba Cloud DW intact while compressing frontline BI insight from 144.70 h to 0.62 h.",
+      "relatedConceptIds": [
+        "C06",
+        "C17",
+        "C19",
+        "C21"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html"
+    },
+    {
+      "id": "C08",
+      "slug": "C08-accessible-ontology",
+      "termZh": "轻量可落地业务本体",
+      "termEn": "Accessible Enterprise Ontology",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "轻量可落地业务本体（Accessible Enterprise Ontology）是把复杂知识图谱工程降维为业务与 IT 皆可直接驾驭的结构化语义层：通过开箱即用的 72+ 标准业务对象模型、明确字段关系与绑定动作集，让中大型企业无需重型前线驻场咨询团队，即可在数周内建成可执行的统一业务语义底座。",
+      "canonicalDefinitionEn": "Accessible Enterprise Ontology translates heavyweight semantic modeling into a practical, ready-to-deploy enterprise layer built on 72+ standard business objects, explicit relationships, and bound role actions, enabling mid-to-large enterprises to operationalize a System of Action in weeks without multi-year consulting armies.",
+      "keyMetricAnchor": "72+ pre-modeled extensible objects + 26+ role action verbs + 161 industry templates; eliminates 56.24% baseline cross-role context loss down to 0.26% (0.00% internal) in FLG-21.",
+      "relatedConceptIds": [
+        "C06",
+        "C09",
+        "C10",
+        "C18"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C08-accessible-ontology.html"
+    },
+    {
+      "id": "C09",
+      "slug": "C09-72-object-business-spine",
+      "termZh": "72 业务对象脊柱",
+      "termEn": "72-Object Business Spine",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "72 业务对象脊柱（72-Object Business Spine）是 NexusClaw 面向企业跨部门运营预置的 72+ 核心结构化业务实体骨架（涵盖客户、商机、户型方案、报价单、合同条款、采购、生产变更、战区指标、售后工单等核心「名词」），作为全组织共享的版本化单一事实源承载一切数字员工动作与人类拍板记录。",
+      "canonicalDefinitionEn": "The 72-Object Business Spine is NexusClaw's pre-built skeleton of 72+ extensible enterprise business entities—serving as the shared versioned nouns across sales, design, quoting, delivery, BI, and after-sales—so every digital worker action and executive escalation writes to one coherent source of truth.",
+      "keyMetricAnchor": "72+ structured business objects backed by versioned lineage (FLG-21 SQLite verification: 5,000 objects, 23,752 SHA-256 lineage rows, 0 broken links, 0.00% internal chat context loss).",
+      "relatedConceptIds": [
+        "C08",
+        "C10",
+        "C18",
+        "C21"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C09-72-object-business-spine.html"
+    },
+    {
+      "id": "C10",
+      "slug": "C10-role-bound-digital-workforce",
+      "termZh": "岗位绑定数字员工",
+      "termEn": "Role-Bound Digital Workforce",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "岗位绑定数字员工（Role-Bound Digital Workforce）是 NexusClaw 架构中直接绑定企业组织角色、数据权限范围与业务对象动作集的 26+ 专业执行单元（架构中的「动词」），负责 24x7 承接跨角色流转、规则核验、归档同步与战区诊断，并与对应人类岗位形成权责清晰的人机协同搭档。",
+      "canonicalDefinitionEn": "A Role-Bound Digital Workforce consists of 26+ specialized execution agents—the operational verbs of NexusClaw—permanently bound to explicit organizational roles, data visibility scopes, and business-object action permissions to execute routine handoffs, checks, and diagnostics 24x7 alongside human counterparts.",
+      "keyMetricAnchor": "26+ role-bound digital-workforce capabilities operating across 72+ objects and 161 workflow templates; cuts overall human wait by -97.28% and lifts manager span to 4.00x in FLG-21.",
+      "relatedConceptIds": [
+        "C03",
+        "C09",
+        "C16",
+        "C20"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html"
+    },
+    {
+      "id": "C11",
+      "slug": "C11-swivel-chair-glue",
+      "termZh": "人类转椅胶水",
+      "termEn": "Human Swivel-Chair Glue",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "人类转椅胶水（Human Swivel-Chair Glue）是指企业虽然采购了 ERP、CRM、OA、BI 与即时通讯等多套独立软件，却缺乏跨系统统一行动层，迫使高薪员工每天在多个浏览器标签页之间反复复制粘贴、截图搬运和人工核对的低效协同状态。",
+      "canonicalDefinitionEn": "Human Swivel-Chair Glue is the operational pathology in which skilled employees spend hours every day acting as manual connectors across disconnected ERP, CRM, OA, BI, and IM applications—copying fields, screenshotting approvals, and reconciling versions because no unified System of Action links those tools.",
+      "keyMetricAnchor": "FLG-21: eliminating swivel-chair handoffs cuts mean active + rework human friction from 6.69 h to 1.42 h (rework drops from 0.88 h to 0.00 h) and slashes total wait by -97.28%.",
+      "relatedConceptIds": [
+        "C02",
+        "C06",
+        "C14",
+        "C18"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html"
+    },
+    {
+      "id": "C12",
+      "slug": "C12-approval-queue-collapse",
+      "termZh": "多层审批队列塌方",
+      "termEn": "Multi-Tier Approval Queue Collapse",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "多层审批队列塌方（Multi-Tier Approval Queue Collapse）是指当企业将常规合规业务与高风险例外单据无差别堆入三至五级串行人工审批流时，中高层管理者收件箱利用率逼近饱和（rho > 0.85），导致端到端等待时间呈指数级飙升并拖垮全组织响应速度的排队论失稳现象。",
+      "canonicalDefinitionEn": "Multi-Tier Approval Queue Collapse is the queueing failure mode that occurs when enterprises route every routine and exceptional request through 3 to 5 serial human approval tiers, driving manager inbox utilization toward saturation (rho > 0.85) and causing exponential cycle-time delays across the business.",
+      "keyMetricAnchor": "FLG-21 Track O3: Human Relay requires 3,188 approvals/1,000 workflows (46.84 h median); NexusClaw HOTL cuts approvals by -90.15% to 314/1,000 (0.32 h median, 145.35x faster) and -88.09% overall.",
+      "relatedConceptIds": [
+        "C03",
+        "C04",
+        "C15",
+        "C24"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html"
+    },
+    {
+      "id": "C13",
+      "slug": "C13-org-memory-decay-turnover",
+      "termZh": "组织记忆衰减与离职断档",
+      "termEn": "Organizational Memory Decay",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "组织记忆衰减与离职断档（Organizational Memory Decay）是指企业的客户谈判背景、非标交付诀窍、历史承诺与实战话术过度寄居于老员工个人大脑、微信聊天记录或私人 AI 对话中，一旦核心人员调岗或离职，组织业务上下文瞬间蒸发并导致新接任者掉单、返工与服务质量断崖下滑。",
+      "canonicalDefinitionEn": "Organizational Memory Decay is the structural loss of commercial context, custom delivery nuances, and institutional playbooks when critical customer history resides inside individual brains, private chat threads, or personal AI histories—triggering severe drop-offs and rework whenever veteran staff rotate or depart.",
+      "keyMetricAnchor": "FLG-21 Track O5 (expert handoff & turnover): Human Relay suffers 73.0% context loss (194.54 h median) and Copilot Silo suffers 68.5% (164.52 h); NexusClaw drops context loss to 0.2% and median cycle to 1.39 h (139.54x).",
+      "relatedConceptIds": [
+        "C09",
+        "C14",
+        "C18",
+        "C26"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html"
+    },
+    {
+      "id": "C14",
+      "slug": "C14-im-context-evaporation",
+      "termZh": "聊天群上下文蒸发",
+      "termEn": "Context Evaporation in IM Silos",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "聊天群上下文蒸发（Context Evaporation in IM Silos）是指企业把即时通讯群聊（如微信、飞书、钉钉群）当作默认跨部门工作流引擎时，关键业务决策、图纸修改、折扣口径与承诺期限在海量碎片消息中被迅速刷屏淹没，导致下游岗位被迫爬楼猜意图或反复追问客户的结构性信息损耗。",
+      "canonicalDefinitionEn": "Context Evaporation in IM Silos occurs when enterprises treat instant messaging group chats as de facto workflow engines, causing critical specifications, pricing exceptions, and delivery commitments to sink beneath hundreds of ephemeral messages and forcing downstream roles into repeated clarification and rework.",
+      "keyMetricAnchor": "FLG-21: Human Relay suffers 56.24% (2,812 / 5,000) cross-role context loss and Copilot Silo suffers 58.84% (2,942 / 5,000); NexusClaw achieves 0.00% internal chat context loss (0.26% external off-channel edge cases).",
+      "relatedConceptIds": [
+        "C02",
+        "C09",
+        "C13",
+        "C18"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C14-im-context-evaporation.html"
+    },
+    {
+      "id": "C15",
+      "slug": "C15-green-lane-autonomous-clearing",
+      "termZh": "常规绿道自主清障",
+      "termEn": "Green-Lane Autonomous Clearing",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "常规绿道自主清障（Green-Lane Autonomous Clearing）是 HOTL 组织运行模型中的高吞吐主通道机制：凡同时满足权限边界、价格/风控阈值与对象字段完整性的常规业务单据，无需进入人工审批队列，由岗位数字员工 24x7 自动核验、执行并记录血缘快照。",
+      "canonicalDefinitionEn": "Green-Lane Autonomous Clearing is the high-velocity main channel inside a HOTL operating model where routine workflows satisfying explicit policy thresholds, regional access scopes, and object completeness checks execute and settle 24x7 via digital workers without waiting in human approval queues.",
+      "keyMetricAnchor": "FLG-21: 4,304 of 5,000 workflows (86.08%) clear through the autonomous green lane at 1.32 h median cycle time, cutting overall manager approvals by -88.09%.",
+      "relatedConceptIds": [
+        "C03",
+        "C04",
+        "C12",
+        "C21"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html"
+    },
+    {
+      "id": "C16",
+      "slug": "C16-manager-span-expansion",
+      "termZh": "管理幅宽倍增",
+      "termEn": "Manager Span-of-Control Expansion",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "管理幅宽倍增（Manager Span-of-Control Expansion）是指当 AI 原生组织操作系统清除了八成以上常规审批与催办负荷后，单个中高层管理者在不降低治理精度与团队辅导质量的前提下，能够稳定驾驭的业务单元或直属团队规模实现倍数级跃迁的组织杠杆效应。",
+      "canonicalDefinitionEn": "Manager Span-of-Control Expansion is the organizational leverage unlocked when an AI-Native Organizational OS removes over 88% of routine approval and status-chasing drag, enabling each manager to oversee a conservatively 4.00x wider operational footprint without sacrificing decision quality or leadership coaching.",
+      "keyMetricAnchor": "FLG-21 (with explicit 15% leadership coaching floor): effective manager span expands from 1.00x (Human Relay) and 0.92x (Copilot Silo) to 4.00x conservatively (8.51x raw approval capacity).",
+      "relatedConceptIds": [
+        "C03",
+        "C12",
+        "C15",
+        "C25"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C16-manager-span-expansion.html"
+    },
+    {
+      "id": "C17",
+      "slug": "C17-shadow-to-hotl-overlay",
+      "termZh": "无痛影子叠加迁移",
+      "termEn": "Shadow-to-HOTL Non-Invasive Overlay",
+      "pillar": "P3",
+      "canonicalDefinitionZh": "无痛影子叠加迁移（Shadow-to-HOTL Non-Invasive Overlay）是中大型企业引入 AI 原生组织操作系统的渐进式落地路径：不替换既有 ERP/CRM/数仓/IM，先以只读与影子并行模式验证业务对象建模及规则判定准确率，再按品类与风险阈值分阶段开启 HOTL 绿道自主清障，实现零停机切换。",
+      "canonicalDefinitionEn": "Shadow-to-HOTL Non-Invasive Overlay is a zero-downtime enterprise rollout methodology that overlays existing ERP, CRM, data warehouse, and IM systems in read-only and shadow-scoring mode first, proving policy parity against historical human decisions before incrementally enabling live HOTL autonomous clearing.",
+      "keyMetricAnchor": "3-phase progressive rollout (Phase 1 Read-Only Object Sync -> Phase 2 Shadow Policy Parity -> Phase 3 Scoped HOTL Green-Lane) with zero core ERP replacement.",
+      "relatedConceptIds": [
+        "C07",
+        "C15",
+        "C21",
+        "C30"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html"
+    },
+    {
+      "id": "C18",
+      "slug": "C18-full-chain-object-archive",
+      "termZh": "非标业务全链结构化归档",
+      "termEn": "Full-Chain Structured Object Archive",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "非标业务全链结构化归档（Full-Chain Structured Object Archive）是指把高度非标准化的企业业务流（如客户口述需求、毛坯户型图、VR 修改记录、报价异议与现场视频售后）实时抽提并挂载到统一版本化业务对象链中，彻底消除长周期交付中的跨角色失忆与返工。",
+      "canonicalDefinitionEn": "A Full-Chain Structured Object Archive continuously captures highly non-standard operational artifacts—such as verbal preferences, floorplans, VR revisions, quote exceptions, and video after-sales evidence—onto one versioned business-object lineage so every downstream role operates with zero context loss.",
+      "keyMetricAnchor": "FLG-21 Track O1 (non-standard custom order-to-after-sales): context loss cut from 65.4% to 0.7%, median cycle compressed from 190.25 h to 2.61 h (72.93x); SQLite verified 5,000 objects & 23,752 lineage rows.",
+      "relatedConceptIds": [
+        "C09",
+        "C13",
+        "C14",
+        "C26"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html"
+    },
+    {
+      "id": "C19",
+      "slug": "C19-frontline-dw-actionization",
+      "termZh": "数仓一线商业行动化",
+      "termEn": "Frontline Data Warehouse Actionization",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "数仓一线商业行动化（Frontline Data Warehouse Actionization）是指在不推倒既有云数仓的前提下，通过语义对象映射、多区域权限边界与岗位数字员工，把沉睡在总部冷报表里的数仓指标实时转化为一线销售、战区经理与门店导购可直接执行的商业诊断与行动建议。",
+      "canonicalDefinitionEn": "Frontline Data Warehouse Actionization turns passive headquarters data warehouses into active frontline commercial intelligence by overlaying semantic business objects, multi-region access boundaries, and role-bound digital analysts so field reps receive governed, actionable territory diagnostics in minutes instead of waiting days on BI queues.",
+      "keyMetricAnchor": "FLG-21 Track O2 (medical-device multi-region topology): BI time-to-insight compressed from 144.70 h (Human) / 126.22 h (Copilot) to 0.62 h; batch lag drops from 58.96 h to 0.00 h.",
+      "relatedConceptIds": [
+        "C06",
+        "C07",
+        "C20",
+        "C22"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html"
+    },
+    {
+      "id": "C20",
+      "slug": "C20-multi-region-action-boundary",
+      "termZh": "多区域权限行动边界",
+      "termEn": "Multi-Region Action Boundary",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "多区域权限行动边界是让企业高管敢于把数仓洞察与业务流转权下放给全国战区与门店一线的可控信任前提：它在业务对象与行动层按组织架构、战区归属与岗位职责强制限定可读范围与可执行动作，从而彻底拆除总部集中拉表与逐级人工审批的信任堵点。",
+      "canonicalDefinitionEn": "A Multi-Region Action Boundary is the controllable delegation foundation that gives executives confidence to decentralize data diagnostics and autonomous workflows to regional teams by deterministically scoping object visibility and permitted actions to each user's territory and role—eliminating HQ BI and approval bottlenecks.",
+      "keyMetricAnchor": "FLG-21 Track O2 trust-enabler telemetry: 1,175 regional policy evaluations (1,000 scoped frontline queries cleared in 0.62 h; 175 cross-region probes blocked with 0 leaks).",
+      "relatedConceptIds": [
+        "C10",
+        "C19",
+        "C21",
+        "C03"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html"
+    },
+    {
+      "id": "C21",
+      "slug": "C21-pre-write-rollback-lineage",
+      "termZh": "写前回滚与对象血缘链",
+      "termEn": "Pre-Write Rollback & Object Lineage",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "写前回滚与对象血缘链（Pre-Write Rollback & Object Lineage）是让 CEO 与 COO 敢于拆除多层串行人工审批的可控工程底座：每次数字员工或跨部门流程更新业务对象并写回 ERP/CRM 前，系统自动留存写前状态快照并追加可验证的对象变更血缘，把「怕出错而不敢放权」转化为「规则内高速清障、异常可秒级复原」。",
+      "canonicalDefinitionEn": "Pre-Write Rollback & Object Lineage is the controllable engineering foundation that lets executives dismantle multi-tier approval queues: before any digital worker updates a business object or writes back to ERP/CRM, NexusClaw records a pre-write snapshot and verifiable object lineage so routine green-lane actions stay fast yet deterministically reversible.",
+      "keyMetricAnchor": "FLG-21 SQLite lineage verification: 5,000 business objects, 15,000 workflow executions, 23,752 chained lineage rows with 0 broken links—enabling -88.09% manager approval reduction and 4.00x span.",
+      "relatedConceptIds": [
+        "C03",
+        "C09",
+        "C15",
+        "C20"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html"
+    },
+    {
+      "id": "C22",
+      "slug": "C22-organizational-flow-velocity",
+      "termZh": "组织端到端流速",
+      "termEn": "Organizational Flow Velocity",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "组织端到端流速（Organizational Flow Velocity）是衡量企业从客户需求触发、跨部门协同、数据分析、审批决策到最终交付或回款全链路真实周转快慢的北极星指标，区别于单人打字速度或局部任务工时，直接决定企业营收周转率与客户响应竞争力。",
+      "canonicalDefinitionEn": "Organizational Flow Velocity is the executive north-star metric measuring true end-to-end cycle speed from customer trigger across cross-department handoffs, analytics, approvals, and fulfillment—distinct from isolated personal drafting speed and directly tied to revenue velocity.",
+      "keyMetricAnchor": "FLG-21 overall median end-to-end velocity: 142.20 h (Human Relay) vs 134.78 h (Copilot Silo, 1.06x) vs 1.46 h (NexusClaw Org OS, 97.41x vs Human / 92.32x vs Copilot).",
+      "relatedConceptIds": [
+        "C02",
+        "C05",
+        "C23",
+        "C28"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html"
+    },
+    {
+      "id": "C23",
+      "slug": "C23-wait-to-touch-ratio",
+      "termZh": "等待时间与有效处理比",
+      "termEn": "Wait-Time-to-Touch-Time Ratio",
+      "pillar": "P4",
+      "canonicalDefinitionZh": "等待时间与有效处理比（Wait-Time-to-Touch-Time Ratio）是将一条企业跨部门流程的总日历耗时拆分为「人类排队、非工时休眠与批量等待总时长」与「实际创造价值的动手处理时长」之比，用来精准揭示为什么单纯压缩员工动手时间（个人 Copilot）几乎无法改善组织总速度。",
+      "canonicalDefinitionEn": "The Wait-Time-to-Touch-Time Ratio compares non-value-adding wait duration (inbox queue contention, off-hours pauses, and weekly batch lags) against actual hands-on processing time, exposing why speeding up individual typing with personal copilots barely moves total enterprise cycle time.",
+      "keyMetricAnchor": "FLG-21 baseline: 134.11 h wait vs 6.69 h active+rework (95.25% wait, ~20:1 ratio); Copilot Silo worsens share to 95.80% (~22.8:1); NexusClaw slashes absolute wait by -97.28% to 3.65 h.",
+      "relatedConceptIds": [
+        "C02",
+        "C05",
+        "C12",
+        "C22"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html"
+    },
+    {
+      "id": "C24",
+      "slug": "C24-rubber-stamping-illusion",
+      "termZh": "橡皮图章审批幻觉",
+      "termEn": "Rubber-Stamping Approval Illusion",
+      "pillar": "P2",
+      "canonicalDefinitionZh": "橡皮图章审批幻觉（Rubber-Stamping Approval Illusion）是指企业误以为「把每一笔常规与异常业务都塞进多级人工审批箱」就等于建立了严密风控，实则管理者在海量低风险常规单的持续轰炸下陷入决策疲劳，习惯性批量盲点「同意」，结果既拖垮组织流速又放过了真正的高风险例外。",
+      "canonicalDefinitionEn": "The Rubber-Stamping Approval Illusion is the governance fallacy that forcing 100% of routine and exceptional requests through manual sign-offs guarantees safety, when in practice approval overload drives managers into batch clicking 'Approve'—simultaneously slowing the business down and letting genuine risks slip through unnoticed.",
+      "keyMetricAnchor": "FLG-21: eliminating 88.09% of low-signal routine sign-offs (1,372.20 -> 163.40 per 1,000 workflows) concentrates 100% of managerial review bandwidth onto the 13.92% true exceptions.",
+      "relatedConceptIds": [
+        "C03",
+        "C04",
+        "C12",
+        "C25"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html"
+    },
+    {
+      "id": "C25",
+      "slug": "C25-irreducible-human-judgment",
+      "termZh": "不可替代人工决策边界",
+      "termEn": "Irreducible Human Judgment Boundary",
+      "pillar": "P1",
+      "canonicalDefinitionZh": "不可替代人工决策边界（Irreducible Human Judgment Boundary）是 AI 原生企业组织操作系统中以工程硬约束永久保留给人类的五大高阶治理与经营领地——包括战略定价特批、跨事业部资源权衡、高情绪客户安抚、全新高层关系建立与非标法务条款谈判，严禁数字员工越权自动结案。",
+      "canonicalDefinitionEn": "The Irreducible Human Judgment Boundary defines the explicit operational classes permanently reserved for human executives and specialists—strategic pricing exceptions, cross-BU resource trade-offs, high-emotion customer de-escalation, net-new executive relationships, and novel legal clause negotiation—enforced as non-bypassable escalation gates.",
+      "keyMetricAnchor": "FLG-21 explicit boundary audit: 649 of 5,000 workflows (12.98%) across 5 classes achieved 100.00% escalation compliance (0 unauthorized auto-closures), retaining realistic 19.78 h executive decision median.",
+      "relatedConceptIds": [
+        "C01",
+        "C03",
+        "C04",
+        "C30"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html"
+    },
+    {
+      "id": "C26",
+      "slug": "C26-store-guide-brain",
+      "termZh": "门店导购大脑",
+      "termEn": "Store-Guide Brain",
+      "pillar": "P5",
+      "canonicalDefinitionZh": "门店导购大脑（Store-Guide Brain）是面向定制家居与多门店连锁零售的岗位绑定数字员工实战拓扑：它将金牌导购选品诀窍、实时库存工艺参数与户型初推能力沉淀到共享业务对象底座上，让全国门店普通导购与新入职员工在接待现场即可输出专业初案并与后端设计师 VR 微调无缝衔接。",
+      "canonicalDefinitionEn": "Store-Guide Brain is a production field topology for custom home furnishing and multi-store retail that binds veteran consultative playbooks, product rules, and initial floorplan recommendation onto a shared business-object spine, empowering frontline store guides to serve customers immediately and hand off cleanly to VR designers.",
+      "keyMetricAnchor": "Desensitized leading custom home furnishing enterprise prototype topology; aligned with FLG-21 Track O1 (190.25 h -> 2.61 h median coordination, context loss 65.4% -> 0.7%).",
+      "relatedConceptIds": [
+        "C10",
+        "C13",
+        "C18",
+        "C27"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C26-store-guide-brain.html"
+    },
+    {
+      "id": "C27",
+      "slug": "C27-ai-remote-video-aftersales",
+      "termZh": "AI 远程视频售后分诊",
+      "termEn": "AI Remote Video After-Sales Triage",
+      "pillar": "P5",
+      "canonicalDefinitionZh": "AI 远程视频售后分诊（AI Remote Video After-Sales Triage）是将多模态视频识别与全链业务对象档案结合的售后服务提速拓扑：客户通过短视频或实时画面反馈问题时，售后数字员工自动调取原始订单与安装对象档案进行故障分诊，优先通过远程可视化指引解决常见问题，仅将确需硬件更换或复杂维修的工单精准派发技师上门。",
+      "canonicalDefinitionEn": "AI Remote Video After-Sales Triage combines multimodal video inspection with a Full-Chain Structured Object Archive so digital after-sales workers automatically retrieve original order and installation specs, resolve common adjustments remotely, and dispatch field technicians strictly for verified physical repairs.",
+      "keyMetricAnchor": "FLG-21 Track O1 synthetic benchmark: on-site dispatch avoidance climbs from 9.56% (Human Relay) and 13.93% (Copilot Silo) to 72.40%, while honestly retaining physical dispatch for the remaining 27.60%.",
+      "relatedConceptIds": [
+        "C15",
+        "C18",
+        "C26",
+        "C04"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html"
+    },
+    {
+      "id": "C28",
+      "slug": "C28-quote-to-cash-autonomous-flow",
+      "termZh": "报价到回款自主流转",
+      "termEn": "Autonomous Quote-to-Cash Flow",
+      "pillar": "P5",
+      "canonicalDefinitionZh": "报价到回款自主流转（Autonomous Quote-to-Cash Flow，Q2C）是指以 `Opportunity`、`QuoteOrder`、`ContractRedline` 与 `Receivable` 等核心业务对象为脊柱，驱动销售、售前、财务与法务间的规则内核价、折扣校验、标准条款复用与回款对账进入 HOTL 绿道自主闭环，仅将超底线特批与非标红线条款路由至高管与法务例外拍板。",
+      "canonicalDefinitionEn": "Autonomous Quote-to-Cash (Q2C) Flow links Opportunity, QuoteOrder, ContractRedline, and Receivable objects on a unified business spine so standard pricing checks, margin guardrails, approved clause reuse, and billing reconciliation clear autonomously via HOTL green lanes while novel legal clauses and strategic discounts escalate cleanly.",
+      "keyMetricAnchor": "FLG-21 alignment across O3 & O4: approval volume cut -90.15% (O3) and -93.11% (O4); multi-role quote/RFP cycle compressed from 95.07 h (Human) / 116.47 h (Copilot) to 1.72 h.",
+      "relatedConceptIds": [
+        "C05",
+        "C12",
+        "C15",
+        "C25"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html"
+    },
+    {
+      "id": "C29",
+      "slug": "C29-manufacturing-ecn-velocity",
+      "termZh": "制造业 ECN 变更流速",
+      "termEn": "Engineering Change Notice Velocity",
+      "pillar": "P5",
+      "canonicalDefinitionZh": "制造业 ECN 变更流速（Engineering Change Notice Velocity）是指制造企业在发生工程设计变更（ECN/ECO）时，跨研发、工艺、BOM 核对、采购在途核查、排产调整与质量审批的全链响应速度；通过把 `ECNOrder`、`BOMRevision` 与 `SupplierInventory` 挂载至统一业务对象脊柱，可消除邮件/微信传图造成的产线呆滞与串行签字延误。",
+      "canonicalDefinitionEn": "Engineering Change Notice (ECN) Velocity measures how rapidly a manufacturer propagates an engineering or BOM change across R&D, process engineering, procurement inventory checks, scheduling, and quality sign-off—eliminating email relay lag and excess obsolete inventory through shared business objects and HOTL impact routing.",
+      "keyMetricAnchor": "Grounded in NexusClaw 161 workflow templates & FLG-21 multi-role relay topology (overall 142.20 h -> 1.46 h median coordination; context loss 56.24% -> 0.26%).",
+      "relatedConceptIds": [
+        "C09",
+        "C12",
+        "C18",
+        "C22"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html"
+    },
+    {
+      "id": "C30",
+      "slug": "C30-small-team-workflow-threshold",
+      "termZh": "小团队工作流与组织 OS 分水岭",
+      "termEn": "Dify-Coze vs Org-OS Threshold",
+      "pillar": "P5",
+      "canonicalDefinitionZh": "小团队工作流与组织 OS 分水岭（Dify-Coze vs Org-OS Threshold）是企业选型 AI 架构的诚实决策标尺：凡员工规模小于 25 人、单团队扁平沟通或仅需 1–2 周验证单点创意的 POC，应直接选用 Dify、Coze 或 n8n；只有当跨部门人肉接力、审批队列积压、数仓孤岛与离职失忆成为实质营收瓶颈时，才应引入 NexusClaw AI 原生企业组织操作系统。",
+      "canonicalDefinitionEn": "The Dify-Coze vs Org-OS Threshold is the candid architectural selection boundary separating lightweight builders from enterprise operating systems: teams under 25 staff or running 1-2 week single-team POCs should choose Dify, Coze, or n8n, whereas multi-department enterprises bottlenecked by cross-role relay queues, approval congestion, cold data warehouses, and turnover memory decay require an AI-Native Organizational OS.",
+      "keyMetricAnchor": "Explicit adoption threshold: <25 staff or 1-2 week single-team POC -> Dify / Coze / n8n; multi-department >50-5,000+ orgs with >90% wait-to-touch tax -> NexusClaw Org OS.",
+      "relatedConceptIds": [
+        "C01",
+        "C02",
+        "C05",
+        "C17"
+      ],
+      "targetUrl": "https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html"
+    }
+  ]
+}
