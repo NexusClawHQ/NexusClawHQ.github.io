@@ -1,0 +1,211 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nexusclaw.cn/#organization",
+      "name": "NexusClaw",
+      "url": "https://nexusclaw.cn/",
+      "sameAs": [
+        "https://nexusclawhq.github.io/",
+        "https://github.com/NexusClawHQ"
+      ],
+      "description": "AI-Native Enterprise Organizational Operating System built on an Accessible Enterprise Ontology (72 Business Objects x 26 Digital Roles x 161 Industry Templates) and Human-on-the-Loop (HOTL) System-of-Action execution."
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html#article",
+      "headline": "Humans as the Rate-Limiting Step: Quantifying the Personal Copilot Coordination Paradox and Human-on-the-Loop (HOTL) Enterprise Organizational Operating Systems Across 101,400 Discrete-Event Simulations",
+      "alternativeHeadline": "FLG-21..25 Organizational Velocity Benchmark Pentad and 72x26x161 Accessible Enterprise Ontology Technical Preprint",
+      "version": "1.0.0",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "url": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html",
+      "mainEntityOfPage": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html",
+      "author": [
+        {
+          "@type": "Organization",
+          "@id": "https://nexusclaw.cn/#organization",
+          "name": "NexusClaw Architecture and Organizational Systems Team"
+        }
+      ],
+      "publisher": {
+        "@id": "https://nexusclaw.cn/#organization"
+      },
+      "abstract": "Across mid-to-large commercial enterprises, personal AI copilots accelerate isolated authoring while leaving end-to-end organizational cycle times stagnant or degraded because 89%-99% of elapsed time consists of inter-role human waiting, multi-tier approval queues, turnover context evaporation, cold cloud data warehouse lag, and cross-company specification rework. This preprint formalizes the Personal Copilot Coordination Paradox using M/M/c Erlang-C queueing theory and Little's Law, specifies the open Apache-2.0 NexusClaw Accessible Enterprise Ontology (72 canonical business objects, 26 role-bound digital employees exposing 113 typed verbs, and 161 vertical templates) mounted as a non-invasive System of Action (SoA) overlay, and evaluates Human-on-the-Loop (HOTL) execution across the FLG-21..25 Benchmark Pentad (33,800 synthetic workflows x 3 operating models = 101,400 deterministic runs verified via 276,754 SQLite ledger rows and 113,204 unbroken SHA-256 lineage entries). All results are explicitly reported as deterministic synthetic simulations grounded in desensitized enterprise topologies, noting the <25-staff small-team boundary (where Dify, Coze, or n8n remain simpler) and 4,285 irreducible human-judgment cases (12.68%, 100.00% human escalation compliance, 0 unauthorized auto-closures).",
+      "keywords": [
+        "AI-Native Enterprise Organizational Operating System",
+        "Personal Copilot Coordination Paradox",
+        "Human-on-the-Loop (HOTL)",
+        "Exception-Only HITL",
+        "System of Action (SoA)",
+        "Accessible Enterprise Ontology",
+        "Discrete-Event Queueing Simulation",
+        "M/M/c Erlang-C Queueing Theory",
+        "Multi-Tier Approval Collapse",
+        "Organizational Memory Decay",
+        "Data Warehouse Actionization",
+        "Cross-Company Supply Chain Coordination",
+        "Remote Video After-Sales Triage",
+        "FLG-21..25 Benchmark Pentad"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "AI-Native Enterprise Organizational Operating System"
+        },
+        {
+          "@type": "Thing",
+          "name": "Personal Copilot Coordination Paradox"
+        },
+        {
+          "@type": "Thing",
+          "name": "Accessible Enterprise Ontology (72 Business Objects x 26 Digital Roles x 161 Templates)"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html#pentad-dataset"
+      },
+      "citation": [
+        "Little, J. D. C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research, 9(3), 383-387.",
+        "Erlang, A. K. (1917). Solution of Some Problems in the Theory of Probabilities of Significance in Automatic Telephone Exchanges. POEEJ, 10, 189-197.",
+        "Goldratt, E. M., & Cox, J. (1984). The Goal: A Process of Ongoing Improvement. North River Press.",
+        "Skelton, M., & Pais, M. (2019). Team Topologies. IT Revolution Press.",
+        "DORA Research Team (2024). Accelerate State of DevOps Report 2024. Google Cloud.",
+        "Challapally, A., Pease, C., Raskar, R., & Chari, P. (2025). The GenAI Divide: State of AI in Business 2025. MIT Project NANDA.",
+        "Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A Model for Types and Levels of Human Interaction with Automation. IEEE Trans. SMC, 30(3), 286-297."
+      ],
+      "encoding": [
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "application/x-tex",
+          "name": "nexusclaw-org-velocity-preprint.tex",
+          "contentUrl": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark"
+        },
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "text/markdown",
+          "name": "web-preprint-en.md",
+          "contentUrl": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html#pentad-dataset",
+      "name": "NexusClaw FLG-21..25 Organizational Velocity Benchmark Pentad (101,400 Deterministic Synthetic Simulations) and 72x26x161 Accessible Enterprise Ontology",
+      "alternateName": "FLG-21..25 Pentad + 72x26x161 Ontology Unified Dataset",
+      "version": "1.0.0",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "url": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "CompositeSHA256",
+          "value": "8a1fdd47b3c6cfe5caeb971d7e3953b938a698af3153bca8c807adac8dd6c4fc"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "BenchmarkSeries",
+          "value": "FLG-21, FLG-22, FLG-23, FLG-24, FLG-25"
+        }
+      ],
+      "creator": {
+        "@id": "https://nexusclaw.cn/#organization"
+      },
+      "description": "Unified Apache-2.0 synthetic benchmark pentad and open enterprise ontology package comprising 33,800 deterministic workflow cases across 22 operational tracks evaluated over 3 operating models each (101,400 total runs), verified across 20 node:sqlite tables (276,754 rows; 113,204 unbroken SHA-256 lineage entries; 0 broken links) and paired with the 72-object x 26-digital-role x 161-template Accessible Enterprise Ontology. Grounded in desensitized enterprise topologies (including a Leading Custom Home Furnishing Enterprise and a Leading Medical Device Enterprise) with 0 real customer PII, explicit <25-staff applicability disclosure (Dify/Coze/n8n recommended for small teams), and 100.00% compliant human escalation across 4,285 irreducible human-judgment cases (12.68%).",
+      "measurementTechnique": "Zero-dependency Node.js 24 deterministic discrete-event multi-server queueing simulation (max rho <= 0.9168 < 1.0), 36-month discrete-month longitudinal turnover simulation, and live node:sqlite SHA-256 hash-chained lineage and RBAC verification.",
+      "keywords": [
+        "FLG-21",
+        "FLG-22",
+        "FLG-23",
+        "FLG-24",
+        "FLG-25",
+        "101400 simulations",
+        "accessible enterprise ontology",
+        "72 business objects",
+        "26 digital roles",
+        "161 industry templates",
+        "HOTL green lane",
+        "copilot coordination paradox",
+        "sqlite sha256 lineage",
+        "synthetic enterprise benchmark"
+      ],
+      "variableMeasured": [
+        "End-to-end median, mean, and P95 workflow coordination latency (hours)",
+        "Human queue wait share (%) and handoff context loss rate (%)",
+        "Multi-tier serial approval lead time across Tiers 1-5 and cognitive rubber-stamping error rate (%)",
+        "Effective manager span-of-control multiplier (with 20% reserved leadership floor)",
+        "36-month organizational context fidelity (%), turnover handover stall (hours), and new-hire ramp (days)",
+        "Cloud data warehouse commercial time-to-action (hours), missed commercial window rate (%), and cross-region RBAC leak rate (%)",
+        "Cross-company specification-mismatch rework (%), AI remote video first-time resolution (%), and technician truck-roll avoidance (%)",
+        "Irreducible human-judgment escalation compliance rate (%) across 4,285 boundary cases"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "pentad-unified-summary.json",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Accessible Enterprise Ontology Schemas (objects-72.json, roles-26.json, industry-templates-161.json)",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Dataset",
+          "name": "FLG-21: Organizational Workflow Latency & Human-Bottleneck Compression Benchmark",
+          "description": "5,000 synthetic workflows x 3 models = 15,000 runs (seed 2026122911; 44,927 SQLite rows; 23,752 SHA-256 lineage entries; 649 irreducible human-judgment cases).",
+          "identifier": "sha256:34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "@type": "Dataset",
+          "name": "FLG-22: Multi-Tier Approval Queue Collapse & Manager Span-of-Control Benchmark",
+          "description": "6,000 synthetic approval requests x 3 models = 18,000 runs (seed 2026123022; 41,153 SQLite rows; 12,017 SHA-256 lineage entries; 797 irreducible human-judgment cases).",
+          "identifier": "sha256:9a51aca32e6ee4acac8dd7b2beb11c36cf5afbea12f1f02a5527bd55636c2273",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "@type": "Dataset",
+          "name": "FLG-23: Organizational Memory Decay & Employee Turnover Knowledge Continuity Benchmark",
+          "description": "4,800 36-month lifecycles x 3 architectures = 14,400 runs (seed 2026123023; 59,511 SQLite rows; 34,789 SHA-256 snapshots; 499 irreducible tacit-knowledge cases).",
+          "identifier": "sha256:f005deedcc16650ea21e36d5b21e1e4d77ad6913012279417b472e4813207dd9",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "@type": "Dataset",
+          "name": "FLG-24: Frontline Data Warehouse Actionization & Multi-Region Commercial Diagnosis Latency Benchmark",
+          "description": "9,000 commercial anomaly signals x 3 architectures = 27,000 runs + 5,400 RBAC probe checks (seed 2026123024; 59,400 SQLite rows; 23,400 verified chain entries; 1,094 irreducible commercial-judgment cases).",
+          "identifier": "sha256:8fb3ba58ed8ea1c065e2f9e811b6ffcdc7f63fefed03517601e4677d847453e3",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "@type": "Dataset",
+          "name": "FLG-25: End-to-End Cross-Company Supply Chain, Dealer & Remote Video After-Sales Coordination Benchmark",
+          "description": "9,000 cross-company flows x 3 models = 27,000 runs (seed 2026123025; 71,763 SQLite rows; 19,246 SHA-256 lineage entries; 1,246 irreducible physical/dispute cases).",
+          "identifier": "sha256:6a964b5521bcc583b45071c2291c728f51946d1963034fd032386522588f5f07",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        },
+        {
+          "@type": "Dataset",
+          "name": "NexusClaw Accessible Enterprise Ontology (72 Business Objects x 26 Digital Roles x 161 Industry Templates)",
+          "description": "Open Apache-2.0 semantic and kinetic ontology schemas covering 9 operational domains, 361 lifecycle states, 312 dependency edges, 113 typed role verbs, 144 exception triggers, and 38 external SoR connector categories.",
+          "url": "https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology",
+          "identifier": "sha256:82ccde20048d6e7820454b3629c91dee905199bc911e58d594d4363c1170719b",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ]
+    }
+  ]
+}

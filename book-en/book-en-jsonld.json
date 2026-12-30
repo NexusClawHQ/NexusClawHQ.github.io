@@ -1,0 +1,164 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://nexusclaw.cn/book-en/#book",
+  "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+  "alternateName": "NexusClaw 12-Chapter Executive & Architect Guide to Organizational Velocity",
+  "inLanguage": "en-US",
+  "bookEdition": "2026-12 Flagship 12-Chapter Executive Edition",
+  "bookFormat": "https://schema.org/EBook",
+  "datePublished": "2026-12-30",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://nexusclaw.cn/book-en/",
+  "author": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn",
+    "sameAs": [
+      "https://nexusclawhq.github.io/"
+    ]
+  },
+  "abstract": "A flagship 12-chapter handbook for CEOs, COOs, CIOs, and enterprise architects detailing how an AI-Native Enterprise Organizational Operating System removes human-relay queues, multi-tier approval collapse, the MIT/DORA personal Copilot coordination paradox, 36-month turnover amnesia, and cold cloud data warehouse bottlenecks through HOTL autonomous green-lanes and a 72-object x 26-role Accessible Ontology overlay. Strictly under 15% of book weight (Chapter 11) addresses the controllable trust foundation that lets CIOs delegate routine execution safely, and teams under 25 staff or running 1-2 week POCs are candidly directed to Dify, Coze, or n8n.",
+  "keywords": [
+    "AI-Native Enterprise Organizational Operating System",
+    "NexusClaw",
+    "HOTL Green-Lane",
+    "Exception-Only HITL",
+    "System of Action",
+    "Accessible Ontology",
+    "72 Business Objects",
+    "26 Role-Bound Digital Employees",
+    "Personal Copilot Coordination Paradox",
+    "Organizational Memory Decay",
+    "Frontline Data Warehouse Actionization"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "AI-Native Enterprise Organizational Operating System"
+    },
+    {
+      "@type": "Thing",
+      "name": "Human-on-the-Loop (HOTL) Autonomous Enterprise Workflows"
+    },
+    {
+      "@type": "Thing",
+      "name": "Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Employees)"
+    }
+  ],
+  "hasPart": [
+    {
+      "@type": "Chapter",
+      "position": 1,
+      "identifier": "CH-01-EN",
+      "name": "Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html",
+      "description": "Deconstructs the 95.25% idle wait share in the FLG-21 synthetic benchmark (142.20 h to 1.46 h, 97.41x speedup) and reframes enterprise AI around end-to-end organizational flow velocity."
+    },
+    {
+      "@type": "Chapter",
+      "position": 2,
+      "identifier": "CH-02-EN",
+      "name": "Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html",
+      "description": "Analyzes FLG-22 synthetic approval runs showing how 1/2/3/5-tier serial OA queues inflate median waits to 84.18 h (189.44 h at Tier 5) while inducing 10.72% rubber-stamping fatigue."
+    },
+    {
+      "@type": "Chapter",
+      "position": 3,
+      "identifier": "CH-03-EN",
+      "name": "Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html",
+      "description": "Connects MIT and DORA empirical findings with queueing math from FLG-21 Track O4 (+22.5% slowdown) and FLG-22 surge (+69.67% slowdown and 17.42% rubber-stamp error)."
+    },
+    {
+      "@type": "Chapter",
+      "position": 4,
+      "identifier": "CH-04-EN",
+      "name": "Chapter 4: From HITL Braking to HOTL Routine Green-Lanes",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html",
+      "description": "Benchmarks Klarna, Ramp, and Sierra operating loops to achieve 85.60% green-lane auto-clearing, 92.11% manager approval-hour savings, 3.80x to 4.00x conservative span, and 100% irreducible human escalation."
+    },
+    {
+      "@type": "Chapter",
+      "position": 5,
+      "identifier": "CH-05-EN",
+      "name": "Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html",
+      "description": "Translates Palantir's Ontology paradigm into a non-invasive mid-market System of Action pairing 72 Business Objects with 26 Role-Bound Digital Employees over existing ERP, CRM, DW, and IM suites."
+    },
+    {
+      "@type": "Chapter",
+      "position": 6,
+      "identifier": "CH-06-EN",
+      "name": "Chapter 6: Modeling the 72-Object Business Spine and Non-Standard Archival in Practice",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch06-72-object-business-spine-modeling-en.html",
+      "description": "Details all 9 domains of the 72-object spine and the Leading Custom Home Furnishing Enterprise loop spanning Store-Guide Brain, Floorplan First-Recommendation, Designer VR, and Full-Chain Object Archive."
+    },
+    {
+      "@type": "Chapter",
+      "position": 7,
+      "identifier": "CH-07-EN",
+      "name": "Chapter 7: 26 Role-Bound Digital Workforce Contracts and Multi-Role Orchestration",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch07-26-role-bound-digital-workforce-en.html",
+      "description": "Specifies 26 role-bound digital employee contracts, 161 industry workflow templates, and event-driven orchestration driving 72.40% remote video after-sales dispatch avoidance in FLG-21 Track O1."
+    },
+    {
+      "@type": "Chapter",
+      "position": 8,
+      "identifier": "CH-08-EN",
+      "name": "Chapter 8: Ending Veteran-Turnover Amnesia and Group-Chat Knowledge Evaporation",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch08-ending-org-amnesia-and-turnover-decay-en.html",
+      "description": "Uses FLG-23 36-month longitudinal runs showing 95.17% retention versus 21.69% IM and 46.61% CRM, 3.18 h exit stall, 7.89 d new-hire ramp (7.82x faster), 217.48 h/rep/yr saved, and 100% warm-handoff compliance on 499 tacit relationships."
+    },
+    {
+      "@type": "Chapter",
+      "position": 9,
+      "identifier": "CH-09-EN",
+      "name": "Chapter 9: Alibaba Cloud Data Warehouses and Multi-Region Frontline Commercial Actionization",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch09-frontline-dw-actionization-en.html",
+      "description": "Walks through the Leading Medical Device Enterprise loop turning cold Alibaba Cloud DW tables into 0.62 h multi-region frontline commercial diagnostics with zero cross-region leakage."
+    },
+    {
+      "@type": "Chapter",
+      "position": 10,
+      "identifier": "CH-10-EN",
+      "name": "Chapter 10: Non-Invasive Overlay Over Feishu, DingTalk, Weaver, Kingdee, and SAP",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch10-noninvasive-overlay-big4-and-global-sor-en.html",
+      "description": "Maps structural velocity whitespace across China's Big-4 suites and global SoRs, specifying event listening, object projection, HOTL decisioning, and idempotent API write-back."
+    },
+    {
+      "@type": "Chapter",
+      "position": 11,
+      "identifier": "CH-11-EN",
+      "name": "Chapter 11: Why CIOs Dare to Let Go -- The Controllable Trust Foundation",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch11-controllable-trust-foundation-for-cios-en.html",
+      "description": "Kept under 15% of total book weight, explaining how pre-write rollback snapshots (RBK-*), multi-region scope predicates, SHA-256 lineage ledgers, and hard human-judgment gates unlock executive delegation to HOTL."
+    },
+    {
+      "@type": "Chapter",
+      "position": 12,
+      "identifier": "CH-12-EN",
+      "name": "Chapter 12: The 90-Day Shadow-to-HOTL Rollout Roadmap and Honest Boundaries Under 25 Staff",
+      "inLanguage": "en-US",
+      "url": "https://nexusclaw.cn/book-en/ch12-90-day-rollout-and-honest-boundaries-en.html",
+      "description": "Delivers a three-phase 90-day rollout blueprint from Shadow Mode to cross-department HOTL while candidly advising teams under 25 staff or running 1-2 week POCs to choose Dify, Coze, or n8n."
+    }
+  ]
+}

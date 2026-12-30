@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool #28：一线数仓行动化 ROI 与区域隔离诊断台 | NexusClaw Executive Org-OS Studio v12</title>
+  <meta name="description" content="FLG-24 交互式伴侣工具：输入销售大区数、一线人数、月度数仓商机/异常信号、现行 BI 滞后天数与商业窗口期，实时对比每周手工 BI、裸连 Text-to-SQL（显式警示跨区越权泄露风险）与 NexusClaw 多区域 SoA 一线简报。">
+  <link rel="stylesheet" href="./shared/tools-v12.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Tool #28：一线数仓行动化 ROI 与区域隔离诊断台",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-30",
+      "isAccessibleForFree": true,
+      "description": "面向 CEO、COO 与 CIO 的 FLG-24 离线数仓行动化诊断工具，量化冷数仓周报滞后与裸连 Text-to-SQL 跨区泄露风险，对比多区域 SoA 一线行动简报的错窗压降与 BI 队列减负。",
+      "url": "https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tool #28：一线数仓行动化 ROI 与区域隔离诊断台（FLG-24）",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "AI-Native Enterprise Organizational Operating System Boardroom Tool",
+      "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+      "softwareVersion": "11.0.0",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "url": "https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html",
+      "description": "FLG-24 交互式伴侣工具：输入销售大区数、一线人数、月度数仓商机/异常信号、现行 BI 滞后天数与商业窗口期，实时对比每周手工 BI、裸连 Text-to-SQL（显式警示跨区越权泄露风险）与 NexusClaw 多区域 SoA 一线简报。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "董事会决策工作室 v12",
+          "item": "https://nexusclaw.cn/tools-v12/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool #28：一线数仓行动化 ROI 与区域隔离诊断台（FLG-24）",
+          "item": "https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Org-OS Studio v12 · Tool #28</span>
+      </a>
+      <nav class="site-nav" aria-label="Tool #28 导航">
+        <a class="nav-link" href="./index.html">Studio v12 总览</a>
+        <a class="nav-link" href="./approval-collapse-span-simulator.html">Tool #27 审批塌方模拟</a>
+        <a class="nav-link" href="./dw-actionization-roi-studio.html" aria-current="page">Tool #28 数仓行动化 ROI</a>
+        <a class="nav-link" href="./org-velocity-maturity-scorecard.html">Tool #29 成熟度评分卡</a>
+        <a class="nav-link" href="./boardroom-one-page-memo-builder.html">Tool #30 董事会一页纸</a>
+        <a class="nav-link" href="../tools-v11/index.html">Studio v11</a>
+              <a class="nav-link" href="../index.html">返回门户</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <span class="editorial-kicker">Tool #28 · FLG-24 Companion · Cold DW to Multi-Region SoA Action Briefs</span>
+      <h1 class="page-title">一线数仓行动化 ROI 与区域隔离诊断台</h1>
+      <p class="page-lead">
+        企业斥资建设云数仓，一线销售与门店却仍在等每周五的静态 Excel BI 包（<code>FLG-24</code> 中位滞后 <code>115.16 h</code>，错过 <code>80.34%</code> 商业动作窗口）；如果盲目上线「裸连数仓的 Text-to-SQL 对话机器人」，不仅未接入业务执行闭环，还会触发 <code>827 / 1,800（45.94%）</code> 跨大区越权数据泄露。本工具实时推演 <strong>NexusClaw 多区域 SoA 一线简报（<code>OBJ-49..56</code>）</strong> 如何将响应压至 <code>1.36 h</code> 中位，并以物理/RBAC 区域隔离作为可控信任底座。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="适用边界与合成基准说明">
+      <strong>合成基准与客观边界：</strong>本工具参数对齐确定性合成基准 <strong>FLG-24（9,000 商业信号 × 3 架构 = 27,000 次仿真 + 1,800 次跨区探针，seed 2026123024）</strong>，输出为规划模型估算而非承诺收益。若团队少于 <strong>25 人</strong> 或仅做 <strong>1–2 周 POC</strong>，建议先用 <strong>Dify / Coze / n8n</strong> 搭建轻量定时 SQL 提醒。
+    </aside>
+
+    <div class="workspace-grid">
+      <!-- Left Inputs -->
+      <section class="panel no-print" aria-label="数仓与大区参数设置">
+        <h2 class="panel-heading">
+          <span>一、选择数仓商业场景与区域规模</span>
+          <span class="badge badge-indigo">FLG-24 校准</span>
+        </h2>
+
+        <div class="preset-stack" role="group" aria-label="数仓场景预设">
+          <button id="preset-btn-medical" type="button" class="btn btn-preset">1. 某医疗设备企业大区数仓（6 大区 · 指标偏移与医院商机）</button>
+          <button id="preset-btn-store" type="button" class="btn btn-preset">2. 连锁门店转化异常（8 大区 · 门店漏斗与报价停滞）</button>
+          <button id="preset-btn-dealer" type="button" class="btn btn-preset">3. 经销商库存预警（6 大区 · DMS 动销与缺货流失）</button>
+          <button id="preset-btn-plant" type="button" class="btn btn-preset">4. 多工厂毛利偏差（4 区域 · BOM 成本与毛利预警）</button>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row"><label for="select-preset">场景原型切换</label></div>
+          <select id="select-preset" class="input-control">
+            <option value="medical_regional_dw">某医疗设备企业大区数仓</option>
+            <option value="chain_store_conversion">连锁门店转化异常</option>
+            <option value="dealer_inventory_alert">经销商库存预警</option>
+            <option value="multi_plant_margin">多工厂毛利偏差</option>
+          </select>
+          <div id="preset-anchor-note" class="field-hint"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-sales-regions">需隔离的销售大区 / 战区数（2–12 个）</label>
+            <span id="val-sales-regions" class="field-val">6 大区</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-sales-regions" type="range" min="2" max="12" step="1" value="6" aria-label="销售大区数量">
+            <input id="input-sales-regions" type="number" class="input-control" min="2" max="12" step="1" value="6">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-frontline-reps">一线销售 / 店长 / 运营人数（20–1500 人）</label>
+            <span id="val-frontline-reps" class="field-val">240 人</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-frontline-reps" type="range" min="20" max="1500" step="10" value="240" aria-label="一线员工人数">
+            <input id="input-frontline-reps" type="number" class="input-control" min="20" max="1500" step="10" value="240">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-monthly-signals">月度数仓异常与商机信号量（40–3000 条/月）</label>
+            <span id="val-monthly-signals" class="field-val">750 条/月</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-monthly-signals" type="range" min="40" max="3000" step="20" value="750" aria-label="月度数仓异常信号量">
+            <input id="input-monthly-signals" type="number" class="input-control" min="40" max="3000" step="20" value="750">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-bi-lag">现行手工 BI / Excel 周报滞后天数（1–14 天）</label>
+            <span id="val-bi-lag" class="field-val">5 天</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-bi-lag" type="range" min="1" max="14" step="0.5" value="5" aria-label="现行 BI 滞后天数">
+            <input id="input-bi-lag" type="number" class="input-control" min="1" max="14" step="0.5" value="5">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-window-hours">平均商业响应黄金窗口期（12–96 小时）</label>
+            <span id="val-window-hours" class="field-val">48 h</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-window-hours" type="range" min="12" max="96" step="4" value="48" aria-label="商业响应窗口小时数">
+            <input id="input-window-hours" type="number" class="input-control" min="12" max="96" step="4" value="48">
+          </div>
+          <div class="field-hint">超过该窗口期后，客户转向竞品、门店漏单或渠道断货将难以挽回。</div>
+        </div>
+      </section>
+
+      <!-- Right Boardroom Output -->
+      <section aria-label="数仓行动化 ROI 诊断输出">
+        <div id="small-team-banner" class="poc-banner is-hidden" role="alert">
+          <h3>客观适用边界提示：一线团队少于 25 人建议先用 Dify / Coze / n8n</h3>
+          <p>当前规模不足 25 人，无需部署多区域物理隔离对象引擎。直接使用 Dify / Coze / n8n 配置定时 SQL 推送即可满足阶段性需求。</p>
+        </div>
+
+        <!-- Explicit Unwired Text-to-SQL Cross-Region Leak Risk Callout -->
+        <div id="cross-region-risk-card" class="alert-card alert-card-danger" role="status">
+          <div class="flex-row">
+            <span class="badge badge-danger">裸连 Text-to-SQL 跨大区越权风险警示</span>
+            <span class="badge badge-emerald">NexusClaw 1,800/1,800 100% 区域隔离底座</span>
+          </div>
+          <h3 id="risk-card-title" class="alert-title">--</h3>
+          <p id="risk-card-body" class="alert-body">--</p>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid-4">
+          <div class="kpi-card kpi-card-emerald">
+            <div class="kpi-label">数仓到商业行动耗时</div>
+            <div id="kpi-action-latency" class="kpi-val">--</div>
+            <div id="kpi-action-cut" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-danger">
+            <div class="kpi-label">商业窗口错过率压降</div>
+            <div id="kpi-missed-drop" class="kpi-val">--</div>
+            <div id="kpi-captured-gain" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-indigo">
+            <div class="kpi-label">一线简报采纳与队列减负</div>
+            <div id="kpi-adoption-lift" class="kpi-val">--</div>
+            <div id="kpi-analyst-saved" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-warn">
+            <div class="kpi-label">HOTL 推送 vs 人类商业判断</div>
+            <div id="kpi-hotl-split" class="kpi-val">--</div>
+            <div id="kpi-human-commercial" class="kpi-sub">--</div>
+          </div>
+        </div>
+
+        <!-- Live Pure-EN XML SVG -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading">
+            <span>二、手工 BI vs 裸连 Text-to-SQL vs 多区域 SoA 一线简报矢量图</span>
+            <span class="badge badge-indigo">820×380 Pure-EN XML SVG</span>
+          </h2>
+          <div id="dw-action-svg-stage" class="svg-stage" aria-label="一线数仓行动化对比矢量图"></div>
+        </div>
+
+        <!-- 3-Architecture Comparison Table -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading">
+            <span>三、三架构数仓行动化与跨区隔离对照表</span>
+            <span class="badge badge-emerald">OBJ-49..56 + DW-04/05/17</span>
+          </h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <caption class="visually-hidden">每周手工 BI、裸连 Text-to-SQL 与 NexusClaw 多区域 SoA 数仓核心指标对比</caption>
+              <thead>
+                <tr>
+                  <th scope="col">数仓运营架构</th>
+                  <th scope="col">行动均值耗时</th>
+                  <th scope="col">错失商业窗口</th>
+                  <th scope="col">一线采纳率</th>
+                  <th scope="col">BI 分析师月队列</th>
+                  <th scope="col">跨区越权泄露风险</th>
+                </tr>
+              </thead>
+              <tbody id="dw-comparison-tbody"></tbody>
+            </table>
+          </div>
+          <div class="disclaimer-box">
+            <strong>FLG-24 确定性合成基准锚点（27,000 次仿真 + 1,800 次跨区探针，seed 2026123024）：</strong>每周手工 BI 中位 <code>115.16 h</code> / 均值 <code>112.54 h</code>（错失窗口 <code>80.34%</code>，采纳 <code>23.88%</code>）vs 裸连 Text-to-SQL 中位 <code>44.50 h</code>（错窗 <code>39.56%</code>，<code>827/1,800 = 45.94%</code> 跨区越权泄露）vs NexusClaw 多区域 SoA 数仓中位 <code>1.36 h</code> / 均值 <code>3.86 h</code>（<code>-96.57%</code>，错窗 <code>1.03%</code>，分析师队列省 <code>90.84%</code>，采纳 <code>91.62%</code>，<code>1,800/1,800</code> <code>100%</code> RBAC 隔离，<code>86.72%</code> HOTL，<code>1,094</code> / <code>12.16%</code> 商业判断归人类总监）。
+          </div>
+        </div>
+
+        <!-- Export Desk -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading"><span>四、导出数仓行动化 ROI 报告（Markdown / JSON / SVG / A4 打印）</span></h2>
+          <div class="btn-row no-print">
+            <button id="btn-copy-export" type="button" class="btn btn-primary btn-sm">复制当前预览</button>
+            <button id="btn-download-svg" type="button" class="btn btn-emerald btn-sm">下载矢量 SVG</button>
+            <button id="btn-download-md" type="button" class="btn btn-sm">下载 Markdown 报告</button>
+            <button id="btn-download-json" type="button" class="btn btn-sm">下载 JSON 数据</button>
+            <button id="btn-print-report" type="button" class="btn btn-sm">A4 打印 / 另存 PDF</button>
+          </div>
+          <div id="tool28-status" class="status-line" role="status" aria-live="polite"></div>
+
+          <div class="tab-bar no-print section-gap">
+            <button id="tab-export-md" type="button" class="tab-btn tab-btn-active">高管 Markdown 报告</button>
+            <button id="tab-export-json" type="button" class="tab-btn">结构化 JSON 数据</button>
+          </div>
+          <div id="panel-export-md"><pre id="code-export-md" class="code-preview"></pre></div>
+          <div id="panel-export-json" class="is-hidden"><pre id="code-export-json" class="code-preview"></pre></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool #28 · 一线数仓行动化 ROI 与区域隔离诊断台（FLG-24 交互伴侣）</span>
+      <span><a href="./approval-collapse-span-simulator.html">上一工具：Tool #27</a> · <a href="./org-velocity-maturity-scorecard.html">下一步：Tool #29 成熟度评分卡</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/dw-action-ui.mjs"></script>
+</body>
+</html>

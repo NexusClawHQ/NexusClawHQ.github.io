@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 2 章：人肉接力税与多层审批队列塌方解剖 | NexusClaw</title>
+  <meta name="description" content="当企业把管理风控寄托于“多加一层审批人”时，端到端流转时间并不会随审批层级线性微增，而是在工作日历断档、管理者会议块、休假缺席与异步批量审批的叠加作用下发生非线性队列塌方，同时催生严重的“橡皮图章”盲批疲劳。本章借助 FLG-22 合成仿真基准（6,000 笔审批 × 3 种运行范式，seed = 2026123022）逐...">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 2 章：人肉接力税与多层审批队列塌方解剖 | NexusClaw">
+  <meta property="og:description" content="当企业把管理风控寄托于“多加一层审批人”时，端到端流转时间并不会随审批层级线性微增，而是在工作日历断档、管理者会议块、休假缺席与异步批量审批的叠加作用下发生非线性队列塌方，同时催生严重的“橡皮图章”盲批疲劳。本章借助 FLG-22 合成仿真基准（6,000 笔审批 × 3 种运行范式，seed = 2026123022）逐...">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html#chapter",
+      "position": 2,
+      "identifier": "CH-02-ZH",
+      "name": "第 2 章：人肉接力税与多层审批队列塌方解剖",
+      "headline": "第 2 章：人肉接力税与多层审批队列塌方解剖",
+      "description": "依据 FLG-22 合成仿真解剖 1/2/3/5 级串行 OA 审批如何把中位耗时推至 84.18 h（5 级达 189.44 h）并引发 10.72% 橡皮图章疲劳。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 2 章",
+          "item": "https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 2 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#2-1-什么是-人肉接力税-五项隐形时间黑洞">2.1 什么是“人肉接力税”：五项隐形时间黑洞</a></li>
+        <li><a href="#2-2-审批队列塌方的数学机理与橡皮图章悖论">2.2 审批队列塌方的数学机理与橡皮图章悖论</a></li>
+        <li><a href="#2-3-五级串行队列塌方-vs-hotl-分流架构图">2.3 五级串行队列塌方 vs HOTL 分流架构图</a></li>
+        <li><a href="#2-4-一线业务原型中的-队列塌方-解剖">2.4 一线业务原型中的“队列塌方”解剖</a></li>
+        <li><a href="#2-5-管理跨度为何被审批锁死-从-1-00x-到-3-80x-的本质">2.5 管理跨度为何被审批锁死：从 1.00x 到 3.80x 的本质</a></li>
+        <li><a href="#2-6-高管自检清单-第-2-章落地动作">2.6 高管自检清单（第 2 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-2-章-人肉接力税与多层审批队列塌方解剖">第 2 章：人肉接力税与多层审批队列塌方解剖</h1>
+<p>当企业把管理风控寄托于“多加一层审批人”时，端到端流转时间并不会随审批层级线性微增，而是在工作日历断档、管理者会议块、休假缺席与异步批量审批的叠加作用下发生非线性队列塌方，同时催生严重的“橡皮图章”盲批疲劳。本章借助 <code>FLG-22</code> 合成仿真基准（<code>6,000</code> 笔审批 × <code>3</code> 种运行范式，<code>seed = 2026123022</code>）逐层解剖 <code>1 / 2 / 3 / 5</code> 级串行审批如何拖垮组织敏捷度。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">审批深度层级（<code>FLG-22</code> 合成基准）</th><th class="align-center">传统串行 OA 中位耗时</th><th class="align-center">传统串行 OA 橡皮图章误批率</th><th class="align-center">NexusClaw HOTL 中位耗时</th><th class="align-center">NexusClaw 均值耗时降幅</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>1 级审批（<code>1,365</code> 笔）</strong></td><td class="align-center"><code>25.18 h</code>（均值 <code>34.25 h</code>）</td><td class="align-center"><code>8.35%</code></td><td class="align-center"><strong><code>0.16 h</code></strong>（均值 <code>1.43 h</code>）</td><td class="align-center"><code>-95.83%</code></td></tr>
+<tr><td class="align-left"><strong>2 级审批（<code>1,727</code> 笔）</strong></td><td class="align-center"><code>68.32 h</code>（均值 <code>69.55 h</code>）</td><td class="align-center"><code>8.45%</code></td><td class="align-center"><strong><code>0.16 h</code></strong>（均值 <code>2.68 h</code>）</td><td class="align-center"><code>-96.15%</code></td></tr>
+<tr><td class="align-left"><strong>3 级审批（<code>1,665</code> 笔）</strong></td><td class="align-center"><code>117.02 h</code>（均值 <code>104.57 h</code>）</td><td class="align-center"><code>11.95%</code></td><td class="align-center"><strong><code>0.17 h</code></strong>（均值 <code>3.98 h</code>）</td><td class="align-center"><code>-96.20%</code></td></tr>
+<tr><td class="align-left"><strong>5 级审批（<code>1,243</code> 笔）</strong></td><td class="align-center"><strong><code>189.44 h</code></strong>（均值 <code>182.26 h</code>）</td><td class="align-center"><code>14.80%</code></td><td class="align-center"><strong><code>0.17 h</code></strong>（均值 <code>5.10 h</code>）</td><td class="align-center"><strong><code>-97.20%</code></strong>（跨度 <code>3.99x</code>）</td></tr>
+<tr><td class="align-left"><strong>全样本总计（<code>6,000</code> 笔）</strong></td><td class="align-center"><strong><code>84.18 h</code></strong>（均值 <code>94.59 h</code>）</td><td class="align-center"><strong><code>10.72%</code></strong>（<code>643</code> 笔）</td><td class="align-center"><strong><code>0.16 h</code></strong>（均值 <strong><code>3.25 h</code></strong>）</td><td class="align-center"><strong><code>-96.56%</code></strong></td></tr>
+</tbody></table></div>
+<h2 id="2-1-什么是-人肉接力税-五项隐形时间黑洞">2.1 什么是“人肉接力税”：五项隐形时间黑洞 <a class="heading-anchor" href="#2-1-什么是-人肉接力税-五项隐形时间黑洞" aria-label="2.1 什么是“人肉接力税”：五项隐形时间黑洞">#</a></h2>
+<p>在大多数企业里，财务只核算了办公软件订阅费和人工薪资，却从未在利润表上单列一项代价高昂的隐性成本——<strong>人肉接力税（Human-Relay Tax）</strong>。每当一项业务状态必须离开系统、经由一位人类员工阅读再转交给另一位人类员工时，流程都会被强制征收五项摩擦税：</p>
+<ol>
+<li><strong>工作日历切分税（Calendar Fragmentation）</strong>：绝大多数串行审批与中台复核仅发生在周一至周五 <code>09:00–17:00</code>。一笔周四下午四点提交的三级审批，第一级审完已是周五上午，第二级错过下午会议窗直接跨过 <code>64</code> 小时周末，原本 <code>12</code> 分钟的核验动作在日历上膨胀为四天半。</li>
+<li><strong>会议与差旅阻塞税（Calendar Contention）</strong>：管理层并非专职审批机器。总监和副总裁每天 <code>40%</code> 到 <code>60%</code> 的工作时间被战略会、客户拜访和内部评审占据，审批收件箱只能在碎片间隙批量清理。</li>
+<li><strong>上下文重建税（Context Re-Hydration）</strong>：OA 审批卡片里通常只剩干瘪的金额和事由，真正的报价背景、历史承诺和客户偏好散落在五个聊天群里。审批人要么打回补充材料，要么私聊追问半小时，形成双向打断。</li>
+<li><strong>串行放大税（Serial Multiplication）</strong>：只要前一级未点“同意”，后一级甚至不知道单据即将到来。五级串行意味着上述三项摩擦被连续放大五次。</li>
+<li><strong>休假与代理断档税（PTO &amp; Delegation Gap）</strong>：链条上任意一人休假、生病或离职，整条单据立即进入僵死状态，直到一线销售忍无可忍在群里艾特行政催办。</li>
+</ol>
+<h2 id="2-2-审批队列塌方的数学机理与橡皮图章悖论">2.2 审批队列塌方的数学机理与橡皮图章悖论 <a class="heading-anchor" href="#2-2-审批队列塌方的数学机理与橡皮图章悖论" aria-label="2.2 审批队列塌方的数学机理与橡皮图章悖论">#</a></h2>
+<p>为什么“多加审批人”不仅慢，而且往往<strong>并未换来更高的控制质量</strong>？从排队论和认知负荷模型出发，串行 <code>k</code> 级审批的期望交付时间与错误率遵循如下耦合规律：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">串行 k 级审批期望耗时 (Serial Approval Lead Time):
+  E[T_serial(k)] = Sum_{j=1..k} ( E[S_j] + W_q(rho_j) + W_meeting(j) + W_offhours(j) + P_pto(j) * D_pto )
+
+其中单池排队等待项 (Kingman 近似):
+  W_q(rho_j) ≈ (rho_j / (1 - rho_j)) * ((c_a^2 + c_s^2) / 2) * E[S_j]
+
+橡皮图章疲劳模型 (Rubber-Stamping Error Probability):
+  P_rubber_stamp(Q_inbox) = p_base + alpha * max(0, Q_inbox - Q_cognitive_cap)^gamma</code></pre></div>
+<p>公式揭示了两个令管理层警醒的非线性规律：</p>
+<ul>
+<li><strong>利用率的悬崖效应</strong>：当某级经理的审批负载率 <code>rho_j</code> 逼近 <code>0.75–0.85</code> 时，分母 <code>(1 - rho_j)</code> 急剧缩小，排队等待呈双曲线暴涨。即使全公司 <code>18</code> 个经理人力池在 <code>FLG-22</code> 中全部保持严格数学稳态（传统串行 OA 最大利用率仅 <code>max rho = 0.5210</code>），仅靠工作日历切分、会议块与串行叠乘，非有效等待占比就已经高达 <strong><code>99.24%</code></strong>（均值 <code>94.59 h</code> 中有 <code>93.87 h</code> 纯等待）。</li>
+<li><strong>橡皮图章错觉（Rubber-Stamping Illusion）</strong>：人类大脑在高密度重复审批下必然触发认知省电模式。当一位业务总监每天早晚都要在手机上连续批掉几十条几乎长相一致的常规费用、常规折扣和常规备货单，审批界面上根本区分不出哪一条隐藏着毛利破底或条款漏洞。结果在 <code>FLG-22</code> 仿真中，传统串行 OA 整体出现了 <strong><code>10.72%</code></strong>（<code>643</code> 笔）的橡皮图章误批率，而在流程最冗长、管理层最疲惫的 5 级审批中，误批率攀升至 <strong><code>14.80%</code></strong>。原本旨在降低失误的五道人肉关卡，反而因为淹没了真正的高风险例外而制造了控制盲区。</li>
+</ul>
+<h2 id="2-3-五级串行队列塌方-vs-hotl-分流架构图">2.3 五级串行队列塌方 vs HOTL 分流架构图 <a class="heading-anchor" href="#2-3-五级串行队列塌方-vs-hotl-分流架构图" aria-label="2.3 五级串行队列塌方 vs HOTL 分流架构图">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[传统 5 级串行 OA：中位 189.44 h | 非有效等待 99.24% | 5 级误批率 14.80%]
+一线提交 ──► 1级主管(会议/排队) ──► 2级总监(跨周末) ──► 3级商务(补材料) ──► 4级财务(批处理) ──► 5级VP(疲劳盲批)
+  100% 常规单与高风险例外混在同一条单行道，每千单消耗 2,671.50 次人工签字 / 719.61 经理小时
+
+==========================================================================================
+
+[NexusClaw HOTL 例外分流：中位 0.16 h / 均值 3.25 h (-96.56%) | 节省 92.11% 经理审批工时]
+                     ┌──► [85.60% 规则合规绿道] ──► 数字员工 24x7 自动核验 + 写前快照 ──► 9.34 分钟闭环
+一线对象提交 ──► 策略网关
+                     └──► [13.28% 不可替代人类判断] ──► 预组装一页纸例外简报 ──► 直达对应权责高管精准拍板
+  每千单人工签字从 2,671.50 次骤降至 146.83 次 (-94.50%)，保守管理跨度跃升至 3.80x</code></pre></div>
+<h2 id="2-4-一线业务原型中的-队列塌方-解剖">2.4 一线业务原型中的“队列塌方”解剖 <a class="heading-anchor" href="#2-4-一线业务原型中的-队列塌方-解剖" aria-label="2.4 一线业务原型中的“队列塌方”解剖">#</a></h2>
+<p>在<code>某头部定制家居企业</code>的传统非标报价与特批流程中，一旦客户提出柜体尺寸调整、花色替代或微幅组合优惠，单据就必须依次流经店长、区域督导、设计审核、报价专员与财务主管。实际上，超过八成的特批请求都在公司既定毛利红线和标准工艺公差范围内，却因为缺少把结构化 BOM、历史折扣与区域毛利自动对齐的行动系统，所有单据一视同仁地挤进五级串行队列，导致客户在等待回复的第五天转向竞争对手。</p>
+<p>而在<code>某医疗设备企业</code>的渠道返利、样机调拨与区域投标审批中，多级审批叠加区域业务负责人频繁出差，同样造成严重的队列堆积。当常规样机申请和重大跨区破价投标混在同一个 OA 待办列表里，大区总监只能趁登机前十分钟连续点击“同意”，既拖慢了前线响应节奏，又无法把宝贵精力聚焦到真正需要商业博弈的重点医院项目上。</p>
+<h2 id="2-5-管理跨度为何被审批锁死-从-1-00x-到-3-80x-的本质">2.5 管理跨度为何被审批锁死：从 <code>1.00x</code> 到 <code>3.80x</code> 的本质 <a class="heading-anchor" href="#2-5-管理跨度为何被审批锁死-从-1-00x-到-3-80x-的本质" aria-label="2.5 管理跨度为何被审批锁死：从 1.00x 到 3.80x 的本质">#</a></h2>
+<p>许多企业组织扩张到三百人以上时，都会遭遇中层膨胀病：业务体量翻一倍，中层经理和审批岗位不得不跟着翻一倍，因为每位经理每天能手工看懂并批复的单据数量存在物理上限。在 <code>FLG-22</code> 仿真中，传统串行 OA 每千笔审批请求消耗 <code>2,671.50</code> 次人工签字与 <code>719.61</code> 个经理工时；而在导入 NexusClaw HOTL 常规绿道后，经理签字频次下降 <code>-94.50%</code> 至 <code>146.83</code> 次/千单，节省 <strong><code>92.11%</code></strong> 的审批工时（仅剩 <code>56.75 h/1k</code>）。即便严格保留 <code>20%</code> 的领导力与人员辅导下限（而非假设经理把 <code>100%</code> 时间用来批单），保守管理跨度依然可扩展至 <strong><code>3.80x</code></strong>（原始审批承载能力达 <code>12.68x</code>）。这正是组织从“靠加人堆层级”转向“靠架构扩跨度”的临界点。</p>
+<p>需要再次重申诚实边界：对于 <code>25</code> 人以下、审批链条仅有一级的初创团队，或者只需两周验证的简单表单流，使用 <strong>Dify、Coze 或 n8n</strong> 配合基础群审批已经足够；同时，在 <code>FLG-22</code> 的 <code>6,000</code> 笔申请中，<code>797</code> 笔（<code>13.28%</code>）触及不可替代人类判断边界，系统 <code>100.00%</code> 升级至人类高管审定，<code>0</code> 笔擅自放行，也诚实保留了 <code>21.83 h</code> 的 P95 例外人类拍板尾延迟。</p>
+<h2 id="2-6-高管自检清单-第-2-章落地动作">2.6 高管自检清单（第 2 章落地动作） <a class="heading-anchor" href="#2-6-高管自检清单-第-2-章落地动作" aria-label="2.6 高管自检清单（第 2 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 导出过去 90 天公司 OA 系统中所有 3 级及以上串行审批日志，统计“最终通过率超过 95% 却排队超过 48 小时”的流程清单。</li>
+<li>[ ] 抽检近一个月审批人在 30 秒内批量连续点“同意”的审批记录，评估公司当前是否存在隐性橡皮图章疲劳。</li>
+<li>[ ] 将所有审批节点按两类拆分：可用确定性规则校验的“常规合规校验”（价格红线、额度余量、工艺公差）与必须由人权衡的“例外商业判断”。</li>
+<li>[ ] 计算当前中层经理每周耗费在机械审批与追问上下文上的工时占比，设定“释放 80%+ 机械审批工时”的季度组织目标。</li>
+<li>[ ] 禁止用“再加一层复核人”解决偶发失误，改为把失误根因固化进业务对象校验规则与写前可逆快照。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./ch01-why-humans-limit-org-speed-zh.html">← 上一章：第 1 章 为什么限制公司流速的不是模型，而是人</a> | <a href="./index.html">全书目录</a> | <a href="./ch03-personal-copilot-coordination-paradox-zh.html">下一章：第 3 章 个人 Copilot 协同悖论的排队论证明 →</a> | <a href="../book-en/ch02-human-relay-tax-and-queue-collapse-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./ch01-why-humans-limit-org-speed-zh.html">&larr; 第 1 章</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch03-personal-copilot-coordination-paradox-zh.html">第 3 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

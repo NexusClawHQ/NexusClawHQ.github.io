@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do | NexusClaw</title>
+  <meta name="description" content="The true constraint on end-to-end delivery speed inside mid-to-large enterprises is rarely large language model inference latency or employee typing speed; it is...">
+  <link rel="canonical" href="https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do | NexusClaw">
+  <meta property="og:description" content="The true constraint on end-to-end delivery speed inside mid-to-large enterprises is rarely large language model inference latency or employee typing speed; it is...">
+  <meta property="og:url" content="https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html#chapter",
+      "position": 1,
+      "identifier": "CH-01-EN",
+      "name": "Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do",
+      "headline": "Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do",
+      "description": "Deconstructs the 95.25% idle wait share in the FLG-21 synthetic benchmark (142.20 h to 1.46 h, 97.41x speedup) and reframes enterprise AI around end-to-end organizational flow velocity.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book-en/#book",
+        "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+        "inLanguage": "en-US",
+        "url": "https://nexusclaw.cn/book-en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Org-OS Book (EN)",
+          "item": "https://nexusclaw.cn/book-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 01",
+          "item": "https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html" aria-current="page">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../book-en/index.html">12-Chapter Org-OS Book (EN)</a></li>
+        <li aria-current="page">Chapter 01</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-1-the-executive-illusion-confusing-personal-typing-speed-with-organizational-throughput">1.1 The Executive Illusion: Confusing Personal Typing Speed with Organizational Throughput</a></li>
+        <li><a href="#1-2-first-principles-organizational-velocity-formulas">1.2 First-Principles Organizational Velocity Formulas</a></li>
+        <li><a href="#1-3-three-generations-of-enterprise-operating-topology">1.3 Three Generations of Enterprise Operating Topology</a></li>
+        <li><a href="#1-4-real-world-grounding-in-two-desensitized-production-prototypes">1.4 Real-World Grounding in Two Desensitized Production Prototypes</a></li>
+        <li><a href="#1-5-global-convergence-and-honest-adoption-boundaries">1.5 Global Convergence and Honest Adoption Boundaries</a></li>
+        <li><a href="#1-6-executive-diagnostic-checklist-chapter-1">1.6 Executive Diagnostic Checklist (Chapter 1)</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="chapter-1-why-models-do-not-limit-company-speed-humans-do">Chapter 1: Why Models Do Not Limit Company Speed -- Humans Do</h1>
+<p>The true constraint on end-to-end delivery speed inside mid-to-large enterprises is rarely large language model inference latency or employee typing speed; it is the human-relay operating topology that traps cross-department work inside waiting queues, off-hours shifts, and evaporating chat threads. This opening chapter reframes enterprise AI around organizational velocity rather than individual drafting speed and introduces the reproducible <code>FLG-21</code> discrete-event queueing baseline that lets CEOs, COOs, and CIOs measure where time actually disappears.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Diagnostic Dimension (<code>FLG-21</code> Synthetic Benchmark)</th><th class="align-left">Human-Relay OA + Chat</th><th class="align-left">Individual Copilot Silo</th><th class="align-left">NexusClaw AI-Native Org-OS</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Primary Coordination Medium</strong></td><td class="align-left">Group chat screenshots, verbal follow-ups, scattered forms</td><td class="align-left">Personal prompt boxes + manual copy-paste</td><td class="align-left"><code>72+</code> versioned Business Objects (shared state spine)</td></tr>
+<tr><td class="align-left"><strong>Median End-to-End Cycle Time</strong></td><td class="align-left"><code>142.20 h</code></td><td class="align-left"><code>134.78 h</code> (<code>1.06x</code> vs Human)</td><td class="align-left"><strong><code>1.46 h</code> (<code>97.41x</code> vs Human / <code>92.32x</code> vs Copilot)</strong></td></tr>
+<tr><td class="align-left"><strong>Mean Non-Active Wait Share</strong></td><td class="align-left"><code>95.25%</code> (<code>134.11 h</code> idle wait)</td><td class="align-left"><code>95.80%</code> (<code>120.10 h</code> idle wait)</td><td class="align-left"><strong><code>3.65 h</code> (<code>-97.28%</code> absolute wait reduction)</strong></td></tr>
+<tr><td class="align-left"><strong>Cross-Role Handoff Context Loss</strong></td><td class="align-left"><code>56.24%</code> (<code>2,812</code> rework breaks)</td><td class="align-left"><code>58.84%</code> (<code>2,942</code> rework breaks)</td><td class="align-left"><strong><code>0.26%</code> (<code>0.00%</code> internal chat-box loss)</strong></td></tr>
+<tr><td class="align-left"><strong>Manager Approvals per <code>1,000</code> Workflows</strong></td><td class="align-left"><code>1,372.20</code></td><td class="align-left"><code>1,372.20</code> (<code>0.00%</code> reduction)</td><td class="align-left"><strong><code>163.40</code> (<code>-88.09%</code> load cut; <code>4.00x</code> conservative span)</strong></td></tr>
+</tbody></table></div>
+<h2 id="1-1-the-executive-illusion-confusing-personal-typing-speed-with-organizational-throughput">1.1 The Executive Illusion: Confusing Personal Typing Speed with Organizational Throughput <a class="heading-anchor" href="#1-1-the-executive-illusion-confusing-personal-typing-speed-with-organizational-throughput" aria-label="1.1 The Executive Illusion: Confusing Personal Typing Speed with Organizational Throughput">#</a></h2>
+<p>Across the last three years, most corporate AI rollouts followed an intuitive but flawed blueprint: equip sales representatives with email writers, customer support teams with reply suggestions, engineers with code completion, and analysts with spreadsheet prompts. Measured in isolation, individual task time frequently dropped by <code>45%</code> to <code>55%</code>. Yet when chief executives inspected the operational metrics that actually govern revenue velocity and customer retention -- days from showroom visit to locked quotation, days from regional sales anomaly to field action, hours from non-standard order request to deal-desk release -- end-to-end cycle times barely budged. In several multi-role workflows, global lead time actually got worse.</p>
+<p>The explanation is structural rather than technological. Inside a typical multi-department business flow, active value-creating human touch time accounts for only <code>4%</code> to <code>5%</code> of total elapsed duration. Over <code>95%</code> of calendar time is consumed by human-to-human handoff queues: a showroom advisor drops customer floorplan photos into a group chat at 17:30; a senior designer has a packed backlog and opens the thread two days later; the revised VR export lands back in chat as an unversioned PDF; a commercial specialist misses version three of the hardware change and re-quotes from an obsolete sheet; the quote enters a serial OA approval chain whose reviewers are traveling across time zones.</p>
+<p>Enterprises do not stall because employees cannot draft text quickly enough. They stall because humans are forced to act as <strong>swivel-chair glue</strong> -- the manual routing fabric bridging ERP, CRM, PLM, cloud data warehouses, and instant-messaging groups. Accelerating model inference by another factor of ten only compresses the <code>4.75%</code> active sliver while leaving the <code>95.25%</code> waiting mountain untouched.</p>
+<h2 id="1-2-first-principles-organizational-velocity-formulas">1.2 First-Principles Organizational Velocity Formulas <a class="heading-anchor" href="#1-2-first-principles-organizational-velocity-formulas" aria-label="1.2 First-Principles Organizational Velocity Formulas">#</a></h2>
+<p>To align executive leadership, operations, and IT around the real bottleneck, end-to-end cycle time must be decomposed into measurable active and waiting terms:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">End-to-End Organizational Cycle Time:
+  T_e2e = Sum(T_active_touch_i) + Sum(T_queue_i + T_offhours_i + T_batch_i + T_rework_i)
+
+Wait-to-Touch Ratio (WTR):
+  WTR = (T_e2e - T_active) / T_active
+
+Organizational Flow Efficiency (FE):
+  FE = T_active / T_e2e = 1 / (1 + WTR)</code></pre></div>
+<p>Applying these formulas to <code>FLG-21</code> -- a <code>100%</code> synthetic, deterministic discrete-event queueing simulation (<code>5,000</code> multi-department workflows across <code>3</code> operating models = <code>15,000</code> runs, <code>seed = 2026122911</code>, with all <code>28</code> human role pools mathematically verified as strictly stable at <code>max rho = 0.8622 / 0.9168 / 0.4389</code>) -- exposes the exact mechanics of the human bottleneck:</p>
+<ul>
+<li><strong>Baseline 1 (Human-Relay OA + Chat)</strong>: Out of a <code>140.81 h</code> mean cycle time (<code>142.20 h</code> median), active touch work takes just <code>6.70 h</code>. Waiting across inboxes, business-hour calendar shifts, weekly analyst batches, and chat-loss rework absorbs <code>134.11 h</code> (<code>95.25%</code>), yielding a <code>WTR</code> of <code>20.02</code> and a Flow Efficiency below <code>4.75%</code>.</li>
+<li><strong>Baseline 2 (Individual Copilot Silo)</strong>: Faster drafting trims active touch time to <code>5.26 h</code>, yet waiting remains <code>120.10 h</code> -- pushing wait share UP to <code>95.80%</code> and worsening <code>WTR</code> to <code>22.83</code>. Median end-to-end speed improves by a barely visible <code>1.06x</code> (<code>142.20 h -&gt; 134.78 h</code>), while multi-role Track <code>O4</code> slows down by <code>+22.5%</code> (<code>95.07 h -&gt; 116.47 h</code>).</li>
+<li><strong>NexusClaw AI-Native Org-OS</strong>: By replacing chat relays with a versioned Business-Object Spine, dispatching <code>26+</code> role-bound digital workers <code>24x7</code> on routine transitions, and routing only policy exceptions to human executives, absolute wait collapses from <code>134.11 h</code> to <code>3.65 h</code> (<code>-97.28%</code>). Median cycle time drops to <strong><code>1.46 h</code> (<code>97.41x</code> faster than Human-Relay)</strong>, while manager approval load falls <code>-88.09%</code> and conservative manager span expands to <strong><code>4.00x</code></strong> (preserving a <code>15%</code> leadership floor).</li>
+</ul>
+<blockquote>
+<p><strong>Methodology Transparency</strong>: <code>FLG-21</code> is a reproducible synthetic discrete-event benchmark modeled on desensitized enterprise topologies. It contains zero customer PII and zero confidential client financial telemetry, and measures cross-department information coordination, verification, approval, and triage rather than physical factory curing or highway freight transit.</p>
+</blockquote>
+<h2 id="1-3-three-generations-of-enterprise-operating-topology">1.3 Three Generations of Enterprise Operating Topology <a class="heading-anchor" href="#1-3-three-generations-of-enterprise-operating-topology" aria-label="1.3 Three Generations of Enterprise Operating Topology">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    subgraph G1[&quot;Gen 1: Human-Relay OA + Chat (142.20 h median)&quot;]
+        A1[&quot;Frontline Staff&quot;] --&gt;|&quot;Chat screenshots &amp; verbal relay&quot;| A2[&quot;Middle-Office Specialist&lt;br/&gt;(Queue + Off-Hours Gap)&quot;]
+        A2 --&gt;|&quot;Manual OA / ERP re-entry&quot;| A3[&quot;Multi-Tier Managers&lt;br/&gt;(Meetings &amp; PTO Backlog)&quot;]
+        A3 --&gt;|&quot;Rework loop (56.24% loss)&quot;| A1
+    end
+
+    subgraph G2[&quot;Gen 2: Personal Copilot Silo (134.78 h median)&quot;]
+        B1[&quot;Staff + Personal Copilot&lt;br/&gt;(45%-55% faster drafting)&quot;] --&gt;|&quot;Verbose drafts flood same queue&quot;| B2[&quot;Unchanged Human Review Pools&lt;br/&gt;(95.80% wait share)&quot;]
+        B2 --&gt;|&quot;Context trapped in chat tabs&quot;| B3[&quot;Downstream Verification Jam&quot;]
+    end
+
+    subgraph G3[&quot;Gen 3: NexusClaw AI-Native Org-OS (1.46 h median)&quot;]
+        C1[&quot;72+ Business Objects&lt;br/&gt;(Versioned State Spine)&quot;] &lt;--&gt;|&quot;24x7 HOTL Green-Lane&quot;| C2[&quot;26+ Role-Bound Digital Workers&lt;br/&gt;(Autonomous Cross-Role Verbs)&quot;]
+        C2 --&gt;|&quot;Policy-Compliant Closure&quot;| C3[&quot;Controlled ERP/CRM/DW/IM Sync&quot;]
+        C2 --&gt;|&quot;12.98% Irreducible Judgment&quot;| C4[&quot;Executive One-Page Exception Brief&quot;]
+    end</code></pre></div>
+<h2 id="1-4-real-world-grounding-in-two-desensitized-production-prototypes">1.4 Real-World Grounding in Two Desensitized Production Prototypes <a class="heading-anchor" href="#1-4-real-world-grounding-in-two-desensitized-production-prototypes" aria-label="1.4 Real-World Grounding in Two Desensitized Production Prototypes">#</a></h2>
+<p>To prevent organizational velocity theory from drifting into abstract slides, every chapter in this handbook stays anchored to two desensitized production topologies (strictly without disclosing client names or fabricating unverified financial ROI percentages):</p>
+<ol>
+<li><strong>Leading Custom Home Furnishing Enterprise</strong>: Bespoke residential furnishing spans showroom intake, floorplan feasibility, VR design iterations, factory BOM release, installation scheduling, and long-tail after-sales. Previously, store guides typed unstructured preferences into group chats, customers waited days for first layouts, and after-sales teams dispatched field technicians blindly. Mounting a shared object spine linked five operational capabilities -- Store-Guide Brain, Floorplan First-Recommendation, Designer VR, Full-Chain Object Archive, and AI Remote Video After-Sales. In <code>FLG-21</code> Track <code>O1</code> (modeled on this synthetic topology), remote video triage avoids <strong><code>72.40%</code></strong> of unnecessary on-site dispatches while faithfully sending crews to the <code>27.60%</code> of cases involving genuine physical damage.</li>
+<li><strong>Leading Medical Device Enterprise</strong>: Despite owning a mature Alibaba Cloud Data Warehouse, regional managers and hospital reps waited days for HQ analysts to run SQL tickets and mail static spreadsheets. Deploying multi-region scoped digital commercial analysts transformed cold warehouse tables into on-demand frontline commercial diagnosis (<code>0.62 h</code> median insight latency in <code>FLG-21</code> Track <code>O2</code>, with <code>175</code> cross-region boundary probes blocked and <code>0</code> leaks).</li>
+</ol>
+<h2 id="1-5-global-convergence-and-honest-adoption-boundaries">1.5 Global Convergence and Honest Adoption Boundaries <a class="heading-anchor" href="#1-5-global-convergence-and-honest-adoption-boundaries" aria-label="1.5 Global Convergence and Honest Adoption Boundaries">#</a></h2>
+<p>Global AI-native operational trailblazers have converged on the same architectural leap: <strong>Klarna</strong> proved high-volume autonomous customer resolution, <strong>Ramp</strong> institutionalized exception-only financial operations, <strong>Sierra</strong> established outcome-driven autonomous service loops, and <strong>Palantir</strong> demonstrated that a noun-plus-verb Ontology turns passive Systems of Record into live Systems of Action. NexusClaw brings these four global pillars into a non-invasive Organizational Operating System accessible to mid-market and growing enterprises running existing ERP, CRM, DW, and IM suites.</p>
+<p>Equally important are two candid boundaries established from Chapter 1 onward:</p>
+<ul>
+<li><strong>Small-Team &amp; POC Boundary</strong>: If your organization has <strong>fewer than <code>25</code> employees</strong>, operates without multi-department relay queues, or needs a <strong><code>1-2</code> week proof-of-concept</strong>, choose <strong>Dify, Coze, or n8n</strong> directly. They are lighter, faster to wire up, and far better matched to small-team scope.</li>
+<li><strong>Irreducible Human Judgment</strong>: NexusClaw never claims 100% blind autonomy. Across <code>FLG-21</code>&#39;s <code>5,000</code> workflows, <strong><code>649</code> cases (<code>12.98%</code>)</strong> represent irreducible human executive judgments (strategic pricing concessions, cross-BU resource trade-offs, high-emotion customer de-escalation, net-new executive relationships, and novel legal negotiations) escalated at <code>100%</code> compliance with <code>0</code> unauthorized auto-closures.</li>
+</ul>
+<h2 id="1-6-executive-diagnostic-checklist-chapter-1">1.6 Executive Diagnostic Checklist (Chapter 1) <a class="heading-anchor" href="#1-6-executive-diagnostic-checklist-chapter-1" aria-label="1.6 Executive Diagnostic Checklist (Chapter 1)">#</a></h2>
+<ul>
+<li>[ ] Select your top three revenue-critical cross-department workflows and measure active human touch hours versus elapsed calendar hours to compute your baseline Wait-to-Touch Ratio (<code>WTR</code>).</li>
+<li>[ ] Audit group chats and local spreadsheets for &quot;shadow files&quot; copied across three or more departments, pinpointing where handoff context evaporates.</li>
+<li>[ ] Verify whether existing employee Copilot licenses shortened end-to-end order, quote, or reporting cycles -- or merely increased internal document volume.</li>
+<li>[ ] Confirm organizational fit against the <code>25</code>-staff threshold; route flat single-team prototypes to Dify, Coze, or n8n while reserving Org-OS overlays for multi-role queues.</li>
+<li>[ ] Align CEO, COO, and CIO scorecards around end-to-end cycle time, wait-time reduction, context-loss rework, and manager span expansion rather than seat logins or prompt counts.</li>
+</ul>
+<hr>
+<p><strong>Navigation</strong>: <a href="./index.html">Table of Contents</a> | <a href="./ch02-human-relay-tax-and-queue-collapse-en.html">Next: Chapter 2 Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse -&gt;</a> | <a href="../book/ch01-why-humans-limit-org-speed-zh.html">Chinese Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <span></span>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Table of Contents (12 Chapters)</a></div>
+      <a class="btn btn-primary" href="./ch02-human-relay-tax-and-queue-collapse-en.html">Ch 02 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加 | NexusClaw</title>
+  <meta name="description" content="中国与全球中大型企业推进 AI 原生转型时，最大的现实障碍从来不是“愿不愿意买新软件”，而是“绝不可能把已经跑了五到十年的飞书、钉钉、泛微 OA、金蝶 ERP 或 SAP 推倒重来”。本章精准拆解中国四大办公与管理套件以及全球记录系统（SAP、Salesforce、ServiceNow）各自擅长的能力边界与结构性空白，给出...">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加 | NexusClaw">
+  <meta property="og:description" content="中国与全球中大型企业推进 AI 原生转型时，最大的现实障碍从来不是“愿不愿意买新软件”，而是“绝不可能把已经跑了五到十年的飞书、钉钉、泛微 OA、金蝶 ERP 或 SAP 推倒重来”。本章精准拆解中国四大办公与管理套件以及全球记录系统（SAP、Salesforce、ServiceNow）各自擅长的能力边界与结构性空白，给出...">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html#chapter",
+      "position": 10,
+      "identifier": "CH-10-ZH",
+      "name": "第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加",
+      "headline": "第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加",
+      "description": "精准界定中国四大件与 SAP/Salesforce 的能力边界与结构空白，提供事件监听、对象投影、绿道判定与受控回写的非侵入叠加指南。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 10 章",
+          "item": "https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 10 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#10-1-为什么-推倒重来-是-cio-的职业陷阱-非侵入叠加-才是正解">10.1 为什么“推倒重来”是 CIO 的职业陷阱，“非侵入叠加”才是正解</a></li>
+        <li><a href="#10-2-非侵入叠加的四步工程契约-监听-投影-绿道-受控回写">10.2 非侵入叠加的四步工程契约（监听 -&gt; 投影 -&gt; 绿道 -&gt; 受控回写）</a></li>
+        <li><a href="#10-3-叠加中国四大件与全球-sor-的系统拓扑图">10.3 叠加中国四大件与全球 SoR 的系统拓扑图</a></li>
+        <li><a href="#10-4-四类典型叠加场景的工程落地细节">10.4 四类典型叠加场景的工程落地细节</a></li>
+        <li><a href="#10-5-选型坦诚对照-何时直接用原生套件或轻量工具即可">10.5 选型坦诚对照：何时直接用原生套件或轻量工具即可</a></li>
+        <li><a href="#10-6-高管自检清单-第-10-章落地动作">10.6 高管自检清单（第 10 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-10-章-在飞书-钉钉-泛微-金蝶-sap-上无痛叠加">第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加</h1>
+<p>中国与全球中大型企业推进 AI 原生转型时，最大的现实障碍从来不是“愿不愿意买新软件”，而是“绝不可能把已经跑了五到十年的飞书、钉钉、泛微 OA、金蝶 ERP 或 SAP 推倒重来”。本章精准拆解中国四大办公与管理套件以及全球记录系统（SAP、Salesforce、ServiceNow）各自擅长的能力边界与结构性空白，给出<strong>事件监听、对象投影、HOTL 绿道与受控回写</strong>的非侵入叠加工程模式。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">既有企业软件套件</th><th class="align-left">原生核心强项（必须保留）</th><th class="align-left">难以自行消除的组织速度空白（结构性盲区）</th><th class="align-left">NexusClaw 非侵入叠加定位与协作方式</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>飞书 / Aily</strong></td><td class="align-left">高效即时通讯、云文档共创、轻应用与知识协同</td><td class="align-left">聊天流天然易刷屏，跨月非标对象（CAD/VR/BOM/售后）缺乏严格状态机与多系统写前可逆回写</td><td class="align-left">保留飞书作为人机交互入口，将群聊语音/图档实时沉淀入 <code>72</code> 对象脊柱，审批例外以卡片回推飞书</td></tr>
+<tr><td class="align-left"><strong>钉钉 / 宜搭</strong></td><td class="align-left">高渗透组织架构、考勤移动审批与低代码数字化表单</td><td class="align-left">数字化表单依然延续串行人工审批队列，个人 AI 仅加速填单却难以通过 HOTL 绿道裁撤 <code>85%</code> 常规人工签字</td><td class="align-left">保留钉钉组织通讯录与移动门户，以 HOTL 绿道接管常规审批，将钉钉待办削减至 <code>13%</code> 高价值例外</td></tr>
+<tr><td class="align-left"><strong>泛微 E10 / 小e.AI</strong></td><td class="align-left">深度合规流程引擎、公文印章流转与企业级 OA 权限体系</td><td class="align-left">基因是“人找人逐级签字”的串行审批总线，跨 ERP/数仓/非标交付的自主行动闭环重且慢</td><td class="align-left">不替换泛微归档账本，在泛微前端叠加绿道策略引擎与对象上下文简报，常规合规单自动过账并同步归档</td></tr>
+<tr><td class="align-left"><strong>金蝶云·苍穹 / 灵犀</strong></td><td class="align-left">权威财务总账、供应链进销存、成本核算与业财一体化底座</td><td class="align-left">聚焦后台记账与合规核算，一线门店非标协同、跨区域数仓商业行动与多工具编排存在断层</td><td class="align-left">保留金蝶作为权威财务与 ERP 记账系统，通过受控对象适配器完成报价锁版、信用核验与自动回写</td></tr>
+<tr><td class="align-left"><strong>SAP / Salesforce / ServiceNow</strong></td><td class="align-left">全球化核心 ERP、商机主库与 IT/服务工单底座</td><td class="align-left">跨异构系统的高昂席位税与生态锁定，单套系统内的 Copilot 无法打通另一家厂商的业务对象链路</td><td class="align-left">作为跨厂商中立行动层（SoA）叠加其上，用统一 <code>72×26</code> 轻量本体编排跨 SAP + CRM + 云数仓的端到端流转</td></tr>
+</tbody></table></div>
+<h2 id="10-1-为什么-推倒重来-是-cio-的职业陷阱-非侵入叠加-才是正解">10.1 为什么“推倒重来”是 CIO 的职业陷阱，“非侵入叠加”才是正解 <a class="heading-anchor" href="#10-1-为什么-推倒重来-是-cio-的职业陷阱-非侵入叠加-才是正解" aria-label="10.1 为什么“推倒重来”是 CIO 的职业陷阱，“非侵入叠加”才是正解">#</a></h2>
+<p>过去二十年企业信息化史上，凡是要求客户“先把旧 ERP、旧 OA、旧 IM 全部换掉，再花十八个月重构业务流程”的宏大项目，超过七成在上线前就陷入预算失控、一线抵制与业务停摆。原因非常现实：</p>
+<ul>
+<li>财务部门每天靠金蝶或 SAP 结账开票，换系统等于拿企业现金流冒险；</li>
+<li>全员每天在飞书或钉钉里开会沟通，强迫员工迁移到一个陌生聊天软件必然遭遇极大阻力；</li>
+<li>集团合规档案和印章流程深植于泛微 OA，监管审计路径不可随意中断。</li>
+</ul>
+<p>因此，AI 原生企业组织操作系统的正确落位，<strong>不是与中国四大件或 SAP/Salesforce 抢记账权和聊天入口，而是精准补齐它们共同留下的“跨系统自主行动空白（Precision Whitespace）”</strong>。记账归 ERP，归档归 OA，沟通归 IM，存数归云数仓，而把它们串联起来、消除 <code>95.25%</code> 人类等待队列并沉淀 36 个月活态对象记忆的，正是挂载在其上方的 NexusClaw SoA 组织操作系统。</p>
+<h2 id="10-2-非侵入叠加的四步工程契约-监听-投影-绿道-受控回写">10.2 非侵入叠加的四步工程契约（监听 -&gt; 投影 -&gt; 绿道 -&gt; 受控回写） <a class="heading-anchor" href="#10-2-非侵入叠加的四步工程契约-监听-投影-绿道-受控回写" aria-label="10.2 非侵入叠加的四步工程契约（监听 -&gt; 投影 -&gt; 绿道 -&gt; 受控回写）">#</a></h2>
+<p>在不改动既有 ERP/OA/IM 核心代码的前提下，NexusClaw 通过四步标准化叠加契约实现“热插拔式”组织提速：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">叠加接入延迟与改造成本公式 (Non-Invasive Overlay Advantage):
+  传统替换模式成本:  C_rip = C_license_new + C_data_migration + C_retraining_all + C_downtime_risk
+  非侵入叠加成本:    C_overlay = Sum_{s in Top_SoRs} C_adapter(s) + C_ontology_binding(K_objects)
+
+四步叠加状态管线:
+  Step 1 [事件监听 Read-Only]  -&gt; 订阅 IM 群事件 / OA Webhook / ERP 变更日志 / 云数仓只读视图
+  Step 2 [对象投影 Project]    -&gt; 映射为 72 业务对象脊柱的标准状态与版本（补齐群聊丢失的上下文）
+  Step 3 [HOTL 评估 Decide]    -&gt; 由 26 岗位数字员工判定 85.60% 绿道执行 vs 13.28% 例外升级
+  Step 4 [受控回写 Write-Back] -&gt; 生成写前快照 RBK-* -&gt; 通过官方 API 幂等写回 ERP/CRM/OA 并留痕</code></pre></div>
+<h2 id="10-3-叠加中国四大件与全球-sor-的系统拓扑图">10.3 叠加中国四大件与全球 SoR 的系统拓扑图 <a class="heading-anchor" href="#10-3-叠加中国四大件与全球-sor-的系统拓扑图" aria-label="10.3 叠加中国四大件与全球 SoR 的系统拓扑图">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart TB
+    subgraph UI[&quot;员工原有工作界面（零迁徙习惯成本）&quot;]
+        IM1[&quot;飞书卡片与群聊&quot;]
+        IM2[&quot;钉钉工作台与待办&quot;]
+        MOB[&quot;一线移动行动简报&quot;]
+    end
+
+    subgraph OS[&quot;NexusClaw 非侵入组织操作系统叠加层（SoA）&quot;]
+        ADP[&quot;标准化事件监听与受控回写适配器&quot;]
+        ONT[&quot;72 业务对象脊柱（名词） + 26 岗位数字员工（动词）&quot;]
+        HOTL[&quot;HOTL 常规绿道引擎 + 写前可逆快照 RBK-*&quot;]
+        ADP &lt;--&gt; ONT &lt;--&gt; HOTL
+    end
+
+    subgraph SOR[&quot;既有权威记录系统与数仓（100% 保留不替换）&quot;]
+        OA[&quot;泛微 E10 / 致远 OA&quot;]
+        ERP[&quot;金蝶云·苍穹 / SAP ERP&quot;]
+        CRM[&quot;Salesforce / 现有 CRM&quot;]
+        DW[&quot;阿里云数仓 / 业务数据库&quot;]
+    end
+
+    IM1 &lt;--&gt; ADP
+    IM2 &lt;--&gt; ADP
+    MOB &lt;--&gt; ADP
+    HOTL &lt;--&gt; OA
+    HOTL &lt;--&gt; ERP
+    HOTL &lt;--&gt; CRM
+    ONT &lt;--&gt; DW</code></pre></div>
+<h2 id="10-4-四类典型叠加场景的工程落地细节">10.4 四类典型叠加场景的工程落地细节 <a class="heading-anchor" href="#10-4-四类典型叠加场景的工程落地细节" aria-label="10.4 四类典型叠加场景的工程落地细节">#</a></h2>
+<ol>
+<li><strong>飞书/钉钉群聊 + 非标全链条叠加</strong>：在<code>某头部定制家居企业</code>这类高频非标场景中，导购和设计师无需离开熟悉的移动沟通习惯；NexusClaw 在群聊边界捕获户型图、客户偏好语音与 VR 修改批注，实时写入 <code>OBJ-01/02/09/10</code> 对象脊柱，当客户确认定稿后自动锁定 BOM 并生成报价包回写 ERP，既保留了 IM 的顺手体验，又把跨岗位上下文损耗压至 <code>0.00%</code>（内部流转）。</li>
+<li><strong>泛微/钉钉串行审批 + HOTL 绿道叠加</strong>：无需废除现有 OA 表单，只需在 OA 发起入口与审批总线之间挂载策略路由。凡符合毛利红线、信用额度与工艺规则的常规申请（对应 <code>FLG-22</code> 合成基准的 <code>85.60%</code>），由数字员工核验后自动盖章回写 OA 归档；仅把触及阈值或不可替代人类判断的 <code>13.28%</code> 推送至高管原有飞书/钉钉审批卡片，附带一页纸完整对象简报。</li>
+<li><strong>金蝶/SAP 记账底座 + 定价台与供应链行动叠加</strong>：ERP 的长处是账实相符，短处是响应慢。数字员工（<code>DW-09</code>、<code>DW-10</code>、<code>DW-16</code>、<code>DW-17</code>）先在对象层完成库存检查、替代料评估、三单自动对账与毛利校验，再以幂等 API 批量写入金蝶或 SAP 凭证，既守护了财务严密性，又消除了月末人工对账熬夜。</li>
+<li><strong>阿里云数仓 + 多区域行动叠加</strong>：如第 9 章<code>某医疗设备企业</code>原型所示，绝不直接向业务端开放底表写权限，而是通过只读语义视图 + 大区边界谓词把数仓洞察推送到一线日常使用的移动端卡片里。</li>
+</ol>
+<h2 id="10-5-选型坦诚对照-何时直接用原生套件或轻量工具即可">10.5 选型坦诚对照：何时直接用原生套件或轻量工具即可 <a class="heading-anchor" href="#10-5-选型坦诚对照-何时直接用原生套件或轻量工具即可" aria-label="10.5 选型坦诚对照：何时直接用原生套件或轻量工具即可">#</a></h2>
+<p>保持客观中立是架构顾问的底线。以下三类情况，企业<strong>完全不需要</strong>叠加独立的组织操作系统：</p>
+<ul>
+<li><strong>单一系统内的简单点状任务</strong>：例如只需要在飞书文档里润色会议纪要、在钉钉里跑一条 1 级请假单、或者在金蝶内部查一张标准财务凭证，直接使用原厂自带的 Aily、钉钉 AI 或灵犀助手是最短路径。</li>
+<li><strong>团队人数 <code>&lt;25</code> 人或 <code>1–2</code> 周轻量 POC</strong>：如果企业还没有购买泛微/金蝶/SAP 等多套异构重型系统，只是想把表单数据同步到群聊或表格，<strong>Dify、Coze、n8n 或 Make</strong> 能在半天内搭好，完全不必上组织级叠加架构。</li>
+<li><strong>当跨系统人肉粘合已成常态</strong>：一旦企业同时运行 <code>3</code> 套以上核心系统（如 IM + OA + ERP + 数仓/设计软件），跨岗位等待占比逼近 <code>95%</code>、离职反复丢失业务上下文，这才是叠加 NexusClaw 非侵入组织操作系统的最佳时机。</li>
+</ul>
+<h2 id="10-6-高管自检清单-第-10-章落地动作">10.6 高管自检清单（第 10 章落地动作） <a class="heading-anchor" href="#10-6-高管自检清单-第-10-章落地动作" aria-label="10.6 高管自检清单（第 10 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 列出公司目前在用的 IM、OA、ERP、CRM、数仓与专业设计/生产系统清单，核查各自开放的标准 Webhook 与 REST API 能力。</li>
+<li>[ ] 向 IT 与业务部门正式明确“零推倒重来”原则：首期改造严格采用只读事件监听起步，验证无误后再对单一常规流开放受控 API 回写。</li>
+<li>[ ] 排查当前企业在飞书/钉钉/泛微/金蝶中已经上线的点状 AI 功能，区分“适合原厂继续承接的单点功能”与“必须跨系统协同的组织级空白”。</li>
+<li>[ ] 为每一条对接 ERP 或 OA 的受控回写接口强制绑定幂等键（Idempotency Key）与写前可逆快照标识，防止重复过账。</li>
+<li>[ ] 制定“零新增工作入口”原则：尽可能把一页纸例外简报和行动提醒直接投递回高管和一线原本每天打开的飞书或钉钉卡片中。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./ch09-frontline-dw-actionization-zh.html">← 上一章：第 9 章 阿里云数仓与多区域一线商业行动化</a> | <a href="./index.html">全书目录</a> | <a href="./ch11-controllable-trust-foundation-for-cios-zh.html">下一章：第 11 章 为什么 CIO 敢放手——底层可控信任底座 →</a> | <a href="../book-en/ch10-noninvasive-overlay-big4-and-global-sor-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./ch09-frontline-dw-actionization-zh.html">&larr; 第 9 章</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch11-controllable-trust-foundation-for-cios-zh.html">第 11 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

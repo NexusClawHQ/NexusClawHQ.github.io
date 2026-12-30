@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse | NexusClaw</title>
+  <meta name="description" content="When organizations attempt to enforce operational discipline by inserting extra human approval tiers, lead times do not rise linearly -- they undergo nonlinear qu...">
+  <link rel="canonical" href="https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse | NexusClaw">
+  <meta property="og:description" content="When organizations attempt to enforce operational discipline by inserting extra human approval tiers, lead times do not rise linearly -- they undergo nonlinear qu...">
+  <meta property="og:url" content="https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html#chapter",
+      "position": 2,
+      "identifier": "CH-02-EN",
+      "name": "Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse",
+      "headline": "Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse",
+      "description": "Analyzes FLG-22 synthetic approval runs showing how 1/2/3/5-tier serial OA queues inflate median waits to 84.18 h (189.44 h at Tier 5) while inducing 10.72% rubber-stamping fatigue.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book-en/#book",
+        "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+        "inLanguage": "en-US",
+        "url": "https://nexusclaw.cn/book-en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Org-OS Book (EN)",
+          "item": "https://nexusclaw.cn/book-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 02",
+          "item": "https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html" aria-current="page">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../book-en/index.html">12-Chapter Org-OS Book (EN)</a></li>
+        <li aria-current="page">Chapter 02</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#2-1-five-hidden-friction-taxes-inside-every-human-relay">2.1 Five Hidden Friction Taxes Inside Every Human Relay</a></li>
+        <li><a href="#2-2-queue-collapse-mathematics-and-the-rubber-stamping-illusion">2.2 Queue Collapse Mathematics and the Rubber-Stamping Illusion</a></li>
+        <li><a href="#2-3-five-tier-serial-collapse-vs-hotl-green-lane-routing">2.3 Five-Tier Serial Collapse vs. HOTL Green-Lane Routing</a></li>
+        <li><a href="#2-4-queue-collapse-in-real-enterprise-topologies">2.4 Queue Collapse in Real Enterprise Topologies</a></li>
+        <li><a href="#2-5-why-approvals-cap-manager-span-and-how-3-80x-span-unlocks-growth">2.5 Why Approvals Cap Manager Span -- and How 3.80x Span Unlocks Growth</a></li>
+        <li><a href="#2-6-executive-diagnostic-checklist-chapter-2">2.6 Executive Diagnostic Checklist (Chapter 2)</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="chapter-2-anatomy-of-the-human-relay-tax-and-multi-tier-approval-queue-collapse">Chapter 2: Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse</h1>
+<p>When organizations attempt to enforce operational discipline by inserting extra human approval tiers, lead times do not rise linearly -- they undergo nonlinear queue collapse driven by business-hour boundaries, manager meeting blocks, PTO absences, and async batching, while simultaneously degrading review quality through rubber-stamping fatigue. Using the reproducible <code>FLG-22</code> discrete-event benchmark (<code>6,000</code> approval requests x <code>3</code> operating models, <code>seed = 2026123022</code>), this chapter dissects how <code>1 / 2 / 3 / 5</code>-tier serial approvals choke organizational agility and how HOTL green-lanes recover <code>96.56%</code> of lost lead time.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Approval Depth Tier (<code>FLG-22</code> Synthetic Benchmark)</th><th class="align-center">Traditional Serial OA Median</th><th class="align-center">Serial OA Rubber-Stamp Error</th><th class="align-center">NexusClaw HOTL Median</th><th class="align-center">Mean Lead-Time Compression</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Tier 1 (<code>1,365</code> requests)</strong></td><td class="align-center"><code>25.18 h</code> (mean <code>34.25 h</code>)</td><td class="align-center"><code>8.35%</code></td><td class="align-center"><strong><code>0.16 h</code></strong> (mean <code>1.43 h</code>)</td><td class="align-center"><code>-95.83%</code></td></tr>
+<tr><td class="align-left"><strong>Tier 2 (<code>1,727</code> requests)</strong></td><td class="align-center"><code>68.32 h</code> (mean <code>69.55 h</code>)</td><td class="align-center"><code>8.45%</code></td><td class="align-center"><strong><code>0.16 h</code></strong> (mean <code>2.68 h</code>)</td><td class="align-center"><code>-96.15%</code></td></tr>
+<tr><td class="align-left"><strong>Tier 3 (<code>1,665</code> requests)</strong></td><td class="align-center"><code>117.02 h</code> (mean <code>104.57 h</code>)</td><td class="align-center"><code>11.95%</code></td><td class="align-center"><strong><code>0.17 h</code></strong> (mean <code>3.98 h</code>)</td><td class="align-center"><code>-96.20%</code></td></tr>
+<tr><td class="align-left"><strong>Tier 5 (<code>1,243</code> requests)</strong></td><td class="align-center"><strong><code>189.44 h</code></strong> (mean <code>182.26 h</code>)</td><td class="align-center"><strong><code>14.80%</code></strong></td><td class="align-center"><strong><code>0.17 h</code></strong> (mean <code>5.10 h</code>)</td><td class="align-center"><strong><code>-97.20%</code></strong> (<code>3.99x</code> span)</td></tr>
+<tr><td class="align-left"><strong>All <code>6,000</code> Requests Combined</strong></td><td class="align-center"><strong><code>84.18 h</code></strong> (mean <code>94.59 h</code>)</td><td class="align-center"><strong><code>10.72%</code></strong> (<code>643</code> errors)</td><td class="align-center"><strong><code>0.16 h</code></strong> (mean <strong><code>3.25 h</code></strong>)</td><td class="align-center"><strong><code>-96.56%</code></strong> (<code>3.80x</code> span)</td></tr>
+</tbody></table></div>
+<h2 id="2-1-five-hidden-friction-taxes-inside-every-human-relay">2.1 Five Hidden Friction Taxes Inside Every Human Relay <a class="heading-anchor" href="#2-1-five-hidden-friction-taxes-inside-every-human-relay" aria-label="2.1 Five Hidden Friction Taxes Inside Every Human Relay">#</a></h2>
+<p>Enterprise income statements itemize software subscriptions and payroll, yet omit the single most expensive drag on growth: the <strong>Human-Relay Tax</strong>. Every time business state must exit software, wait inside a human inbox, get mentally reconstructed, and move manually to the next role, the workflow pays five compounding penalties:</p>
+<ol>
+<li><strong>Calendar Fragmentation Tax</strong>: Standard serial approvals run strictly during Mon-Fri <code>09:00-17:00</code> shifts. A three-tier quote filed Thursday at 16:00 clears Tier 1 Friday morning, hits Tier 2&#39;s afternoon meeting block, and sleeps across a <code>64</code>-hour weekend -- stretching <code>12</code> minutes of actual policy checking into four and a half calendar days.</li>
+<li><strong>Meeting and Travel Contention Tax</strong>: Directors and VPs are not dedicated queue servers. Between customer visits, quarterly reviews, and internal alignment meetings, <code>40%</code> to <code>60%</code> of executive daylight is blocked, forcing approvals into sparse end-of-day batches.</li>
+<li><strong>Context Re-Hydration Tax</strong>: Legacy OA forms show stripped-down dollar totals and one-line justifications while real customer commitments, BOM revisions, and discount precedents sit buried in IM chat logs. Reviewers either bounce tickets back for clarification or spend 20 minutes messaging colleagues.</li>
+<li><strong>Serial Multiplication Tax</strong>: Until Tier <code>k-1</code> clicks approve, Tier <code>k</code> has zero visibility that the request exists. Five serial tiers multiply inbox latency, calendar cuts, and re-hydration stalls five consecutive times.</li>
+<li><strong>PTO and Delegation Gap Tax</strong>: A single sick day, holiday, or flight puts the entire chain into silent limbo until a frustrated frontline sales rep escalates in an executive group chat.</li>
+</ol>
+<h2 id="2-2-queue-collapse-mathematics-and-the-rubber-stamping-illusion">2.2 Queue Collapse Mathematics and the Rubber-Stamping Illusion <a class="heading-anchor" href="#2-2-queue-collapse-mathematics-and-the-rubber-stamping-illusion" aria-label="2.2 Queue Collapse Mathematics and the Rubber-Stamping Illusion">#</a></h2>
+<p>Why does adding more human sign-offs slow operations dramatically while failing to prevent bad approvals? Coupled queueing and cognitive-load equations expose the structural flaw:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">Expected Serial k-Tier Approval Lead Time:
+  E[T_serial(k)] = Sum_{j=1..k} ( E[S_j] + W_q(rho_j) + W_meeting(j) + W_offhours(j) + P_pto(j) * D_pto )
+
+Kingman Single-Pool Queue Wait Approximation:
+  W_q(rho_j) ~= (rho_j / (1 - rho_j)) * ((c_a^2 + c_s^2) / 2) * E[S_j]
+
+Cognitive Rubber-Stamping Error Probability:
+  P_rubber_stamp(Q_inbox) = p_base + alpha * max(0, Q_inbox - Q_cognitive_cap)^gamma</code></pre></div>
+<p>Two executive truths jump straight out of this model and are confirmed in <code>FLG-22</code> (where all <code>18</code> human manager pools remain mathematically strictly stable, with Traditional Serial OA peaking at just <code>max rho = 0.5210</code>):</p>
+<ul>
+<li><strong>Wait Dominates Even Without Queue Blow-Up</strong>: Even at a moderate <code>0.52</code> steady-state utilization, serial calendar cuts, meeting blocks, and batching push non-active waiting to <strong><code>99.24%</code></strong> (<code>93.87 h</code> idle out of <code>94.59 h</code> mean lead time). At Tier 5, median wait balloons to <strong><code>189.44 h</code></strong> -- nearly eight full calendar days for a single approval chain.</li>
+<li><strong>The Rubber-Stamping Illusion</strong>: Human reviewers confronted with dozens of visually identical routine requests enter cognitive autopilot. Because policy-compliant routine orders flood the exact same approval screen as genuinely risky edge cases, managers tap &quot;Approve&quot; rapidly between meetings. In <code>FLG-22</code>, Traditional Serial OA exhibits a <strong><code>10.72%</code></strong> (<code>643</code> requests) rubber-stamping error rate overall, climbing to <strong><code>14.80%</code></strong> at Tier 5. Extra human tiers do not harden operational control; they bury high-stakes exceptions under noise.</li>
+</ul>
+<h2 id="2-3-five-tier-serial-collapse-vs-hotl-green-lane-routing">2.3 Five-Tier Serial Collapse vs. HOTL Green-Lane Routing <a class="heading-anchor" href="#2-3-five-tier-serial-collapse-vs-hotl-green-lane-routing" aria-label="2.3 Five-Tier Serial Collapse vs. HOTL Green-Lane Routing">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">[Traditional 5-Tier Serial OA: 189.44 h median | 99.24% non-active wait | 14.80% Tier-5 error]
+Frontline Submit -&gt; Tier 1 Mgr -&gt; Tier 2 Dir -&gt; Tier 3 DealDesk -&gt; Tier 4 Fin -&gt; Tier 5 VP
+  100% of routine &amp; risky requests share one lane: 2,671.50 sign-offs &amp; 719.61 mgr hours / 1k reqs
+
+================================================================================================
+
+[NexusClaw HOTL Exception OS: 0.16 h median / 3.25 h mean (-96.56%) | 92.11% mgr hours saved]
+                          +--&gt; [85.60% Policy Green-Lane] -&gt; 24x7 Digital Worker + RBK-* Snapshot -&gt; 9.34 min med
+Object Submit -&gt; Gate ----+
+                          +--&gt; [13.28% Irreducible Human] -&gt; Pre-Assembled 1-Page Dossier -&gt; Right Executive
+  Sign-offs drop -94.50% to 146.83 / 1k reqs; conservative manager span expands to 3.80x</code></pre></div>
+<h2 id="2-4-queue-collapse-in-real-enterprise-topologies">2.4 Queue Collapse in Real Enterprise Topologies <a class="heading-anchor" href="#2-4-queue-collapse-in-real-enterprise-topologies" aria-label="2.4 Queue Collapse in Real Enterprise Topologies">#</a></h2>
+<p>Inside the desensitized <strong>Leading Custom Home Furnishing Enterprise</strong> topology, minor cabinetry modifications -- dimensional adjustments, finish substitutions, or standard promotional bundles -- historically triggered a five-step approval relay across store manager, regional supervisor, design review, pricing desk, and finance. Over four-fifths of those requests sat comfortably within standard margin floors and modular manufacturing tolerances, yet waiting five days in serial OA queues regularly cost the showroom live customer conversions.</p>
+<p>In the <strong>Leading Medical Device Enterprise</strong> topology, routine demo-unit transfers, standard distributor rebates, and territory tender documents collided inside the same regional-director inbox as strategic hospital pricing concessions. Traveling directors cleared queues from airport lounges in ten-minute bursts, slowing routine commercial momentum while starving strategic deals of deliberate scrutiny.</p>
+<h2 id="2-5-why-approvals-cap-manager-span-and-how-3-80x-span-unlocks-growth">2.5 Why Approvals Cap Manager Span -- and How <code>3.80x</code> Span Unlocks Growth <a class="heading-anchor" href="#2-5-why-approvals-cap-manager-span-and-how-3-80x-span-unlocks-growth" aria-label="2.5 Why Approvals Cap Manager Span -- and How 3.80x Span Unlocks Growth">#</a></h2>
+<p>Middle-management bloat inside scaling enterprises is rarely an HR hiring mistake; it is a direct arithmetic consequence of manual approval bandwidth. In <code>FLG-22</code>, Traditional Serial OA consumes <code>2,671.50</code> human sign-offs and <code>719.61</code> manager hours per <code>1,000</code> requests. Under NexusClaw HOTL routing, sign-offs drop <code>-94.50%</code> to <code>146.83</code> per <code>1,000</code>, cutting manager approval hours by <strong><code>92.11%</code></strong> (down to <code>56.75 h/1k</code>). Even after reserving a strict <code>20%</code> leadership and coaching floor, conservative manager span expands to <strong><code>3.80x</code></strong> (raw approval capacity <code>12.68x</code>), letting experienced leaders scale across larger territories without spawning extra bureaucratic layers.</p>
+<p>Two candid boundaries remain mandatory: first, teams with <strong>fewer than <code>25</code> staff</strong> or single-tier flat approvals should run <strong>Dify, Coze, or n8n</strong> rather than installing a multi-tier HOTL engine; second, across <code>FLG-22</code>&#39;s <code>6,000</code> requests, <strong><code>797</code> (<code>13.28%</code>)</strong> hit irreducible human-judgment boundaries and are escalated at <code>100.00%</code> compliance (<code>0</code> auto-closed), honestly preserving a <code>21.83 h</code> P95 tail for genuine executive deliberation.</p>
+<h2 id="2-6-executive-diagnostic-checklist-chapter-2">2.6 Executive Diagnostic Checklist (Chapter 2) <a class="heading-anchor" href="#2-6-executive-diagnostic-checklist-chapter-2" aria-label="2.6 Executive Diagnostic Checklist (Chapter 2)">#</a></h2>
+<ul>
+<li>[ ] Export the last 90 days of <code>&gt;= 3</code>-tier OA approval logs and flag every workflow with a <code>&gt;95%</code> final approval rate and <code>&gt;48 h</code> median wait.</li>
+<li>[ ] Audit batch approvals clicked within 30 seconds of one another to uncover hidden rubber-stamping fatigue in senior management inboxes.</li>
+<li>[ ] Partition every approval step into deterministic policy checks (margin floor, credit headroom, BOM tolerance) versus genuine human commercial judgment.</li>
+<li>[ ] Quantify weekly manager hours burned on routine approvals and context-chasing, setting an explicit target to reclaim <code>&gt;80%</code> of mechanical sign-off hours.</li>
+<li>[ ] Stop responding to isolated operational mistakes by adding another human approval layer; codify the failure rule into object-level validation and pre-write rollback snapshots instead.</li>
+</ul>
+<hr>
+<p><strong>Navigation</strong>: <a href="./ch01-why-humans-limit-org-speed-en.html">&lt;- Previous: Chapter 1 Why Models Do Not Limit Company Speed -- Humans Do</a> | <a href="./index.html">Table of Contents</a> | <a href="./ch03-personal-copilot-coordination-paradox-en.html">Next: Chapter 3 Queueing-Theory Proof of the Personal Copilot Coordination Paradox -&gt;</a> | <a href="../book/ch02-human-relay-tax-and-queue-collapse-zh.html">Chinese Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./ch01-why-humans-limit-org-speed-en.html">&larr; Ch 01</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Table of Contents (12 Chapters)</a></div>
+      <a class="btn btn-primary" href="./ch03-personal-copilot-coordination-paradox-en.html">Ch 03 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

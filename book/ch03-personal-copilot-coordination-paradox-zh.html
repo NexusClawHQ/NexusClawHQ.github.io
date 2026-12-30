@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 3 章：个人 Copilot 协同悖论的排队论证明 | NexusClaw</title>
+  <meta name="description" content="把孤立的个人 AI Copilot 发给全体员工，不仅难以提升跨部门端到端流速，反而在排队论意义上制造“上游产稿激增、下游人类瓶颈过载、上下文滞留个人对话窗”的系统性拥堵，这就是企业 AI 落地中最具迷惑性的个人 Copilot 协同悖论（Personal Copilot Coordination Paradox）。本章结...">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 3 章：个人 Copilot 协同悖论的排队论证明 | NexusClaw">
+  <meta property="og:description" content="把孤立的个人 AI Copilot 发给全体员工，不仅难以提升跨部门端到端流速，反而在排队论意义上制造“上游产稿激增、下游人类瓶颈过载、上下文滞留个人对话窗”的系统性拥堵，这就是企业 AI 落地中最具迷惑性的个人 Copilot 协同悖论（Personal Copilot Coordination Paradox）。本章结...">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html#chapter",
+      "position": 3,
+      "identifier": "CH-03-ZH",
+      "name": "第 3 章：个人 Copilot 协同悖论的排队论证明",
+      "headline": "第 3 章：个人 Copilot 协同悖论的排队论证明",
+      "description": "结合 MIT/DORA 观察与 FLG-21 Track O4（+22.5% 变慢）、FLG-22 洪峰（+69.67% 恶化与 17.42% 误批）给出孤立 Copilot 拖慢全局的排队论证明。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 3 章",
+          "item": "https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 3 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#3-1-为什么-mit-与-dora-反复观测到-局部更快-全局更慢">3.1 为什么 MIT 与 DORA 反复观测到“局部更快、全局更慢”</a></li>
+        <li><a href="#3-2-排队论证明-到达率与服务方差双膨胀如何引爆队列">3.2 排队论证明：到达率与服务方差双膨胀如何引爆队列</a></li>
+        <li><a href="#3-3-两组合成仿真交叉印证-flg-21-track-o4-与-flg-22-洪峰实验">3.3 两组合成仿真交叉印证：FLG-21 Track O4 与 FLG-22 洪峰实验</a></li>
+        <li><a href="#3-4-协同悖论形成链路与破局机制对比图">3.4 协同悖论形成链路与破局机制对比图</a></li>
+        <li><a href="#3-5-从-每人一个聊天框-到-组织共享状态机-的跃迁">3.5 从“每人一个聊天框”到“组织共享状态机”的跃迁</a></li>
+        <li><a href="#3-6-高管自检清单-第-3-章落地动作">3.6 高管自检清单（第 3 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-3-章-个人-copilot-协同悖论的排队论证明">第 3 章：个人 Copilot 协同悖论的排队论证明</h1>
+<p>把孤立的个人 AI Copilot 发给全体员工，不仅难以提升跨部门端到端流速，反而在排队论意义上制造“上游产稿激增、下游人类瓶颈过载、上下文滞留个人对话窗”的系统性拥堵，这就是企业 AI 落地中最具迷惑性的个人 Copilot 协同悖论（Personal Copilot Coordination Paradox）。本章结合 MIT 与 DORA 工程交付实证观察，并通过 <code>FLG-21</code> 与 <code>FLG-22</code> 两组可复现合成仿真给出完整的数学与量化证明。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">悖论验证维度（<code>FLG-21</code> / <code>FLG-22</code> 合成仿真）</th><th class="align-center">传统基线（无 AI）</th><th class="align-center">个人 Copilot 孤岛 / 洪峰</th><th class="align-center">变化方向（协同悖论证据）</th><th class="align-center">NexusClaw AI 原生组织 OS</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>FLG-21</code> Track <code>O4</code>（跨角色标书/营销）中位周期</strong></td><td class="align-center"><code>95.07 h</code></td><td class="align-center"><strong><code>116.47 h</code></strong></td><td class="align-center"><strong><code>+22.5%</code> 显著变慢</strong></td><td class="align-center"><strong><code>1.72 h</code></strong>（排队仅 <code>0.27 h</code>）</td></tr>
+<tr><td class="align-left"><strong><code>FLG-21</code> 全样本跨岗位上下文损耗</strong></td><td class="align-center"><code>56.24%</code>（<code>2,812</code>）</td><td class="align-center"><strong><code>58.84%</code></strong>（<code>2,942</code>）</td><td class="align-center"><strong><code>+2.60 pp</code> 返工恶化</strong></td><td class="align-center"><strong><code>0.26%</code></strong>（内部损耗 <code>0.00%</code>）</td></tr>
+<tr><td class="align-left"><strong><code>FLG-21</code> 保守管理跨度乘数</strong></td><td class="align-center"><code>1.00x</code></td><td class="align-center"><strong><code>0.92x</code></strong></td><td class="align-center"><strong><code>-8%</code> 管理跨度收缩</strong></td><td class="align-center"><strong><code>4.00x</code></strong></td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> 审批中位耗时（<code>1.35x</code> 草稿洪峰）</strong></td><td class="align-center"><code>84.18 h</code></td><td class="align-center"><strong><code>142.83 h</code></strong></td><td class="align-center"><strong><code>+69.67%</code> 严重恶化</strong></td><td class="align-center"><strong><code>0.16 h</code></strong>（均值 <code>3.25 h</code>）</td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> 橡皮图章误批率（总 / 5 级）</strong></td><td class="align-center"><code>10.72%</code> / <code>14.80%</code></td><td class="align-center"><strong><code>17.42%</code> / <code>27.27%</code></strong></td><td class="align-center"><strong><code>+6.70 pp</code> / <code>+12.47 pp</code> 激增</strong></td><td class="align-center"><strong><code>0.42%</code> / <code>0.32%</code></strong></td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> 保守管理跨度乘数</strong></td><td class="align-center"><code>1.00x</code></td><td class="align-center"><strong><code>0.68x</code></strong></td><td class="align-center"><strong><code>-32%</code> 管理跨度塌陷</strong></td><td class="align-center"><strong><code>3.80x</code></strong></td></tr>
+</tbody></table></div>
+<h2 id="3-1-为什么-mit-与-dora-反复观测到-局部更快-全局更慢">3.1 为什么 MIT 与 DORA 反复观测到“局部更快、全局更慢” <a class="heading-anchor" href="#3-1-为什么-mit-与-dora-反复观测到-局部更快-全局更慢" aria-label="3.1 为什么 MIT 与 DORA 反复观测到“局部更快、全局更慢”">#</a></h2>
+<p>自 2024 至 2026 年，包括 MIT 组织 AI 实证研究与 DORA（DevOps Research and Assessment）软件交付年度报告在内的多项权威调查，反复揭示了一个违背直觉的现象：个人 AI 编程与办公助手显著加快了个体产出初稿、邮件、方案与代码片段的速度，但在组织层面，需求交付周期、评审等待时长、返工稳定性与跨团队协作吞吐往往没有同步改善，甚至在多角色评审环节出现倒退。</p>
+<p>这种现象在约束理论（Theory of Constraints）与排队论眼中并不神秘：<strong>在非瓶颈工序上局部提速，只会把更多未校验的半成品更快地堆到真正的瓶颈工序门口。</strong>当一线销售用个人 Copilot 三分钟生成一份长达十二页的非标报价与合同红线意见，法务、商务定价台（Deal Desk）与财务审批池的人力编制定额、工作日历和审批规则并没有任何变化；更糟的是，AI 生成的长文往往语法光鲜却掺杂着未对齐公司最新价格表或 ERP 库存的幻觉细节，下游审核人不得不花比过去多 <code>48%</code> 到 <code>105%</code> 的时间逐字核对真伪。</p>
+<h2 id="3-2-排队论证明-到达率与服务方差双膨胀如何引爆队列">3.2 排队论证明：到达率与服务方差双膨胀如何引爆队列 <a class="heading-anchor" href="#3-2-排队论证明-到达率与服务方差双膨胀如何引爆队列" aria-label="3.2 排队论证明：到达率与服务方差双膨胀如何引爆队列">#</a></h2>
+<p>假设一条跨部门流程由上游起草节点与下游人类审核/审批节点串联组成。引入个人 Copilot 后，上游起草速度提升，带来了三个连锁参数畸变：上游到达率放大系数 <code>k_lambda &gt; 1</code>（员工更轻易地发起更多试探性方案与申请），单件材料冗长度放大系数 <code>k_s &gt; 1</code>（下游审核服务时间延长），以及个人对话框不共享造成的返工循环概率 <code>p_rework</code> 上升。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">下游人类瓶颈有效流量强度 (Effective Utilization at Human Bottleneck):
+  rho_copilot = (k_lambda * lambda_0 / (1 - p_rework_copilot)) * (k_s * E[S_0]) / c
+              = rho_0 * k_lambda * k_s * ((1 - p_rework_0) / (1 - p_rework_copilot))
+
+当 rho_0 = 0.52（传统串行 OA 稳态）, k_lambda = 1.35（Copilot 发起洪峰）, k_s = 1.20（冗长校验增负）:
+  rho_copilot ≈ 0.52 * 1.35 * 1.20 = 0.8424  （与 FLG-22 实测最大稳态利用率 0.8402 高度吻合）
+
+队列延迟放大倍数 (Queue Amplification Factor):
+  W_q(rho_copilot) / W_q(rho_0) ≈ [rho_copilot / (1 - rho_copilot)] / [rho_0 / (1 - rho_0)]
+                                ≈ (0.84 / 0.16) / (0.52 / 0.48)
+                                ≈ 5.25 / 1.08 ≈ 4.85x 队列等待激增！</code></pre></div>
+<p>这个简短的代数推导解释了全部谜团：即便下游经理池完全没有崩溃（系统依然严格满足稳态条件 <code>rho &lt; 1</code>），仅仅是利用率从 <code>0.52</code> 推高到 <code>0.84</code>，人类瓶颈前的排队等待就会暴涨近 <code>4</code> 到 <code>5</code> 倍！</p>
+<h2 id="3-3-两组合成仿真交叉印证-flg-21-track-o4-与-flg-22-洪峰实验">3.3 两组合成仿真交叉印证：<code>FLG-21</code> Track <code>O4</code> 与 <code>FLG-22</code> 洪峰实验 <a class="heading-anchor" href="#3-3-两组合成仿真交叉印证-flg-21-track-o4-与-flg-22-洪峰实验" aria-label="3.3 两组合成仿真交叉印证：FLG-21 Track O4 与 FLG-22 洪峰实验">#</a></h2>
+<p>为了排除单一场景巧合，我们用两套独立开源的合成离散事件仿真基准交叉验证了这一效应（明确声明两者均为可复现合成仿真，不包含真实客户隐私数据）：</p>
+<ol>
+<li><strong><code>FLG-21</code> Track <code>O4</code>（多角色标书/营销方案协同，<code>seed = 2026122911</code>）</strong>：个人 Copilot 让撰写阶段提速 <code>45%–55%</code>，但未归档的个人草稿使下游法务与商务核对队列耗时从 <code>12.41 h</code> 拉长至 <code>17.54 h</code>，跨岗位上下文损耗从 <code>56.24%</code> 恶化至 <code>58.84%</code>，最终导致 <code>O4</code> 轨道端到端中位周期从 <code>95.07 h</code> 反向放慢至 <strong><code>116.47 h</code>（<code>+22.5%</code> 变慢）</strong>，经理保守管理跨度从 <code>1.00x</code> 缩水至 <code>0.92x</code>。</li>
+<li><strong><code>FLG-22</code> IM+Copilot 洪峰模型（<code>6,000</code> 笔审批，<code>seed = 2026123022</code>）</strong>：个人 Copilot 带来 <code>1.35x</code> 申请量（<code>+2,100</code> 笔背景洪峰申请）以及 <code>1.48x–2.05x</code> 冗长附件包，涌入同样的 <code>18</code> 个经理池后，审批中位耗时从 <code>84.18 h</code> 飙升至 <strong><code>142.83 h</code>（<code>+69.67%</code> 恶化）</strong>，5 级审批中位耗时冲上 <code>315.49 h</code>；经理审批工时从 <code>719.61 h/1k</code> 飙升至 <code>1,143.30 h/1k</code>（负担加重 <code>58.88%</code>），保守管理跨度从 <code>1.00x</code> 塌陷至 <strong><code>0.68x</code>（缩水 <code>-32%</code>）</strong>；最危险的是，高负载迫使经理疯狂盲批，全样本橡皮图章误批率飙升至 <strong><code>17.42%</code></strong>（<code>1,045</code> 笔），5 级审批误批率高达 <strong><code>27.27%</code></strong>。</li>
+</ol>
+<h2 id="3-4-协同悖论形成链路与破局机制对比图">3.4 协同悖论形成链路与破局机制对比图 <a class="heading-anchor" href="#3-4-协同悖论形成链路与破局机制对比图" aria-label="3.4 协同悖论形成链路与破局机制对比图">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart TD
+    P1[&quot;孤立个人 Copilot 普及&quot;] --&gt; P2[&quot;上游起草提速 45%-55%&lt;br/&gt;草稿量 1.35x + 冗长度 1.48x-2.05x&quot;]
+    P2 --&gt; P3[&quot;上下文锁在个人对话框&lt;br/&gt;不写入统一业务对象&quot;]
+    P3 --&gt; P4[&quot;下游法务/商务/经理池拥堵&lt;br/&gt;rho: 0.52 -&gt; 0.84&quot;]
+    P4 --&gt; P5[&quot;FLG-21 O4 变慢 +22.5%&lt;br/&gt;FLG-22 审批恶化 +69.67%&lt;br/&gt;5级盲批率飙升至 27.27%&quot;]
+
+    N1[&quot;NexusClaw AI 原生组织 OS&quot;] --&gt; N2[&quot;起草直接生成/更新结构化业务对象&lt;br/&gt;零群聊转述断档&quot;]
+    N2 --&gt; N3[&quot;26 岗位数字员工 24x7 执行常规绿道&lt;br/&gt;先核对 BOM/价格/数仓事实&quot;]
+    N3 --&gt; N4[&quot;85.60% 合规单自动闭环&lt;br/&gt;经理仅审 13.28% 例外简报&quot;]
+    N4 --&gt; N5[&quot;FLG-21 1.46 h (97.41x)&lt;br/&gt;FLG-22 0.16 h 中位 / 3.80x 跨度&quot;]</code></pre></div>
+<h2 id="3-5-从-每人一个聊天框-到-组织共享状态机-的跃迁">3.5 从“每人一个聊天框”到“组织共享状态机”的跃迁 <a class="heading-anchor" href="#3-5-从-每人一个聊天框-到-组织共享状态机-的跃迁" aria-label="3.5 从“每人一个聊天框”到“组织共享状态机”的跃迁">#</a></h2>
+<p>破解个人 Copilot 协同悖论的关键，绝不是禁用 AI 工具，而是彻底改变 AI 的挂载位置：</p>
+<ul>
+<li><strong>不要把 AI 挂在“个人输入框”后面</strong>，而要把 AI 挂在“跨部门业务对象状态机”之上。当导购、设计师、区域代表或采购专员交互时，产出的不是一段随时沉底的聊天文本，而是带有校验状态与版本血缘的结构化对象变更。</li>
+<li><strong>不要只加速“起草动作”，必须同步重构“校验与放行动作”</strong>。只有当合规的 <code>85%+</code> 常规单据由确定性规则与数字员工自动放行，上游提速释放的产能才不会撞死在下游人类审批墙上。</li>
+<li><strong>保留合理的轻量工具边界</strong>：如果企业不足 <code>25</code> 人、没有专职法务/财务/多级审批队列，或者只是单人分析与两周概念验证，个人 Copilot 搭配 <strong>Dify、Coze 或 n8n</strong> 不会触发多层级队列拥堵，完全可以放心轻装使用。但在百人以上的多部门组织里，继续只买个人 Copilot 座席，本质上是在为自己的下游审批瓶颈加装高压水泵。</li>
+</ul>
+<h2 id="3-6-高管自检清单-第-3-章落地动作">3.6 高管自检清单（第 3 章落地动作） <a class="heading-anchor" href="#3-6-高管自检清单-第-3-章落地动作" aria-label="3.6 高管自检清单（第 3 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 统计近半年法务、财务、商务报价台与中层经理的待审积压量（Backlog）与单件平均审阅时长，检查是否在推广个人 AI 写作工具后出现反向拉长。</li>
+<li>[ ] 抽查 20 份由员工用个人大模型生成的标书、报价说明或复盘报告，核实其中有多少条数据与 ERP/CRM/数仓原始事实存在偏差，测算下游纠错返工成本。</li>
+<li>[ ] 停止以“员工 AI 座席渗透率”或“人均 Prompt 次数”作为数字化 KPI，改为考核“端到端跨部门周期”和“每千单人工复核次数”。</li>
+<li>[ ] 识别公司内最容易发生“上游洪峰撞击下游瓶颈”的 2 条链路（通常是标书评审、非标折扣、营销素材合规或跨区特批），优先纳入对象化绿道改造。</li>
+<li>[ ] 为所有面向外部客户的非标方案建立统一对象版本号，禁止通过聊天群直接流转未经对象校验的个人 AI 草稿。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./ch02-human-relay-tax-and-queue-collapse-zh.html">← 上一章：第 2 章 人肉接力税与多层审批队列塌方解剖</a> | <a href="./index.html">全书目录</a> | <a href="./ch04-hotl-green-lanes-and-exception-hitl-zh.html">下一章：第 4 章 从 HITL 刹车到 HOTL 常规绿道跃迁 →</a> | <a href="../book-en/ch03-personal-copilot-coordination-paradox-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./ch02-human-relay-tax-and-queue-collapse-zh.html">&larr; 第 2 章</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch04-hotl-green-lanes-and-exception-hitl-zh.html">第 4 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

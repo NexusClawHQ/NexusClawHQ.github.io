@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox | NexusClaw</title>
+  <meta name="description" content="Distributing isolated personal AI Copilots across an enterprise does not solve organizational speed; under queueing theory, faster upstream drafting paired with u...">
+  <link rel="canonical" href="https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox | NexusClaw">
+  <meta property="og:description" content="Distributing isolated personal AI Copilots across an enterprise does not solve organizational speed; under queueing theory, faster upstream drafting paired with u...">
+  <meta property="og:url" content="https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html#chapter",
+      "position": 3,
+      "identifier": "CH-03-EN",
+      "name": "Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox",
+      "headline": "Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox",
+      "description": "Connects MIT and DORA empirical findings with queueing math from FLG-21 Track O4 (+22.5% slowdown) and FLG-22 surge (+69.67% slowdown and 17.42% rubber-stamp error).",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book-en/#book",
+        "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+        "inLanguage": "en-US",
+        "url": "https://nexusclaw.cn/book-en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Org-OS Book (EN)",
+          "item": "https://nexusclaw.cn/book-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 03",
+          "item": "https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html" aria-current="page">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../book-en/index.html">12-Chapter Org-OS Book (EN)</a></li>
+        <li aria-current="page">Chapter 03</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#3-1-why-mit-and-dora-keep-finding-faster-individuals-inside-slower-organizations">3.1 Why MIT and DORA Keep Finding Faster Individuals Inside Slower Organizations</a></li>
+        <li><a href="#3-2-queueing-theory-proof-how-utilization-inflation-triggers-nonlinear-congestion">3.2 Queueing-Theory Proof: How Utilization Inflation Triggers Nonlinear Congestion</a></li>
+        <li><a href="#3-3-dual-synthetic-benchmark-proof-flg-21-track-o4-and-flg-22-surge">3.3 Dual Synthetic Benchmark Proof: FLG-21 Track O4 and FLG-22 Surge</a></li>
+        <li><a href="#3-4-causal-topology-of-the-copilot-paradox-vs-org-os-resolution">3.4 Causal Topology of the Copilot Paradox vs. Org-OS Resolution</a></li>
+        <li><a href="#3-5-relocating-ai-from-the-personal-prompt-box-to-the-organizational-state-machine">3.5 Relocating AI from the Personal Prompt Box to the Organizational State Machine</a></li>
+        <li><a href="#3-6-executive-diagnostic-checklist-chapter-3">3.6 Executive Diagnostic Checklist (Chapter 3)</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="chapter-3-queueing-theory-proof-of-the-personal-copilot-coordination-paradox">Chapter 3: Queueing-Theory Proof of the Personal Copilot Coordination Paradox</h1>
+<p>Distributing isolated personal AI Copilots across an enterprise does not solve organizational speed; under queueing theory, faster upstream drafting paired with unchanged human review bottlenecks produces the <strong>Personal Copilot Coordination Paradox</strong>, where local output accelerates while global cycle times stall or degrade sharply. This chapter links empirical findings from MIT organizational AI research and DORA delivery studies with deterministic queueing proofs from <code>FLG-21</code> and <code>FLG-22</code>.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Paradox Verification Metric (<code>FLG-21</code> &amp; <code>FLG-22</code> Synthetic)</th><th class="align-center">Legacy Baseline (No AI)</th><th class="align-center">Personal Copilot Silo / Surge</th><th class="align-center">Paradox Impact</th><th class="align-center">NexusClaw AI-Native Org-OS</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>FLG-21</code> Track <code>O4</code> (Multi-Role RFP / Campaign) Median</strong></td><td class="align-center"><code>95.07 h</code></td><td class="align-center"><strong><code>116.47 h</code></strong></td><td class="align-center"><strong><code>+22.5%</code> slower</strong> (<code>17.54 h</code> queue)</td><td class="align-center"><strong><code>1.72 h</code></strong> (<code>0.27 h</code> queue)</td></tr>
+<tr><td class="align-left"><strong><code>FLG-21</code> Overall Cross-Role Context Loss</strong></td><td class="align-center"><code>56.24%</code> (<code>2,812</code>)</td><td class="align-center"><strong><code>58.84%</code></strong> (<code>2,942</code>)</td><td class="align-center"><strong><code>+2.60 pp</code> worse</strong></td><td class="align-center"><strong><code>0.26%</code></strong> (<code>0.00%</code> internal loss)</td></tr>
+<tr><td class="align-left"><strong><code>FLG-21</code> Conservative Manager Span Multiplier</strong></td><td class="align-center"><code>1.00x</code></td><td class="align-center"><strong><code>0.92x</code></strong></td><td class="align-center"><strong><code>-8%</code> span drag</strong></td><td class="align-center"><strong><code>4.00x</code></strong></td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> Approval Median (<code>1.35x</code> Draft Surge)</strong></td><td class="align-center"><code>84.18 h</code></td><td class="align-center"><strong><code>142.83 h</code></strong></td><td class="align-center"><strong><code>+69.67%</code> slower</strong></td><td class="align-center"><strong><code>0.16 h</code></strong> (mean <code>3.25 h</code>)</td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> Rubber-Stamping Error (All / Tier-5)</strong></td><td class="align-center"><code>10.72%</code> / <code>14.80%</code></td><td class="align-center"><strong><code>17.42%</code> / <code>27.27%</code></strong></td><td class="align-center"><strong><code>+6.70 pp</code> / <code>+12.47 pp</code> surge</strong></td><td class="align-center"><strong><code>0.42%</code> / <code>0.32%</code></strong></td></tr>
+<tr><td class="align-left"><strong><code>FLG-22</code> Conservative Manager Span Multiplier</strong></td><td class="align-center"><code>1.00x</code></td><td class="align-center"><strong><code>0.68x</code></strong></td><td class="align-center"><strong><code>-32%</code> span collapse</strong></td><td class="align-center"><strong><code>3.80x</code></strong></td></tr>
+</tbody></table></div>
+<h2 id="3-1-why-mit-and-dora-keep-finding-faster-individuals-inside-slower-organizations">3.1 Why MIT and DORA Keep Finding Faster Individuals Inside Slower Organizations <a class="heading-anchor" href="#3-1-why-mit-and-dora-keep-finding-faster-individuals-inside-slower-organizations" aria-label="3.1 Why MIT and DORA Keep Finding Faster Individuals Inside Slower Organizations">#</a></h2>
+<p>Independent empirical research across enterprise AI adoption -- notably MIT organizational studies and annual DORA software delivery benchmarks -- has repeatedly surfaced a sobering paradox: standalone personal Copilots accelerate local drafting of proposals, emails, reports, and code snippets by <code>45%</code> to <code>55%</code>, yet multi-team delivery lead time, review stability, and end-to-end throughput fail to improve and frequently regress.</p>
+<p>Under the Theory of Constraints and queueing mathematics, this outcome is completely predictable: <strong>accelerating a non-bottleneck upstream step simply pumps higher volumes of unverified work-in-process directly into the true human bottleneck.</strong> When every account executive can generate a twelve-page custom RFP response or non-standard discount memo in three minutes, legal counsel, deal-desk analysts, and finance directors still operate on the same headcount and calendar hours. Worse yet, fluent AI prose frequently contains subtle discrepancies against current ERP inventory or approved pricing tables, inflating downstream verification effort by <code>48%</code> to <code>105%</code> per packet while locking drafting rationale inside private browser tabs.</p>
+<h2 id="3-2-queueing-theory-proof-how-utilization-inflation-triggers-nonlinear-congestion">3.2 Queueing-Theory Proof: How Utilization Inflation Triggers Nonlinear Congestion <a class="heading-anchor" href="#3-2-queueing-theory-proof-how-utilization-inflation-triggers-nonlinear-congestion" aria-label="3.2 Queueing-Theory Proof: How Utilization Inflation Triggers Nonlinear Congestion">#</a></h2>
+<p>Consider a two-stage enterprise pipeline where upstream drafting feeds a downstream human review/approval pool of <code>c</code> specialists. Rolling out personal Copilots introduces three simultaneous distortions: an upstream submission surge factor <code>k_lambda &gt; 1</code> (lower friction prompts more exploratory requests), a downstream packet verbosity factor <code>k_s &gt; 1</code> (reviewers spend longer auditing AI drafts), and higher rework probability <code>p_rework</code> caused by unshared personal chat context:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">Effective Utilization at Downstream Human Bottleneck:
+  rho_copilot = (k_lambda * lambda_0 / (1 - p_rework_copilot)) * (k_s * E[S_0]) / c
+              = rho_0 * k_lambda * k_s * ((1 - p_rework_0) / (1 - p_rework_copilot))
+
+Substituting FLG-22 parameters (rho_0 = 0.52 steady-state OA, k_lambda = 1.35 surge, k_s = 1.20 audit drag):
+  rho_copilot ~= 0.52 * 1.35 * 1.20 = 0.8424  (matching FLG-22 measured max rho = 0.8402)
+
+Resulting Queue-Wait Amplification Ratio (Kingman Scaling):
+  W_q(rho_copilot) / W_q(rho_0) ~= [rho_copilot / (1 - rho_copilot)] / [rho_0 / (1 - rho_0)]
+                                ~= (0.84 / 0.16) / (0.52 / 0.48)
+                                ~= 5.25 / 1.08 ~= 4.85x queue delay explosion!</code></pre></div>
+<p>Even though the downstream manager pool never technically diverges (<code>rho &lt; 1</code>, mathematically strictly stable), pushing utilization from <code>0.52</code> to <code>0.84</code> magnifies queueing wait nearly fivefold. Faster individual typing literally induces organizational gridlock.</p>
+<h2 id="3-3-dual-synthetic-benchmark-proof-flg-21-track-o4-and-flg-22-surge">3.3 Dual Synthetic Benchmark Proof: <code>FLG-21</code> Track <code>O4</code> and <code>FLG-22</code> Surge <a class="heading-anchor" href="#3-3-dual-synthetic-benchmark-proof-flg-21-track-o4-and-flg-22-surge" aria-label="3.3 Dual Synthetic Benchmark Proof: FLG-21 Track O4 and FLG-22 Surge">#</a></h2>
+<p>Two independent, reproducible synthetic discrete-event simulations (explicitly synthetic models, zero real client PII) confirm this mathematical prediction across distinct enterprise topologies:</p>
+<ol>
+<li><strong><code>FLG-21</code> Track <code>O4</code> (<code>seed = 2026122911</code>, multi-role RFP and campaign orchestration)</strong>: Personal Copilots cut drafting time nearly in half, yet verbose, unarchived drafts lengthen legal and deal-desk queue wait from <code>12.41 h</code> to <code>17.54 h</code> and push overall cross-role context loss from <code>56.24%</code> to <code>58.84%</code>. Net result: Track <code>O4</code> median end-to-end cycle time worsens by <strong><code>+22.5%</code></strong> (<code>95.07 h -&gt; 116.47 h</code>), shrinking conservative manager span to <code>0.92x</code>.</li>
+<li><strong><code>FLG-22</code> IM + Copilot Surge (<code>seed = 2026123022</code>, <code>6,000</code> approval requests)</strong>: A <code>1.35x</code> draft surge (<code>+2,100</code> background requests) combined with <code>1.48x-2.05x</code> packet verbosity drives median approval lead time from <code>84.18 h</code> to <strong><code>142.83 h</code> (<code>+69.67%</code> worse)</strong> and Tier-5 median time to <code>315.49 h</code>. Manager approval hours jump from <code>719.61 h/1k</code> to <code>1,143.30 h/1k</code> (<code>-58.88%</code> negative savings), collapsing conservative manager span by <code>-32%</code> down to <strong><code>0.68x</code></strong>. Under extreme inbox congestion, overall rubber-stamping error spikes to <strong><code>17.42%</code></strong> (<code>1,045</code> requests) and hits an alarming <strong><code>27.27%</code></strong> at Tier 5.</li>
+</ol>
+<h2 id="3-4-causal-topology-of-the-copilot-paradox-vs-org-os-resolution">3.4 Causal Topology of the Copilot Paradox vs. Org-OS Resolution <a class="heading-anchor" href="#3-4-causal-topology-of-the-copilot-paradox-vs-org-os-resolution" aria-label="3.4 Causal Topology of the Copilot Paradox vs. Org-OS Resolution">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart TD
+    P1[&quot;Standalone Personal Copilot Rollout&quot;] --&gt; P2[&quot;Local Drafting 45%-55% Faster&lt;br/&gt;1.35x Volume + 1.48x-2.05x Verbosity&quot;]
+    P2 --&gt; P3[&quot;Context Stays Trapped in Private Chat&lt;br/&gt;Zero Shared Business-Object State&quot;]
+    P3 --&gt; P4[&quot;Downstream Review Pools Saturate&lt;br/&gt;rho climbs: 0.52 -&gt; 0.84&quot;]
+    P4 --&gt; P5[&quot;FLG-21 O4: +22.5% Slower&lt;br/&gt;FLG-22: +69.67% Slower / 27.27% T5 Error&quot;]
+
+    N1[&quot;NexusClaw AI-Native Org-OS&quot;] --&gt; N2[&quot;Drafts Write Directly to 72-Object Spine&lt;br/&gt;0.00% Internal Chat Context Loss&quot;]
+    N2 --&gt; N3[&quot;26 Digital Workers Validate Facts 24x7&lt;br/&gt;Against ERP/BOM/DW Policy Bounds&quot;]
+    N3 --&gt; N4[&quot;85.60% Routine Cleared in Green-Lane&lt;br/&gt;Managers Review Only 13.28% Exceptions&quot;]
+    N4 --&gt; N5[&quot;FLG-21: 1.46 h (97.41x) | O4: 1.72 h&lt;br/&gt;FLG-22: 0.16 h Median / 3.80x Span&quot;]</code></pre></div>
+<h2 id="3-5-relocating-ai-from-the-personal-prompt-box-to-the-organizational-state-machine">3.5 Relocating AI from the Personal Prompt Box to the Organizational State Machine <a class="heading-anchor" href="#3-5-relocating-ai-from-the-personal-prompt-box-to-the-organizational-state-machine" aria-label="3.5 Relocating AI from the Personal Prompt Box to the Organizational State Machine">#</a></h2>
+<p>Solving the Personal Copilot Coordination Paradox does not mean banning employee AI tools; it requires relocating AI from isolated personal editors into the shared cross-department state loop:</p>
+<ul>
+<li><strong>Write Into Objects, Not Chat Windows</strong>: When showroom reps, field sellers, or procurement specialists interact with AI, outputs must commit directly as versioned updates on canonical Business Objects verified against live ERP, BOM, and warehouse truth -- eliminating downstream fact-checking drag.</li>
+<li><strong>Automate Verification Alongside Drafting</strong>: Whenever upstream production accelerates, routine <code>85%+</code> compliance clearing must scale in lockstep through HOTL green-lanes; otherwise every productivity gain upstream multiplies congestion downstream.</li>
+<li><strong>Honest Small-Team Boundary</strong>: For flat teams under <code>25</code> staff without dedicated legal, finance, or multi-tier approval queues -- or for <code>1-2</code> week rapid prototypes -- standalone Copilots paired with <strong>Dify, Coze, or n8n</strong> rarely trigger downstream queue collapse and remain the smartest low-overhead choice. Inside multi-department organizations above <code>25</code> staff, however, buying more standalone Copilot seats without an organizational operating layer simply pressurizes the existing human bottleneck.</li>
+</ul>
+<h2 id="3-6-executive-diagnostic-checklist-chapter-3">3.6 Executive Diagnostic Checklist (Chapter 3) <a class="heading-anchor" href="#3-6-executive-diagnostic-checklist-chapter-3" aria-label="3.6 Executive Diagnostic Checklist (Chapter 3)">#</a></h2>
+<ul>
+<li>[ ] Compare approval queue backlogs and average review times inside Legal, Finance, and Deal Desk before and after launching employee Copilot licenses.</li>
+<li>[ ] Sample 20 recent AI-assisted proposals or bids to measure how many contained pricing, SKU, or inventory mismatches requiring downstream manual rework.</li>
+<li>[ ] Retire &quot;Copilot seat activation&quot; and &quot;prompts per user&quot; as executive transformation KPIs; replace them with end-to-end workflow cycle time and approvals per <code>1,000</code> transactions.</li>
+<li>[ ] Identify your two highest-congestion &quot;surge meets bottleneck&quot; corridors (typically RFP review, non-standard discounting, or campaign compliance) for first-wave object-spine green-lanes.</li>
+<li>[ ] Mandate that external quotes and multi-department handoffs reference locked Business Object IDs rather than unverified chat exports.</li>
+</ul>
+<hr>
+<p><strong>Navigation</strong>: <a href="./ch02-human-relay-tax-and-queue-collapse-en.html">&lt;- Previous: Chapter 2 Anatomy of the Human-Relay Tax and Multi-Tier Approval Queue Collapse</a> | <a href="./index.html">Table of Contents</a> | <a href="./ch04-hotl-green-lanes-and-exception-hitl-en.html">Next: Chapter 4 From HITL Braking to HOTL Routine Green-Lanes -&gt;</a> | <a href="../book/ch03-personal-copilot-coordination-paradox-zh.html">Chinese Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./ch02-human-relay-tax-and-queue-collapse-en.html">&larr; Ch 02</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Table of Contents (12 Chapters)</a></div>
+      <a class="btn btn-primary" href="./ch04-hotl-green-lanes-and-exception-hitl-en.html">Ch 04 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

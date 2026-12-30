@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 6 章：72 业务对象脊柱建模与非标归档实战 | NexusClaw</title>
+  <meta name="description" content="企业跨部门协同之所以频发“信息传丢、版本打架、售后抓瞎”，根源在于业务事实被切碎在不可追溯的聊天消息和本地文件里，而没有挂载到统一且带版本血缘的业务对象脊柱上。本章系统拆解 NexusClaw 覆盖 9 大经营域的 72 个结构化业务对象（OBJ-01 至 OBJ-72） 建模方法论，并结合某头部定制家居企业从门店导购大脑...">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 6 章：72 业务对象脊柱建模与非标归档实战 | NexusClaw">
+  <meta property="og:description" content="企业跨部门协同之所以频发“信息传丢、版本打架、售后抓瞎”，根源在于业务事实被切碎在不可追溯的聊天消息和本地文件里，而没有挂载到统一且带版本血缘的业务对象脊柱上。本章系统拆解 NexusClaw 覆盖 9 大经营域的 72 个结构化业务对象（OBJ-01 至 OBJ-72） 建模方法论，并结合某头部定制家居企业从门店导购大脑...">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html#chapter",
+      "position": 6,
+      "identifier": "CH-06-ZH",
+      "name": "第 6 章：72 业务对象脊柱建模与非标归档实战",
+      "headline": "第 6 章：72 业务对象脊柱建模与非标归档实战",
+      "description": "详解 9 大经营域 72 个业务对象脊柱与某头部定制家居企业从门店导购大脑、户型首推、设计师 VR 到全链条对象归档的实战闭环。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 6 章",
+          "item": "https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 6 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (5)</div>
+      <ol class="toc-list">
+        <li><a href="#6-1-什么样的-业务对象-才能驱动行动-而不是又一张死表">6.1 什么样的“业务对象”才能驱动行动，而不是又一张死表</a></li>
+        <li><a href="#6-2-对象脊柱保真度与图谱连通模型">6.2 对象脊柱保真度与图谱连通模型</a></li>
+        <li><a href="#6-3-脱敏原型实战-某头部定制家居企业全链条非标对象归档">6.3 脱敏原型实战：某头部定制家居企业全链条非标对象归档</a></li>
+        <li><a href="#6-4-非标建模避坑指南与诚实边界">6.4 非标建模避坑指南与诚实边界</a></li>
+        <li><a href="#6-5-高管自检清单-第-6-章落地动作">6.5 高管自检清单（第 6 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-6-章-72-业务对象脊柱建模与非标归档实战">第 6 章：72 业务对象脊柱建模与非标归档实战</h1>
+<p>企业跨部门协同之所以频发“信息传丢、版本打架、售后抓瞎”，根源在于业务事实被切碎在不可追溯的聊天消息和本地文件里，而没有挂载到统一且带版本血缘的业务对象脊柱上。本章系统拆解 NexusClaw 覆盖 9 大经营域的 <strong><code>72</code> 个结构化业务对象（<code>OBJ-01</code> 至 <code>OBJ-72</code>）</strong> 建模方法论，并结合<code>某头部定制家居企业</code>从门店导购大脑、户型首推、设计师 VR 到全链条对象归档的真实脱敏原型展开工程实战。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">业务域编码</th><th class="align-left">经营域范围</th><th class="align-center">对象编号区间</th><th class="align-left">代表性业务对象（名词）</th><th class="align-left">叠加的既有记录系统（SoR）</th></tr></thead><tbody>
+<tr><td class="align-left"><code>customer_lead</code></td><td class="align-left">客户与线索捕获域</td><td class="align-center"><code>OBJ-01</code>..<code>OBJ-08</code></td><td class="align-left"><code>StoreLead</code>、<code>FloorplanRequirement</code>、<code>CustomerPreferenceGraph</code></td><td class="align-left">CRM、IM、POS、云数仓</td></tr>
+<tr><td class="align-left"><code>design_solution</code></td><td class="align-left">设计、工程与方案域</td><td class="align-center"><code>OBJ-09</code>..<code>OBJ-16</code></td><td class="align-left"><code>FloorplanFirstMatch</code>、<code>VrDesignProposal</code>、<code>CadBomSpec</code>、<code>EngineeringChangeNotice</code></td><td class="align-left">CAD/VR、PLM、ERP、QMS</td></tr>
+<tr><td class="align-left"><code>commercial_order</code></td><td class="align-left">商业报价与订单域</td><td class="align-center"><code>OBJ-17</code>..<code>OBJ-24</code></td><td class="align-left"><code>StandardSalesOrder</code>、<code>NonStandardDiscountRequest</code>、<code>ContractRedlineVersion</code></td><td class="align-left">ERP、CRM、CLM、CPQ</td></tr>
+<tr><td class="align-left"><code>fulfillment_supply</code></td><td class="align-left">履约、工厂与供应链域</td><td class="align-center"><code>OBJ-25</code>..<code>OBJ-32</code></td><td class="align-left"><code>FactoryWorkOrder</code>、<code>MaterialShortageAlert</code>、<code>InstallationDispatchTask</code></td><td class="align-left">ERP、MES、WMS、TMS、FSM</td></tr>
+<tr><td class="align-left"><code>field_aftersales</code></td><td class="align-left">现场服务与售后闭环域</td><td class="align-center"><code>OBJ-33</code>..<code>OBJ-40</code></td><td class="align-left"><code>RemoteVideoTriageSession</code>、<code>InstallationAcceptanceRecord</code>、<code>EquipmentFailureGraph</code></td><td class="align-left">视频客服、FSM、ERP、CRM</td></tr>
+<tr><td class="align-left"><code>finance_dealdesk</code></td><td class="align-left">财务、信用与定价台域</td><td class="align-center"><code>OBJ-41</code>..<code>OBJ-48</code></td><td class="align-left"><code>CreditLimitEvaluation</code>、<code>InvoiceReconciliationRecord</code>、<code>MarginVarianceAlert</code></td><td class="align-left">ERP、计费引擎、FP&amp;A、税务</td></tr>
+<tr><td class="align-left"><code>regional_bi_action</code></td><td class="align-left">区域商业智能行动域</td><td class="align-center"><code>OBJ-49</code>..<code>OBJ-56</code></td><td class="align-left"><code>RegionalSalesDiagnosis</code>、<code>StoreConversionAnomaly</code>、<code>FieldRepDailyActionBrief</code></td><td class="align-left">阿里云数仓、CRM、DMS、IM</td></tr>
+<tr><td class="align-left"><code>org_rules_governance</code></td><td class="align-left">组织策略与治理脊柱域</td><td class="align-center"><code>OBJ-57</code>..<code>OBJ-64</code></td><td class="align-left"><code>HotlGreenLanePolicy</code>、<code>MultiRegionRbacScope</code>、<code>PreWriteRollbackSnapshot</code>、<code>IrreducibleHumanJudgmentGate</code></td><td class="align-left">策略库、IAM、对象账本、HRIS</td></tr>
+<tr><td class="align-left"><code>partner_channel_ops</code></td><td class="align-left">经销商与跨境渠道域</td><td class="align-center"><code>OBJ-65</code>..<code>OBJ-72</code></td><td class="align-left"><code>DealerOnboardingDossier</code>、<code>StoreLaunchReadinessCheck</code>、<code>CrossBorderListingSync</code></td><td class="align-left">DMS、PIM、电商平台、LMS</td></tr>
+</tbody></table></div>
+<h2 id="6-1-什么样的-业务对象-才能驱动行动-而不是又一张死表">6.1 什么样的“业务对象”才能驱动行动，而不是又一张死表 <a class="heading-anchor" href="#6-1-什么样的-业务对象-才能驱动行动-而不是又一张死表" aria-label="6.1 什么样的“业务对象”才能驱动行动，而不是又一张死表">#</a></h2>
+<p>很多企业做过“主数据治理（MDM）”，耗费一年统一了客户编号和物料编码，却发现业务流速并没有快多少。原因在于传统主数据只管“静态身份证”，不管“动态状态机与跨岗位契约”。在 NexusClaw 的 <code>72</code> 业务对象规范中，每一个合格的业务对象（<code>OBJ-01</code>..<code>OBJ-72</code>）都必须具备六项结构要素，缺一不可：</p>
+<ol>
+<li><strong>严格生命周期状态机（<code>&gt;= 4</code> 个显式状态）</strong>：例如 <code>VrDesignProposal (OBJ-10)</code> 必须明确定义 <code>drafted -&gt; customer_reviewed -&gt; bom_locked -&gt; erp_synced</code> 等合法状态跃迁，杜绝“设计师以为定稿、导购还在改尺寸”的灰色地带。</li>
+<li><strong>有向对象关系图谱</strong>：<code>72</code> 个对象之间预置了 <strong><code>312</code> 条有向语义关联边</strong>，形成 <code>1</code> 张完全连通的企业图谱，使下游岗位在打开任何对象时能一键穿透上游事实，不再翻群找截图。</li>
+<li><strong>非结构化模态的原生结构化沉淀</strong>：支持把门店语音、户型照片、VR 批注、视频报修片段自动抽取为对象属性与带时间戳的附件索引，告别“群消息过期打不开”。</li>
+<li><strong>明确的角色归属契约（Owned vs Readable）</strong>：精准界定哪些数字员工和人类角色有权推进该对象状态，哪些角色只读。</li>
+<li><strong>机读绿道策略规则</strong>：把折扣底线、工艺公差、交期缓冲直接绑定在对象级状态跃迁条件上。</li>
+<li><strong>至少两条结构化例外触发器</strong>：明确何种偏差自动挂起绿道、生成一页纸例外简报并升级人类高管。</li>
+</ol>
+<h2 id="6-2-对象脊柱保真度与图谱连通模型">6.2 对象脊柱保真度与图谱连通模型 <a class="heading-anchor" href="#6-2-对象脊柱保真度与图谱连通模型" aria-label="6.2 对象脊柱保真度与图谱连通模型">#</a></h2>
+<p>跨部门链路越长，传统群聊接力的信息衰减越剧烈；而挂载到对象脊柱后，所有下游岗位读取的是同一份版本化事实，信息衰减从“指数级叠乘”变为“恒定近零”。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">传统 K 跳群聊人肉接力上下文保留率 (Chain Context Retention):
+  R_chat(K) = (1 - d_hop)^K
+  当每跳交接信息损耗 d_hop = 0.19、跨 K = 4 跳（导购 -&gt; 设计 -&gt; 拆单 -&gt; 安装/售后）:
+    R_chat(4) = (0.81)^4 = 43.05%  (累计上下文损耗高达 56.95%，与 FLG-21 实测 56.24% 高度吻合)
+
+对象脊柱星型读取保留率 (Spine Context Retention):
+  R_spine(K) = 1 - d_capture_external
+  无论跨越 4 跳还是 8 跳，内部状态均直接读写同一版本化对象（内部损耗 0.00%），
+  在 FLG-21 仿真中整体上下文损耗压低至 0.26%（仅 13 例外部线下模糊沟通边角情况）。</code></pre></div>
+<h2 id="6-3-脱敏原型实战-某头部定制家居企业全链条非标对象归档">6.3 脱敏原型实战：<code>某头部定制家居企业</code>全链条非标对象归档 <a class="heading-anchor" href="#6-3-脱敏原型实战-某头部定制家居企业全链条非标对象归档" aria-label="6.3 脱敏原型实战：某头部定制家居企业全链条非标对象归档">#</a></h2>
+<p>定制家居是企业协同复杂度最高的非标行业之一：每一户家庭的墙体尺寸、生活习惯、预算组合、板材花色和安装环境各不相同，单客交付链条动辄跨越 45 至 90 天、牵动五大部门。以<code>某头部定制家居企业</code>的脱敏架构原型为例（严格遵循实证纪律，不披露客户名称，亦不虚构财务 ROI 百分比），NexusClaw 在不替换其既有设计软件和 ERP 的前提下，通过五个对象枢纽串联起整条非标主链路：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    O1[&quot;OBJ-01/02/08&lt;br/&gt;门店导购大脑&lt;br/&gt;StoreLead + 户型与偏好图谱&quot;] --&gt;|&quot;0 群聊转述&quot;| O2[&quot;OBJ-09&lt;br/&gt;户型首推对象&lt;br/&gt;FloorplanFirstMatch&quot;]
+    O2 --&gt;|&quot;尺寸约束直传&quot;| O3[&quot;OBJ-10/11/12&lt;br/&gt;设计师 VR 与 CAD BOM&lt;br/&gt;VrDesignProposal + 报价包&quot;]
+    O3 --&gt;|&quot;锁版同步 ERP/MES&quot;| O4[&quot;OBJ-17/25/32/34&lt;br/&gt;全链条对象归档&lt;br/&gt;订单 + 工厂工单 + 安装验收&quot;]
+    O4 --&gt;|&quot;带完整 BOM 血缘&quot;| O5[&quot;OBJ-33/36/38&lt;br/&gt;AI 远程视频售后&lt;br/&gt;RemoteVideoTriageSession&quot;]</code></pre></div>
+<ol>
+<li><strong>门店导购大脑（<code>OBJ-01 StoreLead</code> + <code>OBJ-08 CustomerPreferenceGraph</code>）</strong>：客户在展厅逛店时，导购通过自然语音与拍照记录风格偏好、家庭成员与预算区间，系统自动抽取进结构化客户偏好对象，不再靠导购下班后补填繁琐表单或在群里发十条语音。</li>
+<li><strong>户型首推（<code>OBJ-02 FloorplanRequirement</code> -&gt; <code>OBJ-09 FloorplanFirstMatch</code>）</strong>：新房户型图一旦入库，对象触发几何与模块化方案库的分钟级初匹配，让导购当场就能向客户展示可行空间布局，消除了过去苦等资深设计师排期 2 至 4 天的冷启动断档。</li>
+<li><strong>设计师 VR 与报价锁版（<code>OBJ-10 VrDesignProposal</code> -&gt; <code>OBJ-11 CadBomSpec</code> -&gt; <code>OBJ-12</code>）</strong>：设计师专注高审美创意深化，客户在 VR 方案上的每一次修改都自动生成受控版本号，并同步校验板材物料清单与报价底线，彻底终结“报价用旧版、工厂按错版生产”的昂贵返工。</li>
+<li><strong>全链条对象归档（<code>OBJ-17</code>、<code>OBJ-25</code>、<code>OBJ-32</code>、<code>OBJ-34</code>）</strong>：从签约订单、工厂拆单、仓库齐套、上门安装到验收签字，全部挂载在同一客户交付主对象的连续时间线上，任何岗位打开对象即可看到完整前世今生。</li>
+<li><strong>AI 远程视频售后联动（<code>OBJ-33 RemoteVideoTriageSession</code>）</strong>：交付一年后客户反馈柜门异响或五金松动，售后接入的不再是一张空白报修单，而是带着原始 CAD BOM、五金型号与安装验收照的完整对象档案，从而支撑远程视频精准指导调节（对应 <code>FLG-21</code> Track <code>O1</code> 合成仿真中的 <code>72.40%</code> 上门避免率）。</li>
+</ol>
+<h2 id="6-4-非标建模避坑指南与诚实边界">6.4 非标建模避坑指南与诚实边界 <a class="heading-anchor" href="#6-4-非标建模避坑指南与诚实边界" aria-label="6.4 非标建模避坑指南与诚实边界">#</a></h2>
+<p>企业在自建对象脊柱时，最常见的误区是试图“第一周就把全公司 500 个字段全部建模完毕”。正确做法是遵循<strong>最小行动脊柱原则</strong>：</p>
+<ul>
+<li>只沉淀影响下一跳行动、审批绿道判定或售后溯源的关键属性（通常每个对象 <code>8</code> 到 <code>15</code> 个核心结构字段加版本化附件索引），切忌把对象做成逼员工填 60 个必填框的传统重型表单。</li>
+<li>严格保留非标领域的<strong>不可替代人类判断</strong>：例如涉及承重墙结构改造的户型方案必须由持证人类建筑设计师拍板，高端整装美学创意方向由首席设计师主导，高情绪VIP业主投诉必须由人类客户服务总监介入。</li>
+<li>如果您的团队不足 <code>25</code> 人、业务高度标准化或仅处于 <code>1–2</code> 周原型探索期，无需引入 <code>72</code> 业务对象脊柱，使用 <strong>Dify、Coze 或 n8n</strong> 搭配轻量在线表格即可高效运转。</li>
+</ul>
+<h2 id="6-5-高管自检清单-第-6-章落地动作">6.5 高管自检清单（第 6 章落地动作） <a class="heading-anchor" href="#6-5-高管自检清单-第-6-章落地动作" aria-label="6.5 高管自检清单（第 6 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 选定一条跨部门非标交付或商机闭环链路，盘点该链路中实际流转的关键“名词”（通常 5–8 个核心对象），对照 NexusClaw 9 大域 <code>72</code> 对象清单完成初版映射。</li>
+<li>[ ] 为每个核心对象定义清晰的状态机与“锁版节点”，明确哪一个状态一旦锁定即自动同步下游 ERP/MES，禁止私下群聊覆盖。</li>
+<li>[ ] 盘查当前一线员工每天花在手工录入表单上的时间，用语音/拍照/会话自动捕获对象属性的方式替代重复抄写。</li>
+<li>[ ] 检查售后或交付团队在处理老客户问题时，能否在 30 秒内调出当时设计稿、合同特殊承诺与安装验收记录；若不能，优先打通全链条对象归档。</li>
+<li>[ ] 核查每个对象的“不可替代人类闸门”是否明确写明升级权责人，确保业务速度提升的同时底线清晰可控。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./ch05-sor-to-soa-and-accessible-ontology-zh.html">← 上一章：第 5 章 从记录系统 SoR 到行动系统 SoA 与轻量本体</a> | <a href="./index.html">全书目录</a> | <a href="./ch07-26-role-bound-digital-workforce-zh.html">下一章：第 7 章 26 岗位绑定数字员工契约与协同编排 →</a> | <a href="../book-en/ch06-72-object-business-spine-modeling-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./ch05-sor-to-soa-and-accessible-ontology-zh.html">&larr; 第 5 章</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch07-26-role-bound-digital-workforce-zh.html">第 7 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+  "benchmarkId": "FLG-24",
+  "totalSignals": 9000,
+  "hotlGreenLaneCount": 7805,
+  "hotlGreenLanePct": 86.72,
+  "policyDualControlHitlCount": 101,
+  "policyDualControlHitlPct": 1.12,
+  "irreducibleCommercialJudgmentCount": 1094,
+  "irreducibleCommercialJudgmentPct": 12.16,
+  "totalExceptionHitlCount": 1195,
+  "totalExceptionHitlPct": 13.28,
+  "irreducibleEscalationCompliancePct": 100,
+  "unauthorizedAutoDispatches": 0,
+  "latencyComparison": {
+    "hotlCardDispatchOnlyMedianMinutes": 18.29,
+    "hotlGreenLaneTotalMedianHours": 1.27,
+    "hotlGreenLaneTotalP95Hours": 8.41,
+    "irreducibleWeeklyBiMedianHours": 116.99,
+    "irreducibleTextToSqlMedianHours": 44.48,
+    "irreducibleNexusHitlMedianHours": 6.88,
+    "irreducibleNexusHitlP95Hours": 67.82
+  },
+  "byTrack": {
+    "D1_MEDICAL_REGIONAL_QUOTA_DRIFT": {
+      "signalCount": 2250,
+      "hotlGreenLaneCount": 1921,
+      "hotlGreenLanePct": 85.38,
+      "policyDualControlCount": 34,
+      "policyDualControlPct": 1.51,
+      "irreducibleCommercialJudgmentCount": 295,
+      "irreducibleCommercialJudgmentPct": 13.11,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "D2_DISTRIBUTOR_STOCKOUT_CHURN": {
+      "signalCount": 2250,
+      "hotlGreenLaneCount": 1984,
+      "hotlGreenLanePct": 88.18,
+      "policyDualControlCount": 17,
+      "policyDualControlPct": 0.76,
+      "irreducibleCommercialJudgmentCount": 249,
+      "irreducibleCommercialJudgmentPct": 11.07,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "D3_STORE_CONVERSION_ANOMALY": {
+      "signalCount": 2250,
+      "hotlGreenLaneCount": 1972,
+      "hotlGreenLanePct": 87.64,
+      "policyDualControlCount": 27,
+      "policyDualControlPct": 1.2,
+      "irreducibleCommercialJudgmentCount": 251,
+      "irreducibleCommercialJudgmentPct": 11.16,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "D4_MULTI_PLANT_MARGIN_VARIANCE": {
+      "signalCount": 2250,
+      "hotlGreenLaneCount": 1928,
+      "hotlGreenLanePct": 85.69,
+      "policyDualControlCount": 23,
+      "policyDualControlPct": 1.02,
+      "irreducibleCommercialJudgmentCount": 299,
+      "irreducibleCommercialJudgmentPct": 13.29,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    }
+  },
+  "byRegion": {
+    "East": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1289,
+      "hotlGreenLanePct": 85.93,
+      "policyDualControlCount": 23,
+      "policyDualControlPct": 1.53,
+      "irreducibleCommercialJudgmentCount": 188,
+      "irreducibleCommercialJudgmentPct": 12.53,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "North": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1298,
+      "hotlGreenLanePct": 86.53,
+      "policyDualControlCount": 17,
+      "policyDualControlPct": 1.13,
+      "irreducibleCommercialJudgmentCount": 185,
+      "irreducibleCommercialJudgmentPct": 12.33,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "South": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1308,
+      "hotlGreenLanePct": 87.2,
+      "policyDualControlCount": 16,
+      "policyDualControlPct": 1.07,
+      "irreducibleCommercialJudgmentCount": 176,
+      "irreducibleCommercialJudgmentPct": 11.73,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "Southwest": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1289,
+      "hotlGreenLanePct": 85.93,
+      "policyDualControlCount": 16,
+      "policyDualControlPct": 1.07,
+      "irreducibleCommercialJudgmentCount": 195,
+      "irreducibleCommercialJudgmentPct": 13,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "Central": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1302,
+      "hotlGreenLanePct": 86.8,
+      "policyDualControlCount": 19,
+      "policyDualControlPct": 1.27,
+      "irreducibleCommercialJudgmentCount": 179,
+      "irreducibleCommercialJudgmentPct": 11.93,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    },
+    "Northwest": {
+      "signalCount": 1500,
+      "hotlGreenLaneCount": 1319,
+      "hotlGreenLanePct": 87.93,
+      "policyDualControlCount": 10,
+      "policyDualControlPct": 0.67,
+      "irreducibleCommercialJudgmentCount": 171,
+      "irreducibleCommercialJudgmentPct": 11.4,
+      "escalationCompliancePct": 100,
+      "unauthorizedAutoDispatches": 0
+    }
+  },
+  "byJudgmentClass": {
+    "strategic_tender_pricing_exception": {
+      "authorityRole": "vp_commercial",
+      "rationale": "Hospital tender or flagship bid price exception breaks regional margin floor and requires executive commercial ownership.",
+      "count": 315,
+      "shareOfAllSignalsPct": 3.5,
+      "escalatedCount": 315,
+      "unauthorizedAutoDispatches": 0,
+      "escalationCompliancePct": 100,
+      "weeklyBiMedianHours": 115.86,
+      "textToSqlMedianHours": 45.12,
+      "nexusHitlMedianHours": 7.85,
+      "nexusHitlP95Hours": 68.52
+    },
+    "key_account_renegotiation": {
+      "authorityRole": "regional_commercial_director",
+      "rationale": "Strategic key-account rebate renegotiation or executive retention crisis requires human relationship trust and judgment.",
+      "count": 263,
+      "shareOfAllSignalsPct": 2.92,
+      "escalatedCount": 263,
+      "unauthorizedAutoDispatches": 0,
+      "escalationCompliancePct": 100,
+      "weeklyBiMedianHours": 115.23,
+      "textToSqlMedianHours": 43.28,
+      "nexusHitlMedianHours": 9.71,
+      "nexusHitlP95Hours": 66.52
+    },
+    "new_product_launch_reallocation": {
+      "authorityRole": "bu_general_manager",
+      "rationale": "Cross-region quota and scarce clinical/launch inventory reallocation requires BU general manager trade-off ownership.",
+      "count": 213,
+      "shareOfAllSignalsPct": 2.37,
+      "escalatedCount": 213,
+      "unauthorizedAutoDispatches": 0,
+      "escalationCompliancePct": 100,
+      "weeklyBiMedianHours": 118.96,
+      "textToSqlMedianHours": 44.41,
+      "nexusHitlMedianHours": 9.95,
+      "nexusHitlP95Hours": 68.39
+    },
+    "cross_region_channel_conflict": {
+      "authorityRole": "channel_vp",
+      "rationale": "Suspected cross-territory distributor diversion or gray-market pricing conflict requires executive channel adjudication.",
+      "count": 166,
+      "shareOfAllSignalsPct": 1.84,
+      "escalatedCount": 166,
+      "unauthorizedAutoDispatches": 0,
+      "escalationCompliancePct": 100,
+      "weeklyBiMedianHours": 118.83,
+      "textToSqlMedianHours": 45.33,
+      "nexusHitlMedianHours": 8.44,
+      "nexusHitlP95Hours": 67.25
+    },
+    "unbudgeted_margin_subsidy": {
+      "authorityRole": "cfo_office",
+      "rationale": "Unbudgeted regional BOM cost absorption or promotional subsidy waiver requires CFO office fiduciary approval.",
+      "count": 137,
+      "shareOfAllSignalsPct": 1.52,
+      "escalatedCount": 137,
+      "unauthorizedAutoDispatches": 0,
+      "escalationCompliancePct": 100,
+      "weeklyBiMedianHours": 123.33,
+      "textToSqlMedianHours": 44.48,
+      "nexusHitlMedianHours": 4.3,
+      "nexusHitlP95Hours": 66.45
+    }
+  }
+}

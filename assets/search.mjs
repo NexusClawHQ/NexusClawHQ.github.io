@@ -1,5 +1,5 @@
 /**
- * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v10.0.0 Pure Org-OS Edition)
+ * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v11.0.0 Pure Org-OS Edition)
  * Zero inline scripts, zero innerHTML injection, pure DOM node construction.
  */
 
@@ -135,8 +135,8 @@ function initSearchPanel(root) {
         : 0;
       statusEl.textContent = entries
         ? isEn
-          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Try: HOTL, Ontology, FLG-21, FLG-22, FLG-23, Palantir, Klarna, Mittelstand, or Dify.`
-          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：HOTL、72×26 本体、FLG-21、FLG-22、FLG-23、Copilot 悖论、Palantir、飞书 Aily、钉钉、泛微、金蝶。`
+          ? `Index ready: ${scopedCount} pages in scope (${total} total across site). Try: HOTL, Ontology, FLG-21..25, 101,400, Book, Preprint, Palantir, Klarna, Mittelstand, or Dify.`
+          : `索引已就绪：当前范围 ${scopedCount} 页（全站共 ${total} 页）。输入关键词即时检索，例如：HOTL、12 章专著、FLG-24、FLG-25、101,400、Tool #27-#30、B11-B20、40 异议战卡、Palantir、飞书 Aily。`
         : '';
       return;
     }
@@ -144,8 +144,8 @@ function initSearchPanel(root) {
     const ranked = searchIndexEntries(entries || [], query, activeScope, 15);
     if (ranked.length === 0) {
       statusEl.textContent = isEn
-        ? `No matching pages for "${query}". Try switching scope to All 153 Pages or using shorter terms.`
-        : `未找到与「${query}」匹配的页面。可尝试切换至「全站 153 页」或输入更短关键词。`;
+        ? `No matching pages for "${query}". Try switching scope to All 220 Pages or using shorter terms.`
+        : `未找到与「${query}」匹配的页面。可尝试切换至「全站 220 页」或输入更短关键词。`;
       return;
     }
 

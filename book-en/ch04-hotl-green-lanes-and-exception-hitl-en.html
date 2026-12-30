@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 4: From HITL Braking to HOTL Routine Green-Lanes | NexusClaw</title>
+  <meta name="description" content="Most legacy enterprises default to blanket HITL (Human-in-the-Loop) deployment -- requiring a human click on every routine AI action -- which reduces AI to a fast...">
+  <link rel="canonical" href="https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 4: From HITL Braking to HOTL Routine Green-Lanes | NexusClaw">
+  <meta property="og:description" content="Most legacy enterprises default to blanket HITL (Human-in-the-Loop) deployment -- requiring a human click on every routine AI action -- which reduces AI to a fast...">
+  <meta property="og:url" content="https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html#chapter",
+      "position": 4,
+      "identifier": "CH-04-EN",
+      "name": "Chapter 4: From HITL Braking to HOTL Routine Green-Lanes",
+      "headline": "Chapter 4: From HITL Braking to HOTL Routine Green-Lanes",
+      "description": "Benchmarks Klarna, Ramp, and Sierra operating loops to achieve 85.60% green-lane auto-clearing, 92.11% manager approval-hour savings, 3.80x to 4.00x conservative span, and 100% irreducible human escalation.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book-en/#book",
+        "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+        "inLanguage": "en-US",
+        "url": "https://nexusclaw.cn/book-en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Org-OS Book (EN)",
+          "item": "https://nexusclaw.cn/book-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 04",
+          "item": "https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html" aria-current="page">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../book-en/index.html">12-Chapter Org-OS Book (EN)</a></li>
+        <li aria-current="page">Chapter 04</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#4-1-global-blueprints-what-klarna-ramp-and-sierra-re-architected">4.1 Global Blueprints: What Klarna, Ramp, and Sierra Re-Architected</a></li>
+        <li><a href="#4-2-deterministic-tri-lane-routing-and-conservative-span-math">4.2 Deterministic Tri-Lane Routing and Conservative Span Math</a></li>
+        <li><a href="#4-3-hotl-green-lane-and-one-page-exception-sequence">4.3 HOTL Green-Lane and One-Page Exception Sequence</a></li>
+        <li><a href="#4-4-why-the-one-page-exception-dossier-makes-exception-hitl-decisive">4.4 Why the One-Page Exception Dossier Makes Exception HITL Decisive</a></li>
+        <li><a href="#4-5-five-hard-coded-irreducible-human-judgment-boundaries">4.5 Five Hard-Coded Irreducible Human-Judgment Boundaries</a></li>
+        <li><a href="#4-6-executive-diagnostic-checklist-chapter-4">4.6 Executive Diagnostic Checklist (Chapter 4)</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="chapter-4-from-hitl-braking-to-hotl-routine-green-lanes">Chapter 4: From HITL Braking to HOTL Routine Green-Lanes</h1>
+<p>Most legacy enterprises default to blanket HITL (Human-in-the-Loop) deployment -- requiring a human click on every routine AI action -- which reduces AI to a faster typewriter still trapped inside human calendar queues; genuine organizational velocity emerges only when companies transition to <strong>HOTL (Human-on-the-Loop) autonomous green-lanes paired with exception-only HITL</strong>. Benchmarking operational paradigms established by Klarna, Ramp, and Sierra alongside <code>FLG-21</code> and <code>FLG-22</code> data, this chapter lays out the exact engineering mechanics for clearing <code>85.60%</code> of routine workflows autonomously while safeguarding every irreducible human decision.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Operational Control Model</th><th class="align-left">Human Involvement Locus</th><th class="align-left">Routine Flow Speed</th><th class="align-left">Manager Load &amp; Span (<code>FLG-22</code> / <code>FLG-21</code>)</th><th class="align-left">Irreducible Judgment Integrity</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Manual Serial OA</strong></td><td class="align-left">100% pre-action serial review</td><td class="align-left"><code>84.18 h</code> median (<code>189.44 h</code> T5)</td><td class="align-left"><code>2,671.50</code> sign-offs/1k; <code>1.00x</code> span</td><td class="align-left">Buried in noise (<code>10.72%</code> rubber-stamp)</td></tr>
+<tr><td class="align-left"><strong>Blanket HITL Copilot</strong></td><td class="align-left">AI draft + 100% manual verification</td><td class="align-left"><code>134.78 h</code> - <code>142.83 h</code> median</td><td class="align-left">Load worsens; span shrinks to <code>0.68x</code>-<code>0.92x</code></td><td class="align-left">Fatigue climbs (<code>27.27%</code> Tier-5 error)</td></tr>
+<tr><td class="align-left"><strong>Unbounded Blind Autonomy</strong></td><td class="align-left">Attempts to remove humans completely</td><td class="align-left">Fast but ungoverned</td><td class="align-left">Unacceptable governance risk for CIOs</td><td class="align-left">Violates legal and executive accountability</td></tr>
+<tr><td class="align-left"><strong>NexusClaw HOTL + Exception HITL</strong></td><td class="align-left">Policy boundaries + <code>~13%</code> exceptions</td><td class="align-left"><strong><code>85.60%</code> green-lane in <code>9.34 min</code> (<code>0.16 h</code>)</strong></td><td class="align-left"><strong><code>92.11%</code> mgr hours saved; <code>3.80x</code>-<code>4.00x</code> span</strong></td><td class="align-left"><strong><code>100.00%</code> escalated (<code>0</code> auto-closed)</strong></td></tr>
+</tbody></table></div>
+<h2 id="4-1-global-blueprints-what-klarna-ramp-and-sierra-re-architected">4.1 Global Blueprints: What Klarna, Ramp, and Sierra Re-Architected <a class="heading-anchor" href="#4-1-global-blueprints-what-klarna-ramp-and-sierra-re-architected" aria-label="4.1 Global Blueprints: What Klarna, Ramp, and Sierra Re-Architected">#</a></h2>
+<p>Boards worldwide study Klarna, Ramp, and Sierra not because those companies bought better prompts, but because each redesigned the enterprise control loop around autonomous routine execution and human exception leadership:</p>
+<ol>
+<li><strong>Klarna (High-Volume Autonomous Resolution)</strong>: Stripped deterministic, policy-bounded customer resolutions out of manual agent queues so structured systems close routine disputes instantly, dedicating specialist humans to emotionally complex or novel edge cases.</li>
+<li><strong>Ramp (Exception-Only Financial Operations)</strong>: Replaced blanket manual receipt and spend approvals -- where finance teams historically spent <code>80%</code> of their week confirming compliant transactions -- with upfront policy thresholds that clear routine spend automatically and surface strictly anomalous outlays.</li>
+<li><strong>Sierra (Outcome-Driven Autonomous Service Loops)</strong>: Measured AI agents on end-to-end transaction completion against backend Systems of Record within deterministic guardrails, escalating cleanly to humans the moment policy or empathy boundaries appear.</li>
+</ol>
+<p>All three operational exemplars validate one foundational law of organizational design: <strong>executive and specialist attention is the scarcest compute resource in any company.</strong> Spending that scarce resource clicking &quot;Approve&quot; on <code>85%</code> policy-compliant routine orders does not create control; it destroys control by starving high-stakes exceptions of genuine thought.</p>
+<h2 id="4-2-deterministic-tri-lane-routing-and-conservative-span-math">4.2 Deterministic Tri-Lane Routing and Conservative Span Math <a class="heading-anchor" href="#4-2-deterministic-tri-lane-routing-and-conservative-span-math" aria-label="4.2 Deterministic Tri-Lane Routing and Conservative Span Math">#</a></h2>
+<p>Inside NexusClaw&#39;s <code>72 x 26</code> architecture, every proposed cross-role transition passes through a deterministic tri-lane routing contract rather than an all-or-nothing automation toggle:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">Deterministic Tri-Lane HOTL Gate:
+  IF   in_policy_bounds(obj)
+   AND scoped_region_valid(actor, obj)
+   AND confidence_score &gt;= theta_green
+   AND NOT triggers_irreducible_human_gate(obj)
+  THEN -&gt; [GREEN LANE: HOTL_GREEN_LANE_EXECUTE]
+          Persist pre-write snapshot RBK-* -&gt; execute 24x7 -&gt; append SHA-256 lineage
+
+  ELSE IF triggers_threshold_or_irreducible_human_gate(obj)
+  THEN -&gt; [YELLOW LANE: EXCEPTION_HITL_ESCALATE]
+          Freeze commit -&gt; assemble 1-Page Executive Brief -&gt; route to named human authority
+
+  ELSE -&gt; [RED LANE: DENY_ROLE_BOUNDARY]
+          Deterministically reject out-of-scope action -&gt; record boundary audit entry
+
+Conservative Manager Span-of-Control Multiplier:
+  M_span = min(
+    (1 - f_leadership_floor) / (f_approval_after + f_exception_review),
+    H_approval_before / H_approval_after
+  )
+  where f_leadership_floor = 0.15 (FLG-21) or 0.20 (FLG-22), guaranteeing non-compressible coaching time.</code></pre></div>
+<p>In the reproducible <code>FLG-22</code> synthetic simulation (<code>6,000</code> approval requests, <code>seed = 2026123022</code>), this routing model delivers quantitative proof across every tier:</p>
+<ul>
+<li><strong>Green-Lane Autonomy</strong>: <strong><code>85.60%</code></strong> (<code>5,136</code> requests) clear autonomously <code>24x7</code> at a <strong><code>9.34 min</code> (<code>0.16 h</code>)</strong> median, backed by <code>5,136</code> pre-write rollback snapshots and <code>12,017</code> SHA-256 lineage records in <code>node:sqlite</code>.</li>
+<li><strong>Mean Lead-Time Compression</strong>: Overall mean approval lead time falls from <code>94.59 h</code> (Serial OA) and <code>155.84 h</code> (IM + Copilot Surge) down to <strong><code>3.25 h</code></strong> (<code>-96.56%</code> vs Serial OA / <code>-97.91%</code> vs Surge).</li>
+<li><strong>Span Expansion Without Burnout</strong>: Human sign-offs drop <code>-94.50%</code> (<code>2,671.50 -&gt; 146.83</code> per <code>1,000</code>), reclaiming <strong><code>92.11%</code></strong> of manager approval hours (<code>719.61 -&gt; 56.75 h/1k</code>). Even with a mandatory <code>20%</code> leadership floor, conservative manager span reaches <strong><code>3.80x</code></strong> (<code>4.00x</code> in <code>FLG-21</code> under a <code>15%</code> leadership floor).</li>
+</ul>
+<h2 id="4-3-hotl-green-lane-and-one-page-exception-sequence">4.3 HOTL Green-Lane and One-Page Exception Sequence <a class="heading-anchor" href="#4-3-hotl-green-lane-and-one-page-exception-sequence" aria-label="4.3 HOTL Green-Lane and One-Page Exception Sequence">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">sequenceDiagram
+    participant F as Frontline Event / Role
+    participant O as 72-Object Business Spine
+    participant G as HOTL Tri-Lane Policy Engine
+    participant S as Existing ERP / CRM / DW
+    participant E as Human Executive (Exceptions Only)
+
+    F-&gt;&gt;O: Commit structured business object transition
+    O-&gt;&gt;G: Check margin bounds, credit limits, region scope &amp; human gates
+    alt 85.60% Policy-Compliant Green-Lane
+        G-&gt;&gt;O: Capture reversible pre-write snapshot (RBK-*)
+        G-&gt;&gt;S: Digital worker executes 24x7 &amp; syncs SoR
+        G--&gt;&gt;F: Closed in 9.34 min median with SHA-256 lineage
+    else 13.28% Irreducible Human Judgment / Threshold Breach
+        G-&gt;&gt;E: Push pre-assembled 1-Page Exception Dossier (context + impact)
+        E-&gt;&gt;O: Executive renders deliberate verdict (Approve / Counter / Reject)
+        O-&gt;&gt;S: Write back with executive attestation &amp; audit hash
+    end</code></pre></div>
+<h2 id="4-4-why-the-one-page-exception-dossier-makes-exception-hitl-decisive">4.4 Why the One-Page Exception Dossier Makes Exception HITL Decisive <a class="heading-anchor" href="#4-4-why-the-one-page-exception-dossier-makes-exception-hitl-decisive" aria-label="4.4 Why the One-Page Exception Dossier Makes Exception HITL Decisive">#</a></h2>
+<p>Executives often hesitate to cut approval tiers because they assume remaining exceptions will still require frantic chat archaeology. Under NexusClaw, escalating digital workers cannot dump a bare ticket into an executive inbox; before routing any yellow-lane exception, the system compiles a <strong>One-Page Exception Dossier</strong> straight from the linked Business-Object Spine -- combining customer tenure, BOM margin impact, historical concession precedents, and bounded counter-offer options.</p>
+<p>That pre-assembly is why <code>FLG-21</code>&#39;s <code>649</code> irreducible human-judgment workflows (<code>12.98%</code>) -- while honestly keeping human business-hours decision latency (<code>19.78 h</code> median, <code>68.88 h</code> P95 over weekends) -- still shrink by more than <code>85%</code> compared to <code>141.11 h</code> under human-relay OA, purely by eliminating five days of pre-decision context scavenging.</p>
+<h2 id="4-5-five-hard-coded-irreducible-human-judgment-boundaries">4.5 Five Hard-Coded Irreducible Human-Judgment Boundaries <a class="heading-anchor" href="#4-5-five-hard-coded-irreducible-human-judgment-boundaries" aria-label="4.5 Five Hard-Coded Irreducible Human-Judgment Boundaries">#</a></h2>
+<p>Credible HOTL governance draws an explicit, code-enforced line around decisions machines must never finalize. Across <code>FLG-21</code> (<code>649</code> / <code>12.98%</code>), <code>FLG-22</code> (<code>797</code> / <code>13.28%</code>), and <code>OBJ-64 IrreducibleHumanJudgmentGate</code>, five classes trigger <code>100.00%</code> mandatory human escalation:</p>
+<ol>
+<li><strong>Strategic Pricing &amp; Margin Exceptions</strong>: Below-floor concessions, multi-year price freezes, and cross-line bundles (<code>vp_commercial</code> / CFO).</li>
+<li><strong>Ambiguous Cross-BU Resource Trade-Offs</strong>: Priority bumping of tight factory slots or cross-region inventory rationing (<code>bu_general_manager</code> / COO).</li>
+<li><strong>High-Emotion Customer De-Escalation</strong>: Escalated VIP complaints, brand-reputation disputes, and safety-hazard claims (<code>customer_director</code>).</li>
+<li><strong>Net-New Executive Relationships</strong>: First-time C-level sponsorships, hospital dean introductions, and sensitive leadership handovers (<code>executive_sponsor</code>).</li>
+<li><strong>Novel Legal &amp; Regulatory Clause Negotiations</strong>: Uncapped liability indemnities, IP ownership shifts, and formal regulatory attestations (<code>legal_counsel</code>).</li>
+</ol>
+<p>And again, apply the honest sizing rule: if your company has <strong>fewer than <code>25</code> staff</strong> or is validating a <strong><code>1-2</code> week prototype</strong>, <strong>Dify, Coze, or n8n</strong> will deliver faster time-to-value than an enterprise HOTL routing stack.</p>
+<h2 id="4-6-executive-diagnostic-checklist-chapter-4">4.6 Executive Diagnostic Checklist (Chapter 4) <a class="heading-anchor" href="#4-6-executive-diagnostic-checklist-chapter-4" aria-label="4.6 Executive Diagnostic Checklist (Chapter 4)">#</a></h2>
+<ul>
+<li>[ ] Inventory your top 10 high-frequency workflows and partition each into explicit green-lane policy bounds versus yellow-lane exception thresholds.</li>
+<li>[ ] Ratify a formal Five-Class Irreducible Human-Judgment Charter so department heads and legal teams know exactly what will never auto-close.</li>
+<li>[ ] Standardize the One-Page Exception Dossier schema so executives can evaluate any escalated exception in under three minutes without opening chat threads.</li>
+<li>[ ] Define a phased autonomy ramp: 30 days of Shadow parity checking (<code>&gt;= 95%</code>), 60 days of L1 green-lane (<code>50%+</code> auto-clear), and 90 days toward <code>80%-85%</code> steady-state HOTL.</li>
+<li>[ ] Track two executive health metrics weekly: green-lane rollback rate (calibrating policy precision) and exception decision turnaround time.</li>
+</ul>
+<hr>
+<p><strong>Navigation</strong>: <a href="./ch03-personal-copilot-coordination-paradox-en.html">&lt;- Previous: Chapter 3 Queueing-Theory Proof of the Personal Copilot Coordination Paradox</a> | <a href="./index.html">Table of Contents</a> | <a href="./ch05-sor-to-soa-and-accessible-ontology-en.html">Next: Chapter 5 From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology -&gt;</a> | <a href="../book/ch04-hotl-green-lanes-and-exception-hitl-zh.html">Chinese Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./ch03-personal-copilot-coordination-paradox-en.html">&larr; Ch 03</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Table of Contents (12 Chapters)</a></div>
+      <a class="btn btn-primary" href="./ch05-sor-to-soa-and-accessible-ontology-en.html">Ch 05 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

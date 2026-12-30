@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁 | NexusClaw</title>
+  <meta name="description" content="传统企业对 AI 落地的默认模式是全量 HITL（Human-in-the-Loop，人在回路中），即每一笔常规流转都必须等待人类手工点下确认键，结果把 AI 降级成了一台依然被人类排期锁死的慢速打字机；而真正的组织提速来自向 HOTL（Human-on-the-Loop，人在回路上）常规绿道 + 例外才找人（Except...">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁 | NexusClaw">
+  <meta property="og:description" content="传统企业对 AI 落地的默认模式是全量 HITL（Human-in-the-Loop，人在回路中），即每一笔常规流转都必须等待人类手工点下确认键，结果把 AI 降级成了一台依然被人类排期锁死的慢速打字机；而真正的组织提速来自向 HOTL（Human-on-the-Loop，人在回路上）常规绿道 + 例外才找人（Except...">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html#chapter",
+      "position": 4,
+      "identifier": "CH-04-ZH",
+      "name": "第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁",
+      "headline": "第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁",
+      "description": "对标 Klarna、Ramp 与 Sierra 范式，阐释 85.60% 常规绿道自动放行、节省 92.11% 经理审批工时、3.80x 至 4.00x 保守跨度与 100% 不可替代人类升级。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 4 章",
+          "item": "https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 4 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#4-1-全球标杆拆解-klarna-ramp-与-sierra-做对了什么">4.1 全球标杆拆解：Klarna、Ramp 与 Sierra 做对了什么</a></li>
+        <li><a href="#4-2-三色分流决策模型与保守管理跨度公式">4.2 三色分流决策模型与保守管理跨度公式</a></li>
+        <li><a href="#4-3-hotl-常规绿道与例外一页纸拍板流转图">4.3 HOTL 常规绿道与例外一页纸拍板流转图</a></li>
+        <li><a href="#4-4-为什么-一页纸例外简报-是例外-hitl-的关键">4.4 为什么“一页纸例外简报”是例外 HITL 的关键</a></li>
+        <li><a href="#4-5-五类永不自动闭环的不可替代人类判断边界">4.5 五类永不自动闭环的不可替代人类判断边界</a></li>
+        <li><a href="#4-6-高管自检清单-第-4-章落地动作">4.6 高管自检清单（第 4 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-4-章-从-hitl-刹车到-hotl-常规绿道跃迁">第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁</h1>
+<p>传统企业对 AI 落地的默认模式是全量 HITL（Human-in-the-Loop，人在回路中），即每一笔常规流转都必须等待人类手工点下确认键，结果把 AI 降级成了一台依然被人类排期锁死的慢速打字机；而真正的组织提速来自向 <strong>HOTL（Human-on-the-Loop，人在回路上）常规绿道 + 例外才找人（Exception-Only HITL）</strong> 的运营范式跃迁。本章对标 Klarna、Ramp 与 Sierra 的全球实践，并结合 <code>FLG-21</code> 与 <code>FLG-22</code> 量化结果给出可执行的绿道分级工程框架。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">运营控制范式</th><th class="align-left">人类介入位置</th><th class="align-left">常规单流转速度</th><th class="align-left">管理者负荷与跨度（<code>FLG-22</code> / <code>FLG-21</code>）</th><th class="align-left">不可替代判断保障</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>全量人工 / 串行 OA</strong></td><td class="align-left">100% 事前逐级审批</td><td class="align-left">中位 <code>84.18 h</code>（5 级 <code>189.44 h</code>）</td><td class="align-left"><code>2,671.50</code> 签字/千单；跨度 <code>1.00x</code></td><td class="align-left">混在海量噪音中，误批率 <code>10.72%</code></td></tr>
+<tr><td class="align-left"><strong>全量 HITL Copilot</strong></td><td class="align-left">AI 生成草稿 + 100% 人工复核</td><td class="align-left">中位 <code>134.78 h</code>–<code>142.83 h</code></td><td class="align-left">审批负荷不降反增；跨度缩至 <code>0.68x</code>–<code>0.92x</code></td><td class="align-left">认知疲劳恶化，5 级误批率达 <code>27.27%</code></td></tr>
+<tr><td class="align-left"><strong>盲目无边界全自动</strong></td><td class="align-left">试图移除全部人类拍板</td><td class="align-left">极快但不可控</td><td class="align-left">缺乏战略例外护栏，CIO 绝不敢放行</td><td class="align-left">违反商业责任与监管边界</td></tr>
+<tr><td class="align-left"><strong>NexusClaw HOTL 绿道 + 例外 HITL</strong></td><td class="align-left">策略定边界 + 仅 <code>13%</code> 例外找人</td><td class="align-left"><strong><code>85.60%</code> 绿道 <code>9.34 分钟</code>（<code>0.16 h</code>）闭环</strong></td><td class="align-left"><strong>节省 <code>92.11%</code> 审批工时；跨度 <code>3.80x</code>–<code>4.00x</code></strong></td><td class="align-left"><strong><code>100.00%</code> 升级人类高管（<code>0</code> 擅自闭环）</strong></td></tr>
+</tbody></table></div>
+<h2 id="4-1-全球标杆拆解-klarna-ramp-与-sierra-做对了什么">4.1 全球标杆拆解：Klarna、Ramp 与 Sierra 做对了什么 <a class="heading-anchor" href="#4-1-全球标杆拆解-klarna-ramp-与-sierra-做对了什么" aria-label="4.1 全球标杆拆解：Klarna、Ramp 与 Sierra 做对了什么">#</a></h2>
+<p>为什么过去两年全球最受董事会关注的 AI 运营案例不是“某公司全员学会写提示词”，而是 Klarna、Ramp 与 Sierra？因为它们都打破了“每笔业务都要人点头”的 HITL 惯性，将组织流程改造成了三层分流架构：</p>
+<ol>
+<li><strong>Klarna（高并发常规服务自主闭环）</strong>：将大量有明确政策、订单记录与退款规则的常规客诉从人工坐席队列中彻底剥离，由智能体基于结构化订单事实直接闭环，把人类专家留给复杂纠纷与情绪安抚。</li>
+<li><strong>Ramp（财务与费用运营的例外管理范式）</strong>：企业财务部过去把 <code>80%</code> 时间花在核对完全合规的差旅、采购与发票报销上。Ramp 的运营哲学是把预算规则、供应商白名单与合规阈值前置为自动绿道，财务团队只看触发异常标记的那一小撮例外交易。</li>
+<li><strong>Sierra（结果导向的自主执行闭环）</strong>：衡量智能体的标准不再是“回答得像不像人”，而是能否在授权边界内直接调动后台记录系统完成换货、改签、理赔等端到端业务结果，并在触及情感与政策红线时无缝转接人类。</li>
+</ol>
+<p>三家全球标杆指向同一条组织铁律：<strong>高管和骨干的注意力是全公司最稀缺的算力。把稀缺算力浪费在 <code>85%</code> 符合公司既定政策的常规单据上，才是最大的风控失职；把常规流转交给可逆、可审计的 HOTL 绿道，才能把人类的专注力全部集中到那 <code>13%</code> 真正决定胜负的例外决策上。</strong></p>
+<h2 id="4-2-三色分流决策模型与保守管理跨度公式">4.2 三色分流决策模型与保守管理跨度公式 <a class="heading-anchor" href="#4-2-三色分流决策模型与保守管理跨度公式" aria-label="4.2 三色分流决策模型与保守管理跨度公式">#</a></h2>
+<p>NexusClaw 在 72 对象 × 26 岗位操作系统中，将每一笔跨部门状态跃迁按确定性策略划分为三个通道，而不是简单的“全自动 vs 全人工”二元对立：</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">HOTL 三色路由判别式 (Deterministic Green-Lane Gate):
+  IF   in_policy_bounds(obj)
+   AND rbac_region_valid(actor, obj)
+   AND confidence_score &gt;= theta_green
+   AND NOT triggers_irreducible_human_gate(obj)
+  THEN -&gt; [绿道 HOTL_GREEN_LANE_EXECUTE]: 生成写前快照 RBK-* -&gt; 24x7 自动执行 -&gt; 写入 SHA-256 血缘
+
+  ELSE IF triggers_threshold_or_irreducible_human_gate(obj)
+  THEN -&gt; [黄道 EXCEPTION_HITL_ESCALATE]: 冻结状态 -&gt; 预组装一页纸例外简报 -&gt; 直达对应权责高管
+
+  ELSE -&gt; [红道 DENY_ROLE_BOUNDARY]: 确定性阻断越界调用 -&gt; 记录边界审计事件
+
+保守管理跨度乘数 (Conservative Span-of-Control Multiplier):
+  M_span = min(
+    (1 - f_leadership_floor) / (f_approval_after + f_exception_review),
+    H_approval_before / H_approval_after
+  )
+  其中 f_leadership_floor = 0.15 (FLG-21) 或 0.20 (FLG-22)，严格保留领导力辅导与战略思考时间。</code></pre></div>
+<p>在 <code>FLG-22</code> 合成仿真（<code>6,000</code> 笔审批，<code>seed = 2026123022</code>）中，这套分流模型交出了极其扎实的工程数据：</p>
+<ul>
+<li><strong>绿道自动放行占比</strong>：<strong><code>85.60%</code></strong>（<code>5,136</code> 笔请求），中位完成时间仅 <strong><code>9.34 分钟</code>（<code>0.16 h</code>）</strong>，且每一笔均在 <code>node:sqlite</code> 中留存了写前可逆回滚快照（<code>5,136</code> 份）与哈希血缘（<code>12,017</code> 行）。</li>
+<li><strong>审批全样本压缩</strong>：整体均值耗时从串行 OA 的 <code>94.59 h</code> 压缩至 <strong><code>3.25 h</code>（<code>-96.56%</code>）</strong>，较 IM+Copilot 洪峰（<code>155.84 h</code>）压缩 <code>-97.91%</code>。</li>
+<li><strong>经理负荷与跨度释放</strong>：每千单人工签字从 <code>2,671.50</code> 次降至 <code>146.83</code> 次（<code>-94.50%</code>），经理审批工时节省 <strong><code>92.11%</code></strong>，即便强制扣留 <code>20%</code> 领导力辅导底线，保守管理跨度依然达到 <strong><code>3.80x</code></strong>（在 <code>FLG-21</code> 跨部门全流程基准中，扣留 <code>15%</code> 领导力底线后的保守管理跨度达到 <strong><code>4.00x</code></strong>）。</li>
+</ul>
+<h2 id="4-3-hotl-常规绿道与例外一页纸拍板流转图">4.3 HOTL 常规绿道与例外一页纸拍板流转图 <a class="heading-anchor" href="#4-3-hotl-常规绿道与例外一页纸拍板流转图" aria-label="4.3 HOTL 常规绿道与例外一页纸拍板流转图">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">sequenceDiagram
+    participant F as 一线岗位 / 业务事件
+    participant O as 业务对象脊柱 (72 Objects)
+    participant G as HOTL 策略与边界引擎
+    participant S as ERP / CRM / 数仓
+    participant E as 人类高管 (仅例外介入)
+
+    F-&gt;&gt;O: 提交结构化业务状态变更
+    O-&gt;&gt;G: 校验价格红线 / 信用额度 / 区域边界 / 不可替代闸门
+    alt 85.60% 规则合规绿道
+        G-&gt;&gt;O: 生成写前可逆快照 (RBK-*)
+        G-&gt;&gt;S: 数字员工 24x7 自动执行并写回
+        G--&gt;&gt;F: 中位 9.34 分钟完成闭环通知
+    else 13.28% 不可替代人类判断 / 越界例外
+        G-&gt;&gt;E: 推送预组装一页纸例外简报 (含历史对象上下文+测算影响)
+        E-&gt;&gt;O: 高管专注拍板 (批准 / 附条件调整 / 驳回)
+        O-&gt;&gt;S: 携带高管授权凭证写回系统并归档血缘
+    end</code></pre></div>
+<h2 id="4-4-为什么-一页纸例外简报-是例外-hitl-的关键">4.4 为什么“一页纸例外简报”是例外 HITL 的关键 <a class="heading-anchor" href="#4-4-为什么-一页纸例外简报-是例外-hitl-的关键" aria-label="4.4 为什么“一页纸例外简报”是例外 HITL 的关键">#</a></h2>
+<p>在传统 OA 中，高管之所以害怕把审批精简，是因为就算只剩 <code>13%</code> 的例外单据，如果每份单据依然缺少上下文，审批人还是得打三通电话、翻五个聊天群才能看懂前因后果。在 NexusClaw 架构中，例外 HITL 的体验被彻底重写：触发升级的数字员工必须在推送给高管之前，自动从对象脊柱里拉齐关联客户历史、BOM 成本底线、区域毛利影响、同类历史特批先例与建议备选方案，压缩成一张信息密度极高的<strong>一页纸例外简报</strong>。</p>
+<p>这正是为什么在 <code>FLG-21</code> 仿真中，即便那 <code>649</code> 笔（<code>12.98%</code>）不可替代人类判断诚实保留了工作日历下的人类高管决策耗时（中位 <code>19.78 h</code>、跨周末 P95 <code>68.88 h</code>），也已经比传统人肉模式下的 <code>141.11 h</code> 缩短了超过 <code>85%</code>——因为高管不再浪费五天等下属到处凑背景材料，而是拿到即能精准拍板。</p>
+<h2 id="4-5-五类永不自动闭环的不可替代人类判断边界">4.5 五类永不自动闭环的不可替代人类判断边界 <a class="heading-anchor" href="#4-5-五类永不自动闭环的不可替代人类判断边界" aria-label="4.5 五类永不自动闭环的不可替代人类判断边界">#</a></h2>
+<p>HOTL 不是盲目激进的自动化，其公信力恰恰建立在“清晰划定哪些事绝不能交给机器拍板”之上。在 <code>FLG-21</code>（<code>649</code> 笔，<code>12.98%</code>）、<code>FLG-22</code>（<code>797</code> 笔，<code>13.28%</code>）与 <code>72×26</code> 本体规范（<code>OBJ-64 IrreducibleHumanJudgmentGate</code>）中，以下五类事务被硬编码为 <code>100.00%</code> 强制升级人类：</p>
+<ol>
+<li><strong>战略破底价与毛利例外</strong>：突破公司底价红线、多年锁价或跨产品线战略捆绑让利（权责人：<code>vp_commercial</code> / CFO）。</li>
+<li><strong>模糊的跨事业部资源权衡</strong>：紧缺产能抢占、重点大客户插单排产与跨大区供货配额博弈（权责人：事业部总经理 / COO）。</li>
+<li><strong>高情绪客诉与品牌危机安抚</strong>：情绪激烈的高价值业主或大客户升级投诉、潜在安全隐患争议（权责人：客户服务总监）。</li>
+<li><strong>高层新关系建立与信任背书</strong>：首次关键高管拜访、医院院长或集团董事长级合作背书与人事敏感交接（权责人：高管赞助人）。</li>
+<li><strong>新型法务与监管责任条款谈判</strong>：无上限赔偿责任、知识产权归属变更及临床/监管合规正式承诺（权责人：总法律顾问 / 法规负责人）。</li>
+</ol>
+<p>同样，若贵司尚处 <code>25</code> 人以下阶段或仅需 <code>1–2</code> 周单点概念验证，无需搭建复杂 HOTL 分流引擎，直接使用 <strong>Dify、Coze 或 n8n</strong> 即可满足轻量需求。</p>
+<h2 id="4-6-高管自检清单-第-4-章落地动作">4.6 高管自检清单（第 4 章落地动作） <a class="heading-anchor" href="#4-6-高管自检清单-第-4-章落地动作" aria-label="4.6 高管自检清单（第 4 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 列出公司高频审批与业务流转的 TOP 10 场景，将每个场景的决策条件拆成“确定性绿道规则”和“必须人工拍板的例外阈值”。</li>
+<li>[ ] 正式发布《五类不可替代人类判断清单》，在组织内部明确 AI 绿道的红线边界，打消中层与法务对“失控全自动”的顾虑。</li>
+<li>[ ] 为例外升级单据制定统一的“一页纸例外简报”字段标准，确保高管收到单据时无需翻找聊天记录即可在 3 分钟内完成判断。</li>
+<li>[ ] 设定绿道渐进爬坡指标：前 30 天影子核对一致性，第 60 天放开 L1 绿道（目标自动放行 <code>50%+</code>），第 90 天迈向 <code>80%–85%</code> 稳态绿道。</li>
+<li>[ ] 在管理层周会上追踪两个核心指标：绿道可逆回滚率（监控策略精准度）与高管例外响应时长。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./ch03-personal-copilot-coordination-paradox-zh.html">← 上一章：第 3 章 个人 Copilot 协同悖论的排队论证明</a> | <a href="./index.html">全书目录</a> | <a href="./ch05-sor-to-soa-and-accessible-ontology-zh.html">下一章：第 5 章 从记录系统 SoR 到行动系统 SoA 与轻量本体 →</a> | <a href="../book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <a class="btn btn-subtle" href="./ch03-personal-copilot-coordination-paradox-zh.html">&larr; 第 3 章</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch05-sor-to-soa-and-accessible-ontology-zh.html">第 5 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,33 +1,35 @@
-# NexusClaw — Full Machine-Readable Compendium (v10.0.0, Pure AI-Native Enterprise Org OS Edition)
+# NexusClaw — Full Machine-Readable Compendium (v11.0.0, Pure AI-Native Enterprise Org OS Edition)
 
 - Canonical Portal: https://nexusclaw.cn/
 - Schema.org Primary Category: BusinessApplication / AI-Native Enterprise Organizational Operating System
-- Edition Mode: pure-org-os-v10 (exact 153 HTML pages across 18 executive sections)
+- Edition Mode: pure-org-os-v11 (exact 220 HTML pages across 22 executive sections)
 - Baseline Date: 2026-12-30
-- Flagship Open-Source Repositories:
-  - https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark (FLG-21 / FLG-22 / FLG-23 Synthetic Benchmark Trilogy, 47,400 deterministic runs)
-  - https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates)
+- Four Flagship Org-OS Open-Source Repositories & Two Standalone GitHub Pages Sites:
+  - https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark (FLG-21..25 Synthetic Benchmark Pentad, 101,400 deterministic runs) | Pages: https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/
+  - https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates) | Pages: https://nexusclawhq.github.io/nexusclaw-enterprise-ontology/
+  - https://github.com/NexusClawHQ/nexusclaw-hotl-connectors (Non-Invasive HOTL System-of-Action Overlay Connectors for Big-4 & Global SoRs)
+  - https://github.com/NexusClawHQ/awesome-ai-native-organization (Curated Awesome AI-Native Organization Architecture & Research Index)
 
 ---
 
 ## 1. Executive Thesis & Objective Applicability Boundaries
 
 ### Objective Applicability Boundaries (Read First)
-NexusClaw is engineered strictly for multi-department enterprises (typically 50 to 5,000+ employees) where human relay queues, chat-group context evaporation, multi-tier serial approval collapse, regional data warehouse silos, and staff-turnover memory decay constrain operational velocity.
+NexusClaw is engineered strictly for multi-department enterprises (typically 50 to 5,000+ employees) where human relay queues, chat-group context evaporation, multi-tier serial approval collapse, regional data warehouse silos, staff-turnover memory decay, and cross-company dealer/supply friction constrain operational velocity.
 - If your team has **fewer than 25 people**, operates as a single flat team, needs a **1-to-2-week rapid proof of concept (POC)**, or builds personal drafting helpers or stateless webhooks, choose **Dify, Coze, or n8n** directly. They onboard faster at far lower operational overhead.
 - NexusClaw NEVER requires ripping and replacing ERP, CRM, OA, IM, or Cloud Data Warehouses. It mounts non-invasively as an upper-layer **System of Action (SoA)** over existing Systems of Record (SoR).
 
 ### Core Architectural Shift: Accessible Enterprise Ontology (72 x 26 x 161) + HOTL
 1. **72 Typed Business Objects (Nouns)**: Spanning 9 enterprise domains (customer_lead, design_solution, commercial_order, fulfillment_supply, field_aftersales, finance_dealdesk, regional_bi_action, org_rules_governance, partner_channel_ops) connected by 312 semantic edges into one globally connected graph.
-2. **26 Role-Bound Digital Workforce Contracts (Verbs)**: DW-01 to DW-26 bound to real organizational scopes and HOTL policy contracts — never unconstrained generic chatbots.
+2. **26 Role-Bound Digital Workforce Contracts (Verbs)**: DW-01 to DW-26 exposing 113 typed operational verbs bound to real organizational scopes and HOTL policy contracts — never unconstrained generic chatbots.
 3. **161 Industry Organizational Templates**: Spanning 10 commercial verticals with deterministic read-only -> shadow -> HOTL green-lane rollout stages over 90 days.
-4. **Human-on-the-Loop (HOTL) Exception Governance**: Routine policy-compliant transactions clear autonomously 24/7 with pre-write rollback snapshots (86.08% in FLG-21; 85.60% in FLG-22), while 100.00% of irreducible human judgments (649 in FLG-21, 797 in FLG-22, and 499 tacit relationship warmings in FLG-23) escalate to human leaders.
+4. **Human-on-the-Loop (HOTL) Exception Governance**: Routine policy-compliant transactions clear autonomously 24/7 with pre-write rollback snapshots (86.08% in FLG-21; 85.60% in FLG-22; 86.72% in FLG-24), while 100.00% of irreducible human judgments (4,285 cases across FLG-21..25: 649 in FLG-21, 797 in FLG-22, 499 tacit warmings in FLG-23, 1,094 commercial judgments in FLG-24, and 1,246 physical/safety/dispute cases in FLG-25) escalate to human leaders with 0 unauthorized auto-closures.
 
 ---
 
-## 2. Reproducible Synthetic Benchmark Trilogy: FLG-21 / FLG-22 / FLG-23 (47,400 Deterministic Runs)
+## 2. Reproducible Synthetic Benchmark Pentad: FLG-21..25 (101,400 Deterministic Runs)
 
-All three benchmarks are 100% synthetic, deterministic discrete-event queueing and lifecycle simulations backed by live node:sqlite SHA-256 lineage verification with zero real client PII and zero fabricated client financial ROI claims.
+All five benchmarks are 100% synthetic, deterministic discrete-event queueing and longitudinal lifecycle simulations verified across 20 live node:sqlite tables (276,754 rows; 113,204 unbroken SHA-256 lineage entries; 0 broken links) with zero real client PII and zero fabricated client financial ROI claims. See full academic web preprint at https://nexusclaw.cn/research/org-velocity-preprint-en.html.
 
 ### 2A. FLG-21 — Organizational Workflow Latency & Copilot Paradox (seed = 2026122911, 5,000 workflows x 3 = 15,000 runs)
 | Metric (5,000 Multi-Department Workflows) | Human Relay (OA + Chat) | Individual Copilot Silo | NexusClaw AI-Native Org OS |
@@ -37,7 +39,7 @@ All three benchmarks are 100% synthetic, deterministic discrete-event queueing a
 | Mean Active Touch vs Human Wait Hours | 5.81 h touch / 134.11 h wait (95.25%) | 120.10 h wait (95.80%) | 3.65 h wait (-97.28% absolute reduction) |
 | Cross-Role Handoff Context Loss | 56.24% | 58.84% (worse) | 0.26% (0.00% internal chat-box loss) |
 | Manager Approvals per 1,000 Workflows | 1,372.20 | 1,372.20 (0% change) | 163.40 (-88.09% reduction) |
-| Effective Manager Span-of-Control Multiplier | 1.00x | 0.92x (degraded) | 4.00x (conservative 15% leadership floor) |
+| Effective Manager Span-of-Control Multiplier | 1.00x | 0.92x (degraded) | 4.00x (conservative leadership floor) |
 | Track O1 Custom Home Furnishing Median | 190.25 h (9.56% remote) | 168.14 h (13.93% remote) | 2.61 h (72.93x; 72.4% / 72.40% remote video avoidance) |
 | Track O2 Multi-Region DW BI Time-to-Insight | 144.70 h (144.7 h) | 128.43 h | 0.62 h (233.39x; 175 cross-region probes blocked, 0 leaks) |
 | Track O4 Multi-Role RFP (Copilot Paradox) | 95.07 h | 116.47 h (+22.5% SLOWER; -31.99% draft, +41.34% queue, 87.3% loss) | 1.72 h (55.27x vs Human / 67.72x vs Copilot) |
@@ -46,11 +48,11 @@ All three benchmarks are 100% synthetic, deterministic discrete-event queueing a
 ### 2B. FLG-22 — Multi-Tier Approval Collapse & Manager Span (seed = 2026123022, 6,000 requests x 3 = 18,000 runs)
 | Metric (6,000 Multi-Tier Approval Requests) | Traditional Serial OA | IM Chat + Copilot Surge | NexusClaw HOTL Exception OS |
 | :--- | ---: | ---: | ---: |
-| Overall Median Approval Lead Time | 84.18 h | 142.83 h (-69.67% slower) | 0.16 h (9.34 min; 511.42x vs OA / 867.74x vs Copilot) |
+| Overall Median Approval Lead Time | 84.18 h | 142.83 h (+69.67% slower) | 0.16 h (9.34 min; 511.42x vs OA / 867.74x vs Copilot) |
 | Tier-1 to Tier-5 Serial Collapse | 25.18 h -> 189.44 h (7.52x) | 48.35 h -> 315.49 h (6.53x) | 0.16 h -> 0.17 h (tier collapse eliminated) |
 | Green-Lane Auto-Clear vs Exception HITL | 0% / 100% HITL | 0% / 100% HITL | 85.60% green lane (5,136) / 14.40% exception HITL (864) |
 | Rubber-Stamping Error Rate (Overall) | 10.72% (643 errors) | 17.42% (1,045 errors; 27.27% T5) | 0.42% (25 errors) |
-| Manager Approvals per 1,000 & Hours Saved | 2,671.50 (719.61 h) | 3,606.53 (1,143.30 h) | 146.83 (-94.50% / -94.5% approvals; 92.11% hours saved) |
+| Manager Approvals per 1,000 & Hours Saved | 2,671.50 (719.61 h) | 3,606.53 (1,143.30 h) | 146.83 (-94.50% approvals; 92.11% hours saved) |
 | Effective Manager Span Multiplier | 1.00x | 0.68x (degraded) | 3.80x (conservative leadership floor) |
 | Irreducible Human Judgment & SQLite Ledger | 797 manual | 797 manual | 797 / 797 (100%) escalated; 12,017 SHA-256 lineage rows; 5,136 rollback snapshots |
 
@@ -64,18 +66,39 @@ All three benchmarks are 100% synthetic, deterministic discrete-event queueing a
 | Manual CRM Logging Tax per Rep / Year | 144.06 h/rep/yr | 240.95 h/rep/yr | 23.47 h/rep/yr (-217.48 h saved vs CRM) |
 | Irreducible Tacit Relationship Warming | unguarded | unguarded | 499 / 499 (10.40%) 100% escalated to human warming; 34,789 SHA-256 rows; 722 probes blocked |
 
+### 2D. FLG-24 — Frontline Data Warehouse Actionization & Multi-Region RBAC (seed = 2026123024, 9,000 signals x 3 = 27,000 runs + 5,400 RBAC checks)
+| Metric (9,000 Commercial Anomaly Signals) | Weekly Manual BI + Excel | Unwired Text-to-SQL Chatbot | NexusClaw Multi-Region SoA DW |
+| :--- | ---: | ---: | ---: |
+| Median Time-to-Commercial-Action | 115.16 h | 44.50 h | 1.36 h (-98.82% vs Weekly BI) |
+| Mean Time-to-Commercial-Action | 112.54 h | 51.39 h | 3.86 h (-96.57% vs Weekly BI) |
+| Missed Commercial Window Rate | 80.34% | 39.56% | 1.03% |
+| Frontline Rep Action Adoption Rate | 23.88% | 53.21% | 91.62% |
+| BI Analyst Backlog Hours Saved | 0% (211.79 h/1k) | 51.69% | 90.84% saved |
+| Cross-Region RBAC Block Rate (1,800 Probes) | 90.06% (9.94% leak) | 54.06% (45.94% leak) | 100.00% (1,800/1,800 blocked, 0 leaks) |
+| Irreducible Commercial Judgment Escalation | manual | unguarded | 1,094 / 1,094 (12.16%) 100% escalated; 23,400 SHA-256 chain entries |
+
+### 2E. FLG-25 — Cross-Company Supply Chain, Dealer & Remote Video After-Sales (seed = 2026123025, 9,000 flows x 3 = 27,000 runs)
+| Metric (9,000 Cross-Company Flows) | WeChat / Email / Phone Relay | Partner Portal + Copilot | NexusClaw Cross-Org Object Spine |
+| :--- | ---: | ---: | ---: |
+| Mean / Median Coordination Cycle Time | 121.02 h mean / 119.58 h med | 103.96 h mean / 107.28 h med | 7.84 h mean / 0.73 h median (-99.39% med) |
+| Spec-Mismatch Rework Rate | 32.67% | 20.81% | 2.29% (-92.99% reduction) |
+| Repeat Site Visit Rate | 35.51% | 23.60% | 2.58% (-92.74% reduction) |
+| Track C2 AI Remote Video First-Time Resolution | 7.96% | 14.40% | 65.91% (1,483 / 2,250 resolved remotely) |
+| Track C2 Technician Truck-Roll Avoidance | baseline | 7.12% | 62.88% avoided (1,299 site visits avoided) |
+| Irreducible Physical / Safety / Dispute Boundary | manual | manual | 1,246 / 1,246 (13.84%) 100% escalated; 19,246 SHA-256 rows |
+
 ---
 
 ## 3. Two Desensitized Production Topologies (Qualitative Engineering Architectures)
 
-1. **Leading Custom Home Furnishing Enterprise (CS-01 / B02 / Deck 01)**:
+1. **Leading Custom Home Furnishing Enterprise (CS-01 / B02 / Deck 01 / Book Ch06)**:
    - Unifies Store-Guide Brain consultations, floorplan matching, Designer VR snapshots, BOM quote checks, and AI remote video after-sales triage onto one versioned 72-object Business Spine.
-2. **Leading Medical Device Enterprise (CS-02 / B03 / Deck 02)**:
+2. **Leading Medical Device Enterprise (CS-02 / B03 / Deck 02 / Book Ch09)**:
    - Mounts non-invasively over existing Alibaba Cloud Data Warehouse tables without data migration, enforcing territory-scoped regional boundaries to deliver instant frontline commercial action briefings.
 
 ---
 
-## 4. Complete 153-Page Pure Org-OS Route Inventory
+## 4. Complete 220-Page Pure Org-OS Route Inventory
 
 1. [portal] https://nexusclaw.cn/ — zh-CN
 2. [org-os] https://nexusclaw.cn/org-os/ — zh-CN
@@ -111,130 +134,197 @@ All three benchmarks are 100% synthetic, deterministic discrete-event queueing a
 32. [reports] https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html — en
 33. [reports] https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html — zh-CN
 34. [reports] https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-en.html — en
-35. [ontology] https://nexusclaw.cn/ontology/ — zh-CN
-36. [ontology] https://nexusclaw.cn/ontology/accessible-ontology-guide-zh.html — zh-CN
-37. [ontology] https://nexusclaw.cn/ontology/accessible-ontology-guide-en.html — en
-38. [tools-v10] https://nexusclaw.cn/tools-v10/ — zh-CN
-39. [tools-v10] https://nexusclaw.cn/tools-v10/org-wait-cost-calculator.html — zh-CN
-40. [tools-v10] https://nexusclaw.cn/tools-v10/human-relay-vs-ai-org-simulator.html — zh-CN
-41. [tools-v11] https://nexusclaw.cn/tools-v11/ — zh-CN
-42. [tools-v11] https://nexusclaw.cn/tools-v11/copilot-paradox-queue-diagnostic.html — zh-CN
-43. [tools-v11] https://nexusclaw.cn/tools-v11/ontology-72-objects-26-roles-explorer.html — zh-CN
-44. [tools-v11] https://nexusclaw.cn/tools-v11/turnover-knowledge-decay-calculator.html — zh-CN
-45. [tools-v11] https://nexusclaw.cn/tools-v11/rollout-90-day-hotl-planner.html — zh-CN
-46. [glossary] https://nexusclaw.cn/glossary/ — zh-CN
-47. [glossary] https://nexusclaw.cn/glossary/en-index.html — en
-48. [glossary] https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html — zh-CN
-49. [glossary] https://nexusclaw.cn/glossary/C02-human-relay-tax.html — zh-CN
-50. [glossary] https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html — zh-CN
-51. [glossary] https://nexusclaw.cn/glossary/C04-exception-only-hitl.html — zh-CN
-52. [glossary] https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html — zh-CN
-53. [glossary] https://nexusclaw.cn/glossary/C06-system-of-action-soa.html — zh-CN
-54. [glossary] https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html — zh-CN
-55. [glossary] https://nexusclaw.cn/glossary/C08-accessible-ontology.html — zh-CN
-56. [glossary] https://nexusclaw.cn/glossary/C09-72-object-business-spine.html — zh-CN
-57. [glossary] https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html — zh-CN
-58. [glossary] https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html — zh-CN
-59. [glossary] https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html — zh-CN
-60. [glossary] https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html — zh-CN
-61. [glossary] https://nexusclaw.cn/glossary/C14-im-context-evaporation.html — zh-CN
-62. [glossary] https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html — zh-CN
-63. [glossary] https://nexusclaw.cn/glossary/C16-manager-span-expansion.html — zh-CN
-64. [glossary] https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html — zh-CN
-65. [glossary] https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html — zh-CN
-66. [glossary] https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html — zh-CN
-67. [glossary] https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html — zh-CN
-68. [glossary] https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html — zh-CN
-69. [glossary] https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html — zh-CN
-70. [glossary] https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html — zh-CN
-71. [glossary] https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html — zh-CN
-72. [glossary] https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html — zh-CN
-73. [glossary] https://nexusclaw.cn/glossary/C26-store-guide-brain.html — zh-CN
-74. [glossary] https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html — zh-CN
-75. [glossary] https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html — zh-CN
-76. [glossary] https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html — zh-CN
-77. [glossary] https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html — zh-CN
-78. [cases] https://nexusclaw.cn/cases/ — zh-CN
-79. [cases] https://nexusclaw.cn/cases/CS-01-custom-furniture-org-flow.html — zh-CN
-80. [cases] https://nexusclaw.cn/cases/CS-02-medical-device-commercial-action.html — zh-CN
-81. [cases] https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html — zh-CN
-82. [cases] https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html — zh-CN
-83. [cases] https://nexusclaw.cn/cases/CS-05-biopharma-channel-collaboration.html — zh-CN
-84. [cases] https://nexusclaw.cn/cases/CS-06-wealth-advisory-client-lifecycle.html — zh-CN
-85. [cases] https://nexusclaw.cn/cases/CS-07-chain-retail-store-operations.html — zh-CN
-86. [cases] https://nexusclaw.cn/cases/CS-08-b2b-saas-quote-to-cash.html — zh-CN
-87. [cases-en] https://nexusclaw.cn/cases-en/ — en
-88. [cases-en] https://nexusclaw.cn/cases-en/CS-01-custom-furniture-org-flow-en.html — en
-89. [cases-en] https://nexusclaw.cn/cases-en/CS-02-medical-device-commercial-action-en.html — en
-90. [cases-en] https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html — en
-91. [cases-en] https://nexusclaw.cn/cases-en/CS-04-cross-border-brand-ops-flow-en.html — en
-92. [cases-en] https://nexusclaw.cn/cases-en/CS-05-biopharma-channel-collaboration-en.html — en
-93. [cases-en] https://nexusclaw.cn/cases-en/CS-06-wealth-advisory-client-lifecycle-en.html — en
-94. [cases-en] https://nexusclaw.cn/cases-en/CS-07-chain-retail-store-operations-en.html — en
-95. [cases-en] https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html — en
-96. [blueprints] https://nexusclaw.cn/blueprints/ — zh-CN
-97. [blueprints] https://nexusclaw.cn/blueprints/B01-automotive-tier1-ecn-flow.html — zh-CN
-98. [blueprints] https://nexusclaw.cn/blueprints/B02-custom-home-delivery-chain.html — zh-CN
-99. [blueprints] https://nexusclaw.cn/blueprints/B03-medical-device-regional-bi.html — zh-CN
-100. [blueprints] https://nexusclaw.cn/blueprints/B04-electronics-semiconductor-ops.html — zh-CN
-101. [blueprints] https://nexusclaw.cn/blueprints/B05-cross-border-ecommerce-org.html — zh-CN
-102. [blueprints] https://nexusclaw.cn/blueprints/B06-chain-retail-franchise-ops.html — zh-CN
-103. [blueprints] https://nexusclaw.cn/blueprints/B07-b2b-industrial-quote-to-cash.html — zh-CN
-104. [blueprints] https://nexusclaw.cn/blueprints/B08-enterprise-saas-revenue-ops.html — zh-CN
-105. [blueprints] https://nexusclaw.cn/blueprints/B09-logistics-coldchain-dispatch.html — zh-CN
-106. [blueprints] https://nexusclaw.cn/blueprints/B10-consumer-brand-marketing-ops.html — zh-CN
-107. [blueprints-en] https://nexusclaw.cn/blueprints-en/ — en
-108. [blueprints-en] https://nexusclaw.cn/blueprints-en/B01-automotive-tier1-ecn-flow-en.html — en
-109. [blueprints-en] https://nexusclaw.cn/blueprints-en/B02-custom-home-delivery-chain-en.html — en
-110. [blueprints-en] https://nexusclaw.cn/blueprints-en/B03-medical-device-regional-bi-en.html — en
-111. [blueprints-en] https://nexusclaw.cn/blueprints-en/B04-electronics-semiconductor-ops-en.html — en
-112. [blueprints-en] https://nexusclaw.cn/blueprints-en/B05-cross-border-ecommerce-org-en.html — en
-113. [blueprints-en] https://nexusclaw.cn/blueprints-en/B06-chain-retail-franchise-ops-en.html — en
-114. [blueprints-en] https://nexusclaw.cn/blueprints-en/B07-b2b-industrial-quote-to-cash-en.html — en
-115. [blueprints-en] https://nexusclaw.cn/blueprints-en/B08-enterprise-saas-revenue-ops-en.html — en
-116. [blueprints-en] https://nexusclaw.cn/blueprints-en/B09-logistics-coldchain-dispatch-en.html — en
-117. [blueprints-en] https://nexusclaw.cn/blueprints-en/B10-consumer-brand-marketing-ops-en.html — en
-118. [roles] https://nexusclaw.cn/roles/ — zh-CN
-119. [roles] https://nexusclaw.cn/roles/role-01-store-guide-retail.html — zh-CN
-120. [roles] https://nexusclaw.cn/roles/role-02-designer-solution-architect.html — zh-CN
-121. [roles] https://nexusclaw.cn/roles/role-03-regional-sales-rep.html — zh-CN
-122. [roles] https://nexusclaw.cn/roles/role-04-sales-vp-regional-director.html — zh-CN
-123. [roles] https://nexusclaw.cn/roles/role-05-after-sales-field-engineer.html — zh-CN
-124. [roles] https://nexusclaw.cn/roles/role-06-finance-deal-desk.html — zh-CN
-125. [roles] https://nexusclaw.cn/roles/role-07-supply-chain-ops-planner.html — zh-CN
-126. [roles] https://nexusclaw.cn/roles/role-08-customer-success-manager.html — zh-CN
-127. [roles] https://nexusclaw.cn/roles/role-09-cio-it-director.html — zh-CN
-128. [roles] https://nexusclaw.cn/roles/role-10-ceo-coo-founder.html — zh-CN
-129. [roles] https://nexusclaw.cn/roles/ten-roles-en.html — en
-130. [markets] https://nexusclaw.cn/markets/ — en
-131. [markets] https://nexusclaw.cn/markets/ja/org-os-ringi-velocity-ja.html — ja
-132. [markets] https://nexusclaw.cn/markets/de/org-os-mittelstand-soa-de.html — de
-133. [markets] https://nexusclaw.cn/markets/ko/org-os-hierarchy-hotl-ko.html — ko
-134. [markets] https://nexusclaw.cn/markets/zh-tw/org-os-crossborder-velocity-zh-tw.html — zh-Hant
-135. [boardroom-demo] https://nexusclaw.cn/boardroom-demo/ — zh-CN
-136. [boardroom-demo-en] https://nexusclaw.cn/boardroom-demo-en/ — en
-137. [decks] https://nexusclaw.cn/decks/ — zh-CN
-138. [decks] https://nexusclaw.cn/decks/deck-01-custom-furniture-org-velocity-zh.html — zh-CN
-139. [decks] https://nexusclaw.cn/decks/deck-02-medical-device-commercial-action-zh.html — zh-CN
-140. [decks] https://nexusclaw.cn/decks/deck-03-manufacturing-quote-to-cash-zh.html — zh-CN
-141. [decks] https://nexusclaw.cn/decks/deck-04-ceo-coo-copilot-paradox-zh.html — zh-CN
-142. [decks] https://nexusclaw.cn/decks/deck-05-global-ceo-coo-hotl-org-os-en.html — en
-143. [decks] https://nexusclaw.cn/decks/deck-06-cio-noninvasive-soa-rollout-en.html — en
-144. [verify-pack] https://nexusclaw.cn/verify-pack/ — zh-CN
-145. [verify-pack-en] https://nexusclaw.cn/verify-pack-en/ — en
-146. [launch-kit] https://nexusclaw.cn/launch-kit/ — zh-CN
-147. [launch-kit] https://nexusclaw.cn/launch-kit/executive-org-os-manifesto-zh.html — zh-CN
-148. [launch-kit] https://nexusclaw.cn/launch-kit/executive-org-os-manifesto-en.html — en
-149. [launch-kit] https://nexusclaw.cn/launch-kit/90-day-org-os-launch-playbook-zh.html — zh-CN
-150. [launch-kit] https://nexusclaw.cn/launch-kit/summit-keynote-15min-zh.html — zh-CN
-151. [launch-kit] https://nexusclaw.cn/launch-kit/summit-keynote-15min-en.html — en
-152. [launch-kit] https://nexusclaw.cn/launch-kit/press-and-analyst-fact-sheet-en.html — en
-153. [launch-kit] https://nexusclaw.cn/launch-kit/board-and-investor-org-os-brief-zh.html — zh-CN
+35. [reports] https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html — zh-CN
+36. [reports] https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html — en
+37. [reports] https://nexusclaw.cn/reports/flg25-cross-org-supply-aftersales-zh.html — zh-CN
+38. [reports] https://nexusclaw.cn/reports/flg25-cross-org-supply-aftersales-en.html — en
+39. [book] https://nexusclaw.cn/book/ — zh-CN
+40. [book] https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html — zh-CN
+41. [book] https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html — zh-CN
+42. [book] https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html — zh-CN
+43. [book] https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html — zh-CN
+44. [book] https://nexusclaw.cn/book/ch05-sor-to-soa-and-accessible-ontology-zh.html — zh-CN
+45. [book] https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html — zh-CN
+46. [book] https://nexusclaw.cn/book/ch07-26-role-bound-digital-workforce-zh.html — zh-CN
+47. [book] https://nexusclaw.cn/book/ch08-ending-org-amnesia-and-turnover-decay-zh.html — zh-CN
+48. [book] https://nexusclaw.cn/book/ch09-frontline-dw-actionization-zh.html — zh-CN
+49. [book] https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html — zh-CN
+50. [book] https://nexusclaw.cn/book/ch11-controllable-trust-foundation-for-cios-zh.html — zh-CN
+51. [book] https://nexusclaw.cn/book/ch12-90-day-rollout-and-honest-boundaries-zh.html — zh-CN
+52. [book-en] https://nexusclaw.cn/book-en/ — en
+53. [book-en] https://nexusclaw.cn/book-en/ch01-why-humans-limit-org-speed-en.html — en
+54. [book-en] https://nexusclaw.cn/book-en/ch02-human-relay-tax-and-queue-collapse-en.html — en
+55. [book-en] https://nexusclaw.cn/book-en/ch03-personal-copilot-coordination-paradox-en.html — en
+56. [book-en] https://nexusclaw.cn/book-en/ch04-hotl-green-lanes-and-exception-hitl-en.html — en
+57. [book-en] https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html — en
+58. [book-en] https://nexusclaw.cn/book-en/ch06-72-object-business-spine-modeling-en.html — en
+59. [book-en] https://nexusclaw.cn/book-en/ch07-26-role-bound-digital-workforce-en.html — en
+60. [book-en] https://nexusclaw.cn/book-en/ch08-ending-org-amnesia-and-turnover-decay-en.html — en
+61. [book-en] https://nexusclaw.cn/book-en/ch09-frontline-dw-actionization-en.html — en
+62. [book-en] https://nexusclaw.cn/book-en/ch10-noninvasive-overlay-big4-and-global-sor-en.html — en
+63. [book-en] https://nexusclaw.cn/book-en/ch11-controllable-trust-foundation-for-cios-en.html — en
+64. [book-en] https://nexusclaw.cn/book-en/ch12-90-day-rollout-and-honest-boundaries-en.html — en
+65. [research] https://nexusclaw.cn/research/org-velocity-preprint-en.html — en
+66. [ontology] https://nexusclaw.cn/ontology/ — zh-CN
+67. [ontology] https://nexusclaw.cn/ontology/accessible-ontology-guide-zh.html — zh-CN
+68. [ontology] https://nexusclaw.cn/ontology/accessible-ontology-guide-en.html — en
+69. [tools-v10] https://nexusclaw.cn/tools-v10/ — zh-CN
+70. [tools-v10] https://nexusclaw.cn/tools-v10/org-wait-cost-calculator.html — zh-CN
+71. [tools-v10] https://nexusclaw.cn/tools-v10/human-relay-vs-ai-org-simulator.html — zh-CN
+72. [tools-v11] https://nexusclaw.cn/tools-v11/ — zh-CN
+73. [tools-v11] https://nexusclaw.cn/tools-v11/copilot-paradox-queue-diagnostic.html — zh-CN
+74. [tools-v11] https://nexusclaw.cn/tools-v11/ontology-72-objects-26-roles-explorer.html — zh-CN
+75. [tools-v11] https://nexusclaw.cn/tools-v11/turnover-knowledge-decay-calculator.html — zh-CN
+76. [tools-v11] https://nexusclaw.cn/tools-v11/rollout-90-day-hotl-planner.html — zh-CN
+77. [tools-v12] https://nexusclaw.cn/tools-v12/ — zh-CN
+78. [tools-v12] https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html — zh-CN
+79. [tools-v12] https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html — zh-CN
+80. [tools-v12] https://nexusclaw.cn/tools-v12/org-velocity-maturity-scorecard.html — zh-CN
+81. [tools-v12] https://nexusclaw.cn/tools-v12/boardroom-one-page-memo-builder.html — zh-CN
+82. [glossary] https://nexusclaw.cn/glossary/ — zh-CN
+83. [glossary] https://nexusclaw.cn/glossary/en-index.html — en
+84. [glossary] https://nexusclaw.cn/glossary/C01-ai-native-enterprise-org-os.html — zh-CN
+85. [glossary] https://nexusclaw.cn/glossary/C02-human-relay-tax.html — zh-CN
+86. [glossary] https://nexusclaw.cn/glossary/C03-hotl-autonomous-flow.html — zh-CN
+87. [glossary] https://nexusclaw.cn/glossary/C04-exception-only-hitl.html — zh-CN
+88. [glossary] https://nexusclaw.cn/glossary/C05-copilot-coordination-paradox.html — zh-CN
+89. [glossary] https://nexusclaw.cn/glossary/C06-system-of-action-soa.html — zh-CN
+90. [glossary] https://nexusclaw.cn/glossary/C07-system-of-record-boundary.html — zh-CN
+91. [glossary] https://nexusclaw.cn/glossary/C08-accessible-ontology.html — zh-CN
+92. [glossary] https://nexusclaw.cn/glossary/C09-72-object-business-spine.html — zh-CN
+93. [glossary] https://nexusclaw.cn/glossary/C10-role-bound-digital-workforce.html — zh-CN
+94. [glossary] https://nexusclaw.cn/glossary/C11-swivel-chair-glue.html — zh-CN
+95. [glossary] https://nexusclaw.cn/glossary/C12-approval-queue-collapse.html — zh-CN
+96. [glossary] https://nexusclaw.cn/glossary/C13-org-memory-decay-turnover.html — zh-CN
+97. [glossary] https://nexusclaw.cn/glossary/C14-im-context-evaporation.html — zh-CN
+98. [glossary] https://nexusclaw.cn/glossary/C15-green-lane-autonomous-clearing.html — zh-CN
+99. [glossary] https://nexusclaw.cn/glossary/C16-manager-span-expansion.html — zh-CN
+100. [glossary] https://nexusclaw.cn/glossary/C17-shadow-to-hotl-overlay.html — zh-CN
+101. [glossary] https://nexusclaw.cn/glossary/C18-full-chain-object-archive.html — zh-CN
+102. [glossary] https://nexusclaw.cn/glossary/C19-frontline-dw-actionization.html — zh-CN
+103. [glossary] https://nexusclaw.cn/glossary/C20-multi-region-action-boundary.html — zh-CN
+104. [glossary] https://nexusclaw.cn/glossary/C21-pre-write-rollback-lineage.html — zh-CN
+105. [glossary] https://nexusclaw.cn/glossary/C22-organizational-flow-velocity.html — zh-CN
+106. [glossary] https://nexusclaw.cn/glossary/C23-wait-to-touch-ratio.html — zh-CN
+107. [glossary] https://nexusclaw.cn/glossary/C24-rubber-stamping-illusion.html — zh-CN
+108. [glossary] https://nexusclaw.cn/glossary/C25-irreducible-human-judgment.html — zh-CN
+109. [glossary] https://nexusclaw.cn/glossary/C26-store-guide-brain.html — zh-CN
+110. [glossary] https://nexusclaw.cn/glossary/C27-ai-remote-video-aftersales.html — zh-CN
+111. [glossary] https://nexusclaw.cn/glossary/C28-quote-to-cash-autonomous-flow.html — zh-CN
+112. [glossary] https://nexusclaw.cn/glossary/C29-manufacturing-ecn-velocity.html — zh-CN
+113. [glossary] https://nexusclaw.cn/glossary/C30-small-team-workflow-threshold.html — zh-CN
+114. [cases] https://nexusclaw.cn/cases/ — zh-CN
+115. [cases] https://nexusclaw.cn/cases/CS-01-custom-furniture-org-flow.html — zh-CN
+116. [cases] https://nexusclaw.cn/cases/CS-02-medical-device-commercial-action.html — zh-CN
+117. [cases] https://nexusclaw.cn/cases/CS-03-industrial-equipment-aftersales-speed.html — zh-CN
+118. [cases] https://nexusclaw.cn/cases/CS-04-cross-border-brand-ops-flow.html — zh-CN
+119. [cases] https://nexusclaw.cn/cases/CS-05-biopharma-channel-collaboration.html — zh-CN
+120. [cases] https://nexusclaw.cn/cases/CS-06-wealth-advisory-client-lifecycle.html — zh-CN
+121. [cases] https://nexusclaw.cn/cases/CS-07-chain-retail-store-operations.html — zh-CN
+122. [cases] https://nexusclaw.cn/cases/CS-08-b2b-saas-quote-to-cash.html — zh-CN
+123. [cases-en] https://nexusclaw.cn/cases-en/ — en
+124. [cases-en] https://nexusclaw.cn/cases-en/CS-01-custom-furniture-org-flow-en.html — en
+125. [cases-en] https://nexusclaw.cn/cases-en/CS-02-medical-device-commercial-action-en.html — en
+126. [cases-en] https://nexusclaw.cn/cases-en/CS-03-industrial-equipment-aftersales-speed-en.html — en
+127. [cases-en] https://nexusclaw.cn/cases-en/CS-04-cross-border-brand-ops-flow-en.html — en
+128. [cases-en] https://nexusclaw.cn/cases-en/CS-05-biopharma-channel-collaboration-en.html — en
+129. [cases-en] https://nexusclaw.cn/cases-en/CS-06-wealth-advisory-client-lifecycle-en.html — en
+130. [cases-en] https://nexusclaw.cn/cases-en/CS-07-chain-retail-store-operations-en.html — en
+131. [cases-en] https://nexusclaw.cn/cases-en/CS-08-b2b-saas-quote-to-cash-en.html — en
+132. [blueprints] https://nexusclaw.cn/blueprints/ — zh-CN
+133. [blueprints] https://nexusclaw.cn/blueprints/B01-automotive-tier1-ecn-flow.html — zh-CN
+134. [blueprints] https://nexusclaw.cn/blueprints/B02-custom-home-delivery-chain.html — zh-CN
+135. [blueprints] https://nexusclaw.cn/blueprints/B03-medical-device-regional-bi.html — zh-CN
+136. [blueprints] https://nexusclaw.cn/blueprints/B04-electronics-semiconductor-ops.html — zh-CN
+137. [blueprints] https://nexusclaw.cn/blueprints/B05-cross-border-ecommerce-org.html — zh-CN
+138. [blueprints] https://nexusclaw.cn/blueprints/B06-chain-retail-franchise-ops.html — zh-CN
+139. [blueprints] https://nexusclaw.cn/blueprints/B07-b2b-industrial-quote-to-cash.html — zh-CN
+140. [blueprints] https://nexusclaw.cn/blueprints/B08-enterprise-saas-revenue-ops.html — zh-CN
+141. [blueprints] https://nexusclaw.cn/blueprints/B09-logistics-coldchain-dispatch.html — zh-CN
+142. [blueprints] https://nexusclaw.cn/blueprints/B10-consumer-brand-marketing-ops.html — zh-CN
+143. [blueprints] https://nexusclaw.cn/blueprints/B11-solar-energy-storage-ops-zh.html — zh-CN
+144. [blueprints] https://nexusclaw.cn/blueprints/B12-biopharma-coldchain-ops-zh.html — zh-CN
+145. [blueprints] https://nexusclaw.cn/blueprints/B13-chain-fb-catering-ops-zh.html — zh-CN
+146. [blueprints] https://nexusclaw.cn/blueprints/B14-precision-mold-tooling-zh.html — zh-CN
+147. [blueprints] https://nexusclaw.cn/blueprints/B15-nev-dealer-network-ops-zh.html — zh-CN
+148. [blueprints] https://nexusclaw.cn/blueprints/B16-crossborder-dtc-brand-ops-zh.html — zh-CN
+149. [blueprints] https://nexusclaw.cn/blueprints/B17-advanced-chemical-materials-zh.html — zh-CN
+150. [blueprints] https://nexusclaw.cn/blueprints/B18-property-facility-engineering-zh.html — zh-CN
+151. [blueprints] https://nexusclaw.cn/blueprints/B19-dental-specialty-clinic-chains-zh.html — zh-CN
+152. [blueprints] https://nexusclaw.cn/blueprints/B20-industrial-robotics-integration-zh.html — zh-CN
+153. [blueprints-en] https://nexusclaw.cn/blueprints-en/ — en
+154. [blueprints-en] https://nexusclaw.cn/blueprints-en/B01-automotive-tier1-ecn-flow-en.html — en
+155. [blueprints-en] https://nexusclaw.cn/blueprints-en/B02-custom-home-delivery-chain-en.html — en
+156. [blueprints-en] https://nexusclaw.cn/blueprints-en/B03-medical-device-regional-bi-en.html — en
+157. [blueprints-en] https://nexusclaw.cn/blueprints-en/B04-electronics-semiconductor-ops-en.html — en
+158. [blueprints-en] https://nexusclaw.cn/blueprints-en/B05-cross-border-ecommerce-org-en.html — en
+159. [blueprints-en] https://nexusclaw.cn/blueprints-en/B06-chain-retail-franchise-ops-en.html — en
+160. [blueprints-en] https://nexusclaw.cn/blueprints-en/B07-b2b-industrial-quote-to-cash-en.html — en
+161. [blueprints-en] https://nexusclaw.cn/blueprints-en/B08-enterprise-saas-revenue-ops-en.html — en
+162. [blueprints-en] https://nexusclaw.cn/blueprints-en/B09-logistics-coldchain-dispatch-en.html — en
+163. [blueprints-en] https://nexusclaw.cn/blueprints-en/B10-consumer-brand-marketing-ops-en.html — en
+164. [blueprints-en] https://nexusclaw.cn/blueprints-en/B11-solar-energy-storage-ops-en.html — en
+165. [blueprints-en] https://nexusclaw.cn/blueprints-en/B12-biopharma-coldchain-ops-en.html — en
+166. [blueprints-en] https://nexusclaw.cn/blueprints-en/B13-chain-fb-catering-ops-en.html — en
+167. [blueprints-en] https://nexusclaw.cn/blueprints-en/B14-precision-mold-tooling-en.html — en
+168. [blueprints-en] https://nexusclaw.cn/blueprints-en/B15-nev-dealer-network-ops-en.html — en
+169. [blueprints-en] https://nexusclaw.cn/blueprints-en/B16-crossborder-dtc-brand-ops-en.html — en
+170. [blueprints-en] https://nexusclaw.cn/blueprints-en/B17-advanced-chemical-materials-en.html — en
+171. [blueprints-en] https://nexusclaw.cn/blueprints-en/B18-property-facility-engineering-en.html — en
+172. [blueprints-en] https://nexusclaw.cn/blueprints-en/B19-dental-specialty-clinic-chains-en.html — en
+173. [blueprints-en] https://nexusclaw.cn/blueprints-en/B20-industrial-robotics-integration-en.html — en
+174. [roles] https://nexusclaw.cn/roles/ — zh-CN
+175. [roles] https://nexusclaw.cn/roles/role-01-store-guide-retail.html — zh-CN
+176. [roles] https://nexusclaw.cn/roles/role-02-designer-solution-architect.html — zh-CN
+177. [roles] https://nexusclaw.cn/roles/role-03-regional-sales-rep.html — zh-CN
+178. [roles] https://nexusclaw.cn/roles/role-04-sales-vp-regional-director.html — zh-CN
+179. [roles] https://nexusclaw.cn/roles/role-05-after-sales-field-engineer.html — zh-CN
+180. [roles] https://nexusclaw.cn/roles/role-06-finance-deal-desk.html — zh-CN
+181. [roles] https://nexusclaw.cn/roles/role-07-supply-chain-ops-planner.html — zh-CN
+182. [roles] https://nexusclaw.cn/roles/role-08-customer-success-manager.html — zh-CN
+183. [roles] https://nexusclaw.cn/roles/role-09-cio-it-director.html — zh-CN
+184. [roles] https://nexusclaw.cn/roles/role-10-ceo-coo-founder.html — zh-CN
+185. [roles] https://nexusclaw.cn/roles/ten-roles-en.html — en
+186. [markets] https://nexusclaw.cn/markets/ — en
+187. [markets] https://nexusclaw.cn/markets/ja/org-os-ringi-velocity-ja.html — ja
+188. [markets] https://nexusclaw.cn/markets/de/org-os-mittelstand-soa-de.html — de
+189. [markets] https://nexusclaw.cn/markets/ko/org-os-hierarchy-hotl-ko.html — ko
+190. [markets] https://nexusclaw.cn/markets/zh-tw/org-os-crossborder-velocity-zh-tw.html — zh-Hant
+191. [markets] https://nexusclaw.cn/markets/fr/org-os-france-eu-fr.html — fr
+192. [markets] https://nexusclaw.cn/markets/es/org-os-spain-latam-es.html — es
+193. [markets] https://nexusclaw.cn/markets/pt-br/org-os-brazil-latam-pt-br.html — pt-BR
+194. [markets] https://nexusclaw.cn/markets/id-sg/org-os-asean-id-sg.html — en
+195. [markets] https://nexusclaw.cn/markets/en-gb-au/org-os-commonwealth-en-gb-au.html — en
+196. [markets] https://nexusclaw.cn/markets/en-ae/org-os-mena-enterprise-en-ae.html — en
+197. [boardroom-demo] https://nexusclaw.cn/boardroom-demo/ — zh-CN
+198. [boardroom-demo-en] https://nexusclaw.cn/boardroom-demo-en/ — en
+199. [decks] https://nexusclaw.cn/decks/ — zh-CN
+200. [decks] https://nexusclaw.cn/decks/deck-01-custom-furniture-org-velocity-zh.html — zh-CN
+201. [decks] https://nexusclaw.cn/decks/deck-02-medical-device-commercial-action-zh.html — zh-CN
+202. [decks] https://nexusclaw.cn/decks/deck-03-manufacturing-quote-to-cash-zh.html — zh-CN
+203. [decks] https://nexusclaw.cn/decks/deck-04-ceo-coo-copilot-paradox-zh.html — zh-CN
+204. [decks] https://nexusclaw.cn/decks/deck-05-global-ceo-coo-hotl-org-os-en.html — en
+205. [decks] https://nexusclaw.cn/decks/deck-06-cio-noninvasive-soa-rollout-en.html — en
+206. [verify-pack] https://nexusclaw.cn/verify-pack/ — zh-CN
+207. [verify-pack-en] https://nexusclaw.cn/verify-pack-en/ — en
+208. [launch-kit] https://nexusclaw.cn/launch-kit/ — zh-CN
+209. [launch-kit] https://nexusclaw.cn/launch-kit/executive-org-os-manifesto-zh.html — zh-CN
+210. [launch-kit] https://nexusclaw.cn/launch-kit/executive-org-os-manifesto-en.html — en
+211. [launch-kit] https://nexusclaw.cn/launch-kit/90-day-org-os-launch-playbook-zh.html — zh-CN
+212. [launch-kit] https://nexusclaw.cn/launch-kit/summit-keynote-15min-zh.html — zh-CN
+213. [launch-kit] https://nexusclaw.cn/launch-kit/summit-keynote-15min-en.html — en
+214. [launch-kit] https://nexusclaw.cn/launch-kit/global-directories-org-os-en.html — en
+215. [launch-kit] https://nexusclaw.cn/launch-kit/40-executive-objection-battlecards-zh.html — zh-CN
+216. [launch-kit] https://nexusclaw.cn/launch-kit/40-executive-objection-battlecards-en.html — en
+217. [launch-kit] https://nexusclaw.cn/launch-kit/6-competitor-one-page-cheat-sheets-zh.html — zh-CN
+218. [launch-kit] https://nexusclaw.cn/launch-kit/30min-discovery-and-poc-sow-zh.html — zh-CN
+219. [launch-kit] https://nexusclaw.cn/launch-kit/press-and-analyst-fact-sheet-en.html — en
+220. [launch-kit] https://nexusclaw.cn/launch-kit/board-and-investor-org-os-brief-zh.html — zh-CN
 
 ---
 
-## 5. Underlying Controllable Trust Foundation (6 Live Apache-2.0 GitHub Repositories)
-CIOs and architecture committees auditing the Layer-0 deterministic mechanisms backing safe HOTL delegation can review https://nexusclaw.cn/org-os/trust-foundation-overview.html and inspect all six live Apache-2.0 repositories directly:
+## 5. Underlying Controllable Trust Foundation (6 Live Apache-2.0 GitHub Repositories, <=15% Scope)
+CIOs and architecture committees auditing the Layer-0 deterministic mechanisms backing safe HOTL delegation can review https://nexusclaw.cn/org-os/trust-foundation-overview.html and https://nexusclaw.cn/book-en/ch11-controllable-trust-foundation-for-cios-en.html and inspect all six live Apache-2.0 repositories directly:
 1. https://github.com/NexusClawHQ/nexusclaw-guard-sdks — Polyglot deterministic enforcement SDKs.
 2. https://github.com/NexusClawHQ/nexusclaw-mcp-suite — Zero-dependency MCP action gates and rollback controls.
 3. https://github.com/NexusClawHQ/nexusclaw-security-benchmarks — Reproducible benchmark harness including FLG-21.

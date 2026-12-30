@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>B11: Solar &amp; Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change &amp; Grid-Commissioning Relays | NexusClaw</title>
+  <meta name="description" content="This industry speed blueprint shows utility-scale battery energy storage (BESS) and commercial solar EPC integrators how to deploy the NexusClaw AI-Native Enterpr...">
+  <link rel="canonical" href="https://nexusclaw.cn/blueprints-en/B11-solar-energy-storage-ops-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="B11: Solar &amp; Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change &amp; Grid-Commissioning Relays | NexusClaw">
+  <meta property="og:description" content="This industry speed blueprint shows utility-scale battery energy storage (BESS) and commercial solar EPC integrators how to deploy the NexusClaw AI-Native Enterpr...">
+  <meta property="og:url" content="https://nexusclaw.cn/blueprints-en/B11-solar-energy-storage-ops-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "B11: Solar & Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change & Grid-Commissioning Relays",
+      "description": "This industry speed blueprint shows utility-scale battery energy storage (BESS) and commercial solar EPC integrators how to deploy the NexusClaw AI-Native Enterpr...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/blueprints-en/B11-solar-energy-storage-ops-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "20 Industry Org-Speed Blueprints (EN)",
+          "item": "https://nexusclaw.cn/blueprints-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "B11: Solar & Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change & Grid-Commissioning Relays",
+          "item": "https://nexusclaw.cn/blueprints-en/B11-solar-energy-storage-ops-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html" aria-current="page">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../blueprints-en/index.html">20 Industry Org-Speed Blueprints (EN)</a></li>
+        <li aria-current="page">B11: Solar &amp; Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change &amp; Grid-Commissioning Relays</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (5)</div>
+      <ol class="toc-list">
+        <li><a href="#1-industry-human-relay-bottleneck-why-a-50mwh-storage-project-stalls-between-bid-costing-and-grid-handover">1. Industry Human-Relay Bottleneck: Why a 50MWh Storage Project Stalls Between Bid Costing and Grid Handover</a></li>
+        <li><a href="#2-soa-object-spine-hotl-flow-vs-legacy-oa-personal-copilots">2. SoA Object Spine + HOTL Flow vs. Legacy OA &amp; Personal Copilots</a></li>
+        <li><a href="#3-common-deployment-pitfalls-engineering-mitigations">3. Common Deployment Pitfalls &amp; Engineering Mitigations</a></li>
+        <li><a href="#4-irreducible-human-owned-judgments-honest-applicability-boundaries">4. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries</a></li>
+        <li><a href="#5-controllable-trust-foundation-why-executives-safely-retire-serial-queues">5. Controllable Trust Foundation: Why Executives Safely Retire Serial Queues</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="b11-solar-battery-energy-storage-bess-integration-eliminating-serial-bid-bom-change-grid-commissioning-relays">B11: Solar &amp; Battery Energy Storage (BESS) Integration - Eliminating Serial Bid, BOM Change &amp; Grid-Commissioning Relays</h1>
+<p>This industry speed blueprint shows utility-scale battery energy storage (BESS) and commercial solar EPC integrators how to deploy the NexusClaw AI-Native Enterprise Organizational Operating System (<code>72+</code> business objects as nouns and <code>26+</code> role-bound digital employees as verbs) to transform four-stage serial relays across technical bidding, procurement costing, legal review, and field grid commissioning into 24x7 concurrent HOTL autonomous flows. Overlaying existing PLM, ERP, WMS, and project IM rooms without replacing core systems frees engineering VPs and project directors from routine auxiliary BOM approvals and document chases while keeping thermal safety, grid-code compliance, and liquidated-damages commitments strictly human-owned.</p>
+<blockquote>
+<p><strong>Blueprint Scope</strong>: Utility Solar EPC &amp; Battery Energy Storage System Integrators (Desensitized Reference Architecture) | <strong>Core SoA Objects</strong>: <code>SolarBidPackage</code>, <code>BessBomChange</code>, <code>GridCommissionPack</code>, <code>SiteAcceptanceRecord</code> | <strong>Overlay Systems</strong>: PLM, ERP (SAP/Kingdee), WMS, Project IM | <strong>Objective</strong>: Replace serial spreadsheet bidding, chat-buried BOM revisions, and commissioning documentation scrambles with concurrent HOTL green-lane execution.</p>
+</blockquote>
+<h2 id="1-industry-human-relay-bottleneck-why-a-50mwh-storage-project-stalls-between-bid-costing-and-grid-handover">1. Industry Human-Relay Bottleneck: Why a 50MWh Storage Project Stalls Between Bid Costing and Grid Handover <a class="heading-anchor" href="#1-industry-human-relay-bottleneck-why-a-50mwh-storage-project-stalls-between-bid-costing-and-grid-handover" aria-label="1. Industry Human-Relay Bottleneck: Why a 50MWh Storage Project Stalls Between Bid Costing and Grid Handover">#</a></h2>
+<p>Profit leakage in solar and BESS integration rarely stems from battery-cell unit cost alone. Across multi-discipline EPC deliveries, human engineers and project managers remain trapped as manual routers bridging design, supply chain, legal, and field commissioning:</p>
+<ol>
+<li><strong>Four-stage serial bid costing misses tight tender deadlines</strong>: After pre-sales receives an owner RFP, electrical engineers calculate single-line diagrams and thermal layouts in local CAD, email spreadsheets to procurement for inverter, PCS, EMS, and enclosure quotes, wait for commercial finance to compute project margin, and push the dossier through a 4-tier serial OA approval tree. When an owner tweaks C-rate or interconnection voltage mid-bid, the entire relay restarts from hop one, consuming over 90% of bid preparation time in inbox queues.</li>
+<li><strong>Site BOM changes drift out of sync with in-transit shipments</strong>: During civil works and container rigging, minor cable-length adjustments, fire-suppression brackets, or telemetry gateway tweaks occur constantly. Site managers post updates inside 200-person project chat groups; R&amp;D edits drawings without updating ERP in-transit purchase orders or regional project warehouses. Containers arrive on site missing updated auxiliary parts, delaying energization and triggering owner liquidated damages.</li>
+<li><strong>Personal Copilot bid narratives clog chief-engineer reviews</strong>: Pre-sales and field engineers increasingly rely on standalone personal chatbots to draft technical deviation tables and commissioning reports rapidly. Because those drafts lack live links to current cell thermal-runaway certificates, real ERP lead times, and updated tariff models, chief engineers spend extra hours auditing every figure against source systems - a textbook <strong>MIT/DORA Personal Copilot Coordination Paradox</strong>.</li>
+</ol>
+<h2 id="2-soa-object-spine-hotl-flow-vs-legacy-oa-personal-copilots">2. SoA Object Spine + HOTL Flow vs. Legacy OA &amp; Personal Copilots <a class="heading-anchor" href="#2-soa-object-spine-hotl-flow-vs-legacy-oa-personal-copilots" aria-label="2. SoA Object Spine + HOTL Flow vs. Legacy OA &amp; Personal Copilots">#</a></h2>
+<p>Aligned with global AI-native operational benchmarks such as <strong>Klarna</strong>, <strong>Ramp</strong>, and <strong>Sierra</strong> (HOTL-first green lanes plus exception-only HITL) and <strong>Palantir&#39;s</strong> System of Action (SoA) / Accessible Ontology model, NexusClaw overlays existing PLM, ERP, WMS, and messaging platforms (bridging the autonomous execution whitespace between Feishu, DingTalk, Weaver, Kingdee, and SAP) so <code>SolarBidPackage</code>, <code>BessBomChange</code>, and <code>GridCommissionPack</code> coordinate work concurrently around version-locked enterprise nouns.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Comparison Dimension</th><th class="align-left">Legacy OA + Project Chat + Excel</th><th class="align-left">Siloed Personal Copilot</th><th class="align-left">NexusClaw SoA Object Spine + HOTL Digital Employees</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Solar/BESS Bid Costing</strong></td><td class="align-left">Serial pre-sales -&gt; engineering -&gt; procurement -&gt; commercial spreadsheets; any spec tweak restarts the loop</td><td class="align-left">Drafts proposal text quickly while parameters drift from live procurement lead times</td><td class="align-left"><code>SolarBidPackage</code> triggers electrical config, ERP lead-time, and margin workers in parallel; standard configurations clear via green lane</td></tr>
+<tr><td class="align-left"><strong>Field BOM &amp; Revision Sync</strong></td><td class="align-left">Chat screenshots announce changes while warehouse and site work off stale revisions</td><td class="align-left">Cannot reconcile ERP in-transit POs or site receiving picklists</td><td class="align-left"><code>BessBomChange</code> evaluates in-transit stock and impact scope automatically; non-safety auxiliary swaps push live picklist updates</td></tr>
+<tr><td class="align-left"><strong>Multi-Tier Sign-Off Velocity</strong></td><td class="align-left">Routine technical clarifications and auxiliary swaps traverse the same 3-to-5-tier OA queue</td><td class="align-left">Longer AI-written memos inflate manager review workload with zero queue removal</td><td class="align-left">Within-margin standard bids and Tier-C swaps auto-clear via HOTL green lane; only pricing-floor and grid-code exceptions escalate</td></tr>
+<tr><td class="align-left"><strong>Grid-Commissioning Archive</strong></td><td class="align-left">End-of-project scramble chasing 8 subcontractors for FAT/SAT test records</td><td class="align-left">Static document Q&amp;A cannot track missing certificates or sign-off state</td><td class="align-left"><code>GridCommissionPack</code> continuously captures FAT/SAT records, serial plates, and site photos with zero amnesia across staff rotations</td></tr>
+</tbody></table></div>
+<p>Below is a desensitized YAML HOTL routing contract for <code>BessBomChange</code>, separating routine auxiliary part substitutions from battery thermal-safety, grid-code certification, and project-margin escalations:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">policy_id: &quot;solar-bess-bom-change-hotl-v2&quot;
+object_type: &quot;BessBomChange&quot;
+overlay_systems: [&quot;PLM_Engineering&quot;, &quot;Kingdee_or_SAP_ERP&quot;, &quot;WMS_ProjectSite&quot;, &quot;IM_ProjectRoom&quot;]
+concurrent_digital_workers:
+  - &quot;bom_electrical_spec_checker&quot;
+  - &quot;erp_stock_and_leadtime_evaluator&quot;
+  - &quot;project_margin_delta_calculator&quot;
+
+hotl_green_lane:
+  component_tier: &quot;TIER_C_AUXILIARY_CABLE_BRACKET_OR_SENSOR&quot;
+  impacts_battery_thermal_safety: false
+  impacts_grid_code_certification: false
+  cost_delta_pct_max: 1.2
+  schedule_slip_days_max: 0
+  auto_sync_erp_and_site_picklist: true
+
+hitl_mandatory_escalations:
+  - code: &quot;EX_THERMAL_SAFETY_OR_GRID_CERT&quot;
+    condition: &quot;change.impacts_battery_thermal_safety == true || change.impacts_grid_code_certification == true&quot;
+    route_to: [&quot;chief_electrical_engineer&quot;, &quot;ehs_safety_director&quot;]
+    require_dual_signoff: true
+    freeze_site_installation: true
+
+  - code: &quot;EX_MARGIN_OR_MILESTONE_SLIP&quot;
+    condition: &quot;impact.cost_delta_pct &gt; 1.2 || impact.schedule_slip_days &gt; 0&quot;
+    route_to: &quot;epc_project_director&quot;
+    sla_minutes: 120</code></pre></div>
+<p>In the public reproducible synthetic benchmark <strong><code>FLG-21</code> (<code>seed=2026122911</code>, <code>5,000</code> workflows x <code>3</code> operating models; synthetic discrete-event simulation rather than live EPC plant telemetry)</strong>, legacy human-relay OA + chat posted a <code>142.20 h</code> median cycle time (<code>95.25%</code> wait, <code>56.24%</code> context loss) and personal Copilot silos slowed Track <code>O4</code> multi-role delivery by <code>+22.5%</code> (<code>95.07 h -&gt; 116.47 h</code>). NexusClaw Org OS compressed median latency to <code>1.46 h</code> (<code>97.41x</code>), reduced wait time by <code>-97.28%</code>, cut context loss to <code>0.26%</code> (<code>0.00%</code> internal chat loss), lowered manager approvals by <code>-88.09%</code>, and lifted conservative manager span to <code>4.00x</code>. Complementing this in <strong><code>FLG-22</code> (<code>seed=2026123022</code>, <code>6,000</code> multi-tier approval requests)</strong>, personal Copilot surges (<code>1.35x</code> volume) pushed rubber-stamping errors to <code>17.42%</code> (<code>27.27%</code> at Tier 5), whereas NexusClaw HOTL green-lane execution auto-cleared <code>85.60%</code> of compliant requests (<code>9.34 min</code> median), cut mean approval time by <code>96.56%</code> (<code>94.59 h -&gt; 3.25 h</code>), and maintained <code>100.00%</code> escalation compliance on all <code>797</code> (<code>13.28%</code>) irreducible human-judgment requests.</p>
+<h2 id="3-common-deployment-pitfalls-engineering-mitigations">3. Common Deployment Pitfalls &amp; Engineering Mitigations <a class="heading-anchor" href="#3-common-deployment-pitfalls-engineering-mitigations" aria-label="3. Common Deployment Pitfalls &amp; Engineering Mitigations">#</a></h2>
+<ol>
+<li><strong>Unmapped EPC drawing revisions versus ERP item master codes</strong>: Engineering PDF single-line revisions frequently use naming conventions that diverge from ERP container BOM SKUs, causing false shortage flags. Mitigation: enforce a mandatory <code>DrawingRev -&gt; ErpSkuMapping</code> contract at the object adapter layer, pausing any unmapped item for process-engineering reconciliation prior to automated picklist updates.</li>
+<li><strong>Low-bandwidth remote substation sites where subcontractors reject complex ERP forms</strong>: Asking field installation crews to fill multi-tab web portals fails immediately. Mitigation: adapt the object-archiving and remote-visual capture loop proven in the desensitized <strong>Leading Custom Home Furnishing Enterprise</strong> production prototype, letting crews post voice notes and nameplate photos in existing IM rooms while role-bound digital employees extract structured attributes into <code>GridCommissionPack</code>.</li>
+<li><strong>Static reference pricing ignoring lithium-carbonate and cell spot volatility</strong>: Automated quoting that pulls 30-day-old reference prices locks in underwater contracts. Mitigation: bind <code>SolarBidPackage</code> strictly to a 7-day procurement base-price view and FX lock window; expired base costs automatically block the green lane and alert the procurement director.</li>
+</ol>
+<h2 id="4-irreducible-human-owned-judgments-honest-applicability-boundaries">4. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries <a class="heading-anchor" href="#4-irreducible-human-owned-judgments-honest-applicability-boundaries" aria-label="4. Irreducible Human-Owned Judgments &amp; Honest Applicability Boundaries">#</a></h2>
+<p>Five high-stakes decisions in solar and BESS integration remain permanently human-owned, with digital employees restricted to compiling verified one-page dossiers: engineering changes affecting battery thermal-runaway mitigation, fire suppression, high-voltage protection, or utility grid-code certification; bid pricing below corporate gross-margin floors, extended warranty guarantees, or uncapped liquidated-damages caps; senior owner commercial negotiations and claim settlements; cross-project allocation trade-offs when multiple sites compete for identical cell batches or commissioning slots; and field stop-work orders triggered by EHS safety hazards.</p>
+<p><strong>Honest Applicability Boundary</strong>: Small distributed rooftop installers with <strong>fewer than <code>25</code> staff</strong>, delivering under ten straightforward projects per year, or teams seeking a <strong><code>1-2</code> week proof-of-concept</strong> tender Q&amp;A bot should adopt <strong>Dify</strong>, <strong>Coze</strong>, or <strong>n8n</strong> directly instead of deploying an enterprise organizational operating system.</p>
+<h2 id="5-controllable-trust-foundation-why-executives-safely-retire-serial-queues">5. Controllable Trust Foundation: Why Executives Safely Retire Serial Queues <a class="heading-anchor" href="#5-controllable-trust-foundation-why-executives-safely-retire-serial-queues" aria-label="5. Controllable Trust Foundation: Why Executives Safely Retire Serial Queues">#</a></h2>
+<p>Solar and storage bids contain sensitive cell procurement floors, proprietary BMS/EMS control parameters, and owner substation layouts. NexusClaw provides project-tenant access isolation, pre-model commercial price protection, reversible ERP pre-write snapshots, and traceable execution logs strictly as a lightweight supporting foundation (<code>&lt;= 15%</code> focus) so engineering VPs and delivery directors can safely retire routine serial approval gates without losing governance.</p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./B10-consumer-brand-marketing-ops-en.html">&larr; B10: Consumer Brands &amp; Cha</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Back to All 20 Blueprints</a></div>
+      <a class="btn btn-primary" href="./B12-biopharma-coldchain-ops-en.html">B12: Biopharma Cold-Chain  &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

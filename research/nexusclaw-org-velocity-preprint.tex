@@ -1,0 +1,375 @@
+\documentclass[11pt,twocolumn]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{\textbf{Humans as the Rate-Limiting Step: Quantifying the Personal Copilot Coordination Paradox and Human-on-the-Loop (HOTL) Enterprise Organizational Operating Systems Across 101,400 Discrete-Event Simulations}}
+
+\author{
+  NexusClaw Architecture and Organizational Systems Team\\
+  \texttt{https://nexusclaw.cn} \quad|\quad \texttt{https://nexusclawhq.github.io}\\
+  \small Open Apache-2.0 Research Artifacts: \texttt{https://github.com/NexusClawHQ}
+}
+
+\date{December 30, 2026 \quad (Technical Preprint v1.0.0)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Enterprise deployments of generative AI frequently accelerate individual content drafting while leaving end-to-end organizational delivery speed largely unchanged or even degraded---a structural discrepancy we formalize as the \emph{Personal Copilot Coordination Paradox}. Drawing on queueing theory, constraints analysis, and empirical enterprise workflow topologies, we demonstrate that across multi-department commercial organizations, 89\%--99\% of end-to-end cycle time consists of inter-role waiting, meeting-block deferral, off-hours calendar dilation, multi-tier approval queues, employee-turnover context reconstruction, passive cloud data warehouse lag, and cross-company specification rework rather than local human typing time. To evaluate architectural remedies systematically, we introduce the \textbf{NexusClaw AI-Native Enterprise Organizational Operating System}, anchored by an \textbf{Accessible Enterprise Ontology} (\textbf{72} canonical business objects across \textbf{9} domains, \textbf{26} role-bound digital employees exposing \textbf{113} typed verbs, and \textbf{161} industry workflow templates) mounted as a non-invasive \emph{System of Action (SoA)} overlay atop existing ERP, CRM, OA, IM, and cloud data warehouse systems, operating under a \emph{Human-on-the-Loop (HOTL)} green-lane plus exception-only \emph{Human-in-the-Loop (HITL)} governance model. We evaluate this architecture across the \textbf{FLG-21..25 Organizational Velocity Benchmark Pentad}, comprising \textbf{33,800} deterministic synthetic workflow cases across \textbf{22} operational tracks evaluated over \textbf{3} operating models each (\textbf{101,400} total simulations) and verified via \textbf{276,754} \texttt{node:sqlite} ledger rows containing \textbf{113,204} SHA-256 hash-chained lineage entries (\textbf{0} broken links). Across stable resource pools ($\max \rho \le 0.9168 < 1$), personal Copilots widen median cycle time by $+22.51\%$ in fragmented cross-team drafting (FLG-21 Track O4) and worsen median multi-tier approval lead time by $+69.67\%$ under a $1.35\times$ draft surge (FLG-22), whereas HOTL object-centric orchestration compresses median end-to-end workflow cycle time from $142.20\,\text{h}$ to $1.46\,\text{h}$ ($97.41\times$, FLG-21), collapses serial approval median lead time from $84.18\,\text{h}$ to $0.16\,\text{h}$ while expanding effective manager span-of-control by $3.80\times$ (FLG-22), lifts 36-month turnover context fidelity from $21.69\%$ to $95.17\%$ (FLG-23), accelerates cloud data warehouse time-to-action from $115.16\,\text{h}$ to $1.36\,\text{h}$ with $0.00\%$ cross-region leakage (FLG-24), and cuts cross-company dealer-factory-aftersales coordination from $119.58\,\text{h}$ to $0.73\,\text{h}$ while avoiding $62.88\%$ of physical service truck-rolls on remote-triage flows (FLG-25). We report all results strictly as deterministic synthetic simulations grounded in desensitized enterprise topologies, explicitly delimit the small-team ($<25$ staff) threshold where lightweight workflow builders (Dify, Coze, n8n) remain preferable, and audit \textbf{4,285} irreducible human-judgment boundary cases ($12.68\%$) achieving $100.00\%$ human escalation compliance ($0$ unauthorized autonomous closures).
+\end{abstract}
+
+\section{Introduction: Human Bottlenecks Versus Model Speed}
+\label{sec:intro}
+
+Over the past three years, commercial enterprises have achieved near-ubiquitous adoption of personal AI assistants for drafting documents, summarizing chat threads, and writing isolated code or SQL queries. Yet longitudinal industry telemetry continues to reveal a widening gap between local task speedup and organizational output velocity. Empirical software engineering research by the DORA team found that higher individual AI adoption often correlates with larger batch sizes and measurable pressure on delivery stability when downstream review pipelines remain unchanged \cite{dora2024accelerate}. Similarly, enterprise deployment studies conducted under MIT Project NANDA documented widespread individual tool usage alongside stubbornly limited end-to-end operational integration \cite{mit2025nanda}, echoing the classical IT productivity paradox described by Brynjolfsson \cite{brynjolfsson1993productivity}, in which localized automation yields negligible organizational throughput gains until complementary coordination structures are redesigned.
+
+From the perspective of the Theory of Constraints \cite{goldratt1984goal}, Conway's Law \cite{conway1968committees}, and flow-oriented organizational design \cite{brooks1975mythical,skelton2019team}, this outcome is mathematically expected. In mid-to-large commercial organizations (typically 50--5,000+ personnel operating across sales showrooms, engineering design desks, regional commercial teams, multi-tier approval committees, factories, external dealer networks, and field-service technicians), active human authoring rarely exceeds $1\%$--$10\%$ of total workflow elapsed time. The dominant rate-limiting step is the \emph{human coordination fabric}: asynchronous chat-group relays where context evaporates across handoffs, serial multi-level OA approval inboxes choked by calendar fragmentation and meeting blocks, multi-year customer memory lost during staff turnover, cold cloud data warehouses gated behind weekly BI analyst queues, and cross-company specification drift between dealers, OEM plants, and field technicians.
+
+\subsection{Architectural Positioning and Four Global Pillars}
+\label{sec:pillars}
+
+This paper evaluates an alternative systems paradigm: the \textbf{AI-Native Enterprise Organizational Operating System (Org-OS)}, instantiated in NexusClaw. Rather than treating enterprise AI as a personal chat sidebar or an isolated security proxy, an Org-OS restructures cross-role execution around four architectural pillars:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{HOTL-First Green-Lane Execution with Exception-Only HITL:} Grounded in supervisory control theory \cite{parasuraman2000model} and production patterns disclosed by Klarna \cite{klarna2024assistant}, Sierra \cite{sierra2025agentos}, and Ramp \cite{ramp2025policy}, bounded routine workflows execute autonomously along reversible policy-verified \emph{green lanes} ($85.60\%$--$86.72\%$ of volume across our approval and commercial-action benchmarks), reserving human executive attention exclusively for policy exceptions and irreducible judgment cases.
+  \item \textbf{System of Action (SoA) and Accessible Enterprise Ontology:} Extending the semantic-and-kinetic ontology pattern popularized by Palantir \cite{palantir2024ontology} into an open, standardized mid-to-large enterprise layer, NexusClaw replaces ephemeral chat threads with \textbf{72} versioned canonical business objects (\emph{nouns}) operated upon by \textbf{26} role-bound digital employees (\emph{verbs}) across \textbf{161} vertical workflow templates \cite{nexusclaw2026ontology}. Crucially, this SoA layer mounts \emph{non-invasively} over existing Systems of Record (ERP, CRM, OA, IM, MES, and cloud data warehouses) without requiring multi-year core system replacement.
+  \item \textbf{Resolving the Personal Copilot Coordination Paradox:} By coupling automated context capture, object-level state transitions, and green-lane clearing at the organizational topology layer, the Org-OS reduces queue arrival pressure on scarce human reviewers instead of amplifying it.
+  \item \textbf{Bridging the Enterprise Coordination Whitespace:} Existing enterprise productivity suites and Systems of Record (such as Feishu, DingTalk, Weaver OA, Kingdee ERP, Salesforce, and SAP) excel at messaging, document storage, and ledger accounting, yet leave multi-system state synchronization and cross-role action execution dependent on manual human glue. An ontology-backed Org-OS supplies the missing cross-system kinetic layer.
+\end{enumerate}
+
+Within this architecture, regional role-based access control (RBAC), field masking, pre-write rollback snapshots, and cryptographic audit trails serve strictly as the \emph{controllable enabling trust foundation} ($\le 15\%$ architectural scope; Section~\ref{sec:trust}) that allows chief executives and CIOs to delegate routine green-lane execution safely, rather than defining the primary product category.
+
+\subsection{Contributions}
+
+Our work makes four verifiable open-science contributions:
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+  \item \textbf{Formal Queueing Characterization:} We formulate the Personal Copilot Coordination Paradox using $M/M/c$ Erlang-C waiting bounds, Little's Law, calendar-dilation equations, and a longitudinal turnover context-decay model (Section~\ref{sec:theory}).
+  \item \textbf{Open Accessible Enterprise Ontology:} We synthesize the structural graph properties of the open Apache-2.0 $72 \times 26 \times 161$ ontology specification (\textbf{361} lifecycle states, \textbf{312} object dependency edges, \textbf{144} exception triggers, and \textbf{38} external SoR connector categories; Section~\ref{sec:ontology}).
+  \item \textbf{101,400-Simulation Empirical Pentad (\texttt{FLG-21..25}):} We consolidate five deterministic, zero-dependency Node.js 24 benchmarks spanning \textbf{33,800} synthetic workflow cases, \textbf{22} tracks, and \textbf{276,754} \texttt{node:sqlite} audit ledger rows with \textbf{113,204} verified SHA-256 lineage entries and \textbf{0} broken links (Section~\ref{sec:eval}).
+  \item \textbf{Explicit Scope and Human-Judgment Boundaries:} We audit \textbf{4,285} irreducible human-judgment cases ($12.68\%$, $100.00\%$ compliant human escalation) and explicitly define the $<25$-employee boundary where lightweight tools (Dify, Coze, n8n) outperform full Org-OS architectures (Section~\ref{sec:threats}).
+\end{itemize}
+
+\section{Formal Queueing Model of the Personal Copilot Coordination Paradox}
+\label{sec:theory}
+
+Consider a multi-department enterprise workflow traversing $K$ sequential organizational roles (for example, showroom intake, technical design, deal-desk pricing, multi-tier approval, factory scheduling, and field after-sales). Each role $k \in \{1,\dots,K\}$ is staffed by a finite pool of $c_k$ human specialists operating under business-hours calendar constraints (e.g., Monday--Friday, 09:00--17:00, representing an active duty cycle $\delta \approx 40/168 \approx 0.238$, further reduced by scheduled meeting blocks and PTO deferrals).
+
+\subsection{Wait-Dominated Cycle Decomposition}
+
+For any workflow instance traversing $K$ stages, total calendar cycle time $T_{\text{cycle}}$ decomposes into active work and four structural waiting components:
+\begin{equation}
+  T_{\text{cycle}} = \sum_{k=1}^{K} \Big( S_k + R_k + W_{q,k} + W_{\text{cal},k} + W_{\text{batch},k} \Big),
+  \label{eq:decomp}
+\end{equation}
+where $S_k$ is active cognitive or authoring service time at stage $k$, $R_k$ is rework service time induced by missing or inconsistent handoff context, $W_{q,k}$ is multi-server queueing contention waiting for an available human specialist, $W_{\text{cal},k}$ captures business-hours calendar dilation (nights, weekends, meeting blocks, and PTO deferrals), and $W_{\text{batch},k}$ captures scheduled batch lags (such as weekly BI report refreshes or periodic partner sync windows).
+
+Under Little's Law \cite{little1961proof}, expected work-in-process inventory at role $k$ satisfies $L_k = \lambda_k W_k$. Modeling active business-hours contention at role $k$ as an $M/M/c_k$ queue with arrival rate $\lambda_k$, per-server service rate $\mu_k = 1/\mathbb{E}[S_k]$, offered load $a_k = \lambda_k / \mu_k$, and server utilization $\rho_k = \lambda_k / (c_k \mu_k) < 1$, the Erlang-C delay probability \cite{erlang1917solution} is:
+\begin{equation}
+  C(c_k, a_k) = \frac{\dfrac{a_k^{c_k}}{c_k!(1-\rho_k)}}{\displaystyle\sum_{n=0}^{c_k-1}\frac{a_k^n}{n!} + \frac{a_k^{c_k}}{c_k!(1-\rho_k)}},
+  \label{eq:erlangc}
+\end{equation}
+yielding expected business-hours queueing wait:
+\begin{equation}
+  \mathbb{E}[W_{q,k}] = \frac{C(c_k, a_k)}{c_k \mu_k (1 - \rho_k)}.
+  \label{eq:waitq}
+\end{equation}
+For general inter-arrival and service distributions with squared coefficients of variation $c_a^2$ and $c_s^2$, Kingman's heavy-traffic approximation \cite{kingman1961single} confirms that $\mathbb{E}[W_{q,k}] \propto \frac{c_a^2 + c_s^2}{2}\frac{\rho_k}{1 - \rho_k}\mathbb{E}[S_k]$, exhibiting a convex vertical asymptote as $\rho_k \to 1^-$.
+
+\subsection{The Personal Copilot Coordination Paradox}
+
+Now introduce individual personal Copilots at upstream drafting roles without altering downstream human review topologies. A Copilot reduces local drafting time by a factor $\alpha \in (0, 1)$, so $S_{\text{draft}}' = \alpha S_{\text{draft}}$. However, lower authoring friction induces two well-documented side effects observed in enterprise telemetry: (i) an upstream submission volume surge $\gamma > 1$ (more drafts, longer proposals, and higher-frequency approval requests, $\lambda_{\text{rev}}' = \gamma \lambda_{\text{rev}}$), and (ii) increased verification overhead or context reconciliation $\beta \ge 1$ at downstream reviewers ($\mu_{\text{rev}}' = \mu_{\text{rev}} / \beta$).
+
+\begin{proposition}[Personal Copilot Coordination Paradox]
+\label{prop:paradox}
+Let downstream human reviewer utilization be $\rho = \lambda_{\text{rev}}/(c_{\text{rev}}\mu_{\text{rev}}) < 1$ under baseline operations, and let personal Copilot deployment induce drafting reduction $\Delta S_{\text{draft}} = (1-\alpha)\mathbb{E}[S_{\text{draft}}] > 0$ alongside downstream load amplification $\kappa = \gamma \beta > 1$ such that $\rho' = \kappa \rho < 1$. Whenever calendar-dilated queue growth exceeds local drafting savings,
+\begin{equation}
+  \Phi_{\text{cal}} \cdot \left( \frac{C(c_{\text{rev}}, \kappa a)}{c_{\text{rev}} \mu_{\text{rev}}' (1 - \kappa \rho)} - \frac{C(c_{\text{rev}}, a)}{c_{\text{rev}} \mu_{\text{rev}} (1 - \rho)} \right) > (1 - \alpha)\mathbb{E}[S_{\text{draft}}],
+  \label{eq:paradox}
+\end{equation}
+where $\Phi_{\text{cal}} \ge 1/\delta$ reflects business-hours and meeting-block amplification, deploying faster personal Copilots strictly \emph{increases} end-to-end organizational cycle time ($\mathbb{E}[T_{\text{cycle}}'] > \mathbb{E}[T_{\text{cycle}}]$) and reduces effective managerial span-of-control.
+\end{proposition}
+
+Equation~\eqref{eq:paradox} explains why both FLG-21 Track O4 ($-31.99\%$ local drafting hours paired with $+41.34\%$ queue contention and $+22.51\%$ worse median cycle time) and FLG-22 ($1.35\times$ Copilot submission surge producing $+69.67\%$ worse median approval lead time and $+6.70\,\text{pp}$ higher rubber-stamping error rates) confirm the paradox even while every server pool remains strictly stable ($\rho < 1$).
+
+\subsection{HOTL Green-Lane Resolution and Span-of-Control}
+
+By contrast, an HOTL Org-OS partitions incoming requests into a policy-bounded \emph{green lane} of share $(1 - p_{\text{exc}})$ executed continuously ($24 \times 7$, zero off-hours calendar dilation, pre-write rollback enabled) by ontology-bound digital employees, and an \emph{exception-only HITL lane} of share $p_{\text{exc}} \in [0.12, 0.15]$ routed with pre-assembled decision dossiers to human reviewers. Downstream human arrival load collapses to $\lambda_{\text{rev}}^{\text{HOTL}} = p_{\text{exc}} \lambda_{\text{rev}}$, driving utilization $\rho^{\text{HOTL}} = p_{\text{exc}} \rho \ll \rho$ and virtually eliminating both $W_{q,k}$ and fatigue-driven rubber-stamping.
+
+To avoid unrealistic claims of unbounded managerial leverage, we bound the \emph{effective manager span-of-control multiplier} $M_{\text{span}}$ by reserving an explicit non-automatable leadership floor $f_{\text{lead}} = 0.20$ ($20\%$ of managerial capacity dedicated to coaching, culture, strategic alignment, and stakeholder trust):
+\begin{equation}
+  M_{\text{span}} = \frac{1}{f_{\text{lead}} + (1 - f_{\text{lead}})\dfrac{H_{\text{mgr}}^{\text{HOTL}}}{H_{\text{mgr}}^{\text{base}}}},
+  \label{eq:span}
+\end{equation}
+which mathematically caps $M_{\text{span}} < 1/f_{\text{lead}} = 5.0\times$ even if routine approval hours fell to zero, producing conservative, defensible multipliers of $4.00\times$ (FLG-21) and $3.80\times$ (FLG-22).
+
+\subsection{Longitudinal Organizational Memory Decay Under Turnover}
+
+To model multi-year account and asset continuity (FLG-23), let $F(t) \in [0, 1]$ denote retained structured and operational context fidelity at month $t \in \{0,\dots,36\}$. Between turnover events, chat-based memory suffers monthly passive decay $\eta_{\text{chat}}$, and each employee turnover event $j$ at month $\tau_j$ applies an abrupt handover evaporation factor $\theta_{\text{arch}}$:
+\begin{equation}
+  F(t) = \exp(-\eta_{\text{arch}}\, t) \prod_{\tau_j \le t} \big(1 - \theta_{\text{arch}}\big),
+  \label{eq:decay}
+\end{equation}
+subject to an irreducible tacit-knowledge component $F_{\text{tacit}}$ \cite{nonaka1995knowledge} that cannot be fully digitized for executive-trust accounts. Anchoring live operational state in versioned business objects ($\eta_{\text{spine}} \approx 0$, $\theta_{\text{spine}} \ll \theta_{\text{chat}}$) preserves $95.17\%$ overall 36-month fidelity ($96.02\%$ structured fidelity) while explicitly requiring human warm-handoff introductions on all tacit-relationship accounts.
+
+\section{Accessible Enterprise Ontology ($72\times 26\times 161$) and Non-Invasive SoA Overlay}
+\label{sec:ontology}
+
+A recurring obstacle to enterprise Palantir-style ontology adoption is bespoke consulting cost and multi-quarter custom schema engineering. NexusClaw addresses this gap through an open, Apache-2.0 \textbf{Accessible Enterprise Ontology} \cite{nexusclaw2026ontology} separating \emph{business nouns} (stateful enterprise objects), \emph{digital verbs} (role-bound autonomous operators), and \emph{vertical workflows} (industry templates).
+
+\subsection{Structural Graph Metrics}
+
+Programmatic inspection of the canonical v1.0.0 schema artifacts confirms the following exact graph properties:
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+  \item \textbf{72 Canonical Business Objects (\texttt{OBJ-01..OBJ-72}):} Partitioned symmetrically across \textbf{9} operational domains (\textbf{8} objects per domain; Table~\ref{tab:ontology}), defining \textbf{361} typed lifecycle states and \textbf{312} directed cross-object dependency edges (\texttt{linkedObjects}).
+  \item \textbf{72/72 Reversible HOTL Green-Lane Rules \& 144 Exception Triggers:} Every single canonical object ($100.00\%$) specifies an explicit policy-bounded green-lane rule enforcing \texttt{reversibleWrite = true}, paired with \textbf{144} structured exception triggers of which \textbf{130} are explicitly designated \texttt{irreducibleHumanJudgment = true}.
+  \item \textbf{26 Role-Bound Digital Employees (\texttt{DW-01..DW-26}):} Bound to explicit object ownership and read scopes, exposing \textbf{113} typed operational verbs across \textbf{6} region-scoped roles (\texttt{scoped\_region}) and \textbf{20} enterprise-global roles (\texttt{enterprise\_global}), with a mean green-lane autonomy target of \textbf{88.62\%} (range $82\%$--$94\%$).
+  \item \textbf{161 Vertical Workflow Templates (\texttt{TPL-001..TPL-161}):} Covering \textbf{10} commercial industries ($15$--$18$ templates per vertical), led by Custom Home \& Furnishings ($18$), Medical Devices \& Healthcare ($17$), and Discrete \& Industrial Manufacturing ($17$), followed by Chain Retail ($16$), Cross-Border E-Commerce ($16$), B2B SaaS ($16$), Cold-Chain Logistics ($16$), Biopharma/IVD ($15$), Consumer Brand Distribution ($15$), and Wealth Advisory ($15$).
+  \item \textbf{38 External System-of-Record Connector Categories:} Non-invasive bidirectional connectors spanning \texttt{ERP}, \texttt{CRM}, \texttt{OA}, \texttt{IM}, \texttt{CloudDW}, \texttt{MES}, \texttt{WMS}, \texttt{TMS}, \texttt{POS}, \texttt{CAD/VR}, \texttt{VideoSupport}, \texttt{CPQ}, \texttt{CLM}, \texttt{FSM}, \texttt{SRM}, \texttt{HRIS}, \texttt{BillingEngine}, and \texttt{ObjectLedger}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Canonical 9-Domain Structure of the NexusClaw Accessible Enterprise Ontology (\textbf{72} Business Objects, \textbf{361} Lifecycle States, \textbf{312} Edges, \textbf{144} Exception Triggers).}
+\label{tab:ontology}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Domain Key} & \textbf{Operational Domain} & \textbf{Object IDs} \\
+\midrule
+\texttt{customer\_lead} & Customer \& Lead Capture & \texttt{OBJ-01..08} \\
+\texttt{design\_solution} & Design, Eng. \& Solution Arch. & \texttt{OBJ-09..16} \\
+\texttt{commercial\_order} & Commercial Quoting \& Orders & \texttt{OBJ-17..24} \\
+\texttt{fulfillment\_supply} & Fulfillment, Factory \& Supply & \texttt{OBJ-25..32} \\
+\texttt{field\_aftersales} & Field Service \& After-Sales & \texttt{OBJ-33..40} \\
+\texttt{finance\_dealdesk} & Finance, Credit \& Deal-Desk & \texttt{OBJ-41..48} \\
+\texttt{regional\_bi\_action} & Regional BI \& Actionable Intel & \texttt{OBJ-49..56} \\
+\texttt{org\_rules\_governance} & Org Rules, HOTL \& Governance & \texttt{OBJ-57..64} \\
+\texttt{partner\_channel\_ops} & Partner, Dealer \& Channel Ops & \texttt{OBJ-65..72} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Non-Invasive System-of-Action Overlay Topology}
+
+Rather than replacing legacy ERP, CRM, OA, or messaging platforms, NexusClaw mounts as an event-driven kinetic overlay above existing Systems of Record (including Feishu, DingTalk, Weaver OA, Kingdee ERP, Salesforce, SAP S/4HANA, and Alibaba Cloud Data Warehouse). Frontline events---such as a showroom floorplan intake at a \emph{Leading Custom Home Furnishing Enterprise} or a regional quota-drift signal at a \emph{Leading Medical Device Enterprise}---mutate versioned business objects, trigger policy-checked digital employee verbs, write back atomically with pre-write rollback snapshots, and escalate only out-of-policy or irreducible-judgment cases as pre-assembled decision dossiers inside existing executive messaging channels.
+
+\section{Empirical Evaluation Across the \texttt{FLG-21..25} Pentad}
+\label{sec:eval}
+
+To test Proposition~\ref{prop:paradox} and quantify HOTL System-of-Action performance across five distinct organizational bottlenecks, we executed the complete \textbf{FLG-21..25 Benchmark Pentad} \cite{nexusclaw2026flg21,nexusclaw2026flg22,nexusclaw2026flg23,nexusclaw2026flg24,nexusclaw2026flg25}.
+
+\subsection{Experimental Protocol and Verification Rigor}
+
+All five benchmarks execute in pure Node.js 24 with zero external runtime dependencies, deterministic seeded pseudorandom generation, and live \texttt{node:sqlite} (\texttt{DatabaseSync}) transactional lineage ledgers. Each workflow case is simulated across exactly three competing operating models (legacy human/BI/IM baseline, personal Copilot/portal/Text-to-SQL baseline, and NexusClaw AI-Native Org-OS), totaling \textbf{33,800} cases $\times$ \textbf{3} models = \textbf{101,400} deterministic simulations across \textbf{22} balanced operational tracks. Every discrete-event queueing benchmark enforces strict multi-server pool stability ($\max \rho < 1.0$) so that latency gains reflect realistic structural coordination dynamics rather than unstable queue explosions. Table~\ref{tab:pentad-overview} summarizes the Pentad scope, seeds, pool stability bounds, and cryptographic ledger verification counts.
+
+\begin{table*}[t]
+\centering
+\caption{Overview of the \textbf{FLG-21..25 Organizational Velocity Benchmark Pentad} (\textbf{101,400} Deterministic Synthetic Simulations, \textbf{276,754} \texttt{node:sqlite} Ledger Rows, \textbf{113,204} Verified SHA-256 Chain Entries, \textbf{0} Broken Links).}
+\label{tab:pentad-overview}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{ID} & \textbf{Organizational Bottleneck Domain} & \textbf{Seed} & \textbf{Tracks} & \textbf{Cases} & \textbf{Runs} & \textbf{$\max \rho$} & \textbf{SQLite Rows} & \textbf{SHA-256 Chain} \\
+\midrule
+FLG-21 & End-to-End Cross-Role Flow \& Copilot Paradox & 2026122911 & 5 & 5,000 & 15,000 & 0.9168 & 44,927 & 23,752 \\
+FLG-22 & Multi-Tier Approval Collapse \& Manager Span & 2026123022 & 5 & 6,000 & 18,000 & 0.8402 & 41,153 & 12,017 \\
+FLG-23 & 36-Month Turnover Memory Decay \& Continuity & 2026123023 & 4 & 4,800 & 14,400 & N/A$^\dagger$ & 59,511 & 34,789 \\
+FLG-24 & Frontline Cloud DW Actionization \& Multi-Region RBAC & 2026123024 & 4 & 9,000 & 27,000 & 0.7220 & 59,400 & 23,400$^\ddagger$ \\
+FLG-25 & Cross-Company Supply, Dealer \& Video After-Sales & 2026123025 & 4 & 9,000 & 27,000 & 0.5456 & 71,763 & 19,246 \\
+\midrule
+\textbf{Total} & \textbf{Complete Pentad (5 Benchmarks, 20 SQLite Tables)} & \textbf{5 Seeds} & \textbf{22} & \textbf{33,800} & \textbf{101,400} & \textbf{$\le 0.9168$} & \textbf{276,754} & \textbf{113,204 (0 brk)} \\
+\bottomrule
+\multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$FLG-23 is a 36-month discrete-month longitudinal turnover model (9,589 turnover events) audited via strict turnover monotonicity rather than $M/M/c$ utilization.} \\
+\multicolumn{9}{@{}l@{}}{\scriptsize $^\ddagger$FLG-24 combined chain comprises 18,000 \texttt{dw\_action\_lineage} entries plus 5,400 \texttt{rbac\_region\_audit} entries (0 broken links across both sub-chains).}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-Pentad Empirical Results Across All Five Benchmarks (All Metrics Verified Programmatically Against Source Result JSONs).}
+\label{tab:pentad-results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Primary Metric} & \textbf{Legacy Baseline} & \textbf{Copilot / Portal / SQL Baseline} & \textbf{NexusClaw AI-Native Org-OS} \\
+\midrule
+\multirow{4}{*}{FLG-21} & Median / Mean Cycle Time & 142.20 h / 140.81 h & 134.78 h / 125.36 h & \textbf{1.46 h} ($97.41\times$) / \textbf{5.08 h} ($27.74\times$) \\
+ & Human Wait Share / Context Loss & 95.25\% / 56.24\% & 95.80\% / 58.84\% & \textbf{71.98\%} / \textbf{0.26\%} \\
+ & Track O4 Median (Paradox Test) & 95.07 h & 116.47 h ($+22.51\%$ worse) & \textbf{1.72 h} \\
+ & Manager Load / Effective Span & 1,372.2 /1k ($1.00\times$) & $-10.65\%$ hrs ($0.92\times$) & \textbf{$-88.09\%$} load (\textbf{$4.00\times$} span) \\
+\midrule
+\multirow{4}{*}{FLG-22} & Median / Mean Approval Lead & 84.18 h / 94.59 h & 142.83 h / 155.84 h ($+69.67\%$ med) & \textbf{0.16 h} ($511.42\times$) / \textbf{3.25 h} ($29.07\times$) \\
+ & Tier-5 Serial Median Lead & 189.44 h ($7.52\times$ T1) & 315.49 h ($6.53\times$ T1) & \textbf{0.17 h} (flat across Tiers 1--5) \\
+ & Rubber-Stamp Error Rate & 10.72\% & 17.42\% ($+6.70\,\text{pp}$) & \textbf{0.42\%} ($85.60\%$ green-lane clear) \\
+ & Manager Approvals / Span & 2,671.5 /1k ($1.00\times$) & 3,606.5 /1k ($0.68\times$) & \textbf{$-94.50\%$} load (\textbf{$3.80\times$} span) \\
+\midrule
+\multirow{4}{*}{FLG-23} & 36-Month Context Fidelity & 21.69\% (IM Silos) & 46.61\% (Legacy CRM) & \textbf{95.17\%} overall (\textbf{96.02\%} struct.) \\
+ & Handover Stall / Turnover Event & 46.11 h & 28.78 h & \textbf{3.18 h} ($-93.11\%$ vs IM) \\
+ & New-Hire Ramp / Re-Explain & 61.70 d / 73.44\% & 42.46 d / 47.77\% & \textbf{7.89 d} ($7.82\times$) / \textbf{4.88\%} \\
+ & Manual Logging Tax / Est. Leakage & 144.06 h/yr / 14.82\% & 240.95 h/yr / 9.52\% & \textbf{23.47 h/yr} / \textbf{1.73\%} ($-88.31\%$) \\
+\midrule
+\multirow{4}{*}{FLG-24} & Median / Mean Time-to-Action & 115.16 h / 112.54 h & 44.50 h / 51.39 h (Text-to-SQL) & \textbf{1.36 h} ($-98.82\%$) / \textbf{3.86 h} ($-96.57\%$) \\
+ & Missed Commercial Window & 80.34\% (7,231) & 39.56\% (3,560) & \textbf{1.03\%} (93 signals) \\
+ & Frontline Rep Action Adoption & 23.88\% & 53.21\% & \textbf{91.62\%} ($86.72\%$ HOTL auto) \\
+ & Cross-Region RBAC Leak Rate & 9.94\% (179/1,800) & 45.94\% (827/1,800) & \textbf{0.00\%} (0/1,800; 100\% blocked) \\
+\midrule
+\multirow{4}{*}{FLG-25} & Median / Mean Cross-Org Coord. & 119.58 h / 121.02 h & 107.28 h / 103.96 h ($38.06\%$ aband.) & \textbf{0.73 h} ($-99.39\%$) / \textbf{7.84 h} ($-93.52\%$) \\
+ & Spec-Mismatch Rework / Repeat Visit & 32.67\% / 35.51\% & 20.81\% / 23.60\% & \textbf{2.29\%} ($-92.99\%$) / \textbf{2.58\%} ($-92.74\%$) \\
+ & C2 Video Remote 1st-Time Res. & 8.18\% (184/2,250) & 14.71\% (331/2,250) & \textbf{65.91\%} (1,483; \textbf{62.88\%} truck-roll saved) \\
+ & Partner Handoff Friction Index & 79.34 & 65.81 & \textbf{16.40} ($-79.33\%$; 0\% portal aband.) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:pentad-results} consolidates the headline results across all five benchmarks. Below we highlight the mechanistic findings of each study.
+
+\subsection{FLG-21: End-to-End Organizational Flow and the Copilot Paradox}
+
+Across 5,000 workflows spanning five cross-department tracks (\texttt{O1} order-to-aftersales, \texttt{O2} commercial data-to-action, \texttt{O3} approval triage, \texttt{O4} personal Copilot fragmentation, and \texttt{O5} expert turnover handoff), traditional human-relay OA/chat workflows spend \textbf{95.25\%} of total time waiting ($134.11\,\text{h}$ wait out of $140.81\,\text{h}$ mean cycle; $142.20\,\text{h}$ median; $283.11\,\text{h}$ P95) and suffer \textbf{56.24\%} handoff context loss. Equipping individuals with isolated Copilots reduces active drafting hours ($5.81\,\text{h} \to 4.23\,\text{h}$), yet human wait share rises to \textbf{95.80\%}, context loss climbs to \textbf{58.84\%}, manager active hours worsen by \textbf{$-10.65\%$}, and effective span contracts to \textbf{$0.92\times$}. On Track \texttt{O4}, local drafting falls \textbf{$-31.99\%$}, while downstream queue contention jumps \textbf{$+41.34\%$}, pushing median cycle time from $95.07\,\text{h}$ to \textbf{$116.47\,\text{h}$} ($+22.51\%$ slower)---providing direct empirical confirmation of Proposition~\ref{prop:paradox}. NexusClaw's ontology-backed Org-OS compresses overall median cycle time to \textbf{$1.46\,\text{h}$} ($97.41\times$ vs human relay; $92.32\times$ vs personal Copilots), cuts mean cycle time to \textbf{$5.08\,\text{h}$} ($27.74\times$), reduces context loss to \textbf{$0.26\%$}, cuts manager approval volume by \textbf{$-88.09\%$}, and expands effective span-of-control to \textbf{$4.00\times$}.
+
+\subsection{FLG-22: Multi-Tier Approval Queue Collapse and Span-of-Control}
+
+FLG-22 isolates multi-tier approval dynamics across 6,000 requests (1-, 2-, 3-, and 5-tier chains) incorporating business hours, manager meeting blocks, PTO deferrals, and fatigue-induced rubber-stamping. Under serial OA approvals, queue wait accounts for \textbf{99.24\%} of total lead time ($84.18\,\text{h}$ median; $94.59\,\text{h}$ mean), and median lead time balloons monotonically from $25.18\,\text{h}$ at Tier 1 to \textbf{$189.44\,\text{h}$} at Tier 5 ($7.52\times$ tier collapse; Table~\ref{tab:tier-collapse}). Under a $1.35\times$ personal Copilot submission surge ($2,100$ added background drafts), median lead time degrades by \textbf{$+69.67\%$} to \textbf{$142.83\,\text{h}$} ($315.49\,\text{h}$ at Tier 5), rubber-stamping errors surge from $10.72\%$ to \textbf{$17.42\%$} ($+6.70\,\text{pp}$), and effective manager span drops to \textbf{$0.68\times$}. NexusClaw's HOTL green lane autonomously clears \textbf{$85.60\%$} ($5,136/6,000$) of within-policy requests with pre-write rollback snapshots, flattening median lead time to \textbf{$0.16\,\text{h}$} ($9.34\,\text{min}$ on green lane) across all tier depths, cutting rubber-stamping errors to \textbf{$0.42\%$}, reducing manager approvals by \textbf{$-94.50\%$}, saving \textbf{$92.11\%$} of manager review hours, and raising effective span to \textbf{$3.80\times$}.
+
+\begin{table}[t]
+\centering
+\caption{FLG-22 Monotonic Multi-Tier Approval Lead-Time Collapse (Median Hours by Approval Depth, $n=6,000$).}
+\label{tab:tier-collapse}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Operating Model} & \textbf{Tier 1} & \textbf{Tier 2} & \textbf{Tier 3} & \textbf{Tier 5} \\
+\midrule
+Traditional Serial OA & 25.18 h & 68.32 h & 117.02 h & 189.44 h \\
+IM Chat + Copilot Surge ($1.35\times$) & 48.35 h & 124.61 h & 175.51 h & 315.49 h \\
+\textbf{NexusClaw HOTL Exception OS} & \textbf{0.16 h} & \textbf{0.16 h} & \textbf{0.17 h} & \textbf{0.17 h} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{FLG-23: 36-Month Organizational Memory Decay Under Employee Turnover}
+
+Evaluating 4,800 customer and asset lifecycles spanning 36 months and \textbf{9,589} employee turnover events (mean $2.00$ turnovers per lifecycle), FLG-23 demonstrates why IM chat threads and manual CRM forms fail as organizational memory. After 36 months, IM chat silos retain only \textbf{$21.69\%$} context fidelity ($78.31\%$ evaporation), forcing \textbf{$46.11\,\text{h}$} of handover stall per turnover event, \textbf{$61.70\,\text{d}$} new-hire ramp time, \textbf{$73.44\%$} repeat customer re-explanation, and \textbf{$14.82\%$} synthetic operational leakage. Legacy manual CRM forms lift 36-month fidelity to $46.61\%$, yet impose a punishing manual logging tax of \textbf{$240.95\,\text{h/rep/year}$}. Anchoring operational memory in NexusClaw's 72-Object Living Spine sustains \textbf{$95.17\%$} overall 36-month fidelity (\textbf{$96.02\%$} structured fidelity), slashes handover stalls by \textbf{$-93.11\%$} to \textbf{$3.18\,\text{h}$}, accelerates new-hire ramp by \textbf{$7.82\times$} to \textbf{$7.89\,\text{d}$}, lowers customer re-explanation to \textbf{$4.88\%$}, cuts synthetic operational leakage by \textbf{$-88.31\%$} to \textbf{$1.73\%$}, and saves \textbf{$217.48\,\text{h/rep/year}$} versus manual CRM entry.
+
+\subsection{FLG-24: Frontline Cloud Data Warehouse Actionization}
+
+Grounded in desensitized multi-region cloud data warehouse topologies (including a \emph{Leading Medical Device Enterprise} regional quota-diagnosis architecture and a \emph{Leading Custom Home Furnishing Enterprise} showroom conversion funnel), FLG-24 evaluates 9,000 commercial anomaly signals across 6 sales regions alongside 1,800 adversarial cross-region RBAC probes per architecture ($5,400$ probe evaluations). Weekly manual BI/Excel pipelines exhibit a \textbf{$115.16\,\text{h}$} median time-to-action ($112.54\,\text{h}$ mean), missing \textbf{$80.34\%$} ($7,231/9,000$) of actionable commercial windows with only $23.88\%$ frontline adoption. Unwired Text-to-SQL chatbots accelerate querying ($44.50\,\text{h}$ median time-to-action) yet still miss \textbf{$39.56\%$} of commercial windows because charts are not wired to operational verbs---and leak \textbf{$45.94\%$} ($827/1,800$) of cross-region RBAC probes. NexusClaw's Multi-Region SoA DW Overlay compresses median time-to-action by \textbf{$-98.82\%$} to \textbf{$1.36\,\text{h}$} ($18.29\,\text{min}$ card dispatch median; $3.86\,\text{h}$ mean), slashes missed commercial windows to \textbf{$1.03\%$} ($93$ signals), lifts frontline action adoption to \textbf{$91.62\%$}, saves \textbf{$90.84\%$} of BI analyst backlog hours, and enforces \textbf{$100.00\%$} cross-region RBAC blocking (\textbf{$0.00\%$} leakage across all $1,800$ probes).
+
+\subsection{FLG-25: Cross-Company Supply Chain, Dealer, and Remote Video After-Sales Coordination}
+
+FLG-25 extends the object spine beyond corporate walls across 9,000 multi-party workflows (\texttt{C1} custom home dealer--measure--VR design--factory--installer, \texttt{C2} AI remote video after-sales triage vs technician truck-roll, \texttt{C3} Tier-1 supplier ECN/BOM shortage, and \texttt{C4} franchise replenishment). External WeChat/email/phone relays exhibit \textbf{$119.58\,\text{h}$} median coordination latency ($121.02\,\text{h}$ mean; $97.81\%$ wait share), \textbf{$32.67\%$} specification-mismatch rework, and \textbf{$35.51\%$} field repeat visits. Adding legacy B2B vendor portals with personal Copilots triggers \textbf{$38.06\%$} partner portal abandonment and trims mean coordination by only $-14.10\%$ ($103.96\,\text{h}$). NexusClaw's Cross-Org Object Spine (\texttt{OBJ-01..40}) compresses median coordination by \textbf{$-99.39\%$} to \textbf{$0.73\,\text{h}$} ($7.84\,\text{h}$ mean, $-93.52\%$), cuts spec-mismatch rework by \textbf{$-92.99\%$} to \textbf{$2.29\%$}, eliminates portal abandonment ($0.00\%$), and reduces partner friction by \textbf{$-79.33\%$} ($79.34 \to 16.40$). Critically, on Track \texttt{C2} ($n=2,250$), AI Remote Video After-Sales Triage achieves \textbf{$65.91\%$} first-time remote resolution ($1,483$ tickets, capturing $87.96\%$ of the $1,686$ remote-solvable cohort), avoiding \textbf{$62.88\%$} of physical technician truck-rolls versus relay ($2,066 \to 767$; \textbf{$1,299$} truck-rolls avoided) and cutting repeat site visits by \textbf{$-96.49\%$} ($827 \to 29$).
+
+\section{Controllable Trust Foundation as the Enabling Layer ($\le 15\%$ Scope)}
+\label{sec:trust}
+
+Autonomous HOTL execution fails in boardroom adoption if executives cannot verify territorial confidentiality, auditability, and write reversibility. Within NexusClaw, governance mechanisms are therefore designed strictly as an \emph{enabling trust substrate} ($\le 15\%$ of architectural scope) rather than a standalone guardrail product. Across the Pentad, three deterministic invariants verify this substrate:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Zero Cross-Region and Cross-Tenant Leakage:} Across \textbf{25,014} scoped NexusClaw RBAC and external partner-scope audit checks spanning FLG-21 ($1,175$), FLG-23 ($5,522$), FLG-24 ($1,800$ adversarial cross-region probes), and FLG-25 ($16,517$ external partner events), \texttt{node:sqlite} SQL audits confirm \textbf{0} cross-region or cross-tenant leaks.
+  \item \textbf{100\% Pre-Write Rollback Snapshot Coverage:} Every green-lane operational mutation across FLG-22 ($5,136$ auto-cleared approvals), FLG-24 ($7,805$ auto-dispatched commercial actions), and FLG-25 ($16,517$ partner-scoped writes) persists an immutable pre-write rollback snapshot before committing to downstream Systems of Record.
+  \item \textbf{Tamper-Evident SQLite SHA-256 Lineage:} All \textbf{113,204} lineage and audit-chain records across the five benchmarks form continuous genesis-to-root SHA-256 hash chains with \textbf{0} broken links, enabling instant forensic replay of any autonomous or human-escalated state transition.
+\end{enumerate}
+
+\section{Threats to Validity, Synthetic Boundaries, and Irreducible Human Limits}
+\label{sec:threats}
+
+Scientific rigor requires explicit disclosure of methodological limits, deployment boundaries, and irreducible human responsibilities.
+
+\subsection{Synthetic Simulation Fidelity and Non-Transferability to Real Financial ROI}
+
+All \textbf{101,400} runs in the FLG-21..25 Pentad are \emph{100\% deterministic synthetic simulations} parameterized from desensitized enterprise operational topologies (including a \emph{Leading Custom Home Furnishing Enterprise}, a \emph{Leading Medical Device Enterprise}, discrete OEM networks, and multi-region franchise retail). Reported latency, context fidelity, rework, and truck-roll figures measure \emph{information coordination, decision triage, and scheduling velocity}; they explicitly exclude physical factory curing, international shipping, and highway transit times, and must \emph{never} be interpreted or quoted as audited real-client financial ROI percentages. Real production rollouts face behavioral adoption variance, legacy ERP API rate limits, and organizational change-management friction not fully captured in discrete-event models.
+
+\subsection{Small-Team and Lightweight-Scope Boundary ($<25$ Staff)}
+
+An ontology-backed Organizational Operating System introduces unnecessary structural abstraction for small teams. For organizations with \textbf{fewer than 25 staff}, flat single-department workflows, personal productivity tasks, or \textbf{1--2 week rapid proof-of-concept pilots}, lightweight visual workflow builders such as \textbf{Dify, Coze, or n8n} deliver faster onboarding at substantially lower architectural overhead. NexusClaw is specifically warranted only when cross-department handoffs, multi-tier approval queues, regional RBAC isolation, multi-year staff turnover, or external dealer/supplier networks become the dominant constraint on enterprise throughput.
+
+\subsection{Irreducible Human-Judgment Boundaries (4,285 Cases, 12.68\%)}
+
+Autonomous HOTL green lanes must never overreach into high-stakes commercial, legal, relational, or safety-critical decisions. Across the Pentad, \textbf{4,285} out of \textbf{33,800} workflows (\textbf{$12.68\%$}) belong to explicit irreducible human-judgment classes (Table~\ref{tab:boundaries}): strategic pricing floor breaches, novel legal liability clauses, high-emotion VIP escalations, executive relationship trust bonds, unbudgeted capital tradeoffs, and certified structural hardware replacements or safety recalls. NexusClaw enforces \textbf{100.00\%} accountable human routing (\textbf{0} unauthorized autonomous closures, cold AI takeovers, or remote closures) while honestly retaining realistic business-hours human decision latency ($6.88\,\text{h}$--$20.31\,\text{h}$ medians; $12.22\,\text{h}$ warm handovers and $13.84\,\text{d}$ trust ramp in FLG-23), demonstrating that compressing surrounding data assembly yields substantial end-to-end improvement without pretending AI replaces human accountability.
+
+\begin{table*}[t]
+\centering
+\caption{Pentad Audit of Irreducible Human-Judgment Boundaries (\textbf{4,285} / \textbf{33,800} Cases = \textbf{12.68\%}, \textbf{100.00\%} Compliant Human Escalation, \textbf{0} Unauthorized Autonomous Closures).}
+\label{tab:boundaries}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrlll@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Cases} & \textbf{Share} & \textbf{Unauth.} & \textbf{Named Boundary Classes (5 per Benchmark)} & \textbf{Honest Escalated Human Latency} \\
+\midrule
+FLG-21 & 649 & 12.98\% & 0 & Pricing exc., novel legal, VIP emotion, cross-BU, exec rel. & 19.78 h med (vs 141.11 h relay) \\
+FLG-22 & 797 & 13.28\% & 0 & Floor breach, liability, region override, VIP, unbudg. capex & 20.31 h med (vs 102.12 h OA) \\
+FLG-23 & 499 & 10.40\% & 0 & Exec sponsor bond, committee, goodwill, channel, lifestyle & 12.22 h warm handover; 13.84 d ramp \\
+FLG-24 & 1,094 & 12.16\% & 0 & Tender pricing, key acct reneg., launch, conflict, subsidy & 6.88 h med (vs 116.99 h BI) \\
+FLG-25 & 1,246 & 13.84\% & 0 & Structural hardware, safety recall, liability, civil, force maj. & 18.92 h human dispatch (vs 120.85 h) \\
+\midrule
+\textbf{Total} & \textbf{4,285} & \textbf{12.68\%} & \textbf{0} & \textbf{25 Named Irreducible Classes (100.00\% Compliance)} & \textbf{Business-Hours Accountability Retained} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproducibility and Open Apache-2.0 Artifacts}
+\label{sec:repro}
+
+Every simulation engine, corpus generator, SQLite verification ledger, and ontology schema evaluated in this paper is released under the Apache-2.0 license with zero external runtime dependencies (Node.js $\ge 24.0.0$). Independent reviewers can regenerate all 101,400 runs and verify byte-exact cryptographic parity against the Pentad composite digest:
+\begin{center}
+\scriptsize\texttt{8a1fdd47b3c6cfe5caeb971d7e3953b938a698af3153bca8c807adac8dd6c4fc}
+\end{center}
+
+Table~\ref{tab:checksums} records the exact corpus SHA-256 digests and verified \texttt{node:sqlite} lineage root hashes for all five benchmarks alongside the three ontology schema checksums.
+
+\begin{table*}[t]
+\centering
+\caption{Cryptographic Reproducibility Manifest for the FLG-21..25 Pentad and $72\times 26\times 161$ Ontology Schemas.}
+\label{tab:checksums}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Artifact} & \textbf{Corpus / Schema SHA-256} & \textbf{Verified SQLite Lineage Root SHA-256} \\
+\midrule
+FLG-21 (seed 2026122911) & \texttt{34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b} & \texttt{be1db26dd1e5f9d7c48ce22d793b6ec9b62bdf0bcb95fe3bfb2c594d6c8a1b77} \\
+FLG-22 (seed 2026123022) & \texttt{9a51aca32e6ee4acac8dd7b2beb11c36cf5afbea12f1f02a5527bd55636c2273} & \texttt{21b712f24e44104e2c6d9c9158cd854523af42697b37f1f11b6576d563ce95bf} \\
+FLG-23 (seed 2026123023) & \texttt{f005deedcc16650ea21e36d5b21e1e4d77ad6913012279417b472e4813207dd9} & \texttt{10b3e41a595c20d84e933e44e00f1cc2039dbfab65f26e5851f4ef4fde3a7378} \\
+FLG-24 (seed 2026123024) & \texttt{8fb3ba58ed8ea1c065e2f9e811b6ffcdc7f63fefed03517601e4677d847453e3} & \texttt{c31d7e0035158f6f37b411d7b40e9323ce79cfe388335add97b07a61c5e5a0aa} \\
+FLG-25 (seed 2026123025) & \texttt{6a964b5521bcc583b45071c2291c728f51946d1963034fd032386522588f5f07} & \texttt{163b8777f7ba83f88e7ae70545dea7aa51a1cd9b252ff5db2d9090919e31a3d4} \\
+\midrule
+\texttt{objects-72.json} & \texttt{82ccde20048d6e7820454b3629c91dee905199bc911e58d594d4363c1170719b} & FLG-24 RBAC Probes SHA-256: \texttt{1bc358c7fd0563fa...5e0631d3d7315} \\
+\texttt{roles-26.json} & \texttt{6d88cbc39778c5183372ecf3c56b694dacc598140b522271ca7549651c66e40c} & FLG-24 Action Root: \texttt{db6cb4e4517bd9e0...dddc6a7c1d6937} \\
+\texttt{industry-templates-161.json} & \texttt{083b4412de4a0bd5b814dd0e964ee2aa8aec8084589a42e708ffcd682978fd19} & FLG-24 RBAC Root: \texttt{26961a14b0b05a31...421f6ea5217d52} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Canonical public repositories and web documentation are hosted at:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Pentad Benchmark Suite:} \url{https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark}
+  \item \textbf{Accessible Enterprise Ontology ($72\times 26\times 161$):} \url{https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology}
+  \item \textbf{Non-Invasive SoA Overlay Connectors:} \url{https://github.com/NexusClawHQ/nexusclaw-hotl-connectors}
+  \item \textbf{Curated Org-OS Research Index:} \url{https://github.com/NexusClawHQ/awesome-ai-native-organization}
+  \item \textbf{Web Preprint \& Research Portal:} \url{https://nexusclawhq.github.io/research/org-velocity-preprint-en.html} and \url{https://nexusclaw.cn/}
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

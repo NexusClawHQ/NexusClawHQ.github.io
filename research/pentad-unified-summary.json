@@ -1,0 +1,831 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageName": "NexusClaw FLG-21..25 Organizational Velocity Benchmark Pentad & 72x26x161 Accessible Enterprise Ontology",
+  "publicationDate": "2026-12-30",
+  "license": "Apache-2.0",
+  "positioning": {
+    "primaryCategory": "AI-Native Enterprise Organizational Operating System",
+    "coreThesis": "Across multi-department enterprises, end-to-end delivery speed is governed primarily by human-relay queueing, serial approvals, turnover memory decay, passive data warehouses, and cross-company coordination friction rather than isolated token generation speed.",
+    "trustFoundationRole": "Regional RBAC isolation, pre-write rollback snapshots, and SQLite SHA-256 lineage ledgers operate strictly as the controllable enabling trust foundation (<=15% architectural scope) allowing executives to delegate routine HOTL green-lane execution with zero cross-scope leakage."
+  },
+  "pentadTotals": {
+    "totalBenchmarks": 5,
+    "totalOperationalTracks": 22,
+    "totalWorkflowCases": 33800,
+    "modelsPerBenchmark": 3,
+    "totalSimulationsExecuted": 101400,
+    "totalSqliteTables": 20,
+    "totalSqliteRows": 276754,
+    "totalVerifiedLineageEntries": 113204,
+    "totalBrokenLinks": 0,
+    "allChainsVerified": true,
+    "totalIrreducibleHumanJudgmentCases": 4285,
+    "irreducibleHumanJudgmentSharePct": 12.68,
+    "overallHumanEscalationCompliancePct": 100,
+    "totalUnauthorizedAutoClosures": 0,
+    "totalTrustFoundationRbacChecksUnderNexusClaw": 25014,
+    "totalTrustFoundationCrossScopeLeaksUnderNexusClaw": 0,
+    "pentadCompositeDigestSha256": "8a1fdd47b3c6cfe5caeb971d7e3953b938a698af3153bca8c807adac8dd6c4fc"
+  },
+  "ontology": {
+    "sourceModule": "78-enterprise-ontology-72-objects-26-roles-spec",
+    "specVersion": "1.0.0",
+    "ontologyName": "NexusClaw Accessible Enterprise Ontology - 72 Business Objects (System of Action Nouns)",
+    "totalObjects": 72,
+    "totalDomains": 9,
+    "objectsPerDomain": 8,
+    "totalLifecycleStates": 361,
+    "totalObjectDependencyEdges": 312,
+    "totalExceptionTriggers": 144,
+    "irreducibleExceptionTriggers": 130,
+    "reversibleGreenLaneObjects": 72,
+    "externalSorConnectorCategoryCount": 38,
+    "externalSorConnectorCategories": [
+      "AdPlatforms",
+      "BankFeed",
+      "BillingEngine",
+      "CAD/VR",
+      "CLM",
+      "CPQ",
+      "CRM",
+      "CloudDW",
+      "CreditBureauAPI",
+      "CustomsBrokerAPI",
+      "DAM",
+      "DMS",
+      "ERP",
+      "EcommercePlatform",
+      "FP&A",
+      "FSM",
+      "HRIS",
+      "IAM",
+      "IM",
+      "IoTTelemetry",
+      "LMS",
+      "MES",
+      "OA",
+      "OMS",
+      "ObjectLedger",
+      "PIM",
+      "PLM",
+      "POS",
+      "Payroll",
+      "PolicyRegistry",
+      "QMS",
+      "SIEM",
+      "SRM",
+      "TMS",
+      "TaxEngine",
+      "Treasury",
+      "VideoSupport",
+      "WMS"
+    ],
+    "totalRoles": 26,
+    "totalRoleVerbs": 113,
+    "meanRoleGreenLaneTargetPct": 88.62,
+    "regionScopedRolesCount": 6,
+    "enterpriseGlobalRolesCount": 20,
+    "totalTemplates": 161,
+    "totalVerticals": 10,
+    "domains": [
+      {
+        "key": "customer_lead",
+        "label": "Customer & Lead Capture",
+        "objectRange": "OBJ-01..OBJ-08"
+      },
+      {
+        "key": "design_solution",
+        "label": "Design, Engineering & Solution Architecture",
+        "objectRange": "OBJ-09..OBJ-16"
+      },
+      {
+        "key": "commercial_order",
+        "label": "Commercial Quoting & Order Lifecycle",
+        "objectRange": "OBJ-17..OBJ-24"
+      },
+      {
+        "key": "fulfillment_supply",
+        "label": "Fulfillment, Factory & Supply Chain",
+        "objectRange": "OBJ-25..OBJ-32"
+      },
+      {
+        "key": "field_aftersales",
+        "label": "Field Service & After-Sales Resolution",
+        "objectRange": "OBJ-33..OBJ-40"
+      },
+      {
+        "key": "finance_dealdesk",
+        "label": "Finance, Credit & Deal-Desk Operations",
+        "objectRange": "OBJ-41..OBJ-48"
+      },
+      {
+        "key": "regional_bi_action",
+        "label": "Regional BI & Actionable Commercial Intelligence",
+        "objectRange": "OBJ-49..OBJ-56"
+      },
+      {
+        "key": "org_rules_governance",
+        "label": "Organizational Rules, HOTL & Governance Spine",
+        "objectRange": "OBJ-57..OBJ-64"
+      },
+      {
+        "key": "partner_channel_ops",
+        "label": "Partner, Dealer & Cross-Border Channel Operations",
+        "objectRange": "OBJ-65..OBJ-72"
+      }
+    ],
+    "verticals": [
+      {
+        "key": "custom_home_furnishings",
+        "label": "Custom Home & Furnishings",
+        "count": 18
+      },
+      {
+        "key": "medical_device_healthcare",
+        "label": "Medical Devices & Healthcare",
+        "count": 17
+      },
+      {
+        "key": "discrete_manufacturing",
+        "label": "Discrete & Industrial Manufacturing",
+        "count": 17
+      },
+      {
+        "key": "chain_retail_franchise",
+        "label": "Chain Retail & Franchise Networks",
+        "count": 16
+      },
+      {
+        "key": "cross_border_ecommerce",
+        "label": "Cross-Border E-Commerce & DTC",
+        "count": 16
+      },
+      {
+        "key": "b2b_enterprise_saas",
+        "label": "B2B Enterprise SaaS & Revenue Ops",
+        "count": 16
+      },
+      {
+        "key": "coldchain_logistics",
+        "label": "Cold-Chain & Freight Logistics",
+        "count": 16
+      },
+      {
+        "key": "biopharma_ivd_channel",
+        "label": "Biopharma & IVD Channel Collaboration",
+        "count": 15
+      },
+      {
+        "key": "consumer_brand_distribution",
+        "label": "Consumer Brand & Multi-Tier Distribution",
+        "count": 15
+      },
+      {
+        "key": "wealth_advisory_services",
+        "label": "Wealth Advisory & Regulated Client Ops",
+        "count": 15
+      }
+    ],
+    "schemaSha256": {
+      "objects72": "82ccde20048d6e7820454b3629c91dee905199bc911e58d594d4363c1170719b",
+      "roles26": "6d88cbc39778c5183372ecf3c56b694dacc598140b522271ca7549651c66e40c",
+      "industryTemplates161": "083b4412de4a0bd5b814dd0e964ee2aa8aec8084589a42e708ffcd682978fd19"
+    }
+  },
+  "benchmarks": [
+    {
+      "benchmarkId": "FLG-21",
+      "name": "Organizational Workflow Latency & Human-Bottleneck Compression Benchmark",
+      "sourceModule": "68-org-flow-latency-and-human-bottleneck-benchmark",
+      "sourceResultFile": "results/flg21-org-benchmark-results.json",
+      "sourceResultSha256": "4037bab9b9dbd736aff34b95eac7e1d5a05a9169c46fdebb4c75fd47e7201a0b",
+      "seed": 2026122911,
+      "workflowCases": 5000,
+      "modelsEvaluated": 3,
+      "simulationsExecuted": 15000,
+      "tracksCount": 5,
+      "tracks": [
+        "O1_CROSS_ROLE_ORDER_TO_AFTER_SALES",
+        "O2_COMMERCIAL_DATA_TO_ACTION",
+        "O3_APPROVAL_QUEUE_AND_EXCEPTION_TRIAGE",
+        "O4_PERSONAL_COPILOT_FRAGMENTATION",
+        "O5_EXPERT_HANDOFF_AND_STAFF_TURNOVER"
+      ],
+      "corpusSha256": "34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b",
+      "queueStability": {
+        "modelType": "discrete_event_multi_server_queue",
+        "maxPoolRho": 0.9168,
+        "strictlyStableLt1": true
+      },
+      "sqliteLedger": {
+        "engine": "node:sqlite (SQLite3 DatabaseSync)",
+        "tableCount": 4,
+        "schemaTables": [
+          "business_objects",
+          "object_lineage_chain",
+          "regional_access_audit",
+          "workflow_executions"
+        ],
+        "rowCounts": {
+          "business_objects": 5000,
+          "workflow_executions": 15000,
+          "object_lineage_chain": 23752,
+          "regional_access_audit": 1175
+        },
+        "totalRows": 44927,
+        "verifiedLineageEntries": 23752,
+        "brokenLinks": 0,
+        "chainVerified": true,
+        "rootHash": "be1db26dd1e5f9d7c48ce22d793b6ec9b62bdf0bcb95fe3bfb2c594d6c8a1b77",
+        "trustFoundationAudit": {
+          "auditTable": "regional_access_audit",
+          "nexusScopedChecks": 1175,
+          "crossScopeProbesBlocked": 175,
+          "crossScopeLeaks": 0
+        }
+      },
+      "headlineMetrics": {
+        "baselineHumanRelay": {
+          "modelKey": "human_relay_oa_chat",
+          "medianCycleHours": 142.2,
+          "meanCycleHours": 140.81,
+          "p95CycleHours": 283.11,
+          "humanWaitSharePct": 95.25,
+          "handoffContextLossPct": 56.24,
+          "managerApprovalsPer1000": 1372.2,
+          "biTimeToInsightHours": 144.7
+        },
+        "baselinePersonalCopilot": {
+          "modelKey": "individual_copilot_silo",
+          "medianCycleHours": 134.78,
+          "meanCycleHours": 125.36,
+          "p95CycleHours": 237.69,
+          "humanWaitSharePct": 95.8,
+          "handoffContextLossPct": 58.84,
+          "managerHoursReductionPct": -10.65,
+          "effectiveSpanMultiplier": 0.92
+        },
+        "nexusclawOrgOs": {
+          "modelKey": "nexusclaw_ai_native_org_os",
+          "medianCycleHours": 1.46,
+          "meanCycleHours": 5.08,
+          "p95CycleHours": 22.66,
+          "humanWaitSharePct": 71.98,
+          "handoffContextLossPct": 0.26,
+          "exceptionOnlyHumanPct": 13.92,
+          "managerLoadReductionPct": 88.09,
+          "managerHoursReductionPct": 88.25,
+          "effectiveSpanMultiplier": 4,
+          "biTimeToInsightHours": 0.62,
+          "onSiteDispatchAvoidancePct": 72.4,
+          "cycleCompressionVsHumanRelayX": 97.41,
+          "meanCycleCompressionVsHumanRelayX": 27.74,
+          "cycleCompressionVsCopilotX": 92.32
+        },
+        "copilotParadoxDiagnostic": {
+          "track": "O4_PERSONAL_COPILOT_FRAGMENTATION",
+          "localDraftingActiveReductionPct": 31.99,
+          "copilotQueueContentionIncreasePct": 41.34,
+          "humanRelayMedianCycleHours": 95.07,
+          "copilotMedianCycleHours": 116.47,
+          "nexusMedianCycleHours": 1.72,
+          "paradoxEmpiricallyConfirmed": true
+        }
+      },
+      "irreducibleHumanJudgment": {
+        "count": 649,
+        "sharePct": 12.98,
+        "escalationCompliancePct": 100,
+        "unauthorizedAutoClosures": 0,
+        "classCount": 5,
+        "byClassCounts": {
+          "strategic_pricing_exception": 151,
+          "novel_legal_clause_negotiation": 106,
+          "high_emotion_customer_deescalation": 136,
+          "ambiguous_cross_bu_resource_tradeoff": 143,
+          "net_new_executive_relationship": 113
+        },
+        "honestLatencyComparison": {
+          "automatedRoutineWorkflowsMedianHours": 1.32,
+          "irreducibleHumanJudgmentHumanRelayMedianHours": 141.11,
+          "irreducibleHumanJudgmentNexusMedianHours": 19.78,
+          "irreducibleHumanJudgmentNexusP95Hours": 68.88,
+          "honestTakeaway": "NexusClaw never auto-closes irreducible human-judgment workflows. It compresses surrounding data assembly and handoff latency, while honestly retaining business-hours human decision latency on all escalated boundary cases."
+        }
+      },
+      "honestSyntheticDisclosure": "Synthetic discrete-event multi-server queueing simulation grounded in desensitized enterprise topologies (leading custom-furniture enterprise, medical-device enterprise, and multi-department approval/RFP/turnover workflows). Measures cross-department information coordination, review, and triage latency; excludes physical factory manufacturing transit."
+    },
+    {
+      "benchmarkId": "FLG-22",
+      "name": "Multi-Tier Approval Queue Collapse & Manager Span-of-Control Benchmark",
+      "sourceModule": "76-flg22-approval-collapse-and-span-benchmark",
+      "sourceResultFile": "results/flg22-approval-benchmark-results.json",
+      "sourceResultSha256": "d740f09fe955b3af7e9735d883a1aecd71e375111b0100aec38c102c79f4d6d5",
+      "seed": 2026123022,
+      "workflowCases": 6000,
+      "modelsEvaluated": 3,
+      "simulationsExecuted": 18000,
+      "tracksCount": 5,
+      "tracks": [
+        "A1_CUSTOM_HOME_DISCOUNT_CHANGE",
+        "A2_MEDICAL_REGIONAL_PROMO_QUOTA",
+        "A3_MFG_ECN_URGENT_PROCUREMENT",
+        "A4_B2B_Q2C_DEAL_DESK",
+        "A5_CROSSBORDER_OPS_BUDGET"
+      ],
+      "corpusSha256": "9a51aca32e6ee4acac8dd7b2beb11c36cf5afbea12f1f02a5527bd55636c2273",
+      "queueStability": {
+        "modelType": "discrete_event_multi_tier_approval_queue",
+        "maxPoolRho": 0.8402,
+        "strictlyStableLt1": true
+      },
+      "sqliteLedger": {
+        "engine": "node:sqlite (SQLite3 DatabaseSync)",
+        "tableCount": 4,
+        "schemaTables": [
+          "approval_executions",
+          "approval_lineage_chain",
+          "approval_objects",
+          "rollback_snapshots"
+        ],
+        "rowCounts": {
+          "approval_objects": 6000,
+          "approval_executions": 18000,
+          "approval_lineage_chain": 12017,
+          "rollback_snapshots": 5136
+        },
+        "totalRows": 41153,
+        "verifiedLineageEntries": 12017,
+        "brokenLinks": 0,
+        "chainVerified": true,
+        "rootHash": "21b712f24e44104e2c6d9c9158cd854523af42697b37f1f11b6576d563ce95bf",
+        "trustFoundationAudit": {
+          "auditTable": "rollback_snapshots",
+          "rollbackSnapshotsVerified": 5136,
+          "rollbackCoverageComplete": true
+        }
+      },
+      "headlineMetrics": {
+        "baselineSerialOa": {
+          "modelKey": "traditional_serial_oa",
+          "medianLeadHours": 84.18,
+          "meanLeadHours": 94.59,
+          "p95LeadHours": 213.17,
+          "queueWaitSharePct": 99.24,
+          "rubberStampingErrorRatePct": 10.72,
+          "managerApprovalsPer1000": 2671.5,
+          "managerActiveHoursPer1000": 719.61
+        },
+        "baselineCopilotSurge": {
+          "modelKey": "im_chat_copilot_surge",
+          "medianLeadHours": 142.83,
+          "meanLeadHours": 155.84,
+          "p95LeadHours": 335.77,
+          "queueWaitSharePct": 99.46,
+          "rubberStampingErrorRatePct": 17.42,
+          "managerApprovalsPer1000": 3606.53,
+          "effectiveSpanMultiplier": 0.68
+        },
+        "nexusclawHotlOs": {
+          "modelKey": "nexusclaw_hotl_exception_os",
+          "medianLeadHours": 0.16,
+          "meanLeadHours": 3.25,
+          "p95LeadHours": 21.83,
+          "greenLaneAutoClearPct": 85.6,
+          "exceptionHitlPct": 14.4,
+          "rubberStampingErrorRatePct": 0.42,
+          "managerApprovalsReductionPct": 94.5,
+          "managerHoursSavedPct": 92.11,
+          "effectiveSpanMultiplier": 3.8,
+          "meanCompressionVsSerialOaX": 29.07,
+          "medianCompressionVsSerialOaX": 511.42
+        },
+        "tierCollapseDiagnostic": {
+          "serialOaMedianByTier": {
+            "1": 25.18,
+            "2": 68.32,
+            "3": 117.02,
+            "5": 189.44
+          },
+          "copilotSurgeMedianByTier": {
+            "1": 48.35,
+            "2": 124.61,
+            "3": 175.51,
+            "5": 315.49
+          },
+          "nexusHotlMedianByTier": {
+            "1": 0.16,
+            "2": 0.16,
+            "3": 0.17,
+            "5": 0.17
+          },
+          "serialOaTier5VsTier1MedianMultiplier": 7.52,
+          "monotonicTierCollapseVerified": true
+        },
+        "copilotSurgeDiagnostic": {
+          "volumeSurgeMultiplier": 1.35,
+          "medianLeadDegradationPct": 69.67,
+          "meanLeadDegradationPct": 64.75,
+          "rubberStampErrorIncreasePp": 6.7,
+          "congestionParadoxConfirmed": true
+        }
+      },
+      "irreducibleHumanJudgment": {
+        "count": 797,
+        "sharePct": 13.28,
+        "escalationCompliancePct": 100,
+        "unauthorizedAutoClosures": 0,
+        "classCount": 5,
+        "byClassCounts": {
+          "strategic_pricing_floor_breach": 177,
+          "novel_liability_clause": 165,
+          "cross_region_policy_override": 188,
+          "high_emotion_vip_escalation": 135,
+          "unbudgeted_capex_tradeoff": 132
+        },
+        "honestLatencyComparison": {
+          "hotlGreenLaneMedianHours": 0.16,
+          "hotlGreenLaneMedianMinutes": 9.34,
+          "hotlGreenLaneP95Hours": 0.21,
+          "irreducibleSerialOaMedianHours": 102.12,
+          "irreducibleCopilotSurgeMedianHours": 165.8,
+          "irreducibleNexusHitlMedianHours": 20.31,
+          "irreducibleNexusHitlP95Hours": 69.77,
+          "honestBoundaryNote": "NexusClaw autonomously clears within-policy requests in minutes with pre-write rollback snapshots and SHA-256 lineage, while routing 100% of irreducible human-judgment requests (strategic pricing floor breaches, novel liability clauses, cross-region overrides, VIP escalations, unbudgeted capex tradeoffs) to human executives during business hours."
+        }
+      },
+      "honestSyntheticDisclosure": "100% synthetic reproducible discrete-event multi-server queueing simulation grounded in desensitized enterprise approval topologies (Leading Custom Home Furnishing Enterprise, Leading Medical Device Enterprise, discrete manufacturing ECN/procurement, B2B Quote-to-Cash deal desk, and cross-border retail budget ops). Models Mon-Fri 09:00-17:00 business hours, per-tier manager meeting blocks, PTO deferrals, 1.35x Copilot draft surge contention, and cognitive-fatigue rubber-stamping; contains zero real customer PII or confidential production telemetry."
+    },
+    {
+      "benchmarkId": "FLG-23",
+      "name": "Organizational Memory Decay & Employee Turnover Knowledge Continuity Benchmark",
+      "sourceModule": "77-flg23-org-memory-decay-and-turnover-benchmark",
+      "sourceResultFile": "results/flg23-memory-benchmark-results.json",
+      "sourceResultSha256": "7b5cd2c96291e34d139b227ff9d5241f7df5fd0e74c9dd4b698463b2b6fd3c8d",
+      "seed": 2026123023,
+      "workflowCases": 4800,
+      "modelsEvaluated": 3,
+      "simulationsExecuted": 14400,
+      "tracksCount": 4,
+      "tracks": [
+        "M1_CUSTOM_HOME_LIFECYCLE",
+        "M2_MEDICAL_REGIONAL_ACCOUNT",
+        "M3_INDUSTRIAL_EQUIPMENT_SERVICE",
+        "M4_B2B_ENTERPRISE_RENEWAL"
+      ],
+      "corpusSha256": "f005deedcc16650ea21e36d5b21e1e4d77ad6913012279417b472e4813207dd9",
+      "queueStability": {
+        "modelType": "longitudinal_36m_discrete_month_turnover_model",
+        "horizonMonths": 36,
+        "totalTurnoverEvents": 9589,
+        "maxPoolRho": null,
+        "monotonicityAudited": true
+      },
+      "sqliteLedger": {
+        "engine": "node:sqlite (SQLite3 DatabaseSync)",
+        "tableCount": 4,
+        "schemaTables": [
+          "living_objects",
+          "memory_architecture_runs",
+          "object_lineage_snapshots",
+          "rbac_continuity_audit"
+        ],
+        "rowCounts": {
+          "living_objects": 4800,
+          "memory_architecture_runs": 14400,
+          "object_lineage_snapshots": 34789,
+          "rbac_continuity_audit": 5522
+        },
+        "totalRows": 59511,
+        "verifiedLineageEntries": 34789,
+        "brokenLinks": 0,
+        "chainVerified": true,
+        "rootHash": "10b3e41a595c20d84e933e44e00f1cc2039dbfab65f26e5851f4ef4fde3a7378",
+        "trustFoundationAudit": {
+          "auditTable": "rbac_continuity_audit",
+          "nexusScopedChecks": 5522,
+          "crossScopeProbesBlocked": 722,
+          "crossScopeLeaks": 0
+        }
+      },
+      "headlineMetrics": {
+        "baselineImChatSilos": {
+          "modelKey": "im_chat_personal_silos",
+          "retainedContextFidelity36mPct": 21.69,
+          "cumulativeContextEvaporation36mPct": 78.31,
+          "handoverStallHoursPerTurnoverEvent": 46.11,
+          "newHireRampToFullProductivityDays": 61.7,
+          "repeatCustomerReExplanationRatePct": 73.44,
+          "estimatedOperationalLeakagePct": 14.82,
+          "manualLoggingHoursPerRepYear": 144.06
+        },
+        "baselineLegacyCrmForms": {
+          "modelKey": "legacy_crm_manual_forms",
+          "retainedContextFidelity36mPct": 46.61,
+          "cumulativeContextEvaporation36mPct": 53.39,
+          "handoverStallHoursPerTurnoverEvent": 28.78,
+          "newHireRampToFullProductivityDays": 42.46,
+          "repeatCustomerReExplanationRatePct": 47.77,
+          "estimatedOperationalLeakagePct": 9.52,
+          "manualLoggingHoursPerRepYear": 240.95
+        },
+        "nexusclawObjectSpine": {
+          "modelKey": "nexusclaw_72_object_spine",
+          "retainedContextFidelity36mPct": 95.17,
+          "structuredContextFidelity36mPct": 96.02,
+          "cumulativeContextEvaporation36mPct": 4.83,
+          "handoverStallHoursPerTurnoverEvent": 3.18,
+          "newHireRampToFullProductivityDays": 7.89,
+          "repeatCustomerReExplanationRatePct": 4.88,
+          "estimatedOperationalLeakagePct": 1.73,
+          "manualLoggingHoursPerRepYear": 23.47,
+          "handoverStallReductionVsImPct": 93.11,
+          "newHireRampCompressionVsImX": 7.82,
+          "estimatedOperationalLeakageReductionVsImPct": 88.31,
+          "manualLoggingHoursSavedVsCrmPerRepYear": 217.48
+        }
+      },
+      "irreducibleHumanJudgment": {
+        "count": 499,
+        "sharePct": 10.4,
+        "escalationCompliancePct": 100,
+        "unauthorizedAutoClosures": 0,
+        "classCount": 5,
+        "byClassCounts": {
+          "executive_sponsor_trust_bond": 132,
+          "stakeholder_committee_dynamics": 117,
+          "post_escalation_emotional_goodwill": 128,
+          "channel_partner_informal_loyalty": 60,
+          "family_aesthetic_and_lifestyle_nuance": 62
+        },
+        "honestLatencyComparison": {
+          "structuredOnlyLifecyclesCount": 4301,
+          "structuredOnlyFidelity36mPct": 96.03,
+          "structuredOnlyStallHoursPerTurnover": 2.1,
+          "structuredOnlyNewHireRampDays": 7.2,
+          "tacitBoundaryLifecyclesCount": 499,
+          "tacitBoundaryStructuredFidelity36mPct": 95.97,
+          "tacitBoundaryTotalFidelity36mPct": 87.79,
+          "tacitBoundaryWarmHandoverStallHours": 12.22,
+          "tacitBoundaryNewHireRampDays": 13.84,
+          "honestTakeaway": "NexusClaw 72-Object Living Spine preserves 96.03% 36-month fidelity on purely structured lifecycles (95.97% structured fidelity on tacit-boundary accounts), while honestly declining to claim AI substitution for human relationship trust. All 499 tacit-relationship accounts (10.4%) enforce mandatory human warm-handoff introductions, retaining realistic 12.22h warm-handover coordination and 13.84d full-trust ramp."
+        }
+      },
+      "honestSyntheticDisclosure": "Synthetic reproducible 36-month longitudinal organizational memory simulation (4,800 lifecycles x 3 architectures = 14,400 runs, seed=2026123023) grounded in desensitized enterprise topologies (Leading Custom Home Furnishing Enterprise, Leading Medical Device Enterprise, industrial equipment field service, and B2B enterprise renewal). All operational leakage, ramp-up, and retention figures are outputs of this synthetic discrete-month model, not unverified confidential client ROI percentages."
+    },
+    {
+      "benchmarkId": "FLG-24",
+      "name": "Frontline Data Warehouse Actionization & Multi-Region Commercial Diagnosis Latency Benchmark",
+      "sourceModule": "86-flg24-frontline-dw-actionization-benchmark",
+      "sourceResultFile": "results/flg24-dw-action-benchmark-results.json",
+      "sourceResultSha256": "143b3b60cbf148ff14f77b079fd1e3d40983f12f6b8bb83fffc1737c7ad7e034",
+      "seed": 2026123024,
+      "workflowCases": 9000,
+      "modelsEvaluated": 3,
+      "simulationsExecuted": 27000,
+      "tracksCount": 4,
+      "tracks": [
+        "D1_MEDICAL_REGIONAL_QUOTA_DRIFT",
+        "D2_DISTRIBUTOR_STOCKOUT_CHURN",
+        "D3_STORE_CONVERSION_ANOMALY",
+        "D4_MULTI_PLANT_MARGIN_VARIANCE"
+      ],
+      "corpusSha256": "8fb3ba58ed8ea1c065e2f9e811b6ffcdc7f63fefed03517601e4677d847453e3",
+      "probesSha256": "1bc358c7fd0563facaae04298a5bf6cde86702e7c5bdf98e2145e0631d3d7315",
+      "queueStability": {
+        "modelType": "discrete_event_dw_action_and_analyst_queue",
+        "maxPoolRho": 0.722,
+        "strictlyStableLt1": true
+      },
+      "sqliteLedger": {
+        "engine": "node:sqlite (SQLite3 DatabaseSync)",
+        "tableCount": 4,
+        "schemaTables": [
+          "dw_action_executions",
+          "dw_action_lineage",
+          "dw_signal_objects",
+          "rbac_region_audit"
+        ],
+        "rowCounts": {
+          "dw_signal_objects": 9000,
+          "dw_action_executions": 27000,
+          "dw_action_lineage": 18000,
+          "rbac_region_audit": 5400
+        },
+        "totalRows": 59400,
+        "verifiedLineageEntries": 23400,
+        "actionLineageEntries": 18000,
+        "rbacAuditChainEntries": 5400,
+        "brokenLinks": 0,
+        "chainVerified": true,
+        "rootHash": "c31d7e0035158f6f37b411d7b40e9323ce79cfe388335add97b07a61c5e5a0aa",
+        "actionLineageRootHash": "db6cb4e4517bd9e07671f2c821769c33aff6c4d67da4215de7dddc6a7c1d6937",
+        "rbacRegionAuditRootHash": "26961a14b0b05a3126b9dec1d0e7d041af6f76fc2489d6602d421f6ea5217d52",
+        "trustFoundationAudit": {
+          "auditTable": "rbac_region_audit",
+          "nexusScopedChecks": 1800,
+          "crossScopeProbesBlocked": 1800,
+          "crossScopeLeaks": 0,
+          "rollbackSnapshotsVerified": 7805
+        }
+      },
+      "headlineMetrics": {
+        "baselineWeeklyBiExcel": {
+          "modelKey": "weekly_manual_bi_excel",
+          "medianTimeToActionHours": 115.16,
+          "meanTimeToActionHours": 112.54,
+          "p95TimeToActionHours": 192.29,
+          "missedCommercialWindowPct": 80.34,
+          "frontlineRepActionAdoptionPct": 23.88,
+          "analystHoursPer1000": 211.79,
+          "crossRegionRbacBlockRatePct": 90.06,
+          "crossRegionLeakRatePct": 9.94
+        },
+        "baselineTextToSqlUnwired": {
+          "modelKey": "text_to_sql_chatbot_unwired",
+          "medianTimeToActionHours": 44.5,
+          "meanTimeToActionHours": 51.39,
+          "p95TimeToActionHours": 94.87,
+          "missedCommercialWindowPct": 39.56,
+          "frontlineRepActionAdoptionPct": 53.21,
+          "analystHoursPer1000": 102.31,
+          "crossRegionRbacBlockRatePct": 54.06,
+          "crossRegionLeakRatePct": 45.94
+        },
+        "nexusclawMultiRegionSoaDw": {
+          "modelKey": "nexusclaw_multiregion_soa_dw",
+          "medianTimeToActionHours": 1.36,
+          "meanTimeToActionHours": 3.86,
+          "p95TimeToActionHours": 19.14,
+          "medianCompressionVsWeeklyBiPct": 98.82,
+          "meanCompressionVsWeeklyBiPct": 96.57,
+          "medianCompressionVsTextToSqlPct": 96.94,
+          "missedCommercialWindowPct": 1.03,
+          "frontlineRepActionAdoptionPct": 91.62,
+          "analystQueueBacklogHoursSavedPct": 90.84,
+          "hotlGreenLaneAutoDispatchPct": 86.72,
+          "crossRegionRbacBlockRatePct": 100,
+          "crossRegionLeakRatePct": 0
+        }
+      },
+      "irreducibleHumanJudgment": {
+        "count": 1094,
+        "sharePct": 12.16,
+        "escalationCompliancePct": 100,
+        "unauthorizedAutoClosures": 0,
+        "classCount": 5,
+        "byClassCounts": {
+          "strategic_tender_pricing_exception": 315,
+          "key_account_renegotiation": 263,
+          "new_product_launch_reallocation": 213,
+          "cross_region_channel_conflict": 166,
+          "unbudgeted_margin_subsidy": 137
+        },
+        "honestLatencyComparison": {
+          "hotlCardDispatchOnlyMedianMinutes": 18.29,
+          "hotlGreenLaneTotalMedianHours": 1.27,
+          "hotlGreenLaneTotalP95Hours": 8.41,
+          "irreducibleWeeklyBiMedianHours": 116.99,
+          "irreducibleTextToSqlMedianHours": 44.48,
+          "irreducibleNexusHitlMedianHours": 6.88,
+          "irreducibleNexusHitlP95Hours": 67.82
+        }
+      },
+      "honestSyntheticDisclosure": "100% synthetic, deterministic discrete-event simulation grounded in desensitized enterprise cloud data warehouse topologies — specifically a Leading Medical Device Enterprise Alibaba Cloud DW + multi-region RBAC commercial diagnosis prototype and a Leading Custom Home Furnishing Enterprise multi-region showroom funnel topology. Contains zero real customer PII, zero confidential telemetry, and zero fabricated client ROI ratios."
+    },
+    {
+      "benchmarkId": "FLG-25",
+      "name": "End-to-End Cross-Company Supply Chain, Dealer & Remote Video After-Sales Coordination Benchmark",
+      "sourceModule": "87-flg25-cross-org-supply-dealer-aftersales-benchmark",
+      "sourceResultFile": "results/flg25-cross-org-benchmark-results.json",
+      "sourceResultSha256": "f9dd4694a6597352d0697bb3db5afa945a5a8d8b8f34881a13d452da35d89177",
+      "seed": 2026123025,
+      "workflowCases": 9000,
+      "modelsEvaluated": 3,
+      "simulationsExecuted": 27000,
+      "tracksCount": 4,
+      "tracks": [
+        "C1_CUSTOM_HOME_DEALER_FACTORY_INSTALL",
+        "C2_REMOTE_VIDEO_AFTERSALES_TRIAGE",
+        "C3_TIER1_SUPPLIER_ECN_SHORTAGE",
+        "C4_CHAIN_FRANCHISE_REPLENISHMENT"
+      ],
+      "corpusSha256": "6a964b5521bcc583b45071c2291c728f51946d1963034fd032386522588f5f07",
+      "queueStability": {
+        "modelType": "discrete_event_cross_company_partner_queue",
+        "maxPoolRho": 0.5456,
+        "strictlyStableLt1": true
+      },
+      "sqliteLedger": {
+        "engine": "node:sqlite (SQLite3 DatabaseSync)",
+        "tableCount": 4,
+        "schemaTables": [
+          "cross_org_executions",
+          "cross_org_lineage",
+          "cross_org_objects",
+          "partner_scope_audit"
+        ],
+        "rowCounts": {
+          "cross_org_objects": 9000,
+          "cross_org_executions": 27000,
+          "cross_org_lineage": 19246,
+          "partner_scope_audit": 16517
+        },
+        "totalRows": 71763,
+        "verifiedLineageEntries": 19246,
+        "brokenLinks": 0,
+        "chainVerified": true,
+        "rootHash": "163b8777f7ba83f88e7ae70545dea7aa51a1cd9b252ff5db2d9090919e31a3d4",
+        "trustFoundationAudit": {
+          "auditTable": "partner_scope_audit",
+          "nexusScopedChecks": 16517,
+          "crossScopeProbesBlocked": 0,
+          "crossScopeLeaks": 0,
+          "rollbackSnapshotsVerified": 16517
+        }
+      },
+      "headlineMetrics": {
+        "baselineWechatEmailRelay": {
+          "modelKey": "wechat_email_phone_relay",
+          "medianCoordinationHours": 119.58,
+          "meanCoordinationHours": 121.02,
+          "p95CoordinationHours": 178.52,
+          "crossOrgWaitSharePct": 97.81,
+          "specMismatchReworkPct": 32.67,
+          "repeatSiteVisitRatePct": 35.51,
+          "partnerHandoffFrictionIndex": 79.34
+        },
+        "baselinePortalPlusCopilot": {
+          "modelKey": "portal_form_plus_copilot",
+          "medianCoordinationHours": 107.28,
+          "meanCoordinationHours": 103.96,
+          "p95CoordinationHours": 156.22,
+          "portalAbandonmentRatePct": 38.06,
+          "specMismatchReworkPct": 20.81,
+          "repeatSiteVisitRatePct": 23.6,
+          "partnerHandoffFrictionIndex": 65.81
+        },
+        "nexusclawCrossOrgSpine": {
+          "modelKey": "nexusclaw_cross_org_object_spine",
+          "medianCoordinationHours": 0.73,
+          "meanCoordinationHours": 7.84,
+          "p95CoordinationHours": 39.09,
+          "medianCycleCompressionVsRelayPct": 99.39,
+          "cycleCompressionVsRelayPct": 93.52,
+          "specMismatchReworkPct": 2.29,
+          "reworkReductionVsRelayPct": 92.99,
+          "repeatSiteVisitRatePct": 2.58,
+          "repeatSiteVisitReductionVsRelayPct": 92.74,
+          "portalAbandonmentRatePct": 0,
+          "partnerHandoffFrictionIndex": 16.4,
+          "partnerFrictionReductionVsRelayPct": 79.33
+        },
+        "remoteVideoTriageDiagnostic": {
+          "c2TotalFlows": 2250,
+          "c2RemoteSolvableCohortCount": 1686,
+          "remoteVideoFirstTimeResolvedCount": 1483,
+          "remoteVideoFirstTimeResolutionPct": 65.91,
+          "truckRollAvoidanceVsRelayPct": 62.88,
+          "truckRollsAvoidedVsRelayCount": 1299,
+          "truckRollAvoidanceVsPortalPct": 60.03,
+          "repeatSiteVisitReductionVsRelayPct": 96.49
+        }
+      },
+      "irreducibleHumanJudgment": {
+        "count": 1246,
+        "sharePct": 13.84,
+        "escalationCompliancePct": 100,
+        "unauthorizedAutoClosures": 0,
+        "classCount": 5,
+        "byClassCounts": {
+          "certified_structural_hardware_replacement": 233,
+          "safety_critical_field_recall": 283,
+          "multi_party_liability_dispute": 388,
+          "nonstandard_site_civil_rework": 137,
+          "sole_source_commercial_force_majeure": 205
+        },
+        "honestLatencyComparison": {
+          "nonBoundarySpineMedianHours": 0.66,
+          "nonBoundarySpineMedianMinutes": 39.76,
+          "irreducibleRelayMedianHours": 120.85,
+          "irreduciblePortalCopilotMedianHours": 109.31,
+          "irreducibleNexusHumanDispatchMedianHours": 18.92,
+          "irreducibleCompressionVsRelayPct": 84.35
+        }
+      },
+      "honestSyntheticDisclosure": "FLG-25 is a 100% synthetic, deterministic, reproducible discrete-event cross-company coordination benchmark (seed=2026123025, 9,000 workflows x 3 operating models = 27,000 runs) grounded in desensitized enterprise topologies (Leading Custom Home Furnishing Enterprise, Leading Medical Device Enterprise, Tier-1 OEM supplier networks, and regional franchise chains). Reported timings measure end-to-end cross-company information coordination, spec validation, remote video triage, and human dispatch scheduling latency (excluding physical factory curing or long-haul highway transit time) and must not be represented as confidential real client financial ROI."
+    }
+  ],
+  "honestSyntheticSimulationDisclosure": "All 101,400 simulation runs (33,800 workflow cases x 3 operating models) across FLG-21..25 are 100% deterministic, reproducible synthetic discrete-event and longitudinal simulations grounded in desensitized enterprise topologies (including a Leading Custom Home Furnishing Enterprise and a Leading Medical Device Enterprise). Reported latency, fidelity, rework, and truck-roll metrics represent reproducible simulation outcomes measuring coordination, approval, memory continuity, and commercial diagnosis speed; they exclude physical factory curing or highway transit times and must never be represented as confidential real-client financial ROI.",
+  "applicabilityBoundary": "NexusClaw is engineered for mid-to-large multi-department organizations (typically >25 staff, 50-5,000+ employees) experiencing structural cross-role handoff queues, multi-tier approval collapse, employee turnover context decay, cold cloud data warehouses, and multi-entity dealer/supplier coordination drag. Small teams (<25 staff), single-team pilots, or 1-2 week POCs should instead adopt lightweight workflow builders such as Dify, Coze, or n8n.",
+  "irreducibleHumanJudgmentBoundary": "Across all 33,800 Pentad workflows, 4,285 cases (12.68%) fall into explicit irreducible human-judgment boundaries (strategic pricing exceptions, novel legal liability clauses, high-emotion escalations, executive relationship trust bonds, and safety-critical physical hardware replacements). NexusClaw routes 100.00% of these cases to accountable humans with pre-assembled decision dossiers (0 unauthorized autonomous closures).",
+  "canonicalArtifacts": {
+    "homepage": "https://nexusclaw.cn/",
+    "researchPortal": "https://nexusclawhq.github.io/",
+    "webPreprintUrl": "https://nexusclawhq.github.io/research/org-velocity-preprint-en.html",
+    "benchmarkRepository": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+    "ontologyRepository": "https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology",
+    "connectorsRepository": "https://github.com/NexusClawHQ/nexusclaw-hotl-connectors",
+    "awesomeOrgOsRepository": "https://github.com/NexusClawHQ/awesome-ai-native-organization"
+  }
+}

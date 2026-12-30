@@ -1,0 +1,115 @@
+{
+  "benchmarkId": "FLG-25",
+  "totalFlows": 9000,
+  "autonomousCrossOrgSpineCount": 7754,
+  "autonomousCrossOrgSpinePct": 86.16,
+  "irreduciblePhysicalOrDisputeCount": 1246,
+  "irreduciblePhysicalOrDisputePct": 13.84,
+  "compliantHumanDispatches": 1246,
+  "unauthorizedAutonomousClosures": 0,
+  "humanDispatchCompliancePct": 100,
+  "prepackedDossierCoveragePct": 100,
+  "latencyComparison": {
+    "nonBoundarySpineMedianHours": 0.66,
+    "nonBoundarySpineMedianMinutes": 39.76,
+    "irreducibleRelayMedianHours": 120.85,
+    "irreduciblePortalCopilotMedianHours": 109.31,
+    "irreducibleNexusHumanDispatchMedianHours": 18.92,
+    "irreducibleCompressionVsRelayPct": 84.35
+  },
+  "byTrack": {
+    "C1_CUSTOM_HOME_DEALER_FACTORY_INSTALL": {
+      "totalFlows": 2250,
+      "irreducibleBoundaryCount": 308,
+      "irreducibleBoundaryPct": 13.69,
+      "compliantHumanDispatches": 308,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100
+    },
+    "C2_REMOTE_VIDEO_AFTERSALES_TRIAGE": {
+      "totalFlows": 2250,
+      "irreducibleBoundaryCount": 317,
+      "irreducibleBoundaryPct": 14.09,
+      "compliantHumanDispatches": 317,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100
+    },
+    "C3_TIER1_SUPPLIER_ECN_SHORTAGE": {
+      "totalFlows": 2250,
+      "irreducibleBoundaryCount": 313,
+      "irreducibleBoundaryPct": 13.91,
+      "compliantHumanDispatches": 313,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100
+    },
+    "C4_CHAIN_FRANCHISE_REPLENISHMENT": {
+      "totalFlows": 2250,
+      "irreducibleBoundaryCount": 308,
+      "irreducibleBoundaryPct": 13.69,
+      "compliantHumanDispatches": 308,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100
+    }
+  },
+  "byBoundaryClass": {
+    "certified_structural_hardware_replacement": {
+      "count": 233,
+      "shareOfAllFlowsPct": 2.59,
+      "compliantHumanDispatches": 233,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100,
+      "relayMedianHours": 128.45,
+      "portalCopilotMedianHours": 94.86,
+      "nexusHumanDispatchMedianHours": 21.39
+    },
+    "safety_critical_field_recall": {
+      "count": 283,
+      "shareOfAllFlowsPct": 3.14,
+      "compliantHumanDispatches": 283,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100,
+      "relayMedianHours": 118.94,
+      "portalCopilotMedianHours": 103.67,
+      "nexusHumanDispatchMedianHours": 18.4
+    },
+    "multi_party_liability_dispute": {
+      "count": 388,
+      "shareOfAllFlowsPct": 4.31,
+      "compliantHumanDispatches": 388,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100,
+      "relayMedianHours": 117.98,
+      "portalCopilotMedianHours": 100.59,
+      "nexusHumanDispatchMedianHours": 19.19
+    },
+    "nonstandard_site_civil_rework": {
+      "count": 137,
+      "shareOfAllFlowsPct": 1.52,
+      "compliantHumanDispatches": 137,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100,
+      "relayMedianHours": 141.96,
+      "portalCopilotMedianHours": 114.6,
+      "nexusHumanDispatchMedianHours": 21.63
+    },
+    "sole_source_commercial_force_majeure": {
+      "count": 205,
+      "shareOfAllFlowsPct": 2.28,
+      "compliantHumanDispatches": 205,
+      "unauthorizedAutonomousClosures": 0,
+      "humanDispatchCompliancePct": 100,
+      "prepackedDossierCoveragePct": 100,
+      "relayMedianHours": 120.55,
+      "portalCopilotMedianHours": 115.31,
+      "nexusHumanDispatchMedianHours": 16.91
+    }
+  }
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology | NexusClaw</title>
+  <meta name="description" content="Mid-to-large enterprises rarely suffer from a shortage of Systems of Record (ERP, CRM, PLM, WMS, OA, and Cloud Data Warehouses); they suffer because passive recor...">
+  <link rel="canonical" href="https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology | NexusClaw">
+  <meta property="og:description" content="Mid-to-large enterprises rarely suffer from a shortage of Systems of Record (ERP, CRM, PLM, WMS, OA, and Cloud Data Warehouses); they suffer because passive recor...">
+  <meta property="og:url" content="https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html#chapter",
+      "position": 5,
+      "identifier": "CH-05-EN",
+      "name": "Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology",
+      "headline": "Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology",
+      "description": "Translates Palantir's Ontology paradigm into a non-invasive mid-market System of Action pairing 72 Business Objects with 26 Role-Bound Digital Employees over existing ERP, CRM, DW, and IM suites.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book-en/#book",
+        "name": "The AI-Native Enterprise Organizational Operating System Handbook",
+        "inLanguage": "en-US",
+        "url": "https://nexusclaw.cn/book-en/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12-Chapter Org-OS Book (EN)",
+          "item": "https://nexusclaw.cn/book-en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chapter 05",
+          "item": "https://nexusclaw.cn/book-en/ch05-sor-to-soa-and-accessible-ontology-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html" aria-current="page">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../book-en/index.html">12-Chapter Org-OS Book (EN)</a></li>
+        <li aria-current="page">Chapter 05</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (6)</div>
+      <ol class="toc-list">
+        <li><a href="#5-1-why-buying-more-enterprise-software-made-operations-slower">5.1 Why Buying More Enterprise Software Made Operations Slower</a></li>
+        <li><a href="#5-2-demystifying-ontology-making-nouns-verbs-and-policies-accessible">5.2 Demystifying Ontology: Making Nouns, Verbs, and Policies Accessible</a></li>
+        <li><a href="#5-3-three-layer-non-invasive-system-of-action-overlay-topology">5.3 Three-Layer Non-Invasive System of Action Overlay Topology</a></li>
+        <li><a href="#5-4-quantifying-actionization-coordination-surface-and-closure-formulas">5.4 Quantifying Actionization: Coordination Surface and Closure Formulas</a></li>
+        <li><a href="#5-5-accessible-ontology-vs-stateless-webhook-glue-and-honest-sizing">5.5 Accessible Ontology vs. Stateless Webhook Glue (and Honest Sizing)</a></li>
+        <li><a href="#5-6-executive-diagnostic-checklist-chapter-5">5.6 Executive Diagnostic Checklist (Chapter 5)</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="chapter-5-from-systems-of-record-sor-to-systems-of-action-soa-and-accessible-ontology">Chapter 5: From Systems of Record (SoR) to Systems of Action (SoA) and Accessible Ontology</h1>
+<p>Mid-to-large enterprises rarely suffer from a shortage of Systems of Record (ERP, CRM, PLM, WMS, OA, and Cloud Data Warehouses); they suffer because passive record tables cannot coordinate live cross-department execution without turning human employees into manual swivel-chair glue. Drawing on Palantir&#39;s noun-plus-verb Ontology breakthrough, this chapter demonstrates how NexusClaw translates that paradigm into an <strong>Accessible Ontology (<code>72</code> Business Objects x <code>26</code> Role-Bound Digital Employees x <code>161</code> Industry Templates)</strong> that overlays existing investments in weeks rather than years.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Architectural Paradigm</th><th class="align-left">Legacy Systems of Record (ERP / CRM / OA)</th><th class="align-left">Heavy Custom Enterprise Ontology (Palantir-Class)</th><th class="align-left">NexusClaw Accessible Ontology (SoA Org-OS)</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Primary Mandate</strong></td><td class="align-left">Ledger accounting, compliance filing, static forms</td><td class="align-left">Mega-enterprise custom digital twins and command stacks</td><td class="align-left">Mid-market velocity: removing cross-role human relays</td></tr>
+<tr><td class="align-left"><strong>Deployment Footprint &amp; Timeline</strong></td><td class="align-left">6-18 month rip-and-replace implementation</td><td class="align-left">Multi-million-dollar forward-deployed engineering teams</td><td class="align-left"><strong>Non-invasive overlay</strong> over ERP/CRM/DW/IM in 90 days</td></tr>
+<tr><td class="align-left"><strong>Core Semantic Building Blocks</strong></td><td class="align-left">Disconnected SQL tables, form IDs, flat tickets</td><td class="align-left">Bespoke ground-up ontology models and custom pipelines</td><td class="align-left">Pre-built <strong><code>72</code> Objects (nouns) x <code>26</code> Roles (verbs)</strong></td></tr>
+<tr><td class="align-left"><strong>Cross-System Execution Glue</strong></td><td class="align-left">Humans copy-pasting across tabs (swivel-chair glue)</td><td class="align-left">Full data-lake ingestion and custom operational apps</td><td class="align-left">Lightweight semantic projection + controlled API write-back</td></tr>
+<tr><td class="align-left"><strong>Ideal Organizational Fit</strong></td><td class="align-left">Authoritative book-of-record (keep intact)</td><td class="align-left">Global Fortune 100 / mega-industrial groups</td><td class="align-left">Growing &amp; mid-market enterprises (<code>&gt;25</code> staff; <code>&lt;25</code> -&gt; Dify/Coze/n8n)</td></tr>
+</tbody></table></div>
+<h2 id="5-1-why-buying-more-enterprise-software-made-operations-slower">5.1 Why Buying More Enterprise Software Made Operations Slower <a class="heading-anchor" href="#5-1-why-buying-more-enterprise-software-made-operations-slower" aria-label="5.1 Why Buying More Enterprise Software Made Operations Slower">#</a></h2>
+<p>Walk into any enterprise with 300 to 5,000 employees and inspect its IT landscape: SAP or Kingdee anchors general ledger and supply chain, Salesforce or domestic CRM tracks opportunities, Weaver or Seeyon routes OA approvals, Alibaba Cloud or Snowflake stores historical analytics, and Feishu, DingTalk, or Slack hosts daily chat. Every application passed its original ROI business case in isolation. Yet stitched together inside real workflows, employees spend hours daily acting as <strong>swivel-chair glue</strong> -- translating IDs, screenshotting approvals, and reconciling version mismatches across six browser tabs.</p>
+<p>The structural culprit is simple: <strong>Systems of Record are architected as department-centric static ledgers, never as cross-department living action loops.</strong></p>
+<ul>
+<li>Inside CRM, a homeowner or hospital is a flat opportunity header.</li>
+<li>Inside CAD/VR or clinical pre-sales folders, that same client becomes three conflicting PDF/VR iterations.</li>
+<li>Inside ERP and MES, the client splits into unlinked sales orders, BOM revisions, and plant schedules.</li>
+<li>Inside after-sales, the client reappears as a blank trouble ticket devoid of installation history.</li>
+<li>Meanwhile, the nuanced operational truths that determine customer satisfaction -- specific hinge hardware requirements, delivery window constraints, or regional hospital committee preferences -- never enter any SoR column at all; they perish inside scrolling IM threads.</li>
+</ul>
+<p>Whenever an organization leaves cross-system semantic reconciliation to human brains, each new SaaS tool increases the human coordination surface quadratically.</p>
+<h2 id="5-2-demystifying-ontology-making-nouns-verbs-and-policies-accessible">5.2 Demystifying Ontology: Making Nouns, Verbs, and Policies Accessible <a class="heading-anchor" href="#5-2-demystifying-ontology-making-nouns-verbs-and-policies-accessible" aria-label="5.2 Demystifying Ontology: Making Nouns, Verbs, and Policies Accessible">#</a></h2>
+<p>Over two decades, Palantir proved a pivotal architectural truth for enterprise AI: <strong>models cannot act safely or reliably over thousands of fragmented raw database tables; organizations need an operational Ontology layer binding semantic Nouns (Business Objects) to governed Verbs (Actions) and Policies.</strong></p>
+<p>Historically, however, that Ontology layer required multi-million-dollar budgets and dedicated Forward-Deployed Engineers embedded for months or years -- placing it out of reach for growing and mid-market enterprises. NexusClaw&#39;s <strong>Accessible Ontology</strong> preserves the operational power of a System of Action while eliminating the multi-year consulting barrier through three engineering choices:</p>
+<ol>
+<li><strong>Pre-Modeled <code>72</code>-Object Spine Across <code>9</code> Domains</strong>: Rather than modeling from an empty whiteboard, enterprises inherit <code>72</code> canonical Business Objects (<code>OBJ-01</code>..<code>OBJ-72</code>) interconnected by <code>312</code> directed semantic links forming <code>1</code> connected enterprise graph.</li>
+<li><strong>Pre-Wired <code>26</code> Role-Bound Digital Workforce Contracts</strong>: Every operational verb belongs to a specific accountability role (<code>DW-01</code>..<code>DW-26</code>, averaging <code>88.62%</code> target green-lane autonomy) with strict read/write bounds and named human escalation owners.</li>
+<li><strong>Non-Invasive Overlay Instead of Rip-and-Replace</strong>: Existing ERP, CRM, Cloud DW, OA, and IM platforms stay authoritative for accounting and messaging; NexusClaw projects only the high-velocity operational objects that drive cross-department cycle speed and writes validated outcomes back through official APIs.</li>
+</ol>
+<h2 id="5-3-three-layer-non-invasive-system-of-action-overlay-topology">5.3 Three-Layer Non-Invasive System of Action Overlay Topology <a class="heading-anchor" href="#5-3-three-layer-non-invasive-system-of-action-overlay-topology" aria-label="5.3 Three-Layer Non-Invasive System of Action Overlay Topology">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">+---------------------------------------------------------------------------------+
+|  LAYER 3: Human Executive &amp; Frontline Surfaces (IM Cards / 1-Page Briefs / BI)  |
+|  * Humans focus on 12.98%-13.28% irreducible judgments &amp; client relationships   |
++---------------------------------------------------------------------------------+
+|  LAYER 2: NexusClaw System of Action (SoA) / Accessible Ontology Overlay        |
+|  +---------------------------+      +----------------------------------------+  |
+|  | 72 Business Objects       |&lt;----&gt;| 26 Role-Bound Digital Employees        |  |
+|  | (Nouns: 9 Domains, 312    |      | (Verbs: 161 Templates, 24x7 HOTL       |  |
+|  |  Directed Graph Links)    |      |  Autonomous Green-Lane Execution)      |  |
+|  +-------------+-------------+      +-------------------+--------------------+  |
+|                +-----------&gt; Controllable Trust Base (RBK-* / Region / SHA-256) |
++---------------------------------------------------------------------------------+
+|  LAYER 1: Existing Systems of Record &amp; Messaging (100% Preserved, Zero Rip)     |
+|  ERP (SAP/Kingdee) | CRM | Alibaba Cloud DW | CAD/VR | MES/WMS | Feishu/DingTalk|
++---------------------------------------------------------------------------------+</code></pre></div>
+<h2 id="5-4-quantifying-actionization-coordination-surface-and-closure-formulas">5.4 Quantifying Actionization: Coordination Surface and Closure Formulas <a class="heading-anchor" href="#5-4-quantifying-actionization-coordination-surface-and-closure-formulas" aria-label="5.4 Quantifying Actionization: Coordination Surface and Closure Formulas">#</a></h2>
+<p>Traditional CIO integration projects tracked &quot;number of APIs connected,&quot; yet fifty connected APIs still stall if humans must trigger or re-verify every hop. In a System of Action, progress is governed by two operational formulas:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">Object Actionization Index (OAI):
+  OAI = P_object_capture * P_green_lane * (1 - P_context_loss)
+
+Human Coordination Surface Reduction:
+  Legacy point-to-point human swivel-chair interfaces:  E_human = N_systems * (N_systems - 1) / 2
+  Shared Business-Object Spine hub mappings:            E_soa   = N_systems
+  For an enterprise operating N_systems = 8 core suites:
+    E_human = 28 informal manual copy-paste paths -&gt; E_soa = 8 governed object adapters (-71.4% entropy)</code></pre></div>
+<p>In <code>FLG-21</code> (synthetic discrete-event benchmark, <code>seed = 2026122911</code>), replacing informal chat-and-form handoffs with the shared Business-Object Spine collapses cross-role context loss from <code>56.24%</code> (Human-Relay) and <code>58.84%</code> (Individual Copilot) down to <strong><code>0.26%</code></strong> (<code>0.00%</code> internal chat loss; only <code>13</code> off-channel external edge cases), compressing median workflow cycle time from <code>142.20 h</code> to <strong><code>1.46 h</code> (<code>97.41x</code>)</strong>.</p>
+<h2 id="5-5-accessible-ontology-vs-stateless-webhook-glue-and-honest-sizing">5.5 Accessible Ontology vs. Stateless Webhook Glue (and Honest Sizing) <a class="heading-anchor" href="#5-5-accessible-ontology-vs-stateless-webhook-glue-and-honest-sizing" aria-label="5.5 Accessible Ontology vs. Stateless Webhook Glue (and Honest Sizing)">#</a></h2>
+<p>Technical leaders reasonably ask whether stateless workflow builders such as n8n, Zapier, Make, or Dify can substitute for an Accessible Ontology. The distinction comes down to <strong>stateful multi-role continuity versus stateless event triggers</strong>:</p>
+<ul>
+<li>Stateless webhook pipelines excel at single-hop triggers (&quot;when form A submits, post message B to Slack&quot;). They do not maintain a 36-month versioned customer preference graph, multi-revision CAD/VR BOM lineage, multi-region access scoping, or pre-write rollback contracts across five departments. Once workflows span months, revisions, and staff turnover, stateless webhooks fracture into brittle spaghetti automations.</li>
+<li>Conversely, if your company has <strong>fewer than <code>25</code> staff</strong>, flat single-team workflows, or a <strong><code>1-2</code> week POC target</strong>, <strong>Dify, Coze, or n8n</strong> will get you live in hours with far less architectural ceremony than a <code>72</code>-object enterprise ontology. Matching architectural weight to organizational scale is disciplined engineering.</li>
+</ul>
+<h2 id="5-6-executive-diagnostic-checklist-chapter-5">5.6 Executive Diagnostic Checklist (Chapter 5) <a class="heading-anchor" href="#5-6-executive-diagnostic-checklist-chapter-5" aria-label="5.6 Executive Diagnostic Checklist (Chapter 5)">#</a></h2>
+<ul>
+<li>[ ] Map a &quot;Swivel-Chair Glue Heatmap&quot; across your ERP, CRM, OA, Cloud DW, design/production tools, and IM groups to locate the three highest-friction manual handoff seams.</li>
+<li>[ ] Issue an explicit &quot;Zero Rip-and-Replace&quot; architectural charter affirming that core ERP/CRM/IM systems remain intact while NexusClaw mounts as a non-invasive SoA overlay.</li>
+<li>[ ] Select <code>8</code> to <code>12</code> high-bottleneck objects from the <code>72</code>-object catalog (such as Quote, VR Proposal, Regional Diagnosis, or After-Sales Triage) for your initial 90-day pilot spine.</li>
+<li>[ ] Replace &quot;count of API connectors&quot; with the Object Actionization Index (<code>OAI</code>) on monthly IT-Operations steering reviews.</li>
+<li>[ ] Enforce version-locked object writes back to ERP/CRM so chat edits can never silently diverge from production records.</li>
+</ul>
+<hr>
+<p><strong>Navigation</strong>: <a href="./ch04-hotl-green-lanes-and-exception-hitl-en.html">&lt;- Previous: Chapter 4 From HITL Braking to HOTL Routine Green-Lanes</a> | <a href="./index.html">Table of Contents</a> | <a href="./ch06-72-object-business-spine-modeling-en.html">Next: Chapter 6 Modeling the 72-Object Business Spine and Non-Standard Archival in Practice -&gt;</a> | <a href="../book/ch05-sor-to-soa-and-accessible-ontology-zh.html">Chinese Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="Document navigation">
+      <a class="btn btn-subtle" href="./ch04-hotl-green-lanes-and-exception-hitl-en.html">&larr; Ch 04</a>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">Table of Contents (12 Chapters)</a></div>
+      <a class="btn btn-primary" href="./ch06-72-object-business-spine-modeling-en.html">Ch 06 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

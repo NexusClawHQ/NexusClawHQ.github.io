@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>第 1 章：为什么限制公司流速的不是模型，而是人 | NexusClaw</title>
+  <meta name="description" content="限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 FLG-21 建立高管可度量的组织提速坐标系。">
+  <link rel="canonical" href="https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="第 1 章：为什么限制公司流速的不是模型，而是人 | NexusClaw">
+  <meta property="og:description" content="限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 FLG-21 建立高管可度量的组织提速坐标系。">
+  <meta property="og:url" content="https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Chapter",
+      "@id": "https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html#chapter",
+      "position": 1,
+      "identifier": "CH-01-ZH",
+      "name": "第 1 章：为什么限制公司流速的不是模型，而是人",
+      "headline": "第 1 章：为什么限制公司流速的不是模型，而是人",
+      "description": "拆解 FLG-21 合成仿真中 95.25% 等待占比与 142.20 h 到 1.46 h（97.41x）端到端提速，建立以组织流速而非个人打字速度为核心的度量框架。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "isPartOf": {
+        "@type": "Book",
+        "@id": "https://nexusclaw.cn/book/#book",
+        "name": "AI 原生企业组织操作系统",
+        "inLanguage": "zh-CN",
+        "url": "https://nexusclaw.cn/book/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 章组织 OS 专著",
+          "item": "https://nexusclaw.cn/book/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 1 章",
+          "item": "https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../book/index.html">12 章组织 OS 专著</a></li>
+        <li aria-current="page">第 1 章</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (6)</div>
+      <ol class="toc-list">
+        <li><a href="#1-1-高管错觉-把-个人任务耗时-误当成-组织交付周期">1.1 高管错觉：把“个人任务耗时”误当成“组织交付周期”</a></li>
+        <li><a href="#1-2-组织流速第一性公式-等待比与端到端吞吐模型">1.2 组织流速第一性公式：等待比与端到端吞吐模型</a></li>
+        <li><a href="#1-3-三代企业运行拓扑对照图">1.3 三代企业运行拓扑对照图</a></li>
+        <li><a href="#1-4-真实脱敏原型印证-为何非标与区域协同最容易卡在人">1.4 真实脱敏原型印证：为何非标与区域协同最容易卡在人</a></li>
+        <li><a href="#1-5-全球范式收敛与诚实边界">1.5 全球范式收敛与诚实边界</a></li>
+        <li><a href="#1-6-高管自检清单-第-1-章落地动作">1.6 高管自检清单（第 1 章落地动作）</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="第-1-章-为什么限制公司流速的不是模型-而是人">第 1 章：为什么限制公司流速的不是模型，而是人</h1>
+<p>限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 <code>FLG-21</code> 建立高管可度量的组织提速坐标系。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">诊断维度</th><th class="align-left">传统人肉接力 OA+群聊</th><th class="align-left">个人 Copilot 孤岛模式</th><th class="align-left">NexusClaw AI 原生组织操作系统</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>核心流转介质</strong></td><td class="align-left">聊天截图、口头催办、分散表单</td><td class="align-left">个人对话框草稿 + 人工复制粘贴</td><td class="align-left"><code>72+</code> 结构化业务对象脊柱（版本化共享状态）</td></tr>
+<tr><td class="align-left"><strong>端到端中位周期（<code>FLG-21</code> 合成基准）</strong></td><td class="align-left"><code>142.20 h</code></td><td class="align-left"><code>134.78 h</code>（仅提速 <code>1.06x</code>）</td><td class="align-left"><strong><code>1.46 h</code>（较人肉提速 <code>97.41x</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>等待耗时占全周期比例</strong></td><td class="align-left"><code>95.25%</code>（<code>134.11 h</code> 纯等待）</td><td class="align-left"><code>95.80%</code>（<code>120.10 h</code> 纯等待）</td><td class="align-left"><strong><code>3.65 h</code>（绝对等待削减 <code>-97.28%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>跨岗位交接上下文损耗</strong></td><td class="align-left"><code>56.24%</code>（<code>2,812</code> 次返工断档）</td><td class="align-left"><code>58.84%</code>（<code>2,942</code> 次返工断档）</td><td class="align-left"><strong><code>0.26%</code>（内部群聊损耗 <code>0.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>管理者审批负荷（每千单）</strong></td><td class="align-left"><code>1,372.20</code> 次</td><td class="align-left"><code>1,372.20</code> 次（<code>0.00%</code> 削减）</td><td class="align-left"><strong><code>163.40</code> 次（削减 <code>-88.09%</code>）</strong></td></tr>
+</tbody></table></div>
+<h2 id="1-1-高管错觉-把-个人任务耗时-误当成-组织交付周期">1.1 高管错觉：把“个人任务耗时”误当成“组织交付周期” <a class="heading-anchor" href="#1-1-高管错觉-把-个人任务耗时-误当成-组织交付周期" aria-label="1.1 高管错觉：把“个人任务耗时”误当成“组织交付周期”">#</a></h2>
+<p>过去三年，绝大多数企业采购 AI 的直觉逻辑高度一致：给销售买写作助手、给客服配话术推荐、给工程师配代码补全、给市场团队部署提示词模板。单看某一位员工处理一份文档的时间，局部效率确实提升了 <code>45%</code> 到 <code>55%</code>。然而当 CEO 在季度经营复盘会上翻开真正影响现金流与客户满意度的指标——从门店量尺到出图报价需要几天、从一线提出区域销售异常到总部数仓给出诊断需要几周、从非标报价发起到财务法务放行要过几道关——几乎所有中大型企业都发现了同一个残酷事实：端到端交付周期几乎纹丝不动，部分跨部门流程甚至比上 AI 之前更慢。</p>
+<p>原因并不复杂。在一笔典型的跨部门企业流程中，真正由人动手创造价值的有效加工时间（Active Touch Time）往往只占总耗时的 <code>4%</code> 到 <code>5%</code>，其余超过 <code>95%</code> 的时间全部消耗在“人等人的队列”里：门店导购下班前在微信或企业即时通讯群里发出客户户型照片，设计师次日排期已满后天才点开；设计师把改好的图以 PDF 发回群聊，报价专员错过了中间第三版修改记录，不得不重新核对物料清单；报价单提交进串行 OA，审批人正在跨城差旅和连轴会议中，一笔完全符合公司毛利红线的常规单据硬生生在收件箱里躺过整个周末。</p>
+<p>换言之，现代企业并不是缺少“更聪明的打字工具”，而是依然在用二十世纪的“人肉接力棒拓扑”运行二十一世纪的数字化业务。当人类员工被迫充当 ERP、CRM、数仓、设计和即时通讯群之间的手工粘合剂（Swivel-Chair Glue），把模型推理速度再压缩十倍，也只能缩短那不到 <code>5%</code> 的有效加工时间，对占 <code>95%</code> 以上的等待队列毫无办法。</p>
+<h2 id="1-2-组织流速第一性公式-等待比与端到端吞吐模型">1.2 组织流速第一性公式：等待比与端到端吞吐模型 <a class="heading-anchor" href="#1-2-组织流速第一性公式-等待比与端到端吞吐模型" aria-label="1.2 组织流速第一性公式：等待比与端到端吞吐模型">#</a></h2>
+<p>要让 CEO、COO 与 CIO 用同一套语言诊断公司为何变慢，必须把端到端交付周期拆解为可计算的结构项，而不是停留在模糊的“执行力不足”归因。</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">端到端交付周期 (Cycle Time):
+  T_e2e = Sum(T_touch_i) + Sum(T_queue_i + T_offhours_i + T_batch_i + T_rework_i)
+
+等待与加工比 (Wait-to-Touch Ratio, WTR):
+  WTR = (T_e2e - T_active) / T_active
+
+组织流速效率 (Flow Efficiency, FE):
+  FE = T_active / T_e2e = 1 / (1 + WTR)</code></pre></div>
+<p>把开源可复现的合成离散事件仿真基准 <code>FLG-21</code>（<code>5,000</code> 条跨部门流程 × <code>3</code> 种组织运行范式 = <code>15,000</code> 次仿真，<code>seed = 2026122911</code>，<code>28</code> 个岗位人力池均满足严格稳态 <code>max rho &lt; 0.92</code>）代入上述公式，可以看到触目惊心的数量级差距：</p>
+<ul>
+<li><strong>传统人肉接力 OA+群聊</strong>：均值周期 <code>140.81 h</code> 中，有效加工时间仅 <code>6.70 h</code>，队列排队、非工作时间断档与周度批处理等待高达 <code>134.11 h</code>（占比 <code>95.25%</code>），<code>WTR ≈ 20.02</code>，组织流速效率不足 <code>4.75%</code>。</li>
+<li><strong>个人 Copilot 孤岛模式</strong>：个人撰写提速使加工时间降至 <code>5.26 h</code>，但等待耗时仍高达 <code>120.10 h</code>（占比反而升至 <code>95.80%</code>），<code>WTR</code> 进一步恶化到 <code>22.83</code>，中位交付周期仅从 <code>142.20 h</code> 微调至 <code>134.78 h</code>（<code>1.06x</code>）。</li>
+<li><strong>NexusClaw AI 原生组织操作系统</strong>：通过业务对象脊柱承载跨岗位上下文、由岗位绑定数字员工 <code>24×7</code> 承接常规流转、并仅把例外事项升级给人类，绝对等待时间从 <code>134.11 h</code> 暴降至 <code>3.65 h</code>（削减 <code>-97.28%</code>），中位端到端周期压缩至 <strong><code>1.46 h</code>（<code>97.41x</code> 提速）</strong>，同时管理者审批负荷下降 <code>-88.09%</code>，保守管理跨度扩展至 <code>4.00x</code>。</li>
+</ul>
+<blockquote>
+<p><strong>方法论透明声明</strong>：<code>FLG-21</code> 为 <code>100%</code> 可复现的合成离散事件队列仿真基准，其拓扑结构取材于脱敏后的真实企业链路，不包含任何真实客户隐私或未核验的财务机密回报率。它衡量的是跨部门信息协同、核验、审批与分诊耗时（不包含工厂物理生产养护或卡车在途运输时间）。</p>
+</blockquote>
+<h2 id="1-3-三代企业运行拓扑对照图">1.3 三代企业运行拓扑对照图 <a class="heading-anchor" href="#1-3-三代企业运行拓扑对照图" aria-label="1.3 三代企业运行拓扑对照图">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">MERMAID</span></div><pre><code class="language-mermaid">flowchart LR
+    subgraph G1[&quot;第一代：人肉接力 OA + 群聊（142.20 h 中位）&quot;]
+        A1[&quot;一线员工&quot;] --&gt;|&quot;群聊截图/口头转述&quot;| A2[&quot;中台专员&lt;br/&gt;(排队+下班断档)&quot;]
+        A2 --&gt;|&quot;手工录入 OA/ERP&quot;| A3[&quot;多级审批人&lt;br/&gt;(会议/出差堆积)&quot;]
+        A3 --&gt;|&quot;返工追问(56.24%损耗)&quot;| A1
+    end
+
+    subgraph G2[&quot;第二代：个人 Copilot 孤岛（134.78 h 中位）&quot;]
+        B1[&quot;员工 + 个人 Copilot&lt;br/&gt;(打字快 50%)&quot;] --&gt;|&quot;更冗长草稿涌入旧队列&quot;| B2[&quot;未改造的人类交接与审批池&lt;br/&gt;(等待占比升至 95.80%)&quot;]
+        B2 --&gt;|&quot;上下文留在个人对话框&quot;| B3[&quot;下游核对拥堵&quot;]
+    end
+
+    subgraph G3[&quot;第三代：NexusClaw AI 原生组织操作系统（1.46 h 中位）&quot;]
+        C1[&quot;72+ 业务对象脊柱&lt;br/&gt;(统一版本化事实底座)&quot;] &lt;--&gt;|&quot;24x7 常规绿道执行&quot;| C2[&quot;26+ 岗位绑定数字员工&lt;br/&gt;(跨系统自动流转)&quot;]
+        C2 --&gt;|&quot;常规合规自动闭环&quot;| C3[&quot;ERP / CRM / 数仓 / IM 写回&quot;]
+        C2 --&gt;|&quot;仅 12.98% 不可替代判断&quot;| C4[&quot;人类高管一页纸例外拍板&quot;]
+    end</code></pre></div>
+<h2 id="1-4-真实脱敏原型印证-为何非标与区域协同最容易卡在人">1.4 真实脱敏原型印证：为何非标与区域协同最容易卡在人 <a class="heading-anchor" href="#1-4-真实脱敏原型印证-为何非标与区域协同最容易卡在人" aria-label="1.4 真实脱敏原型印证：为何非标与区域协同最容易卡在人">#</a></h2>
+<p>脱离真实业务场景谈组织提速很容易沦为概念空转。本书贯穿两大已脱敏的真实企业架构原型，且严格遵守事实纪律、绝不编造未经审计的客户财务 ROI 百分比：</p>
+<ol>
+<li><strong><code>某头部定制家居企业</code>（非标全链条接力场景）</strong>：定制家居从门店进店、户型初判、设计师 VR 出图、工厂拆单排产到安装售后横跨五大职能团队。旧模式下，导购在聊天群里反复转述客户偏好，设计师忙于排期让门店苦等首套方案，售后阶段客户发来模糊视频便盲目派师傅上门。导入以业务对象脊柱为核心的组织操作系统后，门店导购大脑实时沉淀结构化客户意图，户型首推与设计师 VR 直接在共享对象上衔接，全链条对象归档打通设计至交付，AI 远程视频售后先完成结构化分诊再决定是否派工（在 <code>FLG-21</code> 对应 <code>O1</code> 仿真轨道中，远程视频售后避免了 <code>72.40%</code> 的非必要上门派工，同时诚实保留 <code>27.60%</code> 物理损伤的现场维修）。</li>
+<li><strong><code>某医疗设备企业</code>（冷数仓与多区域商业协同场景）</strong>：该企业早已建设完善的阿里云数仓，但一线区域经理和代表无法直接调用多维经营数据，每次要排查某大区医院进院转化或产品结构毛利异常，都得向总部 BI 排工单等三到五天导出静态表格。通过建立多区域权限边界隔离下的数字商业分析师，冷数仓转化为一线随问随诊的商业行动简报（在 <code>FLG-21</code> 对应 <code>O2</code> 仿真轨道中，区域商业洞察中位时间从 <code>144.70 h</code> 压缩至 <code>0.62 h</code>，且 <code>175</code> 次跨区越界探测全部被确定性拦截、<code>0</code> 跨区泄漏）。</li>
+</ol>
+<h2 id="1-5-全球范式收敛与诚实边界">1.5 全球范式收敛与诚实边界 <a class="heading-anchor" href="#1-5-全球范式收敛与诚实边界" aria-label="1.5 全球范式收敛与诚实边界">#</a></h2>
+<p>放眼全球，AI 原生组织运营的领先实践已形成清晰共识：Klarna 以高比例自主闭环重构客服运营，Ramp 以“常规全自动、例外才找人”重塑财务与费用管控，Sierra 以结果导向的自主服务闭环取代工单转接，而 Palantir 则证明了“本体对象（名词）+ 行动编排（动词）”才能把记录系统升级为行动系统（System of Action）。NexusClaw 的历史坐标，正是把这四大范式融合为中大型企业无需推倒现有 ERP、CRM、数仓和即时通讯即可叠加落地的轻量级组织操作系统。</p>
+<p>必须从第一章就划清两条诚实边界：第一，如果你的企业团队规模<strong>少于 <code>25</code> 人</strong>，组织结构扁平且没有跨部门多级审批队列，或者当前目标只是做一个 <strong><code>1–2</code> 周的轻量级 POC 原型</strong>，请直接使用 <strong>Dify、Coze 或 n8n</strong>，它们上手更快、运维更轻，不必引入企业级组织操作系统；第二，组织操作系统绝不宣称替代人类全部决策，在 <code>FLG-21</code> 的 <code>5,000</code> 条流程中，仍有 <code>649</code> 条（<code>12.98%</code>）属于战略破价、跨事业部资源权衡、高情绪客诉安抚、高层新关系建立及新型法务条款谈判等不可替代人类判断，必须 <code>100%</code> 留给人类高管拍板。</p>
+<h2 id="1-6-高管自检清单-第-1-章落地动作">1.6 高管自检清单（第 1 章落地动作） <a class="heading-anchor" href="#1-6-高管自检清单-第-1-章落地动作" aria-label="1.6 高管自检清单（第 1 章落地动作）">#</a></h2>
+<ul>
+<li>[ ] 挑选公司最核心的 3 条跨部门主流程（如报价到回款、非标交付、区域经营复盘），分别测算“有效加工小时数”与“端到端日历小时数”，算出当前的等待加工比（WTR）。</li>
+<li>[ ] 盘点现有聊天群与个人电脑中是否存在超过 3 个部门反复复制粘贴的“阴影表格”或 PDF 版本文件，标记上下文蒸发高发节点。</li>
+<li>[ ] 检查公司已采购的个人 Copilot 或提示词工具是否真正缩短了订单交付或审批周期，还是仅仅增加了文档产出量。</li>
+<li>[ ] 确认组织规模与流程复杂度是否越过 <code>25</code> 人跨部门阈值；若处于轻量验证期，明确先用 Dify/Coze/n8n 跑通单点，再评估组织级叠加。</li>
+<li>[ ] 与 COO、CIO 达成度量共识：下一阶段 AI 投入考核不再看“员工对话次数”，而看端到端周期压缩、等待削减、跨岗位返工下降与管理者跨度释放。</li>
+</ul>
+<hr>
+<p><strong>章节导航</strong>：<a href="./index.html">全书目录</a> | <a href="./ch02-human-relay-tax-and-queue-collapse-zh.html">下一章：第 2 章 人肉接力税与多层审批队列塌方解剖 →</a> | <a href="../book-en/ch01-why-humans-limit-org-speed-en.html">English Edition</a></p>
+        </div>
+      </article>
+      <nav class="chapter-nav" aria-label="上下篇导航">
+      <span></span>
+      <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
+      <a class="btn btn-primary" href="./ch02-human-relay-tax-and-queue-collapse-zh.html">第 2 章 &rarr;</a>
+    </nav>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

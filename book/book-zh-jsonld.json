@@ -1,0 +1,164 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://nexusclaw.cn/book/#book",
+  "name": "AI 原生企业组织操作系统",
+  "alternateName": "The AI-Native Enterprise Organizational Operating System Handbook (Chinese Edition)",
+  "inLanguage": "zh-CN",
+  "bookEdition": "2026-12 Flagship 12-Chapter Executive Edition",
+  "bookFormat": "https://schema.org/EBook",
+  "datePublished": "2026-12-30",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://nexusclaw.cn/book/",
+  "author": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NexusClaw",
+    "url": "https://nexusclaw.cn",
+    "sameAs": [
+      "https://nexusclawhq.github.io/"
+    ]
+  },
+  "abstract": "面向企业 CEO、COO、CIO 与业务架构师的 12 章高管与架构师实战专著，系统拆解如何以 HOTL 常规绿道 + 例外才找人、72×26 轻量本体行动系统（SoA）与无痛非侵入叠加架构，消除人肉接力排队、多层审批塌方、个人 Copilot 协同悖论、离职记忆衰减与冷数仓滞后等组织效率瓶颈；全书仅第 11 章用不到 15% 的篇幅说明支撑放权的可控信任底座，并坦诚界定 25 人以下或 1-2 周 POC 应直接选用 Dify、Coze 或 n8n。",
+  "keywords": [
+    "AI 原生企业组织操作系统",
+    "NexusClaw",
+    "HOTL 常规绿道",
+    "例外 HITL",
+    "行动系统 SoA",
+    "轻量本体",
+    "72 业务对象",
+    "26 岗位数字员工",
+    "个人 Copilot 协同悖论",
+    "组织记忆衰减",
+    "多区域数仓行动化"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "AI-Native Enterprise Organizational Operating System"
+    },
+    {
+      "@type": "Thing",
+      "name": "Human-on-the-Loop (HOTL) Autonomous Enterprise Workflows"
+    },
+    {
+      "@type": "Thing",
+      "name": "Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Employees)"
+    }
+  ],
+  "hasPart": [
+    {
+      "@type": "Chapter",
+      "position": 1,
+      "identifier": "CH-01-ZH",
+      "name": "第 1 章：为什么限制公司流速的不是模型，而是人",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html",
+      "description": "拆解 FLG-21 合成仿真中 95.25% 等待占比与 142.20 h 到 1.46 h（97.41x）端到端提速，建立以组织流速而非个人打字速度为核心的度量框架。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 2,
+      "identifier": "CH-02-ZH",
+      "name": "第 2 章：人肉接力税与多层审批队列塌方解剖",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch02-human-relay-tax-and-queue-collapse-zh.html",
+      "description": "依据 FLG-22 合成仿真解剖 1/2/3/5 级串行 OA 审批如何把中位耗时推至 84.18 h（5 级达 189.44 h）并引发 10.72% 橡皮图章疲劳。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 3,
+      "identifier": "CH-03-ZH",
+      "name": "第 3 章：个人 Copilot 协同悖论的排队论证明",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch03-personal-copilot-coordination-paradox-zh.html",
+      "description": "结合 MIT/DORA 观察与 FLG-21 Track O4（+22.5% 变慢）、FLG-22 洪峰（+69.67% 恶化与 17.42% 误批）给出孤立 Copilot 拖慢全局的排队论证明。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 4,
+      "identifier": "CH-04-ZH",
+      "name": "第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch04-hotl-green-lanes-and-exception-hitl-zh.html",
+      "description": "对标 Klarna、Ramp 与 Sierra 范式，阐释 85.60% 常规绿道自动放行、节省 92.11% 经理审批工时、3.80x 至 4.00x 保守跨度与 100% 不可替代人类升级。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 5,
+      "identifier": "CH-05-ZH",
+      "name": "第 5 章：从记录系统 SoR 到行动系统 SoA 与轻量本体",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch05-sor-to-soa-and-accessible-ontology-zh.html",
+      "description": "将 Palantir 本体理念轻量化为中大型企业非侵入叠加架构，以 72 名词 × 26 动词终结跨系统转椅粘合剂。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 6,
+      "identifier": "CH-06-ZH",
+      "name": "第 6 章：72 业务对象脊柱建模与非标归档实战",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch06-72-object-business-spine-modeling-zh.html",
+      "description": "详解 9 大经营域 72 个业务对象脊柱与某头部定制家居企业从门店导购大脑、户型首推、设计师 VR 到全链条对象归档的实战闭环。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 7,
+      "identifier": "CH-07-ZH",
+      "name": "第 7 章：26 岗位绑定数字员工契约与协同编排",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch07-26-role-bound-digital-workforce-zh.html",
+      "description": "拆解 26 类岗位绑定数字员工契约、161 套行业流程模板以及 FLG-21 O1 中 72.40% 远程视频售后避免上门的协同编排机理。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 8,
+      "identifier": "CH-08-ZH",
+      "name": "第 8 章：终结老员工离职断档与群聊知识蒸发",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch08-ending-org-amnesia-and-turnover-decay-zh.html",
+      "description": "依托 FLG-23 36 个月纵向仿真，展示活态对象脊柱如何实现 95.17% 留存、3.18 h 交接停滞、7.89 d 新人上手与年省 217.48 h/人填表负担，并严格守住 499 例默会关系人类暖交接。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 9,
+      "identifier": "CH-09-ZH",
+      "name": "第 9 章：阿里云数仓与多区域一线商业行动化",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch09-frontline-dw-actionization-zh.html",
+      "description": "剖析某医疗设备企业基于阿里云数仓与多区域权限边界将冷数仓转化为 0.62 h 一线商业诊断与每日行动简报的闭环实践。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 10,
+      "identifier": "CH-10-ZH",
+      "name": "第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch10-noninvasive-overlay-big4-and-global-sor-zh.html",
+      "description": "精准界定中国四大件与 SAP/Salesforce 的能力边界与结构空白，提供事件监听、对象投影、绿道判定与受控回写的非侵入叠加指南。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 11,
+      "identifier": "CH-11-ZH",
+      "name": "第 11 章：为什么 CIO 敢放手——底层可控信任底座",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch11-controllable-trust-foundation-for-cios-zh.html",
+      "description": "严格控制在全书 15% 权重以内，阐述写前可逆快照 RBK-*、多区域作用域边界、SHA-256 血缘账本与不可替代人类闸门如何赋予 CIO 放权绿道的底气。"
+    },
+    {
+      "@type": "Chapter",
+      "position": 12,
+      "identifier": "CH-12-ZH",
+      "name": "第 12 章：90 天影子到 HOTL 路线图与 25 人以下诚实边界",
+      "inLanguage": "zh-CN",
+      "url": "https://nexusclaw.cn/book/ch12-90-day-rollout-and-honest-boundaries-zh.html",
+      "description": "给出 90 天影子模式到跨部门 HOTL 规模化的三阶段落地路线图，并诚实建议 25 人以下团队或 1-2 周 POC 直接选用 Dify、Coze 或 n8n。"
+    }
+  ]
+}

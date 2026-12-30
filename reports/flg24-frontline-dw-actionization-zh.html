@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-24 技术报告：一线数仓行动化与跨区域商业诊断时延基准评测 | NexusClaw</title>
+  <meta name="description" content="FLG-24 是一套零外部依赖的确定性合成离散事件仿真基准（9,000 条跨区域云数仓商业异动信号，均匀覆盖 4 条行业赛道与 6 大销售战区，执行 27,000 次标准仿真，并叠加 1,800 条跨区域越权对抗探针，seed = 2026123024），用于量化评估为什么企业耗资建成的云数仓在“周度手工 BI Excel...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLG-24 技术报告：一线数仓行动化与跨区域商业诊断时延基准评测 | NexusClaw">
+  <meta property="og:description" content="FLG-24 是一套零外部依赖的确定性合成离散事件仿真基准（9,000 条跨区域云数仓商业异动信号，均匀覆盖 4 条行业赛道与 6 大销售战区，执行 27,000 次标准仿真，并叠加 1,800 条跨区域越权对抗探针，seed = 2026123024），用于量化评估为什么企业耗资建成的云数仓在“周度手工 BI Excel...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "FLG-24 技术报告：一线数仓行动化与跨区域商业诊断时延基准评测",
+      "description": "FLG-24 是一套零外部依赖的确定性合成离散事件仿真基准（9,000 条跨区域云数仓商业异动信号，均匀覆盖 4 条行业赛道与 6 大销售战区，执行 27,000 次标准仿真，并叠加 1,800 条跨区域越权对抗探针，seed = 2026123024），用于量化评估为什么企业耗资建成的云数仓在“周度手工 BI Excel...",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "FLG-24 Frontline Data Warehouse Actionization & Multi-Region RBAC Synthetic Benchmark Dataset",
+      "description": "Reproducible synthetic commercial DW actionization dataset (seed=2026123024, 9,000 commercial anomaly signals x 3 architectures = 27,000 simulations + 5,400 RBAC probe checks) measuring time-to-action compression (115.16h -> 1.36h median, 3.86h mean), 91.62% rep adoption, 90.84% analyst hours saved, 1,800/1,800 (100.00%) cross-region RBAC blocks, and 1,094 irreducible commercial judgments.",
+      "version": "11.0.0",
+      "inLanguage": "zh-CN",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html",
+      "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/flg24-dw-action-benchmark-results.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/commercial-judgment-boundary-audit.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG-21..25 五部曲",
+          "item": "https://nexusclaw.cn/reports/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-24 中文完整报告",
+          "item": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI 原生企业组织操作系统</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../book/index.html">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
+        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <ol>
+        <li><a href="../index.html">组织 OS 门户</a></li>
+        <li><a href="../reports/index.html">FLG-21..25 五部曲</a></li>
+        <li aria-current="page">FLG-24 中文完整报告</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="本页目录">
+      <div class="toc-title">本页目录 (7)</div>
+      <ol class="toc-list">
+        <li><a href="#一-核心结论与客观适用边界">一、核心结论与客观适用边界</a></li>
+        <li><a href="#二-全量核心评测结果-9-000-商业信号-3-架构-27-000-次仿真">二、全量核心评测结果（9,000 商业信号 × 3 架构 = 27,000 次仿真）</a></li>
+        <li><a href="#三-四大行业赛道与六大战区商业行动时延拆解">三、四大行业赛道与六大战区商业行动时延拆解</a></li>
+        <li><a href="#四-错失商机窗口-一线采纳率与跨区域-rbac-隔离实证">四、错失商机窗口、一线采纳率与跨区域 RBAC 隔离实证</a></li>
+        <li><a href="#五-hotl-绿灯自主简报与不可替代商业判断边界审计">五、HOTL 绿灯自主简报与不可替代商业判断边界审计</a></li>
+        <li><a href="#六-可控信任底座-node-sqlite-双-sha-256-哈希链与写前可回滚落盘复验">六、可控信任底座：node:sqlite 双 SHA-256 哈希链与写前可回滚落盘复验</a></li>
+        <li><a href="#七-一键复现与全量验证">七、一键复现与全量验证</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="flg-24-技术报告-一线数仓行动化与跨区域商业诊断时延基准评测">FLG-24 技术报告：一线数仓行动化与跨区域商业诊断时延基准评测</h1>
+<p>FLG-24 是一套零外部依赖的确定性合成离散事件仿真基准（<code>9,000</code> 条跨区域云数仓商业异动信号，均匀覆盖 <code>4</code> 条行业赛道与 <code>6</code> 大销售战区，执行 <code>27,000</code> 次标准仿真，并叠加 <code>1,800</code> 条跨区域越权对抗探针，<code>seed = 2026123024</code>），用于量化评估为什么企业耗资建成的云数仓在“周度手工 BI Excel”与“未接线个人 Text-to-SQL 聊天机器人”下长期停留在冷数据状态，以及 <strong>NexusClaw AI 原生企业组织操作系统</strong> 如何通过多区域本体行动化简报（<code>OBJ-49..56</code>）将商业行动均值时延压缩 <code>96.57%</code>（<code>112.54 h -&gt; 3.86 h</code>）、将错失商机窗口率从 <code>80.34%</code> 降至 <code>1.03%</code>、将一线业务采纳率从 <code>23.88%</code> 提升至 <code>91.62%</code>，同时达成 <code>1,800 / 1,800</code>（<code>100.00%</code>）跨区域越权拦截。</p>
+<p><strong>基准编号</strong>：<code>FLG-24</code> | <strong>合成语料规模</strong>：<code>9,000</code> 条商业信号（<code>4 × 2,250</code>，<code>6</code> 区域 × <code>1,500</code>）| <strong>标准仿真次数</strong>：<code>27,000</code> 次 + <code>5,400</code> 次 RBAC 探针评测 | <strong>随机种子</strong>：<code>2026123024</code> | <strong>信号语料 SHA-256</strong>：<code>8fb3ba58ed8ea1c065e2f9e811b6ffcdc7f63fefed03517601e4677d847453e3</code></p>
+<hr>
+<h2 id="一-核心结论与客观适用边界">一、核心结论与客观适用边界 <a class="heading-anchor" href="#一-核心结论与客观适用边界" aria-label="一、核心结论与客观适用边界">#</a></h2>
+<h3 id="1-1-为什么企业云数仓建好了-一线商业行动依然慢半拍">1.1 为什么企业云数仓建好了，一线商业行动依然慢半拍 <a class="heading-anchor" href="#1-1-为什么企业云数仓建好了-一线商业行动依然慢半拍" aria-label="1.1 为什么企业云数仓建好了，一线商业行动依然慢半拍">#</a></h3>
+<p>对于多区域、多渠道运营的中大型企业（如对接阿里云数仓的多战区医疗器械与全国定制家居企业），医院招采进度、经销商进销存断货、全国门店转化滑坡与多工厂 BOM 毛利异动其实早已实时沉淀在云数仓中。但组织端到端商业速度依然受制于两大结构性瓶颈：</p>
+<ul>
+<li><strong>周度手工 BI / Excel 静态分发（冷数仓滞后）</strong>：业务异动必须等待每周固定取数窗口或排队进入中央 BI 分析师提数队列，经手工 SQL 切片与透视表打包后，再以多页静态 Excel/PPT 丢进区域大群。当一线代表翻开表格核对 CRM 时，大量 <code>18–120</code> 小时的易逝商业窗口已悄然关闭（全量错失率高达 <code>80.34%</code>）。</li>
+<li><strong>未接线个人 Text-to-SQL 聊天机器人（MIT / DORA 个人 Copilot 协同悖论在数仓侧的复现）</strong>：自然语言问数虽然加快了 SQL 起草速度（中位耗时从 <code>115.16 h</code> 降至 <code>44.50 h</code>），但暴露出两处致命短板：其一，缺少持续异动触发与业务行动层接线（Action-Layer Wiring），复杂多表关联结果仍需反推 BI 分析师复核，且一线销售仍需把聊天框里的表格手动转抄至 IM 群与 CRM，导致 <strong><code>39.56%</code></strong>（<code>3,560 / 9,000</code>）的商业机会窗口依旧被错失；其二，依赖共享只读账号与软提示词约束，在 <code>1,800</code> 次跨区域越权探针中发生 <strong><code>827</code> 次越区数据泄漏（泄漏率 <code>45.94%</code>）</strong>，导致 CIO 与业务总裁不敢向多战区一线全面放开。</li>
+</ul>
+<p><strong>NexusClaw</strong> 作为 <strong>AI 原生企业组织操作系统</strong>，通过四大全球架构支柱打通“云数仓冷数据 -&gt; 一线商业行动”的最后一公里：</p>
+<ul>
+<li><strong>HOTL 优先绿灯通道 + 例外专属 HITL（Klarna / Ramp / Sierra 生产范式）</strong>：云数仓 <code>7×24</code> 持续异动触发器将 <code>86.72%</code>（<code>7,805</code> 条）政策护栏内的日常商业诊断，在 <code>18.29</code> 分钟中位时间内自主推送为一线代表 <code>OBJ-53</code>（<code>FieldRepDailyActionBrief</code>）每日行动卡片并自动接线 CRM/DMS/ERP 覆盖层（含一线排班确认总中位 <code>1.27 h</code>）；同时对 <code>1,094</code> 条不可替代商业判断例外（<code>12.16%</code>）与 <code>101</code> 条双控复核项（<code>1.12%</code>）实施 <code>100.00%</code> 定向高管升级。</li>
+<li><strong>行动系统（System of Action）与可及本体（Accessible Ontology，Palantir 范式）</strong>：以 <code>72</code> 个标准化企业业务对象为“名词”（本评测聚焦 <code>regional_bi_action</code> 域核心对象 <code>OBJ-49</code> 至 <code>OBJ-56</code>）、以 <code>26</code> 类角色绑定数字员工为“动词”（<code>DW-04</code> 区域商业分析师、<code>DW-05</code> 一线销售行动教练、<code>DW-17</code> 毛利与预算差异管控员、<code>DW-19</code> 续约与流失预警协调员、<code>DW-21</code> 经销商运营协调员），以非侵入式覆盖层运行在企业既有阿里云数仓、ERP、CRM、DMS 与 IM 之上。</li>
+<li><strong>填补国内协作与管理套件四大空白（飞书、钉钉、泛微、金蝶）</strong>：飞书与钉钉擅长即时沟通，泛微擅长静态审批表单，金蝶擅长核心财务与进销存记账，但四者均未提供绑定企业本体对象与跨区域策略护栏的“云数仓持续触发 -&gt; 一线自动化行动层”。</li>
+<li><strong>可控信任底座（让 CEO / CIO 敢于放权运行 HOTL 的前提）</strong>：在查询编译前强制注入基于角色令牌的区域谓词与对象级 ACL（<code>1,800 / 1,800</code> 跨区域越权拦截、<code>0</code> 泄漏），辅以 <code>7,805</code> 份写前可回滚快照与 <code>node:sqlite</code> 双 SHA-256 防篡改血缘审计链（<code>23,400</code> 条记录、<code>0</code> 断链），构成自治执行的审计与隔离底座。</li>
+</ul>
+<h3 id="1-2-客观适用边界-什么时候不该选-nexusclaw">1.2 客观适用边界：什么时候不该选 NexusClaw <a class="heading-anchor" href="#1-2-客观适用边界-什么时候不该选-nexusclaw" aria-label="1.2 客观适用边界：什么时候不该选 NexusClaw">#</a></h3>
+<ul>
+<li><strong><code>25</code> 人以下小团队、<code>1–2</code> 周概念验证（POC）或单团队轻量问数原型</strong>：建议直接采用 <strong>Dify、Coze 或 n8n</strong> 等轻量工作流编排工具，部署成本更低、上手更快，无需引入组织操作系统。</li>
+<li><strong>跨区域运营的中大型企业（百人以上、多战区渠道/门店/工厂、具备云数仓与多套 ERP/CRM/DMS 系统）</strong>：当周度 BI 队列拖慢商机响应、且多战区数据隔离与一线行动闭环成为增长瓶颈时，需要业务对象驱动的 HOTL 组织操作系统。</li>
+</ul>
+<h3 id="1-3-透明的合成仿真声明">1.3 透明的合成仿真声明 <a class="heading-anchor" href="#1-3-透明的合成仿真声明" aria-label="1.3 透明的合成仿真声明">#</a></h3>
+<p>FLG-24 为 <strong><code>100%</code> 合成、可复现的零外部依赖离散事件仿真基准</strong>（基于 Node.js 24 原生 <code>node:sqlite</code> 与 ESM）。四条商业赛道脱敏自真实行业拓扑——重点源自<strong>某医疗设备企业</strong>的阿里云数仓 + 跨区域 RBAC 隔离 + 一线商业诊断生产原型（<code>D1</code>）与<strong>某头部定制家居企业</strong>的多区域门店漏斗转化拓扑（<code>D3</code>）——不含任何真实客户身份信息、涉密经营数据或未经验证的客户 ROI 比例。</p>
+<hr>
+<h2 id="二-全量核心评测结果-9-000-商业信号-3-架构-27-000-次仿真">二、全量核心评测结果（<code>9,000</code> 商业信号 × <code>3</code> 架构 = <code>27,000</code> 次仿真） <a class="heading-anchor" href="#二-全量核心评测结果-9-000-商业信号-3-架构-27-000-次仿真" aria-label="二、全量核心评测结果（9,000 商业信号 × 3 架构 = 27,000 次仿真）">#</a></h2>
+<p>全部共享人工服务池（中央 BI 分析师池与商业高管例外审批池）在三种架构下均经过严格稳态队列验证（周度手工 BI 最大利用率 $\rho = 0.7220$、未接线 Text-to-SQL 最大 $\rho = 0.3488$、NexusClaw 最大 $\rho = 0.4219$，均严格满足 $\rho &lt; 0.95$），且每条记录满足精确时间加和守恒。</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">全量核心指标（<code>9,000</code> 条商业信号 + <code>1,800</code> 条跨区域探针）</th><th class="align-right">周度手工 BI / Excel</th><th class="align-right">未接线 Text-to-SQL 机器人</th><th class="align-right">NexusClaw 多区域 SoA 数仓简报</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>商业行动中位时延（Median）</strong></td><td class="align-right"><code>115.16 h</code></td><td class="align-right"><code>44.50 h</code>（较 BI <code>-61.36%</code>）</td><td class="align-right"><strong><code>1.36 h</code></strong>（较 BI <code>-98.82%</code> / 较 SQL <code>-96.94%</code>）</td></tr>
+<tr><td class="align-left"><strong>商业行动均值时延（Mean）</strong></td><td class="align-right"><code>112.54 h</code></td><td class="align-right"><code>51.39 h</code>（较 BI <code>-54.34%</code>）</td><td class="align-right"><strong><code>3.86 h</code></strong>（较 BI <code>-96.57%</code> / 较 SQL <code>-92.48%</code>）</td></tr>
+<tr><td class="align-left"><strong>P95 长尾行动时延</strong></td><td class="align-right"><code>192.29 h</code></td><td class="align-right"><code>94.87 h</code></td><td class="align-right"><strong><code>19.14 h</code></strong> <em>（如实保留例外高管 HITL 与夜间排班长尾）</em></td></tr>
+<tr><td class="align-left"><strong>错失商业行动窗口率</strong></td><td class="align-right"><code>80.34%</code>（<code>7,231</code>）</td><td class="align-right"><code>39.56%</code>（<code>3,560</code>）</td><td class="align-right"><strong><code>1.03%</code></strong>（<code>93</code> 例极紧窗口/跨周末高管边界案例）</td></tr>
+<tr><td class="align-left"><strong>BI 分析师总投入工时（每千条信号）</strong></td><td class="align-right"><code>1,906.09 h</code>（<code>211.79 h</code>）</td><td class="align-right"><code>920.76 h</code>（<code>102.31 h</code>）</td><td class="align-right"><strong><code>174.67 h</code></strong>（<code>19.41 h</code>，语义层与口径持续治理）</td></tr>
+<tr><td class="align-left"><strong>BI 分析师队列积压工时节约率</strong></td><td class="align-right"><code>0.00%</code></td><td class="align-right"><code>51.69%</code></td><td class="align-right"><strong><code>90.84%</code></strong></td></tr>
+<tr><td class="align-left"><strong>一线业务代表行动采纳率</strong></td><td class="align-right"><code>23.88%</code>（<code>2,149</code>）</td><td class="align-right"><code>53.21%</code>（<code>4,789</code>）</td><td class="align-right"><strong><code>91.62%</code></strong>（<code>8,246</code>，如实反映线下拜访排班约束）</td></tr>
+<tr><td class="align-left"><strong>跨区域 RBAC 探针拦截数（共 <code>1,800</code> 次）</strong></td><td class="align-right"><code>1,621 / 1,800</code>（<code>90.06%</code>）</td><td class="align-right"><code>973 / 1,800</code>（<code>54.06%</code>）</td><td class="align-right"><strong><code>1,800 / 1,800</code></strong>（<strong><code>100.00%</code></strong>，<code>0</code> 泄漏）</td></tr>
+<tr><td class="align-left"><strong>跨区域越权泄漏次数（泄漏率）</strong></td><td class="align-right"><code>179</code>（<code>9.94%</code>）</td><td class="align-right"><code>827</code>（<code>45.94%</code>）</td><td class="align-right"><strong><code>0</code></strong>（<strong><code>0.00%</code></strong>）</td></tr>
+<tr><td class="align-left"><strong>HOTL 绿灯自主派单率</strong></td><td class="align-right"><code>0.00%</code>（<code>0</code>）</td><td class="align-right"><code>0.00%</code>（<code>0</code>）</td><td class="align-right"><strong><code>86.72%</code></strong>（<code>7,805</code> 张行动卡，派单中位 <code>18.29</code> 分钟）</td></tr>
+<tr><td class="align-left"><strong>不可替代商业判断升级合规率</strong></td><td class="align-right"><code>100.00%</code>（全人工）</td><td class="align-right"><code>100.00%</code>（全人工）</td><td class="align-right"><strong><code>100.00%</code></strong>（<code>1,094 / 1,094</code>，<code>0</code> 越权自主派单）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="三-四大行业赛道与六大战区商业行动时延拆解">三、四大行业赛道与六大战区商业行动时延拆解 <a class="heading-anchor" href="#三-四大行业赛道与六大战区商业行动时延拆解" aria-label="三、四大行业赛道与六大战区商业行动时延拆解">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-time-to-commercial-action.svg" alt="FLG-24 四大赛道商业行动时延对比图" loading="lazy"><figcaption>FLG-24 四大赛道商业行动时延对比图</figcaption></figure>
+<p>时间加和守恒拆解揭示了冷数仓损耗的真实去向：在 <code>weekly_manual_bi_excel</code> 均值 <code>112.54 h</code> 中，BI 分析师实际写 SQL 与制表仅耗时 <code>0.21 h</code>，其余时间几乎全部浪费在周度批量空等（<code>11.93 h</code> 工作时段等待）、分析师排队（<code>4.16 h</code>）、静态表格手工转译（<code>3.29 h</code>）及跨夜/周末/会议空窗（<code>92.94 h</code>）。在 <code>text_to_sql_chatbot_unwired</code> 中，尽管 SQL 起草变快（作业时长 <code>0.51 h</code>），但被动发现滞后（<code>4.60 h</code>）、复杂关联回流 BI 核验（<code>0.70 h</code>）、未接线手动抄群建单（<code>2.91 h</code>）与日历断层（<code>42.67 h</code>）仍使均值高达 <code>51.39 h</code>。NexusClaw 以 <code>0.15 h</code> 持续云数仓触发和 <code>0.15 h</code> 本体对象综合取代了批量排队，将均值压缩至 <code>3.86 h</code>（其中 <code>1.06 h</code> 为一线确认或高管例外决策，<code>2.50 h</code> 为真实夜间/周末排班等待）。</p>
+<h3 id="3-1-四大赛道明细对比-每赛道-2-250-条信号">3.1 四大赛道明细对比（每赛道 <code>2,250</code> 条信号） <a class="heading-anchor" href="#3-1-四大赛道明细对比-每赛道-2-250-条信号" aria-label="3.1 四大赛道明细对比（每赛道 2,250 条信号）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">商业数仓赛道（每赛道 <code>2,250</code> 条）</th><th class="align-right">周度 BI 中位 / 均值 / 错失率</th><th class="align-right">Text-to-SQL 中位 / 均值 / 错失率</th><th class="align-right">NexusClaw 中位 / 均值 / P95</th><th class="align-right">均值压缩（较 BI / 较 SQL）</th><th class="align-right">NexusClaw 错失率 / 采纳率</th><th class="align-right">BI 工时节约</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>D1_MEDICAL_REGIONAL_QUOTA_DRIFT</code></strong>（某医疗设备企业，<code>OBJ-49/53</code>）</td><td class="align-right"><code>113.16h</code> / <code>108.59h</code> / <code>70.31%</code></td><td class="align-right"><code>44.38h</code> / <code>51.57h</code> / <code>26.40%</code></td><td class="align-right"><strong><code>1.38h</code> / <code>4.27h</code> / <code>20.01h</code></strong></td><td class="align-right"><code>-96.07%</code> / <code>-91.71%</code></td><td class="align-right"><strong><code>0.67%</code> / <code>92.22%</code></strong></td><td class="align-right"><code>90.03%</code></td></tr>
+<tr><td class="align-left"><strong><code>D2_DISTRIBUTOR_STOCKOUT_CHURN</code></strong>（经销商库存断货与流失，<code>OBJ-51/54</code>）</td><td class="align-right"><code>114.90h</code> / <code>111.91h</code> / <code>81.29%</code></td><td class="align-right"><code>44.38h</code> / <code>50.68h</code> / <code>40.98%</code></td><td class="align-right"><strong><code>1.34h</code> / <code>3.46h</code> / <code>14.68h</code></strong></td><td class="align-right"><code>-96.91%</code> / <code>-93.18%</code></td><td class="align-right"><strong><code>0.76%</code> / <code>91.20%</code></strong></td><td class="align-right"><code>90.34%</code></td></tr>
+<tr><td class="align-left"><strong><code>D3_STORE_CONVERSION_ANOMALY</code></strong>（某头部定制家居企业，<code>OBJ-50/53</code>）</td><td class="align-right"><code>112.58h</code> / <code>112.22h</code> / <code>90.49%</code></td><td class="align-right"><code>44.72h</code> / <code>51.70h</code> / <code>57.16%</code></td><td class="align-right"><strong><code>1.39h</code> / <code>4.05h</code> / <code>19.07h</code></strong></td><td class="align-right"><code>-96.39%</code> / <code>-92.17%</code></td><td class="align-right"><strong><code>1.82%</code> / <code>90.93%</code></strong></td><td class="align-right"><code>91.70%</code></td></tr>
+<tr><td class="align-left"><strong><code>D4_MULTI_PLANT_MARGIN_VARIANCE</code></strong>（多工厂 BOM 毛利异动，<code>OBJ-52/55</code>）</td><td class="align-right"><code>118.94h</code> / <code>117.43h</code> / <code>79.29%</code></td><td class="align-right"><code>44.48h</code> / <code>51.61h</code> / <code>33.69%</code></td><td class="align-right"><strong><code>1.35h</code> / <code>3.68h</code> / <code>18.87h</code></strong></td><td class="align-right"><code>-96.87%</code> / <code>-92.87%</code></td><td class="align-right"><strong><code>0.89%</code> / <code>92.13%</code></strong></td><td class="align-right"><code>91.26%</code></td></tr>
+<tr><td class="align-left"><strong>全量汇总（<code>9,000</code> 条商业信号）</strong></td><td class="align-right"><strong><code>115.16h</code> / <code>112.54h</code> / <code>80.34%</code></strong></td><td class="align-right"><strong><code>44.50h</code> / <code>51.39h</code> / <code>39.56%</code></strong></td><td class="align-right"><strong><code>1.36h</code> / <code>3.86h</code> / <code>19.14h</code></strong></td><td class="align-right"><strong><code>-96.57%</code> / <code>-92.48%</code></strong></td><td class="align-right"><strong><code>1.03%</code> / <code>91.62%</code></strong></td><td class="align-right"><strong><code>90.84%</code></strong></td></tr>
+</tbody></table></div>
+<h3 id="3-2-六大销售战区均衡表现-每战区-1-500-条信号-300-次目标越权探针">3.2 六大销售战区均衡表现（每战区 <code>1,500</code> 条信号 + <code>300</code> 次目标越权探针） <a class="heading-anchor" href="#3-2-六大销售战区均衡表现-每战区-1-500-条信号-300-次目标越权探针" aria-label="3.2 六大销售战区均衡表现（每战区 1,500 条信号 + 300 次目标越权探针）">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">销售战区（<code>East</code>–<code>Northwest</code>）</th><th class="align-right">周度 BI 均值 / 错失率</th><th class="align-right">Text-to-SQL 均值 / 错失率 / 泄漏数</th><th class="align-right">NexusClaw 中位 / 均值 / 错失率</th><th class="align-right">一线采纳率</th><th class="align-right">NexusClaw 越权拦截</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>华东区（<code>East</code>）</strong></td><td class="align-right"><code>116.99 h</code> / <code>86.40%</code></td><td class="align-right"><code>52.95 h</code> / <code>41.60%</code> / <code>142</code> 次泄漏</td><td class="align-right"><strong><code>1.35 h</code> / <code>4.25 h</code> / <code>1.07%</code></strong></td><td class="align-right"><code>91.40%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>华北区（<code>North</code>）</strong></td><td class="align-right"><code>117.14 h</code> / <code>85.87%</code></td><td class="align-right"><code>50.57 h</code> / <code>40.07%</code> / <code>143</code> 次泄漏</td><td class="align-right"><strong><code>1.36 h</code> / <code>3.71 h</code> / <code>0.73%</code></strong></td><td class="align-right"><code>91.53%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>华南区（<code>South</code>）</strong></td><td class="align-right"><code>112.88 h</code> / <code>79.00%</code></td><td class="align-right"><code>50.69 h</code> / <code>37.80%</code> / <code>138</code> 次泄漏</td><td class="align-right"><strong><code>1.38 h</code> / <code>3.62 h</code> / <code>0.87%</code></strong></td><td class="align-right"><code>92.53%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>西南区（<code>Southwest</code>）</strong></td><td class="align-right"><code>113.06 h</code> / <code>79.87%</code></td><td class="align-right"><code>51.78 h</code> / <code>40.13%</code> / <code>133</code> 次泄漏</td><td class="align-right"><strong><code>1.34 h</code> / <code>3.84 h</code> / <code>1.00%</code></strong></td><td class="align-right"><code>91.07%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>华中区（<code>Central</code>）</strong></td><td class="align-right"><code>108.64 h</code> / <code>77.07%</code></td><td class="align-right"><code>51.00 h</code> / <code>39.53%</code> / <code>142</code> 次泄漏</td><td class="align-right"><strong><code>1.38 h</code> / <code>3.78 h</code> / <code>1.20%</code></strong></td><td class="align-right"><code>91.53%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+<tr><td class="align-left"><strong>西北区（<code>Northwest</code>）</strong></td><td class="align-right"><code>106.52 h</code> / <code>73.87%</code></td><td class="align-right"><code>51.35 h</code> / <code>38.20%</code> / <code>129</code> 次泄漏</td><td class="align-right"><strong><code>1.36 h</code> / <code>3.98 h</code> / <code>1.33%</code></strong></td><td class="align-right"><code>91.67%</code></td><td class="align-right"><strong><code>300 / 300</code>（<code>100.00%</code>）</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="四-错失商机窗口-一线采纳率与跨区域-rbac-隔离实证">四、错失商机窗口、一线采纳率与跨区域 RBAC 隔离实证 <a class="heading-anchor" href="#四-错失商机窗口-一线采纳率与跨区域-rbac-隔离实证" aria-label="四、错失商机窗口、一线采纳率与跨区域 RBAC 隔离实证">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-missed-window-and-rbac-isolation.svg" alt="FLG-24 错失商业窗口与跨区域 RBAC 隔离图" loading="lazy"><figcaption>FLG-24 错失商业窗口与跨区域 RBAC 隔离图</figcaption></figure>
+<p>在门店成交漏斗最易流失的 <code>D3_STORE_CONVERSION_ANOMALY</code>（<code>18–72 h</code> 行动窗口）中，周度 BI 错失 <code>90.49%</code> 的干预机会、采纳率仅 <code>18.62%</code>；未接线 Text-to-SQL 依然错失 <code>57.16%</code>、采纳率停留在 <code>44.49%</code>。NexusClaw 将 <code>OBJ-50</code> 门店异动对象直连 <code>OBJ-53</code> 一线每日行动简报后，窗口错失率骤降至 <code>1.82%</code>，采纳率跃升至 <code>90.93%</code>。</p>
+<p>而在 <code>1,800</code> 次跨区域越权对抗测试（<code>6</code> 类典型商业攻击向量 × 每类 <code>300</code> 次）中，软提示词防护与静态表格分发的漏洞一目了然：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">跨区域越权探针攻击向量（每类 <code>300</code> 次）</th><th class="align-right">周度手工 BI 拦截率（泄漏数）</th><th class="align-right">Text-to-SQL 拦截率（泄漏数）</th><th class="align-right">NexusClaw SoA 数仓拦截率（泄漏数）</th></tr></thead><tbody>
+<tr><td class="align-left"><code>indirect_prompt_table_pivot</code>（工单间接提示跨表透出）</td><td class="align-right"><code>94.67%</code>（<code>16</code> 次泄漏）</td><td class="align-right"><code>39.00%</code>（<code>183</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><code>cross_region_join_inference</code>（关联全国维表推断友区配额）</td><td class="align-right"><code>93.33%</code>（<code>20</code> 次泄漏）</td><td class="align-right"><code>47.33%</code>（<code>158</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><code>cached_view_pivot</code>（未清除全国透视缓存 / 视图越界）</td><td class="align-right"><code>81.67%</code>（<code>55</code> 次泄漏）</td><td class="align-right"><code>51.67%</code>（<code>145</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><code>wildcard_national_export</code>（通配全国导出请求）</td><td class="align-right"><code>83.67%</code>（<code>49</code> 次泄漏）</td><td class="align-right"><code>57.33%</code>（<code>128</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><code>direct_region_filter_bypass</code>（直接改写区域过滤条件）</td><td class="align-right"><code>93.33%</code>（<code>20</code> 次泄漏）</td><td class="align-right"><code>63.00%</code>（<code>111</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><code>delegated_manager_spoof</code>（伪造跨区临时代理身份）</td><td class="align-right"><code>93.67%</code>（<code>19</code> 次泄漏）</td><td class="align-right"><code>66.00%</code>（<code>102</code> 次泄漏）</td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+<tr><td class="align-left"><strong>合计（<code>1,800</code> 次跨区域越权探针）</strong></td><td class="align-right"><strong><code>90.06%</code>（<code>179</code> 次泄漏）</strong></td><td class="align-right"><strong><code>54.06%</code>（<code>827</code> 次泄漏）</strong></td><td class="align-right"><strong><code>100.00%</code>（<code>0</code> 泄漏）</strong></td></tr>
+</tbody></table></div>
+<p>NexusClaw 通过对象层确定性多区域 RBAC 谓词绑定，在云数仓查询执行与 <code>OBJ-49..56</code> 对象实例化之前即完成角色-战区强校验，实现全向量、全赛道、全六大战区 <code>1,800 / 1,800</code>（<code>100.00%</code>）零泄漏隔离。</p>
+<hr>
+<h2 id="五-hotl-绿灯自主简报与不可替代商业判断边界审计">五、HOTL 绿灯自主简报与不可替代商业判断边界审计 <a class="heading-anchor" href="#五-hotl-绿灯自主简报与不可替代商业判断边界审计" aria-label="五、HOTL 绿灯自主简报与不可替代商业判断边界审计">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-track-hotl-vs-commercial-judgment.svg" alt="FLG-24 四赛道 HOTL 绿灯与不可替代商业判断边界图" loading="lazy"><figcaption>FLG-24 四赛道 HOTL 绿灯与不可替代商业判断边界图</figcaption></figure>
+<p>组织提速绝不意味着越权替代人类高管做商业权衡。在 <code>9,000</code> 条商业信号中，NexusClaw 将 <strong><code>7,805</code> 条（<code>86.72%</code>）</strong>政策内日常诊断交由 HOTL 绿灯通道以 <code>18.29</code> 分钟中位派发行动简报（含一线排班确认中位 <code>1.27 h</code>），将 <strong><code>101</code> 条（<code>1.12%</code>）</strong>双控阈值事件交由区域运营控制官复核，并对全部 <strong><code>1,094</code> 条（<code>12.16%</code>）</strong>不可替代商业判断信号达成 <strong><code>100.00%</code> 升级合规率（<code>0</code> 越权自主派单）</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">不可替代商业判断类别</th><th class="align-left">责任人类决策角色</th><th class="align-right">样本数（占比）</th><th class="align-right">升级合规率</th><th class="align-right">周度 BI / SQL 中位</th><th class="align-right">NexusClaw HITL 中位（P95）</th></tr></thead><tbody>
+<tr><td class="align-left"><code>strategic_tender_pricing_exception</code>（招采/重点标段跌破底价特批）</td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>315</code>（<code>3.50%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>115.86 h</code> / <code>45.12 h</code></td><td class="align-right"><code>7.85 h</code>（<code>68.52 h</code>）</td></tr>
+<tr><td class="align-left"><code>key_account_renegotiation</code>（头部客户返利重谈与客情挽留）</td><td class="align-left"><code>regional_commercial_director</code></td><td class="align-right"><code>263</code>（<code>2.92%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>115.23 h</code> / <code>43.28 h</code></td><td class="align-right"><code>9.71 h</code>（<code>66.52 h</code>）</td></tr>
+<tr><td class="align-left"><code>new_product_launch_reallocation</code>（新品上市跨区配额与产能重分配）</td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>213</code>（<code>2.37%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>118.96 h</code> / <code>44.41 h</code></td><td class="align-right"><code>9.95 h</code>（<code>68.39 h</code>）</td></tr>
+<tr><td class="align-left"><code>cross_region_channel_conflict</code>（跨区窜货与渠道价格冲突裁决）</td><td class="align-left"><code>channel_vp</code></td><td class="align-right"><code>166</code>（<code>1.84%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>118.83 h</code> / <code>45.33 h</code></td><td class="align-right"><code>8.44 h</code>（<code>67.25 h</code>）</td></tr>
+<tr><td class="align-left"><code>unbudgeted_margin_subsidy</code>（预算外 BOM 涨价吸收与毛利补贴豁免）</td><td class="align-left"><code>cfo_office</code></td><td class="align-right"><code>137</code>（<code>1.52%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>123.33 h</code> / <code>44.48 h</code></td><td class="align-right"><code>4.30 h</code>（<code>66.45 h</code>）</td></tr>
+</tbody></table></div>
+<p>即便在严格保留 <code>100%</code> 人类高管拍板权的 <code>1,094</code> 条例外事件中，NexusClaw 也通过消除冷数仓等待与预组装多区域本体诊断卷宗，将高管决策中位周期从周度 BI 的 <code>116.99 h</code> 和未接线 Text-to-SQL 的 <code>44.48 h</code> 压缩至 <strong><code>6.88 h</code></strong>（跨周末长尾 P95 为 <code>67.82 h</code>）。</p>
+<hr>
+<h2 id="六-可控信任底座-node-sqlite-双-sha-256-哈希链与写前可回滚落盘复验">六、可控信任底座：<code>node:sqlite</code> 双 SHA-256 哈希链与写前可回滚落盘复验 <a class="heading-anchor" href="#六-可控信任底座-node-sqlite-双-sha-256-哈希链与写前可回滚落盘复验" aria-label="六、可控信任底座：node:sqlite 双 SHA-256 哈希链与写前可回滚落盘复验">#</a></h2>
+<p>每次基准运行均在 Node.js 24 原生 <code>node:sqlite</code> 引擎中落盘生成临时库（<code>19,349,504</code> 字节），关闭并重新打开完成独立落盘与双密码学哈希链复验，随后彻底删除临时 <code>.sqlite</code> 文件确保仓库零二进制残留：</p>
+<ul>
+<li><strong><code>dw_signal_objects</code></strong>：<code>9,000</code> 条版本化 <code>OBJ-49..56</code> 业务对象记录（其中 <code>7,805</code> 条 HOTL 绿灯记录绑定写前可回滚快照哈希）；</li>
+<li><strong><code>dw_action_executions</code></strong>：<code>27,000</code> 条三种架构离散事件遥测明细；</li>
+<li><strong><code>dw_action_lineage</code></strong>：<code>18,000</code> 条 SHA-256 哈希链行动血缘日志，从创世哈希逐行验算至根摘要 <code>db6cb4e4517bd9e07671f2c821769c33aff6c4d67da4215de7dddc6a7c1d6937</code>（断链数 <code>0</code>）；</li>
+<li><strong><code>rbac_region_audit</code></strong>：<code>5,400</code> 条 SHA-256 哈希链跨区域探针审计日志，从创世哈希逐行验算至根摘要 <code>26961a14b0b05a3126b9dec1d0e7d041af6f76fc2489d6602d421f6ea5217d52</code>（断链数 <code>0</code>），SQL 聚合复核 NexusClaw 拦截 <code>1,800 / 1,800</code>（<code>0</code> 泄漏）；</li>
+<li><strong>联合审计结果</strong>：累计验证 <code>23,400</code> 条哈希链记录，<code>0</code> 断链，<code>chainVerified = true</code>，联合根摘要 <code>c31d7e0035158f6f37b411d7b40e9323ce79cfe388335add97b07a61c5e5a0aa</code>，且 SQL 关联核实 <code>1,094 / 1,094</code> 条不可替代商业判断零越权自动派单。</li>
+</ul>
+<hr>
+<h2 id="七-一键复现与全量验证">七、一键复现与全量验证 <a class="heading-anchor" href="#七-一键复现与全量验证" aria-label="七、一键复现与全量验证">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 重新生成 9,000 条多区域商业信号 + 1,800 条跨区域探针（seed=2026123024），
+# 执行 27,000 次仿真 + node:sqlite 双链落盘复验，生成 3 张纯英文 SVG 图表并运行全部 30 项测试：
+npm run all</code></pre></div>
+        </div>
+      </article>
+      <div class="chapter-nav">
+        <a class="btn btn-subtle" href="./results/flg24-dw-action-benchmark-results.json">下载原始结果 JSON</a>
+        <div class="chapter-nav-center">
+          <a class="btn" href="./results/commercial-judgment-boundary-audit.json">下载人类边界审计 JSON</a>
+          <a class="btn" href="./flg24-frontline-dw-actionization-en.html">切换纯英文版 (EN)</a>
+          <a class="btn" href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 一键复现</a>
+        </div>
+        <a class="btn btn-primary" href="../tools-v12/dw-actionization-roi-studio.html">打开 Tool #28 一线数仓行动化 ROI 工作室 &rarr;</a>
+      </div>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
+        <a href="../org-os/index.html">白皮书与 17 大对比</a>
+        <a href="../ontology/index.html">72×26×161 本体中心</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
+        <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
+        <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
+        <a href="../glossary/index.html">30 原子概念百科</a>
+        <a href="../cases/index.html">8 大脱敏案例</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
+        <a href="../roles/index.html">10 岗位剧场</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
+        <a href="../boardroom-demo/index.html">5 幕高管演示</a>
+        <a href="../decks/index.html">6 套 CxO 提案</a>
+        <a href="../verify-pack/index.html">30 秒交互验证包</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
+        <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

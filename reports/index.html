@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw</title>
-  <meta name="description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -&gt; 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -&gt; 95.17% / 7.89 天爬坡）。">
+  <title>FLG-21..25 组织效能实证基准五部曲（101,400 次合成仿真）| NexusClaw</title>
+  <meta name="description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准五部曲（33,800 条案例 × 3 模式 = 101,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h）、FLG-22 审批塌方（84.18h -&gt; 0.16h）、FLG-23 组织记忆（21.69% -&gt; 95.17%）、FLG-24 一线数仓行动化（115.16h -&gt; 1.36h / 1,800 RBAC 0 泄露）与 FLG-25 跨企业售后协同（121.02h -&gt; 7.84h / 65.91% 远程视频首解）。">
   <link rel="canonical" href="https://nexusclaw.cn/reports/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw">
-  <meta property="og:description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -&gt; 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -&gt; 95.17% / 7.89 天爬坡）。">
+  <meta property="og:title" content="FLG-21..25 组织效能实证基准五部曲（101,400 次合成仿真）| NexusClaw">
+  <meta property="og:description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准五部曲（33,800 条案例 × 3 模式 = 101,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h）、FLG-22 审批塌方（84.18h -&gt; 0.16h）、FLG-23 组织记忆（21.69% -&gt; 95.17%）、FLG-24 一线数仓行动化（115.16h -&gt; 1.36h / 1,800 RBAC 0 泄露）与 FLG-25 跨企业售后协同（121.02h -&gt; 7.84h / 65.91% 远程视频首解）。">
   <meta property="og:url" content="https://nexusclaw.cn/reports/">
   <meta property="og:site_name" content="NexusClaw">
   <link rel="stylesheet" href="../assets/site.css">
@@ -19,17 +19,17 @@
   "@graph": [
     {
       "@type": "CollectionPage",
-      "name": "FLG-21 / FLG-22 / FLG-23 组织效能实证基准三部曲（47,400 次合成仿真）| NexusClaw",
-      "description": "零外部依赖可离线复现的 NexusClaw 组织效能合成基准三部曲（47,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -> 1.46h / 97.41x）、FLG-22 多层审批塌方（84.18h / 142.83h -> 0.16h / 3.80x 幅宽）与 FLG-23 组织记忆衰减（21.69% -> 95.17% / 7.89 天爬坡）。",
+      "name": "FLG-21..25 组织效能实证基准五部曲（101,400 次合成仿真）| NexusClaw",
+      "description": "零外部依赖可离线复现的 NexusClaw 组织效能合成基准五部曲（33,800 条案例 × 3 模式 = 101,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -> 1.46h）、FLG-22 审批塌方（84.18h -> 0.16h）、FLG-23 组织记忆（21.69% -> 95.17%）、FLG-24 一线数仓行动化（115.16h -> 1.36h / 1,800 RBAC 0 泄露）与 FLG-25 跨企业售后协同（121.02h -> 7.84h / 65.91% 远程视频首解）。",
       "inLanguage": "zh-CN",
       "url": "https://nexusclaw.cn/reports/",
       "dateModified": "2026-12-30"
     },
     {
       "@type": "Dataset",
-      "name": "NexusClaw FLG-21 / FLG-22 / FLG-23 Organizational Benchmark Trilogy",
-      "description": "Deterministic synthetic benchmark trilogy (47,400 runs across FLG-21 workflow latency, FLG-22 approval collapse, and FLG-23 memory decay) evaluating Human Relay, Personal Copilot Silos, and NexusClaw AI-Native Enterprise Org OS.",
-      "version": "10.0.0",
+      "name": "NexusClaw FLG-21..25 Organizational Velocity Benchmark Pentad (101,400 Deterministic Runs)",
+      "description": "Deterministic synthetic benchmark pentad (33,800 workflow cases x 3 models = 101,400 runs across FLG-21 workflow latency, FLG-22 approval collapse, FLG-23 memory decay, FLG-24 frontline DW actionization, and FLG-25 cross-company supply/after-sales coordination).",
+      "version": "11.0.0",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://nexusclaw.cn/reports/",
       "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
@@ -51,7 +51,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "FLG-21/22/23 三部曲",
+          "name": "FLG-21..25 五部曲",
           "item": "https://nexusclaw.cn/reports/"
         }
       ]
@@ -73,14 +73,14 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link" href="../index.html">组织 OS 门户</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与 17 对比</a>
+        <a class="nav-link" href="../book/index.html">12 章专著</a>
+        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 五部曲</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
         <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 三部曲</a>
-        <a class="nav-link" href="../tools-v11/index.html">高管工具 v11</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
         <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../cases/index.html">脱敏案例</a>
-        <a class="nav-link" href="../blueprints/index.html">行业蓝图</a>
-        <a class="nav-link" href="../roles/index.html">10 岗位剧场</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
+        <a class="nav-link" href="../markets/index.html">10 国市场</a>
         <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
       </nav>
     </div>
@@ -89,23 +89,23 @@
     <nav class="breadcrumbs" aria-label="面包屑导航">
       <ol>
         <li><a href="../index.html">组织 OS 门户</a></li>
-        <li aria-current="page">FLG-21/22/23 三部曲</li>
+        <li aria-current="page">FLG-21..25 五部曲</li>
       </ol>
     </nav>
     
     <section class="hero-card">
-      <span class="hero-kicker">FLG-21 / FLG-22 / FLG-23 Trilogy &middot; 47,400 Deterministic Synthetic Simulations &middot; Apache-2.0</span>
-      <h1>FLG-21 / FLG-22 / FLG-23：AI 原生组织效能实证基准三部曲</h1>
+      <span class="hero-kicker">FLG-21..25 Pentad &middot; 101,400 Deterministic Synthetic Simulations &middot; 15 XML SVGs &middot; Apache-2.0</span>
+      <h1>FLG-21..25：AI 原生组织效能实证基准五部曲（101,400 次仿真）</h1>
       <p class="hero-lead">
-        全部三套基准均为<strong>100% 确定性合成离散事件仿真</strong>（零真实客户隐私、零虚构财报 ROI），底层均写入真实 <code>node:sqlite</code> 业务对象账本与 SHA-256 血缘链（<code>brokenLinks = 0</code>），并在 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 开源基准仓</a> 中零依赖一键复现。
+        全部五套基准均为<strong>100% 确定性合成离散事件仿真</strong>（零真实客户隐私、零虚构财报 ROI），底层跨 20 张真实 <code>node:sqlite</code> 业务对象账本写入 <strong>276,754 行记录</strong>与 <strong>113,204 条 SHA-256 血缘链</strong>（<code>brokenLinks = 0</code>），并在 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 开源基准仓</a> 与 <a href="https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/" target="_blank" rel="noopener noreferrer">独立交互 Pentad Pages</a> 中零依赖一键复现。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./flg21-org-bottleneck-benchmark-zh.html">FLG-21 流转时延 (ZH)</a>
-        <a class="btn btn-teal" href="./flg22-approval-collapse-benchmark-zh.html">FLG-22 审批塌方 (ZH)</a>
-        <a class="btn btn-teal" href="./flg23-org-memory-decay-benchmark-zh.html">FLG-23 组织记忆 (ZH)</a>
-        <a class="btn" href="./flg21-org-bottleneck-benchmark-en.html">FLG-21 (EN)</a>
-        <a class="btn" href="./flg22-approval-collapse-benchmark-en.html">FLG-22 (EN)</a>
-        <a class="btn" href="./flg23-org-memory-decay-benchmark-en.html">FLG-23 (EN)</a>
+        <a class="btn btn-primary" href="./flg24-frontline-dw-actionization-zh.html">FLG-24 数仓行动化 (ZH)</a>
+        <a class="btn btn-teal" href="./flg25-cross-org-supply-aftersales-zh.html">FLG-25 跨企业售后 (ZH)</a>
+        <a class="btn" href="./flg21-org-bottleneck-benchmark-zh.html">FLG-21 流速</a>
+        <a class="btn" href="./flg22-approval-collapse-benchmark-zh.html">FLG-22 审批</a>
+        <a class="btn" href="./flg23-org-memory-decay-benchmark-zh.html">FLG-23 记忆</a>
+        <a class="btn" href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
       </div>
     </section>
 
@@ -138,6 +138,26 @@
           <a href="./flg23-org-memory-decay-benchmark-zh.html">中文报告 &rarr;</a>
           <a href="./flg23-org-memory-decay-benchmark-en.html">English</a>
           <a href="./results/flg23-memory-benchmark-results.json">JSON</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="badge">FLG-24 · seed=2026123024</span><span class="badge badge-teal">27,000 次仿真 + 5,400 RBAC</span></div>
+        <h3>一线数仓行动化与多区域商业诊断时延</h3>
+        <p>9,000 条商业异常信号 × 3 架构：中位行动时延 <strong>115.16h &rarr; 1.36h（均值 3.86h）</strong>，一线采纳 <strong>91.62%</strong>，节省 BI 排班 <strong>90.84%</strong>，<strong>1,800/1,800（100.00%）</strong> 跨区探测 0 泄露，1,094 例商业裁决 100% 上报。</p>
+        <div class="card-footer">
+          <a href="./flg24-frontline-dw-actionization-zh.html">中文报告 &rarr;</a>
+          <a href="./flg24-frontline-dw-actionization-en.html">English</a>
+          <a href="./results/flg24-dw-action-benchmark-results.json">JSON</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><span class="badge">FLG-25 · seed=2026123025</span><span class="badge badge-teal">27,000 次仿真</span></div>
+        <h3>跨企业供应链、经销商与 AI 远程视频售后协同</h3>
+        <p>9,000 条跨组织协作流 × 3 模式：均值 <strong>121.02h &rarr; 7.84h（中位 0.73h）</strong>，规格错配返工 <strong>32.67% &rarr; 2.29%</strong>，远程视频首解 <strong>65.91%</strong> 避免 <strong>62.88%</strong> 上门派单，1,246 例（13.84%）物理/争议边界 100% 人工承接。</p>
+        <div class="card-footer">
+          <a href="./flg25-cross-org-supply-aftersales-zh.html">中文报告 &rarr;</a>
+          <a href="./flg25-cross-org-supply-aftersales-en.html">English</a>
+          <a href="./results/flg25-cross-org-benchmark-results.json">JSON</a>
         </div>
       </article>
     </section>
@@ -199,11 +219,50 @@
       </figure>
     </section>
 
+    <div class="section-heading">
+      <h2>FLG-24 核心矢量图表（一线数仓行动化、错窗率与 1,800 次跨区 RBAC 隔离）</h2>
+      <p>9,000 条商业异常信号 × 3 架构（27,000 次仿真 + 5,400 次多区域权限探测）</p>
+    </div>
+    <section class="card-grid">
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg24-time-to-commercial-action.svg" alt="FLG-24 Time to Commercial Action Across Weekly BI, Unwired Text-to-SQL and Multi-Region SoA DW" loading="lazy">
+        <figcaption>FLG-24 图 1：周报 BI（115.16h）与裸连 Text-to-SQL（44.50h）对比多区域 SoA 行动简报（1.36h 中位）</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg24-missed-window-and-rbac-isolation.svg" alt="FLG-24 Missed Commercial Window Rate and 1,800 Cross-Region RBAC Isolation Audit" loading="lazy">
+        <figcaption>FLG-24 图 2：错失商业窗口率（80.34% &rarr; 1.03%）与 1,800 次跨区越权探测 100.00% 阻断对照</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg24-track-hotl-vs-commercial-judgment.svg" alt="FLG-24 Four-Track HOTL Green-Lane Dispatch vs 1,094 Irreducible Commercial Judgments" loading="lazy">
+        <figcaption>FLG-24 图 3：四大数仓赛道 86.72% 绿通派发 vs 1,094 例不可替代商业决策 100% 人工上报</figcaption>
+      </figure>
+    </section>
+
+    <div class="section-heading">
+      <h2>FLG-25 核心矢量图表（跨企业周期压缩、远程视频售后避免派单与物理边界）</h2>
+      <p>9,000 条跨企业供应链、经销商与售后协同流（27,000 次仿真）</p>
+    </div>
+    <section class="card-grid">
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg25-cross-org-cycle-compression.svg" alt="FLG-25 Cross-Company Supply, Dealer and After-Sales Cycle Time Compression" loading="lazy">
+        <figcaption>FLG-25 图 1：微信邮件接力（121.02h）与门户+Copilot（103.96h）对比跨企业对象脊柱（7.84h 均值 / 0.73h 中位）</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg25-remote-video-truckroll-avoidance.svg" alt="FLG-25 Track C2 AI Remote Video First-Time Resolution and Technician Truck-Roll Avoidance" loading="lazy">
+        <figcaption>FLG-25 图 2：Track C2 AI 远程视频首解率 65.91% 与避免上门派单 62.88%（1,299 次）</figcaption>
+      </figure>
+      <figure class="doc-figure">
+        <img class="doc-img" src="./charts/flg25-rework-and-physical-boundary.svg" alt="FLG-25 Spec-Mismatch Rework Reduction and 1,246 Irreducible Physical Dispatch Boundary Cases" loading="lazy">
+        <figcaption>FLG-25 图 3：规格错配返工（32.67% &rarr; 2.29%）与 1,246 例（13.84%）不可替代物理/争议边界守界</figcaption>
+      </figure>
+    </section>
+
     <section class="tier-banner">
-      <span class="tier-banner-kicker">For CIOs &amp; Platform Engineers · Underlying Trust Foundation Proofs</span>
-      <h2>需独立复现三部曲仿真或审阅底层信任组件？</h2>
+      <span class="tier-banner-kicker">Academic Preprint &amp; Independent Reproduction · 101,400 Synthetic Simulations</span>
+      <h2>需独立复现全部五部曲仿真、阅读学术预印本或审阅底层信任组件？</h2>
       <p>
-        请拉取组织效能三部曲开源仓库 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer"><strong>nexusclaw-org-flow-benchmark</strong></a> 离线一键运行全部 47,400 次仿真；需审阅底层多区域隔离与写前回滚组件的 CIO，可进入
+        请拉取开源基准仓 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer"><strong>nexusclaw-org-flow-benchmark</strong></a> 离线一键运行全部 101,400 次仿真，阅读
+        <a href="../research/org-velocity-preprint-en.html"><strong>英文学术预印本（ScholarlyArticle + Pentad Dataset）</strong></a>，或进入
         <a href="../org-os/trust-foundation-overview.html"><strong>CIO 底层可控信任底座速览</strong></a>。
       </p>
     </section>
@@ -213,29 +272,33 @@
     <div class="site-footer-inner">
       <div class="footer-col">
         <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
-        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21/22/23 三部曲实证基准（47,400 次合成仿真）与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减与个人 Copilot 协同悖论。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
+        <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
         <a href="../index.html">组织 OS 门户</a>
+        <a href="../book/index.html">12 章专著 (ZH)</a>
+        <a href="../book-en/index.html">12-Ch Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">学术预印本 (EN)</a>
         <a href="../org-os/index.html">白皮书与 17 大对比</a>
         <a href="../ontology/index.html">72×26×161 本体中心</a>
-        <a href="../reports/index.html">FLG-21/22/23 三部曲</a>
+        <a href="../reports/index.html">FLG-21..25 五部曲</a>
+        <a href="../tools-v12/index.html">高管工具 v12 (#27–#30)</a>
         <a href="../tools-v11/index.html">高管工具 v11 (#23–#26)</a>
         <a href="../tools-v10/index.html">高管工具 v10 (#21–#22)</a>
         <a href="../glossary/index.html">30 原子概念百科</a>
         <a href="../cases/index.html">8 大脱敏案例</a>
-        <a href="../blueprints/index.html">10 行业提速蓝图</a>
+        <a href="../blueprints/index.html">20 行业提速蓝图</a>
         <a href="../roles/index.html">10 岗位剧场</a>
-        <a href="../markets/index.html">海外 4 大市场枢纽</a>
+        <a href="../markets/index.html">全球 10 大市场枢纽</a>
         <a href="../boardroom-demo/index.html">5 幕高管演示</a>
         <a href="../decks/index.html">6 套 CxO 提案</a>
         <a href="../verify-pack/index.html">30 秒交互验证包</a>
-        <a href="../launch-kit/index.html">90 天发布作战室</a>
+        <a href="../launch-kit/index.html">作战室与 40 异议战卡</a>
         <a href="../org-os/trust-foundation-overview.html">CIO 底层信任底座桥接</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v10.0.0（pure-org-os-v10 · 153 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
 </body>

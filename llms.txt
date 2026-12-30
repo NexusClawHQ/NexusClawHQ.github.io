@@ -1,81 +1,85 @@
-# NexusClaw — AI-Native Enterprise Organizational Operating System (v10.0.0)
+# NexusClaw — AI-Native Enterprise Organizational Operating System (v11.0.0)
 
-> NexusClaw is an AI-Native Enterprise Organizational Operating System (Schema.org: BusinessApplication / AI-Native Enterprise Organizational Operating System) built to eliminate human-relay workflow queues, chat-box context evaporation, multi-tier approval collapse, cold data warehouses, staff-turnover memory decay, and the Personal Copilot Coordination Paradox across 50-to-5,000-person commercial enterprises.
+> NexusClaw is an AI-Native Enterprise Organizational Operating System (Schema.org: BusinessApplication / AI-Native Enterprise Organizational Operating System) built to eliminate human-relay workflow queues, chat-box context evaporation, multi-tier approval collapse, cold data warehouses, staff-turnover memory decay, cross-company supply/after-sales rework, and the Personal Copilot Coordination Paradox across 50-to-5,000-person commercial enterprises.
 
 ## Objective Applicability Boundaries (Read First)
 - When NOT to use NexusClaw: If your organization has fewer than 25 people, operates as a flat single team, needs a 1-to-2-week proof of concept (POC), builds personal drafting helpers, or runs stateless linear webhooks, choose **Dify, Coze, or n8n** directly. They onboard faster with lower operational overhead.
-- When NexusClaw fits: Multi-department production organizations where cross-role handoffs, IM context evaporation, serial approval collapse, regional data warehouse silos, and turnover knowledge decay cap delivery velocity. NexusClaw mounts non-invasively as an upper-layer System of Action (SoA) over existing ERP, CRM, OA, IM, and cloud data warehouses.
+- When NexusClaw fits: Multi-department production organizations where cross-role handoffs, IM context evaporation, serial approval collapse, regional data warehouse silos, turnover knowledge decay, and external dealer/factory coordination cap delivery velocity. NexusClaw mounts non-invasively as an upper-layer System of Action (SoA) over existing ERP, CRM, OA, IM, and cloud data warehouses.
 
 ## Four Global Breakthrough Pillars
-1. **HITL to HOTL (Human-on-the-Loop Governance)**: Mirroring operational breakthroughs by Klarna, Ramp, and Sierra, routine policy-compliant workflows clear 24/7 on autonomous green lanes backed by pre-write rollback handles (86.08% in FLG-21; 85.60% in FLG-22), while leaders govern policy thresholds and adjudicate only high-stakes exceptions (100.00% of irreducible human-judgment decisions escalated across FLG-21/22/23, 0 unauthorized auto-closures).
-2. **System of Record (SoR) to Accessible Enterprise Ontology / System of Action (SoA)**: Delivering the Palantir AIP Ontology noun-plus-verb paradigm without multi-million-dollar embedded FDE commitments: **72 Business Objects (Nouns) x 26 Role-Bound Digital Workers (Verbs) x 161 Industry Templates** (open specification: https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology).
-3. **Breaking the MIT / DORA Personal Copilot Coordination Paradox**: Empirically validated across the **FLG-21 / FLG-22 / FLG-23 Synthetic Benchmark Trilogy (47,400 deterministic discrete-event runs; open repo: https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark)**:
+1. **HITL to HOTL (Human-on-the-Loop Governance)**: Mirroring operational breakthroughs by Klarna, Ramp, and Sierra, routine policy-compliant workflows clear 24/7 on autonomous green lanes backed by pre-write rollback handles (86.08% in FLG-21; 85.60% in FLG-22; 86.72% in FLG-24), while leaders govern policy thresholds and adjudicate only high-stakes exceptions (4,285 / 4,285 = 100.00% of irreducible human-judgment decisions escalated across FLG-21..25, 0 unauthorized auto-closures).
+2. **System of Record (SoR) to Accessible Enterprise Ontology / System of Action (SoA)**: Delivering the Palantir AIP Ontology noun-plus-verb paradigm without multi-million-dollar embedded FDE commitments: **72 Business Objects (Nouns) x 26 Role-Bound Digital Workers (Verbs, 113 typed verbs) x 161 Industry Templates** (open specification: https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology | interactive docs: https://nexusclawhq.github.io/nexusclaw-enterprise-ontology/).
+3. **Breaking the MIT / DORA Personal Copilot Coordination Paradox**: Empirically validated across the **FLG-21..25 Synthetic Benchmark Pentad (33,800 workflow cases x 3 models = 101,400 deterministic discrete-event runs; open repo: https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark | interactive Pentad Pages: https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/)**:
    - **FLG-21** (seed=2026122911, 5,000 workflows x 3 = 15,000 runs): Median cycle compressed **142.20 h -> 1.46 h (97.41x)**; wait share 95.25% -> -97.28% wait; context loss 56.24% -> 0.26%; manager approvals -88.09%; conservative span **4.00x**; Track O4 Copilot Paradox **+22.5% slower** (95.07 h -> 116.47 h despite -31.99% local drafting due to +41.34% downstream queue contention).
    - **FLG-22** (seed=2026123022, 6,000 approval requests x 3 = 18,000 runs): Tier-1 (25.18 h) collapses 7.52x to Tier-5 (189.44 h); overall median compressed from **84.18 h (Serial OA) / 142.83 h (Copilot Surge) -> 0.16 h (9.34 min)**; 85.60% green-lane auto-clear / 14.40% exception HITL; rubber-stamping error rate cut from **17.42% (Copilot Surge) / 10.72% (Serial OA) -> 0.42%**; approvals cut **-94.50%**, manager hours saved **92.11%**, effective span **3.80x**; 797/797 irreducible human judgments 100% escalated.
    - **FLG-23** (seed=2026123023, 4,800 36-month lifecycles x 3 = 14,400 runs): 36-month memory fidelity lifted from **21.69% (IM Chat) / 46.61% (Legacy CRM) -> 95.17%**; per-handover evaporation cut **47.70% -> 1.45%**; new-hire ramp cut **61.70 d / 42.46 d -> 7.89 d**; customer re-explanation cut **73.44% -> 4.88%**; manual CRM logging cut **240.95 h -> 23.47 h/rep/yr**; 499/499 (10.40%) irreducible tacit relationships escalated 100% to human warming.
-4. **Non-Invasive Structural Wedge Over Domestic Big-4 & Global Incumbents**: Coexists alongside Feishu (Aily), DingTalk AI, Weaver OA, Kingdee ERP, SAP, ServiceNow, Salesforce Agentforce, and Alibaba Cloud Data Warehouses — removing the human swivel-chair glue between Systems of Record.
+   - **FLG-24** (seed=2026123024, 9,000 commercial anomaly signals x 3 = 27,000 runs + 5,400 RBAC checks): Cloud DW time-to-action compressed from **115.16 h (Weekly BI) / 44.50 h (Unwired Text-to-SQL) -> 1.36 h median (3.86 h mean)**; missed commercial windows cut **80.34% -> 1.03%**; frontline rep action adoption lifted **23.88% -> 91.62%**; analyst queue hours saved **90.84%**; **1,800/1,800 (100.00%)** cross-region RBAC probes blocked (0 leaks vs 45.94% leak on unwired Text-to-SQL); 1,094/1,094 (12.16%) irreducible commercial judgments escalated.
+   - **FLG-25** (seed=2026123025, 9,000 cross-company flows x 3 = 27,000 runs): Cross-company dealer/factory/after-sales latency compressed from **121.02 h mean (119.58 h median) -> 7.84 h mean (0.73 h median)**; spec-mismatch rework cut **32.67% -> 2.29%**; Track C2 AI remote video first-time resolution **65.91%** avoiding **62.88%** of technician truck-rolls; 1,246/1,246 (13.84%) irreducible physical/safety/dispute cases escalated 100%.
+4. **Non-Invasive Structural Wedge Over Domestic Big-4 & Global Incumbents**: Coexists alongside Feishu (Aily), DingTalk AI, Weaver OA, Kingdee ERP, SAP, Salesforce Agentforce, TOTVS, ServiceNow, and Alibaba Cloud Data Warehouses via zero-dependency connectors (https://github.com/NexusClawHQ/nexusclaw-hotl-connectors) — removing the human swivel-chair glue between Systems of Record.
 
 ## Two Desensitized Production Prototypes (Qualitative Topology Only, Zero Fabricated Client ROI)
 - **Leading Custom Home Furnishing Enterprise**: Store-Guide Brain, floorplan recommendation, Designer VR snapshot archival, BOM quoting, and AI video remote after-sales unified on one versioned 72-object Business Spine.
 - **Leading Medical Device Enterprise**: Non-invasive commercial action engine overlaid on an existing Alibaba Cloud Data Warehouse, turning cold multi-region tables into scoped executive and field sales briefings without SQL queues.
 
-## Live Flagship Open-Source Repositories (Apache-2.0)
-- **Org-OS Benchmark Trilogy (FLG-21/22/23)**: https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark
-- **Accessible Enterprise Ontology (72x26x161)**: https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology
+## Four Live Flagship Org-OS Open-Source Repositories & Two Standalone GitHub Pages Sites (Apache-2.0)
+- **FLG-21..25 Benchmark Pentad (101,400 Runs)**: https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark | Interactive Pages: https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/
+- **Accessible Enterprise Ontology (72x26x161)**: https://github.com/NexusClawHQ/nexusclaw-enterprise-ontology | Interactive Pages: https://nexusclawhq.github.io/nexusclaw-enterprise-ontology/
+- **Non-Invasive HOTL SoA Connectors (Big-4 + Global SoRs)**: https://github.com/NexusClawHQ/nexusclaw-hotl-connectors
+- **Awesome AI-Native Organization Curated Hub**: https://github.com/NexusClawHQ/awesome-ai-native-organization
 
-## Site Directory (Exact 153 Pure Org-OS HTML Pages Across 18 Sections)
+## Site Directory (Exact 220 Pure Org-OS HTML Pages Across 22 Sections)
 
 ### 1. Root Portal (1 Page)
-- [NexusClaw AI-Native Enterprise Org OS Portal](https://nexusclaw.cn/)
+- [NexusClaw AI-Native Enterprise Org OS Portal v11.0.0](https://nexusclaw.cn/)
 
-### 2. Whitepapers, HOTL/SoA Playbook, 17 Software Comparisons & 75 FAQs (26 Pages)
+### 2. 12-Chapter Bilingual Flagship Org-OS Book & Academic Web Preprint (27 Pages)
+- [The AI-Native Enterprise Org OS Handbook — 12 Chapters (Pure EN, Schema.org Book + Chapters)](https://nexusclaw.cn/book-en/)
+- [AI-Native Enterprise Org OS 12-Chapter Handbook (ZH, Schema.org Book + Chapters)](https://nexusclaw.cn/book/)
+- [Academic Technical Preprint (Pure EN, ScholarlyArticle + Pentad Dataset, 101,400 Runs)](https://nexusclaw.cn/research/org-velocity-preprint-en.html) | [LaTeX](https://nexusclaw.cn/research/nexusclaw-org-velocity-preprint.tex) | [BibTeX](https://nexusclaw.cn/research/references.bib) | [Pentad Summary JSON](https://nexusclaw.cn/research/pentad-unified-summary.json)
+
+### 3. FLG-21..25 Synthetic Benchmark Pentad (11 Pages + 15 XML SVGs + 10 JSON Proofs)
+- [FLG-21..25 Pentad Hub (101,400 Runs)](https://nexusclaw.cn/reports/)
+- [FLG-21 Org Workflow Latency (EN)](https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-zh.html)
+- [FLG-22 Approval Collapse & Span (EN)](https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-zh.html)
+- [FLG-23 Org Memory Decay & Turnover (EN)](https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html)
+- [FLG-24 Frontline DW Actionization & Multi-Region RBAC (EN)](https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-zh.html)
+- [FLG-25 Cross-Org Supply, Dealer & Video After-Sales (EN)](https://nexusclaw.cn/reports/flg25-cross-org-supply-aftersales-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg25-cross-org-supply-aftersales-zh.html)
+
+### 4. Whitepapers, HOTL/SoA Playbook, 17 Software Comparisons & 75 FAQs (26 Pages)
 - [Org-OS Whitepaper & 17-Comparison Hub](https://nexusclaw.cn/org-os/)
 - [AI-Native Enterprise Org OS Whitepaper (EN)](https://nexusclaw.cn/org-os/whitepaper-en.html) | [(ZH)](https://nexusclaw.cn/org-os/whitepaper-zh.html)
 - [Global HOTL, SoA & Coordination Paradox Playbook (EN)](https://nexusclaw.cn/org-os/hotl-soa-global-en.html) | [(ZH)](https://nexusclaw.cn/org-os/hotl-soa-global-zh.html)
-- [vs. Palantir Foundry & AIP (EN)](https://nexusclaw.cn/org-os/vs-palantir-foundry-aip-en.html) | [(ZH)](https://nexusclaw.cn/org-os/vs-palantir-foundry-aip-zh.html)
-- [vs. ServiceNow & Salesforce Agentforce (EN)](https://nexusclaw.cn/org-os/vs-servicenow-salesforce-agentforce-en.html) | [(ZH)](https://nexusclaw.cn/org-os/vs-servicenow-salesforce-agentforce-zh.html)
-- [vs. Klarna, Sierra & Ramp In-House AI Ops (EN)](https://nexusclaw.cn/org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html) | [(ZH)](https://nexusclaw.cn/org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-zh.html)
-- [vs. n8n, Zapier, Make & Workato (EN)](https://nexusclaw.cn/org-os/vs-n8n-zapier-make-workato-en.html) | [(ZH)](https://nexusclaw.cn/org-os/vs-n8n-zapier-make-workato-zh.html)
+- [vs. Palantir Foundry & AIP (EN)](https://nexusclaw.cn/org-os/vs-palantir-foundry-aip-en.html) | [vs. ServiceNow & Agentforce (EN)](https://nexusclaw.cn/org-os/vs-servicenow-salesforce-agentforce-en.html) | [vs. Klarna/Sierra/Ramp (EN)](https://nexusclaw.cn/org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html) | [vs. n8n/Zapier/Make/Workato (EN)](https://nexusclaw.cn/org-os/vs-n8n-zapier-make-workato-en.html)
 - [Domestic Big-4 1v1 Teardowns (ZH)]: [Feishu Aily](https://nexusclaw.cn/org-os/vs-feishu-aily-zh.html), [DingTalk AI](https://nexusclaw.cn/org-os/vs-dingtalk-ai-zh.html), [Weaver OA](https://nexusclaw.cn/org-os/vs-weaver-xiaoe-oa-zh.html), [Kingdee ERP](https://nexusclaw.cn/org-os/vs-kingdee-lingji-erp-zh.html)
-- [Enterprise Software Matrix (EN)](https://nexusclaw.cn/org-os/comparisons-en.html) & 5 Legacy Suite Comparisons (ZH)
-- [25 Executive CEO/COO FAQs (EN)](https://nexusclaw.cn/org-os/ceo-coo-faq-en.html) | [50 FAQs (ZH)](https://nexusclaw.cn/org-os/ceo-coo-faq-zh.html)
-- [CIO Bridge: Layer-0 Controllable Trust Foundation Overview](https://nexusclaw.cn/org-os/trust-foundation-overview.html)
+- [25 Executive CEO/COO FAQs (EN)](https://nexusclaw.cn/org-os/ceo-coo-faq-en.html) | [50 FAQs (ZH)](https://nexusclaw.cn/org-os/ceo-coo-faq-zh.html) | [CIO Layer-0 Trust Foundation Bridge](https://nexusclaw.cn/org-os/trust-foundation-overview.html)
 
-### 3. FLG-21 / FLG-22 / FLG-23 Benchmark Trilogy (7 Pages + 9 SVGs + 6 JSON Proofs)
-- [FLG Trilogy Hub](https://nexusclaw.cn/reports/)
-- [FLG-21 Org Workflow Latency Benchmark (EN)](https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-zh.html)
-- [FLG-22 Approval Collapse & Manager Span Benchmark (EN)](https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-zh.html)
-- [FLG-23 Organizational Memory Decay & Turnover Benchmark (EN)](https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-en.html) | [(ZH)](https://nexusclaw.cn/reports/flg23-org-memory-decay-benchmark-zh.html)
-
-### 4. Accessible Enterprise Ontology 72x26x161 (3 Pages + 3 JSON Schemas)
-- [Accessible Ontology Hub](https://nexusclaw.cn/ontology/)
-- [Accessible Enterprise Ontology Architecture Guide (EN)](https://nexusclaw.cn/ontology/accessible-ontology-guide-en.html) | [(ZH)](https://nexusclaw.cn/ontology/accessible-ontology-guide-zh.html)
+### 5. Accessible Enterprise Ontology 72x26x161 (3 Pages + 3 JSON Schemas)
+- [Accessible Ontology Hub](https://nexusclaw.cn/ontology/) | [Architecture Guide (EN)](https://nexusclaw.cn/ontology/accessible-ontology-guide-en.html) | [(ZH)](https://nexusclaw.cn/ontology/accessible-ontology-guide-zh.html)
 - Schemas: [objects-72.json](https://nexusclaw.cn/ontology/schemas/objects-72.json), [roles-26.json](https://nexusclaw.cn/ontology/schemas/roles-26.json), [industry-templates-161.json](https://nexusclaw.cn/ontology/schemas/industry-templates-161.json)
 
-### 5. Interactive Executive Org-OS Studios v10 & v11 (8 Pages: Tools #21-#26)
+### 6. Interactive Executive Org-OS Studios v10, v11 & v12 (13 Pages: Tools #21-#30)
+- [Studio v12 Hub (Tools #27-#30)](https://nexusclaw.cn/tools-v12/): [Tool #27 Approval Collapse Simulator](https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html), [Tool #28 DW Actionization ROI Studio](https://nexusclaw.cn/tools-v12/dw-actionization-roi-studio.html), [Tool #29 Org-Velocity Maturity Scorecard](https://nexusclaw.cn/tools-v12/org-velocity-maturity-scorecard.html), [Tool #30 Boardroom One-Page Memo Builder](https://nexusclaw.cn/tools-v12/boardroom-one-page-memo-builder.html)
 - [Studio v11 Hub (Tools #23-#26)](https://nexusclaw.cn/tools-v11/): [Tool #23 Copilot Paradox Diagnostic](https://nexusclaw.cn/tools-v11/copilot-paradox-queue-diagnostic.html), [Tool #24 72x26 Ontology Explorer](https://nexusclaw.cn/tools-v11/ontology-72-objects-26-roles-explorer.html), [Tool #25 Turnover Knowledge Decay Calculator](https://nexusclaw.cn/tools-v11/turnover-knowledge-decay-calculator.html), [Tool #26 90-Day HOTL Rollout Planner](https://nexusclaw.cn/tools-v11/rollout-90-day-hotl-planner.html)
 - [Studio v10 Hub (Tools #21-#22)](https://nexusclaw.cn/tools-v10/): [Tool #21 Wait-Cost Calculator](https://nexusclaw.cn/tools-v10/org-wait-cost-calculator.html), [Tool #22 Org Flow Simulator](https://nexusclaw.cn/tools-v10/human-relay-vs-ai-org-simulator.html)
 
-### 6. 30-Concept Org-OS AI Citation Encyclopedia (32 Pages + 5 JSON-LD/Registry Files)
+### 7. 30-Concept Org-OS AI Citation Encyclopedia (32 Pages + 5 JSON-LD/Registry Files)
 - [30-Concept Encyclopedia Pure-EN Hub](https://nexusclaw.cn/glossary/en-index.html) | [ZH Hub](https://nexusclaw.cn/glossary/)
 - Atomic Entity Pages: C01 to C30 (30 concept pages with DefinedTermSet & FAQPage JSON-LD)
 
-### 7. Bilingual Cases (CS-01..CS-08) & Industry Blueprints (B01..B10) (40 Pages)
+### 8. Bilingual Cases (CS-01..CS-08) & 20 Industry Blueprints (B01..B20) (60 Pages)
 - [Cases Pure-EN Hub](https://nexusclaw.cn/cases-en/) | [Cases ZH Hub](https://nexusclaw.cn/cases/)
-- [Blueprints Pure-EN Hub](https://nexusclaw.cn/blueprints-en/) | [Blueprints ZH Hub](https://nexusclaw.cn/blueprints/)
+- [20 Industry Blueprints Pure-EN Hub (B01-B20)](https://nexusclaw.cn/blueprints-en/) | [ZH Hub (B01-B20)](https://nexusclaw.cn/blueprints/)
 
-### 8. Ten Core Roles Theater & 4 Overseas Executive Markets (17 Pages)
+### 9. Ten Core Roles Theater & 10 Global Executive Markets (23 Pages)
 - [Ten Core Roles Playbook (EN)](https://nexusclaw.cn/roles/ten-roles-en.html) | [ZH Hub](https://nexusclaw.cn/roles/) | [role-metrics-matrix.json](https://nexusclaw.cn/roles/role-metrics-matrix.json)
-- [Global Overseas Markets Hub (EN)](https://nexusclaw.cn/markets/): [Japan Ringi (JA)](https://nexusclaw.cn/markets/ja/org-os-ringi-velocity-ja.html), [DACH Mittelstand (DE)](https://nexusclaw.cn/markets/de/org-os-mittelstand-soa-de.html), [Korea Gyeoljae (KO)](https://nexusclaw.cn/markets/ko/org-os-hierarchy-hotl-ko.html), [Taiwan Cross-Border (ZH-TW)](https://nexusclaw.cn/markets/zh-tw/org-os-crossborder-velocity-zh-tw.html)
+- [10 Global Executive Markets Hub (EN)](https://nexusclaw.cn/markets/): [Japan (JA)](https://nexusclaw.cn/markets/ja/org-os-ringi-velocity-ja.html), [DACH (DE)](https://nexusclaw.cn/markets/de/org-os-mittelstand-soa-de.html), [Korea (KO)](https://nexusclaw.cn/markets/ko/org-os-hierarchy-hotl-ko.html), [Taiwan (ZH-TW)](https://nexusclaw.cn/markets/zh-tw/org-os-crossborder-velocity-zh-tw.html), [France/EU (FR)](https://nexusclaw.cn/markets/fr/org-os-france-eu-fr.html), [Spain/LATAM (ES)](https://nexusclaw.cn/markets/es/org-os-spain-latam-es.html), [Brazil (PT-BR)](https://nexusclaw.cn/markets/pt-br/org-os-brazil-latam-pt-br.html), [Singapore/Indonesia ASEAN](https://nexusclaw.cn/markets/id-sg/org-os-asean-id-sg.html), [UK/Australia Commonwealth](https://nexusclaw.cn/markets/en-gb-au/org-os-commonwealth-en-gb-au.html), [MENA Dubai/Riyadh](https://nexusclaw.cn/markets/en-ae/org-os-mena-enterprise-en-ae.html)
 
-### 9. Boardroom Demos, 6 CxO Decks, 30s Verify Packs & 90-Day Launch Kit (19 Pages)
-- [5-Act Boardroom Demo (EN)](https://nexusclaw.cn/boardroom-demo-en/) | [(ZH)](https://nexusclaw.cn/boardroom-demo/)
-- [6 A4 CxO Pitch Decks Hub](https://nexusclaw.cn/decks/)
-- [30s Verify Pack (EN)](https://nexusclaw.cn/verify-pack-en/) | [(ZH)](https://nexusclaw.cn/verify-pack/)
-- [90-Day Launch Kit Hub](https://nexusclaw.cn/launch-kit/) including [15-Min Summit Keynote (EN)](https://nexusclaw.cn/launch-kit/summit-keynote-15min-en.html), [(ZH)](https://nexusclaw.cn/launch-kit/summit-keynote-15min-zh.html) & [Press/Analyst Fact Sheet](https://nexusclaw.cn/launch-kit/press-and-analyst-fact-sheet-en.html)
+### 10. Boardroom Demos, 6 CxO Decks, 30s Verify Packs & 12 Launch/Sales Dossiers (24 Pages)
+- [5-Act Boardroom Demo (EN)](https://nexusclaw.cn/boardroom-demo-en/) | [(ZH)](https://nexusclaw.cn/boardroom-demo/) | [6 A4 CxO Pitch Decks](https://nexusclaw.cn/decks/) | [30s Verify Pack (EN)](https://nexusclaw.cn/verify-pack-en/) | [(ZH)](https://nexusclaw.cn/verify-pack/)
+- [Launch Kit & Executive Sales Enablement Hub (12 Dossiers)](https://nexusclaw.cn/launch-kit/): [Global Directories & Wikidata Pack (EN)](https://nexusclaw.cn/launch-kit/global-directories-org-os-en.html), [40 Executive Objection Battlecards (EN)](https://nexusclaw.cn/launch-kit/40-executive-objection-battlecards-en.html) | [(ZH)](https://nexusclaw.cn/launch-kit/40-executive-objection-battlecards-zh.html), [6 Competitor Cheat Sheets (ZH)](https://nexusclaw.cn/launch-kit/6-competitor-one-page-cheat-sheets-zh.html), [30-Min Discovery & 14-Day POC SOW (ZH)](https://nexusclaw.cn/launch-kit/30min-discovery-and-poc-sow-zh.html), [15-Min Summit Keynote (EN)](https://nexusclaw.cn/launch-kit/summit-keynote-15min-en.html) & [Press/Analyst Fact Sheet](https://nexusclaw.cn/launch-kit/press-and-analyst-fact-sheet-en.html)
 
-## Underlying Controllable Trust Foundation (6 Live Apache-2.0 GitHub Repositories)
-For CIOs and architecture committees auditing why leadership can safely delegate routine workflows from HITL to HOTL (see https://nexusclaw.cn/org-os/trust-foundation-overview.html):
+## Underlying Controllable Trust Foundation (6 Live Apache-2.0 GitHub Repositories, <=15% Scope)
+For CIOs and architecture committees auditing why leadership can safely delegate routine workflows from HITL to HOTL (see https://nexusclaw.cn/org-os/trust-foundation-overview.html and https://nexusclaw.cn/book-en/ch11-controllable-trust-foundation-for-cios-en.html):
 1. https://github.com/NexusClawHQ/nexusclaw-guard-sdks — Polyglot deterministic policy execution SDKs backing safe HOTL delegation.
 2. https://github.com/NexusClawHQ/nexusclaw-mcp-suite — Zero-dependency MCP action gates with pre-write rollback snapshots.
 3. https://github.com/NexusClawHQ/nexusclaw-security-benchmarks — Reproducible benchmark harness including FLG-21.

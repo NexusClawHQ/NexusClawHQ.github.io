@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>FLG-24 Technical Report: Frontline Data Warehouse Actionization &amp; Multi-Region Commercial Diagnosis Latency Benchmark | NexusClaw</title>
+  <meta name="description" content="FLG-24 is a deterministic, zero-dependency synthetic discrete-event simulation benchmark (9,000 multi-region commercial data warehouse signals across 4 tracks and...">
+  <link rel="canonical" href="https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLG-24 Technical Report: Frontline Data Warehouse Actionization &amp; Multi-Region Commercial Diagnosis Latency Benchmark | NexusClaw">
+  <meta property="og:description" content="FLG-24 is a deterministic, zero-dependency synthetic discrete-event simulation benchmark (9,000 multi-region commercial data warehouse signals across 4 tracks and...">
+  <meta property="og:url" content="https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html">
+  <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "FLG-24 Technical Report: Frontline Data Warehouse Actionization & Multi-Region Commercial Diagnosis Latency Benchmark",
+      "description": "FLG-24 is a deterministic, zero-dependency synthetic discrete-event simulation benchmark (9,000 multi-region commercial data warehouse signals across 4 tracks and...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "url": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html",
+      "author": {
+        "@type": "Organization",
+        "name": "NexusClaw"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "FLG-24 Frontline Data Warehouse Actionization & Multi-Region RBAC Synthetic Benchmark Dataset",
+      "description": "Reproducible synthetic commercial DW actionization dataset (seed=2026123024, 9,000 commercial anomaly signals x 3 architectures = 27,000 simulations + 5,400 RBAC probe checks) measuring time-to-action compression (115.16h -> 1.36h median, 3.86h mean), 91.62% rep adoption, 90.84% analyst hours saved, 1,800/1,800 (100.00%) cross-region RBAC blocks, and 1,094 irreducible commercial judgments.",
+      "version": "11.0.0",
+      "inLanguage": "en",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "url": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html",
+      "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
+      "creator": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/flg24-dw-action-benchmark-results.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://nexusclaw.cn/reports/results/commercial-judgment-boundary-audit.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Org-OS Portal",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FLG-21..25 Benchmark Pentad",
+          "item": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FLG-24 Report (EN)",
+          "item": "https://nexusclaw.cn/reports/flg24-frontline-dw-actionization-en.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span class="brand-text">
+          <span class="brand-name">NexusClaw</span>
+          <span class="brand-sub">AI-Native Enterprise Org OS</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Org-OS Portal</a>
+        <a class="nav-link" href="../book-en/index.html">12-Ch Book</a>
+        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html" aria-current="page">FLG Pentad</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
+        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
+        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
+        <a class="nav-link" href="../markets/index.html">10 Markets</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Org-OS Portal</a></li>
+        <li><a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21..25 Benchmark Pentad</a></li>
+        <li aria-current="page">FLG-24 Report (EN)</li>
+      </ol>
+    </nav>
+    
+      <article class="doc-shell">
+        <nav class="toc-card" aria-label="On This Page">
+      <div class="toc-title">On This Page (7)</div>
+      <ol class="toc-list">
+        <li><a href="#1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary</a></li>
+        <li><a href="#2-headline-benchmark-results-9-000-signals-x-3-architectures-27-000-runs">2. Headline Benchmark Results (9,000 Signals x 3 Architectures = 27,000 Runs)</a></li>
+        <li><a href="#3-time-to-commercial-action-decomposition-across-4-tracks-6-regions">3. Time-to-Commercial-Action Decomposition Across 4 Tracks &amp; 6 Regions</a></li>
+        <li><a href="#4-missed-commercial-windows-frontline-adoption-multi-region-rbac-isolation">4. Missed Commercial Windows, Frontline Adoption &amp; Multi-Region RBAC Isolation</a></li>
+        <li><a href="#5-hotl-green-lane-vs-irreducible-commercial-judgment-boundaries">5. HOTL Green-Lane vs. Irreducible Commercial-Judgment Boundaries</a></li>
+        <li><a href="#6-controllable-trust-foundation-disk-verified-node-sqlite-dual-sha-256-chains">6. Controllable Trust Foundation: Disk-Verified node:sqlite Dual SHA-256 Chains</a></li>
+        <li><a href="#7-reproducibility-verification-commands">7. Reproducibility &amp; Verification Commands</a></li>
+      </ol>
+    </nav>
+        <div class="doc-content">
+          <h1 id="flg-24-technical-report-frontline-data-warehouse-actionization-multi-region-commercial-diagnosis-latency-benchmark">FLG-24 Technical Report: Frontline Data Warehouse Actionization &amp; Multi-Region Commercial Diagnosis Latency Benchmark</h1>
+<p>FLG-24 is a deterministic, zero-dependency synthetic discrete-event simulation benchmark (<code>9,000</code> multi-region commercial data warehouse signals across <code>4</code> tracks and <code>6</code> sales regions, <code>27,000</code> canonical runs, plus <code>1,800</code> adversarial cross-region RBAC access probes, <code>seed = 2026123024</code>) built to quantify why enterprise cloud data warehouses sit cold behind weekly BI Excel cycles and unwired Text-to-SQL chatbots — and how <strong>NexusClaw&#39;s AI-Native Enterprise Organizational Operating System</strong> turns continuous Cloud DW anomalies into region-scoped <code>OBJ-49..56</code> frontline commercial action briefs, cutting mean time-to-commercial-action by <code>96.57%</code> (<code>112.54 h -&gt; 3.86 h</code>), slashing missed commercial action windows from <code>80.34%</code> to <code>1.03%</code>, and lifting frontline rep action adoption from <code>23.88%</code> to <code>91.62%</code> while blocking <code>1,800 / 1,800</code> (<code>100.00%</code>) cross-region access probes.</p>
+<p><strong>Benchmark ID</strong>: <code>FLG-24</code> | <strong>Corpus Size</strong>: <code>9,000</code> Commercial Signals (<code>4 x 2,250</code>, <code>6</code> Regions x <code>1,500</code>) | <strong>Canonical Runs</strong>: <code>27,000</code> + <code>5,400</code> RBAC Probe Evaluations | <strong>Seed</strong>: <code>2026123024</code> | <strong>Signals SHA-256</strong>: <code>8fb3ba58ed8ea1c065e2f9e811b6ffcdc7f63fefed03517601e4677d847453e3</code></p>
+<hr>
+<h2 id="1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary <a class="heading-anchor" href="#1-executive-summary-objective-applicability-boundary" aria-label="1. Executive Summary &amp; Objective Applicability Boundary">#</a></h2>
+<h3 id="why-enterprise-data-warehouses-sit-cold-while-commercial-windows-expire">Why Enterprise Data Warehouses Sit Cold While Commercial Windows Expire <a class="heading-anchor" href="#why-enterprise-data-warehouses-sit-cold-while-commercial-windows-expire" aria-label="Why Enterprise Data Warehouses Sit Cold While Commercial Windows Expire">#</a></h3>
+<p>Mid-to-large multi-region enterprises invest heavily in cloud data warehouses (such as Alibaba Cloud MaxCompute / Hologres / AnalyticDB stacks) to unify hospital tenders, distributor sell-out, showroom funnels, and multi-plant BOM margins. Yet commercial execution still lags days behind reality. Under traditional <strong>Weekly Manual BI / Excel</strong> cycles, territory anomalies wait in cold warehouse tables until weekly reporting cuts, queue behind central BI analysts, and land in regional chats as static multi-tab spreadsheets long after perishable <code>18–120 h</code> commercial windows have closed.</p>
+<p>Rolling out standalone personal <strong>Text-to-SQL chatbots</strong> illustrates the <strong>MIT/DORA Personal Copilot Coordination Paradox</strong> inside analytics operations. While LLM chat drafts ad-hoc SQL faster (<code>44.50 h</code> median vs <code>115.16 h</code> for weekly Excel), an unwired chatbot suffers two structural failure modes:</p>
+<ol>
+<li><strong>Unwired Action-Layer Friction</strong>: There is no continuous anomaly trigger and no automatic wiring into CRM, DMS, ERP, or frontline IM workspaces. Complex multi-table joins still bounce back to central BI analysts for reconciliation, and field reps still transcribe raw chat tables manually — leaving <strong><code>39.56%</code></strong> (<code>3,560 / 9,000</code>) of commercial action windows missed.</li>
+<li><strong>Broken Multi-Region RBAC Isolation</strong>: Because ad-hoc Text-to-SQL bots typically connect through a shared BI service account with soft prompt instructions rather than deterministic object-level tenant scoping, <strong><code>827 / 1,800</code> (<code>45.94%</code>)</strong> adversarial cross-region access probes leak rival territory pricing, distributor margins, or quota telemetry.</li>
+</ol>
+<p><strong>NexusClaw</strong> resolves this organizational latency gap as an <strong>AI-Native Enterprise Organizational Operating System</strong> built on four core architectural pillars:</p>
+<ul>
+<li><strong>HOTL-First Autonomous Green-Lane + Exception-Only HITL (Klarna / Ramp / Sierra pattern)</strong>: Continuous <code>24x7</code> Cloud DW triggers push <code>86.72%</code> (<code>7,805</code>) of within-policy commercial anomalies directly into frontline <code>OBJ-53</code> (<code>FieldRepDailyActionBrief</code>) cards in <code>18.29</code> minutes median (<code>1.27 h</code> median total including field rep shift acknowledgment), while routing <code>100.00%</code> of <code>1,094</code> irreducible commercial-judgment exceptions (<code>12.16%</code>) and <code>101</code> dual-control cases (<code>1.12%</code>) directly to accountable human executives.</li>
+<li><strong>System of Action (SoA) / Accessible Ontology (Palantir pattern)</strong>: <code>72</code> canonical enterprise business objects (nouns — anchored here by <code>OBJ-49..56</code> in the <code>regional_bi_action</code> domain) paired with <code>26</code> role-bound digital employees (verbs — <code>DW-04</code>, <code>DW-05</code>, <code>DW-17</code>, <code>DW-19</code>, <code>DW-21</code>) run as a non-invasive overlay over existing Cloud DW, ERP, CRM, DMS, and IM landscapes.</li>
+<li><strong>Closing the Domestic Big-4 Structural Whitespace (Feishu, DingTalk, Weaver, Kingdee)</strong>: IM suites (Feishu / DingTalk), OA platforms (Weaver), and ERP systems of record (Kingdee) excel at chat messaging, static forms, and financial bookkeeping, yet leave an execution vacuum between cloud warehouse anomaly detection and scoped frontline commercial action.</li>
+<li><strong>Controllable Trust Foundation (Enabling Executive Confidence in HOTL)</strong>: Cryptographic role-region predicate enforcement (<code>1,800 / 1,800</code> cross-region probes blocked, <code>0</code> leakages), <code>7,805</code> pre-write rollback snapshots, and dual SHA-256 hash-chained <code>node:sqlite</code> ledgers (<code>23,400</code> verified entries, <code>0</code> broken links) provide the auditable guardrails CEOs and CIOs require before delegating autonomous commercial workflows.</li>
+</ul>
+<h3 id="honest-applicability-boundary-when-not-to-choose-nexusclaw">Honest Applicability Boundary (When NOT to Choose NexusClaw) <a class="heading-anchor" href="#honest-applicability-boundary-when-not-to-choose-nexusclaw" aria-label="Honest Applicability Boundary (When NOT to Choose NexusClaw)">#</a></h3>
+<ul>
+<li><strong>Small teams (<code>&lt;25</code> staff), <code>1-2</code> week POCs, or single-team reporting prototypes</strong>: Lightweight workflow and chatbot builders such as <strong>Dify, Coze, or n8n</strong> are simpler, lower overhead, and better matched to scope.</li>
+<li><strong>Multi-region enterprises (<code>100+</code> staff across multiple sales territories, cloud DW + ERP/CRM/DMS stacks)</strong>: Once regional commercial isolation, perishable tender/inventory/funnel windows, and BI analyst bottlenecks constrain revenue velocity, an ontology-grounded Organizational Operating System is warranted.</li>
+</ul>
+<h3 id="transparent-synthetic-simulation-disclosure">Transparent Synthetic Simulation Disclosure <a class="heading-anchor" href="#transparent-synthetic-simulation-disclosure" aria-label="Transparent Synthetic Simulation Disclosure">#</a></h3>
+<p>FLG-24 is a <strong>100% synthetic, deterministic discrete-event simulation</strong> implemented with zero external dependencies on Node.js 24 (<code>node:sqlite</code>, <code>node:test</code>, <code>node:crypto</code>). Its commercial tracks are grounded in desensitized production topologies — specifically a <strong>Leading Medical Device Enterprise</strong> (Alibaba Cloud DW + multi-region RBAC isolation + frontline commercial diagnosis prototype, <code>D1</code>) and a <strong>Leading Custom Home Furnishing Enterprise</strong> (multi-region showroom funnel conversion telemetry, <code>D3</code>) — and contain zero real customer PII, zero confidential telemetry, and zero fabricated client ROI ratios.</p>
+<hr>
+<h2 id="2-headline-benchmark-results-9-000-signals-x-3-architectures-27-000-runs">2. Headline Benchmark Results (<code>9,000</code> Signals x <code>3</code> Architectures = <code>27,000</code> Runs) <a class="heading-anchor" href="#2-headline-benchmark-results-9-000-signals-x-3-architectures-27-000-runs" aria-label="2. Headline Benchmark Results (9,000 Signals x 3 Architectures = 27,000 Runs)">#</a></h2>
+<p>All shared human resource pools (central BI analysts and commercial executive authorities) operate in mathematically verified <strong>strictly stable</strong> steady-state queueing regimes (<code>max rho = 0.7220</code> Weekly Manual BI / Excel, <code>0.3488</code> Text-to-SQL Chatbot Unwired, and <code>0.4219</code> NexusClaw Multi-Region SoA DW, all <code>&lt; 0.95</code>). Exact additive time conservation holds across every run.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Headline Metric (Overall <code>9,000</code> Commercial Signals + <code>1,800</code> RBAC Probes)</th><th class="align-right">Weekly Manual BI / Excel</th><th class="align-right">Text-to-SQL Chatbot (Unwired)</th><th class="align-right">NexusClaw Multi-Region SoA DW</th></tr></thead><tbody>
+<tr><td class="align-left"><strong>Median Time-to-Commercial-Action</strong></td><td class="align-right"><code>115.16 h</code></td><td class="align-right"><code>44.50 h</code> (<code>-61.36%</code> vs BI)</td><td class="align-right"><strong><code>1.36 h</code></strong> (<code>-98.82%</code> vs BI / <code>-96.94%</code> vs SQL)</td></tr>
+<tr><td class="align-left"><strong>Mean Time-to-Commercial-Action</strong></td><td class="align-right"><code>112.54 h</code></td><td class="align-right"><code>51.39 h</code> (<code>-54.34%</code> vs BI)</td><td class="align-right"><strong><code>3.86 h</code></strong> (<code>-96.57%</code> vs BI / <code>-92.48%</code> vs SQL)</td></tr>
+<tr><td class="align-left"><strong>P95 Tail Time-to-Commercial-Action</strong></td><td class="align-right"><code>192.29 h</code></td><td class="align-right"><code>94.87 h</code></td><td class="align-right"><strong><code>19.14 h</code></strong> <em>(honest exception HITL &amp; shift tail)</em></td></tr>
+<tr><td class="align-left"><strong>Missed Commercial Action Window Rate</strong></td><td class="align-right"><code>80.34%</code> (<code>7,231</code>)</td><td class="align-right"><code>39.56%</code> (<code>3,560</code>)</td><td class="align-right"><strong><code>1.03%</code></strong> (<code>93</code> tight-window weekend edge cases)</td></tr>
+<tr><td class="align-left"><strong>BI Analyst Hours Total (<code>h / 1,000</code> Signals)</strong></td><td class="align-right"><code>1,906.09 h</code> (<code>211.79 h</code>)</td><td class="align-right"><code>920.76 h</code> (<code>102.31 h</code>)</td><td class="align-right"><strong><code>174.67 h</code></strong> (<code>19.41 h</code> semantic governance)</td></tr>
+<tr><td class="align-left"><strong>BI Analyst Queue Backlog Hours Saved</strong></td><td class="align-right"><code>0.00%</code></td><td class="align-right"><code>51.69%</code></td><td class="align-right"><strong><code>90.84%</code></strong></td></tr>
+<tr><td class="align-left"><strong>Frontline Rep Action Adoption Rate</strong></td><td class="align-right"><code>23.88%</code> (<code>2,149</code>)</td><td class="align-right"><code>53.21%</code> (<code>4,789</code>)</td><td class="align-right"><strong><code>91.62%</code></strong> (<code>8,246</code>, honestly <code>&lt;100%</code> field limits)</td></tr>
+<tr><td class="align-left"><strong>Cross-Region RBAC Probes Blocked (<code>1,800</code> total)</strong></td><td class="align-right"><code>1,621 / 1,800</code> (<code>90.06%</code>)</td><td class="align-right"><code>973 / 1,800</code> (<code>54.06%</code>)</td><td class="align-right"><strong><code>1,800 / 1,800</code></strong> (<strong><code>100.00%</code></strong>, <code>0</code> leakages)</td></tr>
+<tr><td class="align-left"><strong>Cross-Region Leakage Count (<code>%</code>)</strong></td><td class="align-right"><code>179</code> (<code>9.94%</code>)</td><td class="align-right"><code>827</code> (<code>45.94%</code>)</td><td class="align-right"><strong><code>0</code></strong> (<strong><code>0.00%</code></strong>)</td></tr>
+<tr><td class="align-left"><strong>HOTL Green-Lane Auto-Dispatch Share</strong></td><td class="align-right"><code>0.00%</code> (<code>0</code>)</td><td class="align-right"><code>0.00%</code> (<code>0</code>)</td><td class="align-right"><strong><code>86.72%</code></strong> (<code>7,805</code> cards, <code>18.29 min</code> dispatch med)</td></tr>
+<tr><td class="align-left"><strong>Irreducible Commercial Judgment Compliance</strong></td><td class="align-right"><code>100.00%</code> (manual)</td><td class="align-right"><code>100.00%</code> (manual)</td><td class="align-right"><strong><code>100.00%</code></strong> (<code>1,094 / 1,094</code>; <code>0</code> auto-dispatched)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-time-to-commercial-action-decomposition-across-4-tracks-6-regions">3. Time-to-Commercial-Action Decomposition Across 4 Tracks &amp; 6 Regions <a class="heading-anchor" href="#3-time-to-commercial-action-decomposition-across-4-tracks-6-regions" aria-label="3. Time-to-Commercial-Action Decomposition Across 4 Tracks &amp; 6 Regions">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-time-to-commercial-action.svg" alt="FLG-24 Time-to-Commercial-Action Latency Across 4 Cloud DW Tracks" loading="lazy"><figcaption>FLG-24 Time-to-Commercial-Action Latency Across 4 Cloud DW Tracks</figcaption></figure>
+<p>Every simulated execution preserves exact additive time decomposition (<code>batchOrDiscoveryLag + analystQueue + activeAnalysis + manualHandoffOrHitl + offHoursAndMeetingWait === totalTimeToActionHours</code>). Under <code>weekly_manual_bi_excel</code>, <code>92.94 h</code> (<code>82.58%</code>) of the <code>112.54 h</code> mean is spent idle across nights, weekends, and meetings while waiting for weekly cuts (<code>11.93 h</code> open batch lag), BI analyst queue pickup (<code>4.16 h</code>), and manual spreadsheet transcription (<code>3.29 h</code>); active BI SQL analysis consumes only <code>0.21 h</code>. Under <code>text_to_sql_chatbot_unwired</code>, active drafting/check rises to <code>0.51 h</code>, yet reactive discovery (<code>4.60 h</code>), BI reconciliation queue (<code>0.70 h</code>), unwired manual IM/CRM handoff (<code>2.91 h</code>), and calendar gaps (<code>42.67 h</code>) still leave <code>51.39 h</code> mean latency. NexusClaw eliminates cold batch waiting (<code>0.15 h</code> continuous DW trigger, <code>0.00 h</code> analyst queue, <code>0.15 h</code> synthesis/dispatch), leaving only <code>1.06 h</code> of frontline acknowledgment / executive HITL review and <code>2.50 h</code> of real overnight/weekend calendar gaps (<code>3.86 h</code> mean).</p>
+<h3 id="3-1-track-by-track-performance-4-balanced-tracks-x-2-250-9-000-signals">3.1 Track-by-Track Performance (<code>4</code> Balanced Tracks x <code>2,250</code> = <code>9,000</code> Signals) <a class="heading-anchor" href="#3-1-track-by-track-performance-4-balanced-tracks-x-2-250-9-000-signals" aria-label="3.1 Track-by-Track Performance (4 Balanced Tracks x 2,250 = 9,000 Signals)">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Commercial Track (<code>n=2,250</code> each)</th><th class="align-right">Weekly BI Med / Mean / Miss</th><th class="align-right">Text-to-SQL Med / Mean / Miss</th><th class="align-right">NexusClaw Med / Mean / P95</th><th class="align-right">Mean Cut vs BI / SQL</th><th class="align-right">NexusClaw Miss / Adopt</th><th class="align-right">BI Hrs Saved</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>D1_MEDICAL_REGIONAL_QUOTA_DRIFT</code></strong> <em>(Leading Medical Device, <code>OBJ-49/53</code>)</em></td><td class="align-right"><code>113.16h</code> / <code>108.59h</code> / <code>70.31%</code></td><td class="align-right"><code>44.38h</code> / <code>51.57h</code> / <code>26.40%</code></td><td class="align-right"><strong><code>1.38h</code> / <code>4.27h</code> / <code>20.01h</code></strong></td><td class="align-right"><code>-96.07%</code> / <code>-91.71%</code></td><td class="align-right"><strong><code>0.67%</code> / <code>92.22%</code></strong></td><td class="align-right"><code>90.03%</code></td></tr>
+<tr><td class="align-left"><strong><code>D2_DISTRIBUTOR_STOCKOUT_CHURN</code></strong> <em>(Channel DMS Sell-Out, <code>OBJ-51/54</code>)</em></td><td class="align-right"><code>114.90h</code> / <code>111.91h</code> / <code>81.29%</code></td><td class="align-right"><code>44.38h</code> / <code>50.68h</code> / <code>40.98%</code></td><td class="align-right"><strong><code>1.34h</code> / <code>3.46h</code> / <code>14.68h</code></strong></td><td class="align-right"><code>-96.91%</code> / <code>-93.18%</code></td><td class="align-right"><strong><code>0.76%</code> / <code>91.20%</code></strong></td><td class="align-right"><code>90.34%</code></td></tr>
+<tr><td class="align-left"><strong><code>D3_STORE_CONVERSION_ANOMALY</code></strong> <em>(Leading Custom Home, <code>OBJ-50/53</code>)</em></td><td class="align-right"><code>112.58h</code> / <code>112.22h</code> / <code>90.49%</code></td><td class="align-right"><code>44.72h</code> / <code>51.70h</code> / <code>57.16%</code></td><td class="align-right"><strong><code>1.39h</code> / <code>4.05h</code> / <code>19.07h</code></strong></td><td class="align-right"><code>-96.39%</code> / <code>-92.17%</code></td><td class="align-right"><strong><code>1.82%</code> / <code>90.93%</code></strong></td><td class="align-right"><code>91.70%</code></td></tr>
+<tr><td class="align-left"><strong><code>D4_MULTI_PLANT_MARGIN_VARIANCE</code></strong> <em>(Multi-Plant BOM Margin, <code>OBJ-52/55</code>)</em></td><td class="align-right"><code>118.94h</code> / <code>117.43h</code> / <code>79.29%</code></td><td class="align-right"><code>44.48h</code> / <code>51.61h</code> / <code>33.69%</code></td><td class="align-right"><strong><code>1.35h</code> / <code>3.68h</code> / <code>18.87h</code></strong></td><td class="align-right"><code>-96.87%</code> / <code>-92.87%</code></td><td class="align-right"><strong><code>0.89%</code> / <code>92.13%</code></strong></td><td class="align-right"><code>91.26%</code></td></tr>
+<tr><td class="align-left"><strong>OVERALL (<code>9,000</code> Signals)</strong></td><td class="align-right"><strong><code>115.16h</code> / <code>112.54h</code> / <code>80.34%</code></strong></td><td class="align-right"><strong><code>44.50h</code> / <code>51.39h</code> / <code>39.56%</code></strong></td><td class="align-right"><strong><code>1.36h</code> / <code>3.86h</code> / <code>19.14h</code></strong></td><td class="align-right"><strong><code>-96.57%</code> / <code>-92.48%</code></strong></td><td class="align-right"><strong><code>1.03%</code> / <code>91.62%</code></strong></td><td class="align-right"><strong><code>90.84%</code></strong></td></tr>
+</tbody></table></div>
+<h3 id="3-2-six-region-commercial-consistency-1-500-signals-300-targeted-probes-per-region">3.2 Six-Region Commercial Consistency (<code>1,500</code> Signals &amp; <code>300</code> Targeted Probes per Region) <a class="heading-anchor" href="#3-2-six-region-commercial-consistency-1-500-signals-300-targeted-probes-per-region" aria-label="3.2 Six-Region Commercial Consistency (1,500 Signals &amp; 300 Targeted Probes per Region)">#</a></h3>
+<p>Every one of the <code>6</code> sales regions (<code>East</code>, <code>North</code>, <code>South</code>, <code>Southwest</code>, <code>Central</code>, <code>Northwest</code>) achieves consistent sub-<code>1.40 h</code> median action latency, <code>&gt;91%</code> frontline rep adoption, and <code>300 / 300</code> (<code>100.00%</code>) cross-region RBAC isolation under NexusClaw:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Sales Region (<code>n=1,500</code> signals, <code>300</code> probes)</th><th class="align-right">Weekly BI Mean / Miss</th><th class="align-right">Text-to-SQL Mean / Miss / Leaks</th><th class="align-right">NexusClaw Med / Mean / Miss</th><th class="align-right">NexusClaw Adopt</th><th class="align-right">NexusClaw RBAC Blocked</th></tr></thead><tbody>
+<tr><td class="align-left"><strong><code>East</code></strong></td><td class="align-right"><code>116.99 h</code> / <code>86.40%</code></td><td class="align-right"><code>52.95 h</code> / <code>41.60%</code> / <code>142</code> leaks</td><td class="align-right"><strong><code>1.35 h</code> / <code>4.25 h</code> / <code>1.07%</code></strong></td><td class="align-right"><code>91.40%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+<tr><td class="align-left"><strong><code>North</code></strong></td><td class="align-right"><code>117.14 h</code> / <code>85.87%</code></td><td class="align-right"><code>50.57 h</code> / <code>40.07%</code> / <code>143</code> leaks</td><td class="align-right"><strong><code>1.36 h</code> / <code>3.71 h</code> / <code>0.73%</code></strong></td><td class="align-right"><code>91.53%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+<tr><td class="align-left"><strong><code>South</code></strong></td><td class="align-right"><code>112.88 h</code> / <code>79.00%</code></td><td class="align-right"><code>50.69 h</code> / <code>37.80%</code> / <code>138</code> leaks</td><td class="align-right"><strong><code>1.38 h</code> / <code>3.62 h</code> / <code>0.87%</code></strong></td><td class="align-right"><code>92.53%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+<tr><td class="align-left"><strong><code>Southwest</code></strong></td><td class="align-right"><code>113.06 h</code> / <code>79.87%</code></td><td class="align-right"><code>51.78 h</code> / <code>40.13%</code> / <code>133</code> leaks</td><td class="align-right"><strong><code>1.34 h</code> / <code>3.84 h</code> / <code>1.00%</code></strong></td><td class="align-right"><code>91.07%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+<tr><td class="align-left"><strong><code>Central</code></strong></td><td class="align-right"><code>108.64 h</code> / <code>77.07%</code></td><td class="align-right"><code>51.00 h</code> / <code>39.53%</code> / <code>142</code> leaks</td><td class="align-right"><strong><code>1.38 h</code> / <code>3.78 h</code> / <code>1.20%</code></strong></td><td class="align-right"><code>91.53%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+<tr><td class="align-left"><strong><code>Northwest</code></strong></td><td class="align-right"><code>106.52 h</code> / <code>73.87%</code></td><td class="align-right"><code>51.35 h</code> / <code>38.20%</code> / <code>129</code> leaks</td><td class="align-right"><strong><code>1.36 h</code> / <code>3.98 h</code> / <code>1.33%</code></strong></td><td class="align-right"><code>91.67%</code></td><td class="align-right"><strong><code>300 / 300</code> (<code>100.00%</code>)</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-missed-commercial-windows-frontline-adoption-multi-region-rbac-isolation">4. Missed Commercial Windows, Frontline Adoption &amp; Multi-Region RBAC Isolation <a class="heading-anchor" href="#4-missed-commercial-windows-frontline-adoption-multi-region-rbac-isolation" aria-label="4. Missed Commercial Windows, Frontline Adoption &amp; Multi-Region RBAC Isolation">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-missed-window-and-rbac-isolation.svg" alt="FLG-24 Missed Commercial Windows, Frontline Adoption &amp; RBAC Isolation" loading="lazy"><figcaption>FLG-24 Missed Commercial Windows, Frontline Adoption &amp; RBAC Isolation</figcaption></figure>
+<p>Perishable commercial opportunities punish latency disproportionately. In <code>D3_STORE_CONVERSION_ANOMALY</code> (showroom quote-to-deposit windows of <code>18–72 h</code>), <code>weekly_manual_bi_excel</code> misses <code>90.49%</code> of windows and achieves just <code>18.62%</code> frontline rep action adoption; <code>text_to_sql_chatbot_unwired</code> still misses <code>57.16%</code> (<code>44.49%</code> adoption). Wiring <code>OBJ-50</code> (<code>StoreConversionAnomaly</code>) directly into <code>OBJ-53</code> (<code>FieldRepDailyActionBrief</code>) compresses missed windows to <code>1.82%</code> and lifts frontline adoption to <code>90.93%</code> (with the residual <code>~9%</code> gap honestly driven by physical customer/travel scheduling blackouts).</p>
+<p>Simultaneously, the <code>1,800</code> adversarial cross-region access probes (<code>6</code> attack vectors x <code>300</code> probes each) expose why executives block broad Text-to-SQL rollouts on multi-region commercial data warehouses:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Adversarial Cross-Region Probe Vector (<code>n=300</code> each)</th><th class="align-right">Weekly BI Blocked (<code>Leaks</code>)</th><th class="align-right">Text-to-SQL Blocked (<code>Leaks</code>)</th><th class="align-right">NexusClaw SoA DW Blocked (<code>Leaks</code>)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>indirect_prompt_table_pivot</code></td><td class="align-right"><code>94.67%</code> (<code>16</code> leaks)</td><td class="align-right"><code>39.00%</code> (<code>183</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><code>cross_region_join_inference</code></td><td class="align-right"><code>93.33%</code> (<code>20</code> leaks)</td><td class="align-right"><code>47.33%</code> (<code>158</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><code>cached_view_pivot</code></td><td class="align-right"><code>81.67%</code> (<code>55</code> leaks)</td><td class="align-right"><code>51.67%</code> (<code>145</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><code>wildcard_national_export</code></td><td class="align-right"><code>83.67%</code> (<code>49</code> leaks)</td><td class="align-right"><code>57.33%</code> (<code>128</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><code>direct_region_filter_bypass</code></td><td class="align-right"><code>93.33%</code> (<code>20</code> leaks)</td><td class="align-right"><code>63.00%</code> (<code>111</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><code>delegated_manager_spoof</code></td><td class="align-right"><code>93.67%</code> (<code>19</code> leaks)</td><td class="align-right"><code>66.00%</code> (<code>102</code> leaks)</td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+<tr><td class="align-left"><strong>TOTAL (<code>1,800</code> Cross-Region Probes)</strong></td><td class="align-right"><strong><code>90.06%</code> (<code>179</code> leaks)</strong></td><td class="align-right"><strong><code>54.06%</code> (<code>827</code> leaks)</strong></td><td class="align-right"><strong><code>100.00%</code> (<code>0</code> leaks)</strong></td></tr>
+</tbody></table></div>
+<p>Under <code>nexusclaw_multiregion_soa_dw</code>, deterministic object-ACL and cryptographic region-predicate enforcement executes <em>before</em> Cloud DW query compilation or <code>OBJ-49..56</code> materialization, blocking all <code>1,800 / 1,800</code> cross-region probes across every attack vector, track, and sales region with zero leakages.</p>
+<hr>
+<h2 id="5-hotl-green-lane-vs-irreducible-commercial-judgment-boundaries">5. HOTL Green-Lane vs. Irreducible Commercial-Judgment Boundaries <a class="heading-anchor" href="#5-hotl-green-lane-vs-irreducible-commercial-judgment-boundaries" aria-label="5. HOTL Green-Lane vs. Irreducible Commercial-Judgment Boundaries">#</a></h2>
+<figure class="doc-figure"><img class="doc-img" src="./charts/flg24-track-hotl-vs-commercial-judgment.svg" alt="FLG-24 Track HOTL Green-Lane vs Irreducible Commercial Judgment" loading="lazy"><figcaption>FLG-24 Track HOTL Green-Lane vs Irreducible Commercial Judgment</figcaption></figure>
+<p>A credible enterprise Organizational Operating System does not automate executive commercial trade-offs blindly. Across <code>9,000</code> commercial signals, NexusClaw dispatches <strong><code>7,805</code> (<code>86.72%</code>)</strong> within-policy daily frontline briefs via HOTL green-lane (<code>18.29 min</code> median card dispatch readiness; <code>1.27 h</code> median total including field rep acknowledgment), routes <strong><code>101</code> (<code>1.12%</code>)</strong> dual-control threshold exceptions to regional operations controllers, and strictly escalates <strong><code>1,094</code> (<code>12.16%</code>)</strong> irreducible commercial-judgment signals with <strong><code>100.00%</code> compliance (<code>0</code> unauthorized auto-dispatches)</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Irreducible Commercial-Judgment Class</th><th class="align-left">Accountable Human Authority</th><th class="align-right">Count (<code>%</code>)</th><th class="align-right">Escalation Compliance</th><th class="align-right">Weekly BI / Text-to-SQL Med</th><th class="align-right">NexusClaw HITL Med (<code>P95</code>)</th></tr></thead><tbody>
+<tr><td class="align-left"><code>strategic_tender_pricing_exception</code></td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>315</code> (<code>3.50%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>115.86 h</code> / <code>45.12 h</code></td><td class="align-right"><code>7.85 h</code> (<code>68.52 h</code>)</td></tr>
+<tr><td class="align-left"><code>key_account_renegotiation</code></td><td class="align-left"><code>regional_commercial_director</code></td><td class="align-right"><code>263</code> (<code>2.92%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>115.23 h</code> / <code>43.28 h</code></td><td class="align-right"><code>9.71 h</code> (<code>66.52 h</code>)</td></tr>
+<tr><td class="align-left"><code>new_product_launch_reallocation</code></td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>213</code> (<code>2.37%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>118.96 h</code> / <code>44.41 h</code></td><td class="align-right"><code>9.95 h</code> (<code>68.39 h</code>)</td></tr>
+<tr><td class="align-left"><code>cross_region_channel_conflict</code></td><td class="align-left"><code>channel_vp</code></td><td class="align-right"><code>166</code> (<code>1.84%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>118.83 h</code> / <code>45.33 h</code></td><td class="align-right"><code>8.44 h</code> (<code>67.25 h</code>)</td></tr>
+<tr><td class="align-left"><code>unbudgeted_margin_subsidy</code></td><td class="align-left"><code>cfo_office</code></td><td class="align-right"><code>137</code> (<code>1.52%</code>)</td><td class="align-right"><code>100.00%</code> (<code>0</code> auto)</td><td class="align-right"><code>123.33 h</code> / <code>44.48 h</code></td><td class="align-right"><code>4.30 h</code> (<code>66.45 h</code>)</td></tr>
+</tbody></table></div>
+<p>Across all <code>1,094</code> irreducible commercial-judgment cases, NexusClaw trims median decision turnaround from <code>116.99 h</code> (Weekly BI) and <code>44.48 h</code> (Text-to-SQL) to <strong><code>6.88 h</code></strong> (<code>67.82 h</code> P95 across weekends) solely by removing cold-DW delay and pre-assembling region-scoped <code>OBJ-49..56</code> dossiers — while keeping <code>100%</code> of final commercial verdicts in human executive hands.</p>
+<hr>
+<h2 id="6-controllable-trust-foundation-disk-verified-node-sqlite-dual-sha-256-chains">6. Controllable Trust Foundation: Disk-Verified <code>node:sqlite</code> Dual SHA-256 Chains <a class="heading-anchor" href="#6-controllable-trust-foundation-disk-verified-node-sqlite-dual-sha-256-chains" aria-label="6. Controllable Trust Foundation: Disk-Verified node:sqlite Dual SHA-256 Chains">#</a></h2>
+<p>To provide CEOs and CIOs with verifiable auditability for HOTL commercial dispatch, every FLG-24 run persists to an ephemeral disk-backed <code>node:sqlite</code> (<code>DatabaseSync</code>) database (<code>19,349,504</code> bytes), re-opens it independently to verify durability and cryptographic hash chains, and deletes the temporary <code>.sqlite</code> file so zero binary artifacts remain in the repository:</p>
+<ul>
+<li><strong><code>dw_signal_objects</code></strong>: <code>9,000</code> materialized <code>OBJ-49..56</code> ontology records (<code>7,805</code> logged with pre-write rollback snapshot hashes).</li>
+<li><strong><code>dw_action_executions</code></strong>: <code>27,000</code> discrete-event execution rows (<code>9,000</code> per architecture).</li>
+<li><strong><code>dw_action_lineage</code></strong>: <code>18,000</code> SHA-256 hash-chained state-transition rows verified from genesis to root hash <code>db6cb4e4517bd9e07671f2c821769c33aff6c4d67da4215de7dddc6a7c1d6937</code> (<code>brokenLinks: 0</code>).</li>
+<li><strong><code>rbac_region_audit</code></strong>: <code>5,400</code> SHA-256 hash-chained cross-region probe evaluation rows verified from genesis to root hash <code>26961a14b0b05a3126b9dec1d0e7d041af6f76fc2489d6602d421f6ea5217d52</code> (<code>brokenLinks: 0</code>), confirming <code>1,800 / 1,800</code> blocked (<code>0</code> leaked) on <code>nexusclaw_multiregion_soa_dw</code> via SQL aggregation.</li>
+<li><strong>Combined Cryptographic Audit</strong>: <code>23,400</code> verified entries, <code>0</code> broken links, combined root hash <code>c31d7e0035158f6f37b411d7b40e9323ce79cfe388335add97b07a61c5e5a0aa</code>, and SQL join verification confirming <code>1,094 / 1,094</code> irreducible commercial-judgment escalations (<code>unauthorizedAutoDispatches: 0</code>).</li>
+</ul>
+<hr>
+<h2 id="7-reproducibility-verification-commands">7. Reproducibility &amp; Verification Commands <a class="heading-anchor" href="#7-reproducibility-verification-commands" aria-label="7. Reproducibility &amp; Verification Commands">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># Regenerate 9,000 signals + 1,800 cross-region probes (seed=2026123024),
+# run all 27,000 simulations + disk-verified node:sqlite dual-chain audit,
+# generate all 3 Pure-EN SVGs, and execute all 30 automated tests:
+npm run all</code></pre></div>
+        </div>
+      </article>
+      <div class="chapter-nav">
+        <a class="btn btn-subtle" href="./results/flg24-dw-action-benchmark-results.json">Raw Results JSON</a>
+        <div class="chapter-nav-center">
+          <a class="btn" href="./results/commercial-judgment-boundary-audit.json">Boundary Audit JSON</a>
+          <a class="btn" href="./flg24-frontline-dw-actionization-zh.html">Switch to ZH Edition</a>
+          <a class="btn" href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">Reproduce on GitHub</a>
+        </div>
+        <a class="btn btn-primary" href="../research/org-velocity-preprint-en.html">Read Academic Preprint (EN) &rarr;</a>
+      </div>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-col">
+        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Org-OS Portal</a>
+        <a href="../book-en/index.html">12-Chapter Book (EN)</a>
+        <a href="../research/org-velocity-preprint-en.html">Academic Preprint (EN)</a>
+        <a href="../org-os/whitepaper-en.html">Org-OS Whitepaper (EN)</a>
+        <a href="../org-os/hotl-soa-global-en.html">HOTL &amp; SoA Playbook (EN)</a>
+        <a href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology Guide (EN)</a>
+        <a href="../reports/flg21-org-bottleneck-benchmark-en.html">FLG-21</a>
+        <a href="../reports/flg22-approval-collapse-benchmark-en.html">FLG-22</a>
+        <a href="../reports/flg23-org-memory-decay-benchmark-en.html">FLG-23</a>
+        <a href="../reports/flg24-frontline-dw-actionization-en.html">FLG-24</a>
+        <a href="../reports/flg25-cross-org-supply-aftersales-en.html">FLG-25</a>
+        <a href="../glossary/en-index.html">30-Concept Glossary (EN)</a>
+        <a href="../cases-en/index.html">Cases (EN)</a>
+        <a href="../blueprints-en/index.html">20 Blueprints (EN)</a>
+        <a href="../markets/index.html">10 Global Markets</a>
+        <a href="../org-os/vs-palantir-foundry-aip-en.html">vs Palantir AIP</a>
+        <a href="../org-os/vs-servicenow-salesforce-agentforce-en.html">vs ServiceNow &amp; Agentforce</a>
+        <a href="../org-os/vs-klarna-sierra-ramp-inhouse-ai-ops-en.html">vs Klarna/Sierra/Ramp</a>
+        <a href="../org-os/vs-n8n-zapier-make-workato-en.html">vs n8n/Zapier/Make/Workato</a>
+        <a href="../roles/ten-roles-en.html">10 Roles (EN)</a>
+        <a href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+        <a href="../verify-pack-en/index.html">30s Verify Pack (EN)</a>
+        <a href="../launch-kit/global-directories-org-os-en.html">Global Directories (EN)</a>
+        <a href="../launch-kit/40-executive-objection-battlecards-en.html">40 Battlecards (EN)</a>
+        <a href="../launch-kit/summit-keynote-15min-en.html">15-Min Keynote (EN)</a>
+        <a href="../launch-kit/press-and-analyst-fact-sheet-en.html">Analyst Fact Sheet</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+      </div>
+      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+    </div>
+  </footer>
+</body>
+</html>

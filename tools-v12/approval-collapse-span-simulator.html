@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tool #27：多级审批塌方与管理跨度模拟器 | NexusClaw Executive Org-OS Studio v12</title>
+  <meta name="description" content="FLG-22 交互式伴侣工具：调节 1-6 级审批深度、周单量、主管会议休假负荷、Copilot 涌入倍数与 HOTL 绿通比例，实时对比串行 OA、IM+Copilot 涌入与 NexusClaw HOTL 的交付周期、橡胶图章错审、管理跨度与不可替代人类判断保留区。">
+  <link rel="stylesheet" href="./shared/tools-v12.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Tool #27：多级审批塌方与管理跨度模拟器",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-30",
+      "isAccessibleForFree": true,
+      "description": "面向 CEO、COO 与 CIO 的 FLG-22 离线审批塌方与管理跨度推演工具，量化多级串行审批与 Copilot 涌入造成的错审与跨度萎缩，并输出 HOTL 绿通与例外 HITL 治理方案。",
+      "url": "https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tool #27：多级审批塌方与管理跨度模拟器（FLG-22）",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "AI-Native Enterprise Organizational Operating System Boardroom Tool",
+      "operatingSystem": "Web Browser (100% Offline, Strict CSP)",
+      "softwareVersion": "11.0.0",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "url": "https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html",
+      "description": "FLG-22 交互式伴侣工具：调节 1-6 级审批深度、周单量、主管会议休假负荷、Copilot 涌入倍数与 HOTL 绿通比例，实时对比串行 OA、IM+Copilot 涌入与 NexusClaw HOTL 的交付周期、橡胶图章错审、管理跨度与不可替代人类判断保留区。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "NexusClaw",
+        "url": "https://nexusclaw.cn/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "组织 OS 门户",
+          "item": "https://nexusclaw.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "董事会决策工作室 v12",
+          "item": "https://nexusclaw.cn/tools-v12/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool #27：多级审批塌方与管理跨度模拟器（FLG-22）",
+          "item": "https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v12/approval-collapse-span-simulator.html">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Org-OS Studio v12 · Tool #27</span>
+      </a>
+      <nav class="site-nav" aria-label="Tool #27 导航">
+        <a class="nav-link" href="./index.html">Studio v12 总览</a>
+        <a class="nav-link" href="./approval-collapse-span-simulator.html" aria-current="page">Tool #27 审批塌方模拟</a>
+        <a class="nav-link" href="./dw-actionization-roi-studio.html">Tool #28 数仓行动化 ROI</a>
+        <a class="nav-link" href="./org-velocity-maturity-scorecard.html">Tool #29 成熟度评分卡</a>
+        <a class="nav-link" href="./boardroom-one-page-memo-builder.html">Tool #30 董事会一页纸</a>
+        <a class="nav-link" href="../tools-v11/index.html">Studio v11</a>
+              <a class="nav-link" href="../index.html">返回门户</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <span class="editorial-kicker">Tool #27 · FLG-22 Companion · Tier 1–6 Nonlinear Collapse &amp; Conservative Manager Span</span>
+      <h1 class="page-title">多级审批塌方与管理跨度模拟器</h1>
+      <p class="page-lead">
+        在多级串行 OA 架构下，每多加一级审批，审批周期并非线性叠加，而是受主管会议/出差窗口、跨周末停滞与收件箱批处理影响呈 <strong>非线性塌方</strong>（<code>FLG-22</code> 合成基准中 5 级审批达 <code>189.44 h</code>）；当团队引入个人 AI Copilot 提速起草后，海量更长审批单涌入同一人类审批池，导致周期再恶化 <code>+69.67%</code>、5 级橡胶图章错审升至 <code>27.27%</code>、管理跨度萎缩至 <code>0.68x</code>。本工具现场测算 <strong>HOTL 绿通 + 例外 HITL</strong> 如何释放主管工时并诚实保留不可替代人类判断区。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="适用边界与合成基准说明">
+      <strong>合成基准与客观边界：</strong>本工具参数校准自确定性合成可复现模拟基准 <strong>FLG-22（6,000 审批单 × 3 模式 = 18,000 次运行，seed 2026123022）</strong>，所有结果均为推演模型估算而非商业收益保证。若团队规模小于 <strong>25 人</strong> 或仅需 <strong>1–2 周 POC</strong>，建议直接采用 <strong>Dify / Coze / n8n</strong>。
+    </aside>
+
+    <div class="workspace-grid">
+      <!-- Left Input Controls -->
+      <section class="panel no-print" aria-label="审批塌方模拟参数">
+        <h2 class="panel-heading">
+          <span>一、选择审批原型与调节核心参数</span>
+          <span class="badge badge-slate">FLG-22 校准</span>
+        </h2>
+
+        <div class="preset-stack" role="group" aria-label="审批场景预设">
+          <button id="preset-btn-flg22" type="button" class="btn btn-preset">1. FLG-22 5级审批塌方（基准锚点 189.44 h）</button>
+          <button id="preset-btn-home" type="button" class="btn btn-preset">2. 定制家居非标折扣（某头部定制家居企业 4 级链）</button>
+          <button id="preset-btn-med" type="button" class="btn btn-preset">3. 医疗器械大区特批（某医疗设备企业 5 级链）</button>
+          <button id="preset-btn-ecn" type="button" class="btn btn-preset">4. 制造业 ECN 紧急采购（跨研发/质量/财务 6 级链）</button>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row"><label for="select-preset">场景原型选择</label></div>
+          <select id="select-preset" class="input-control">
+            <option value="flg22_tier5_collapse">FLG-22 5级审批塌方</option>
+            <option value="custom_home_discount">定制家居非标折扣</option>
+            <option value="medical_region_override">医疗器械大区特批</option>
+            <option value="mfg_ecn_urgent_po">制造业 ECN 紧急采购</option>
+          </select>
+          <div id="preset-anchor-note" class="field-hint"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-tier-depth">串行审批层级深度（1–6 级）</label>
+            <span id="val-tier-depth" class="field-val">5 级</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-tier-depth" type="range" min="1" max="6" step="1" value="5" aria-label="审批层级深度">
+            <input id="input-tier-depth" type="number" class="input-control" min="1" max="6" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-weekly-volume">每周审批单总量（20–1200 单/周）</label>
+            <span id="val-weekly-volume" class="field-val">300 单/周</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-weekly-volume" type="range" min="20" max="1200" step="10" value="300" aria-label="每周审批单量">
+            <input id="input-weekly-volume" type="number" class="input-control" min="20" max="1200" step="10" value="300">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-pto-load">主管会议 / 出差 / 休假负荷（10%–65%）</label>
+            <span id="val-pto-load" class="field-val">48%</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-pto-load" type="range" min="10" max="65" step="1" value="48" aria-label="主管会议休假负荷">
+            <input id="input-pto-load" type="number" class="input-control" min="10" max="65" step="1" value="48">
+          </div>
+          <div class="field-hint">反映审批人无法即时看单的真实日程占比，越高则串行层级停滞越剧烈。</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-copilot-surge">个人 Copilot 产出涌入倍数（1.0x–1.8x）</label>
+            <span id="val-copilot-surge" class="field-val">1.40x</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-copilot-surge" type="range" min="1.0" max="1.8" step="0.05" value="1.4" aria-label="Copilot 涌入倍数">
+            <input id="input-copilot-surge" type="number" class="input-control" min="1.0" max="1.8" step="0.05" value="1.4">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-hotl-target">HOTL 规则内绿通放行目标（65%–88%）</label>
+            <span id="val-hotl-target" class="field-val">85.6%</span>
+          </div>
+          <div class="range-pair">
+            <input id="range-hotl-target" type="range" min="65" max="88" step="0.5" value="85.6" aria-label="HOTL 绿通比例">
+            <input id="input-hotl-target" type="number" class="input-control" min="65" max="88" step="0.5" value="85.6">
+          </div>
+          <div class="field-hint">剩余 12%–35% 严格保留给例外 HITL（对齐 FLG-22 基准 13.28% 不可替代人类判断底线）。</div>
+        </div>
+      </section>
+
+      <!-- Right Boardroom Output -->
+      <section aria-label="审批塌方推演结果与图表">
+        <div id="small-scope-banner" class="poc-banner is-hidden" role="alert">
+          <h3>客观适用边界提示：轻量小团队建议优先用 Dify / Coze / n8n</h3>
+          <p>当前审批单量较低且仅 1–2 级审批（或 25 人以下团队）。采用 Dify / Coze / n8n 配置轻量机器人通知即可快速见效，无需引入企业级 72 对象操作系统。</p>
+        </div>
+
+        <div id="floor-warning-card" class="alert-card alert-card-warn is-hidden" role="status">
+          <h3 class="alert-title">不可替代人类判断底线提醒：例外保留区已低于 FLG-22 基准的 13.28%</h3>
+          <p class="alert-body">FLG-22 实证包含 797（13.28%）项必须由人类拍板的战略特价、非常规法务免责与高情绪升级事项。建议将 HOTL 绿通上限控制在 86% 以内，确保 100% 不可替代人类判断走一页纸证据升级。</p>
+        </div>
+
+        <!-- Executive KPI Strip -->
+        <div class="grid-4">
+          <div class="kpi-card kpi-card-danger">
+            <div class="kpi-label">IM+Copilot 涌入周期</div>
+            <div id="kpi-surge-lead" class="kpi-val">--</div>
+            <div id="kpi-surge-delta" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-emerald">
+            <div class="kpi-label">NexusClaw HOTL 混合周期</div>
+            <div id="kpi-hotl-lead" class="kpi-val">--</div>
+            <div id="kpi-hotl-cut" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-warn">
+            <div class="kpi-label">橡胶图章错审压降</div>
+            <div id="kpi-error-drop" class="kpi-val">--</div>
+            <div id="kpi-mgr-saved" class="kpi-sub">--</div>
+          </div>
+          <div class="kpi-card kpi-card-indigo">
+            <div class="kpi-label">保守管理跨度与人类保留区</div>
+            <div id="kpi-span-lift" class="kpi-val">--</div>
+            <div id="kpi-human-reserve" class="kpi-sub">--</div>
+          </div>
+        </div>
+
+        <!-- Live Pure-EN XML SVG -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading">
+            <span>二、三架构交付周期、错审风险、主管负荷与管理跨度矢量图</span>
+            <span class="badge badge-indigo">820×380 Pure-EN XML SVG</span>
+          </h2>
+          <div id="approval-span-svg-stage" class="svg-stage" aria-label="多级审批塌方对比矢量图"></div>
+        </div>
+
+        <!-- Comparison & Tier Ladder Tables -->
+        <div class="grid-2 section-gap">
+          <div class="panel">
+            <h2 class="panel-heading">
+              <span>三、三模式核心指标对照</span>
+              <span class="badge badge-emerald">含预写回滚与 RBAC 底座</span>
+            </h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <caption class="visually-hidden">串行 OA、Copilot 涌入与 NexusClaw HOTL 核心指标对照表</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">运行模式</th>
+                    <th scope="col">端到端周期</th>
+                    <th scope="col">橡胶图章错审</th>
+                    <th scope="col">主管周工时</th>
+                    <th scope="col">管理跨度</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-heading">
+              <span>四、T1–T6 审批层级非线性塌方阶梯</span>
+              <span class="badge badge-warn">高亮当前层级</span>
+            </h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <caption class="visually-hidden">T1 到 T6 层级串行审批塌方阶梯对比表</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">层级</th>
+                    <th scope="col">串行 OA</th>
+                    <th scope="col">Copilot 涌入</th>
+                    <th scope="col">HOTL 混合</th>
+                    <th scope="col">较 T1 塌方</th>
+                  </tr>
+                </thead>
+                <tbody id="ladder-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Reserve & Verified Anchor -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading">
+            <span>五、诚实的不可替代人类判断保留区与 FLG-22 基准校核</span>
+            <span class="badge badge-slate">100% 例外升级</span>
+          </h2>
+          <p id="human-reserve-summary" class="alert-body">--</p>
+          <ul id="human-reserve-list" class="clean-list"></ul>
+          <div class="disclaimer-box">
+            <strong>FLG-22 确定性合成基准锚点（18,000 次仿真，seed 2026123022）：</strong>串行 OA 中位 <code>84.18 h</code> / 均值 <code>94.59 h</code>（5 级 <code>189.44 h</code>，错审 <code>10.72%</code>）vs IM+Copilot 涌入 <code>142.83 h</code>（<code>+69.67%</code>，错审 <code>17.42%</code>，5 级 <code>27.27%</code>，跨度 <code>0.68x</code>）vs NexusClaw HOTL 绿通中位 <code>0.16 h</code>（<code>9.34 min</code>）/ 均值 <code>3.25 h</code>（<code>-96.56%</code>，<code>85.60%</code> 绿通，主管省 <code>92.11%</code> 工时，跨度 <code>3.80x</code>，<code>797</code> / <code>13.28%</code> 人类判断）。
+          </div>
+        </div>
+
+        <!-- Export Desk -->
+        <div class="panel section-gap">
+          <h2 class="panel-heading"><span>六、导出董事会报告（Markdown / JSON / SVG / A4 打印）</span></h2>
+          <div class="btn-row no-print">
+            <button id="btn-copy-export" type="button" class="btn btn-primary btn-sm">复制当前预览</button>
+            <button id="btn-download-svg" type="button" class="btn btn-emerald btn-sm">下载矢量 SVG</button>
+            <button id="btn-download-md" type="button" class="btn btn-sm">下载 Markdown 简报</button>
+            <button id="btn-download-json" type="button" class="btn btn-sm">下载 JSON 数据</button>
+            <button id="btn-print-report" type="button" class="btn btn-sm">A4 打印 / 另存 PDF</button>
+          </div>
+          <div id="tool27-status" class="status-line" role="status" aria-live="polite"></div>
+
+          <div class="tab-bar no-print section-gap">
+            <button id="tab-export-md" type="button" class="tab-btn tab-btn-active">董事会 Markdown 简报</button>
+            <button id="tab-export-json" type="button" class="tab-btn">结构化 JSON 数据</button>
+          </div>
+          <div id="panel-export-md"><pre id="code-export-md" class="code-preview"></pre></div>
+          <div id="panel-export-json" class="is-hidden"><pre id="code-export-json" class="code-preview"></pre></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool #27 · 多级审批塌方与管理跨度模拟器（FLG-22 交互伴侣）</span>
+      <span><a href="./index.html">返回 Studio v12</a> · <a href="./dw-actionization-roi-studio.html">下一步：Tool #28 数仓行动化 ROI</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/approval-span-ui.mjs"></script>
+</body>
+</html>
