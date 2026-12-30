@@ -7,11 +7,13 @@
   <title>第 11 章：为什么 CIO 敢放手——底层可控信任底座 | NexusClaw</title>
   <meta name="description" content="决定一家企业能否真正从“全量人工刹车（HITL）”迈向“常规绿道自主流转（HOTL）”的最后一道心理与工程门槛，是 CEO 与 CIO 的一句话追问：“如果把 85% 的常规业务放手交给数字员工 24×7 自动跑，出了偏差能不能一秒回滚、能不能不跨区串数、能不能查清每一步依据？”本章刻意将篇幅控制在全书总权重的 15% 以...">
   <link rel="canonical" href="https://nexusclaw.cn/book/ch11-controllable-trust-foundation-for-cios-zh.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="第 11 章：为什么 CIO 敢放手——底层可控信任底座 | NexusClaw">
   <meta property="og:description" content="决定一家企业能否真正从“全量人工刹车（HITL）”迈向“常规绿道自主流转（HOTL）”的最后一道心理与工程门槛，是 CEO 与 CIO 的一句话追问：“如果把 85% 的常规业务放手交给数字员工 24×7 自动跑，出了偏差能不能一秒回滚、能不能不跨区串数、能不能查清每一步依据？”本章刻意将篇幅控制在全书总权重的 15% 以...">
   <meta property="og:url" content="https://nexusclaw.cn/book/ch11-controllable-trust-foundation-for-cios-zh.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -79,24 +81,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -107,22 +138,20 @@
         <li aria-current="page">第 11 章</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (5)</div>
-      <ol class="toc-list">
-        <li><a href="#11-1-信任不是减速器-而是高速绿道的刹车与护栏">11.1 信任不是减速器，而是高速绿道的刹车与护栏</a></li>
-        <li><a href="#11-2-确定性放行与可逆性校验逻辑">11.2 确定性放行与可逆性校验逻辑</a></li>
-        <li><a href="#11-3-四道底层护栏协同保障-hotl-放行架构图">11.3 四道底层护栏协同保障 HOTL 放行架构图</a></li>
-        <li><a href="#11-4-cio-放权三问与实证回应">11.4 CIO 放权三问与实证回应</a></li>
-        <li><a href="#11-5-高管自检清单-第-11-章落地动作">11.5 高管自检清单（第 11 章落地动作）</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="第-11-章-为什么-cio-敢放手-底层可控信任底座">第 11 章：为什么 CIO 敢放手——底层可控信任底座</h1>
-<p>决定一家企业能否真正从“全量人工刹车（HITL）”迈向“常规绿道自主流转（HOTL）”的最后一道心理与工程门槛，是 CEO 与 CIO 的一句话追问：“如果把 <code>85%</code> 的常规业务放手交给数字员工 24×7 自动跑，出了偏差能不能一秒回滚、能不能不跨区串数、能不能查清每一步依据？”本章刻意将篇幅控制在全书总权重的 <code>15%</code> 以内，聚焦阐明 NexusClaw 并非独立的单点防护插件，而是把<strong>写前可逆快照、多区域权限边界、SHA-256 血缘账本与不可替代人类闸门</strong>内嵌为底层可控信任底座，其核心使命就是让高管敢于安心撤掉拖慢组织的冗余人工审批关卡。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">可控信任底座核心机制</th><th class="align-center">对应 <code>72</code> 对象规范</th><th class="align-left">解决的高管放权顾虑</th><th class="align-left">可复现合成基准实证（<code>FLG-21/22/23</code> <code>node:sqlite</code>）</th></tr></thead><tbody>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">专著第 11 / 12 章</span>
+            <span class="meta-chip">预计阅读 6 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>决定一家企业能否真正从“全量人工刹车（HITL）”迈向“常规绿道自主流转（HOTL）”的最后一道心理与工程门槛，是 CEO 与 CIO 的一句话追问：“如果把 <code>85%</code> 的常规业务放手交给数字员工 24×7 自动跑，出了偏差能不能一秒回滚、能不能不跨区串数、能不能查清每一步依据？”本章刻意将篇幅控制在全书总权重的 <code>15%</code> 以内，聚焦阐明 NexusClaw 并非独立的单点防护插件，而是把<strong>写前可逆快照、多区域权限边界、SHA-256 血缘账本与不可替代人类闸门</strong>内嵌为底层可控信任底座，其核心使命就是让高管敢于安心撤掉拖慢组织的冗余人工审批关卡。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">可控信任底座核心机制</th><th class="align-center">对应 <code>72</code> 对象规范</th><th class="align-left">解决的高管放权顾虑</th><th class="align-left">可复现合成基准实证（<code>FLG-21/22/23</code> <code>node:sqlite</code>）</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>写前可逆回滚快照（<code>RBK-*</code>）</strong></td><td class="align-center"><code>OBJ-59 PreWriteRollbackSnapshot</code></td><td class="align-left">“数字员工自动写回 ERP/OA 写错了怎么办？”</td><td class="align-left"><code>FLG-22</code> 为 <code>5,136</code> 笔绿道放行 <code>100%</code> 生成写前快照，支持确定性一键回退</td></tr>
 <tr><td class="align-left"><strong>多区域与岗位作用域隔离</strong></td><td class="align-center"><code>OBJ-58 MultiRegionRbacScope</code></td><td class="align-left">“华东销售代表会不会问出华南大区营收与客户底价？”</td><td class="align-left"><code>FLG-21 O2</code> 阻断 <code>175</code> 次跨区探测、<code>FLG-23</code> 阻断 <code>722</code> 次越界访问，均为 <code>0</code> 泄漏</td></tr>
 <tr><td class="align-left"><strong>写前敏感字段脱敏与最小暴露</strong></td><td class="align-center"><code>OBJ-57 HotlGreenLanePolicy</code></td><td class="align-left">“模型推理时客户手机、报价底价和核心配方会不会外流？”</td><td class="align-left">在进入推理引擎前完成结构化脱敏映射，仅暴露完成当前动作所需的最小对象字段</td></tr>
@@ -174,19 +203,46 @@
 </ul>
 <hr>
 <p><strong>章节导航</strong>：<a href="./ch10-noninvasive-overlay-big4-and-global-sor-zh.html">← 上一章：第 10 章 在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加</a> | <a href="./index.html">全书目录</a> | <a href="./ch12-90-day-rollout-and-honest-boundaries-zh.html">下一章：第 12 章 90 天影子到 HOTL 路线图与 25 人以下诚实边界 →</a> | <a href="../book-en/ch11-controllable-trust-foundation-for-cios-en.html">English Edition</a></p>
-        </div>
-      </article>
-      <nav class="chapter-nav" aria-label="上下篇导航">
+          </div>
+        </article>
+        <nav class="chapter-nav" aria-label="上下篇导航">
       <a class="btn btn-subtle" href="./ch10-noninvasive-overlay-big4-and-global-sor-zh.html">&larr; 第 10 章</a>
       <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
       <a class="btn btn-primary" href="./ch12-90-day-rollout-and-honest-boundaries-zh.html">第 12 章 &rarr;</a>
     </nav>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#11-1-信任不是减速器-而是高速绿道的刹车与护栏">11.1 信任不是减速器，而是高速绿道的刹车与护栏</a></li>
+            <li><a class="rail-toc-link" href="#11-2-确定性放行与可逆性校验逻辑">11.2 确定性放行与可逆性校验逻辑</a></li>
+            <li><a class="rail-toc-link" href="#11-3-四道底层护栏协同保障-hotl-放行架构图">11.3 四道底层护栏协同保障 HOTL 放行架构图</a></li>
+            <li><a class="rail-toc-link" href="#11-4-cio-放权三问与实证回应">11.4 CIO 放权三问与实证回应</a></li>
+            <li><a class="rail-toc-link" href="#11-5-高管自检清单-第-11-章落地动作">11.5 高管自检清单（第 11 章落地动作）</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -213,8 +269,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

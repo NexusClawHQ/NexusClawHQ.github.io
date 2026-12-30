@@ -1,8 +1,8 @@
-# NexusClaw — Full Machine-Readable Compendium (v11.0.0, Pure AI-Native Enterprise Org OS Edition)
+# NexusClaw — Full Machine-Readable Compendium (v12.0.0, Pure AI-Native Enterprise Org OS Edition)
 
 - Canonical Portal: https://nexusclaw.cn/
 - Schema.org Primary Category: BusinessApplication / AI-Native Enterprise Organizational Operating System
-- Edition Mode: pure-org-os-v11 (exact 220 HTML pages across 22 executive sections)
+- Edition Mode: pure-org-os-v12 (exact 220 HTML pages across 22 executive sections)
 - Baseline Date: 2026-12-30
 - Four Flagship Org-OS Open-Source Repositories & Two Standalone GitHub Pages Sites:
   - https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark (FLG-21..25 Synthetic Benchmark Pentad, 101,400 deterministic runs) | Pages: https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/

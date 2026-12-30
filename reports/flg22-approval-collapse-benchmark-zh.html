@@ -7,11 +7,13 @@
   <title>FLG-22 技术报告：多层级串行审批队列崩溃与管理者跨度基准评测 | NexusClaw</title>
   <meta name="description" content="FLG-22 是一套零外部依赖的确定性合成离散事件排队仿真基准（6,000 条企业多层级审批工作流、横跨 5 条业务赛道与 1/2/3/5 级审批深度、共执行 18,000 次标准仿真，seed = 2026123022），用于量化评估多层级串行人工审批、管理者会议与休假排班以及个人 Copilot 起草激增如何引发审批队...">
   <link rel="canonical" href="https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-zh.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FLG-22 技术报告：多层级串行审批队列崩溃与管理者跨度基准评测 | NexusClaw">
   <meta property="og:description" content="FLG-22 是一套零外部依赖的确定性合成离散事件排队仿真基准（6,000 条企业多层级审批工作流、横跨 5 条业务赛道与 1/2/3/5 级审批深度、共执行 18,000 次标准仿真，seed = 2026123022），用于量化评估多层级串行人工审批、管理者会议与休假排班以及个人 Copilot 起草激增如何引发审批队...">
   <meta property="og:url" content="https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-zh.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -39,7 +41,7 @@
       "@type": "Dataset",
       "name": "FLG-22 Multi-Tier Approval Collapse & Manager Span Synthetic Benchmark Dataset",
       "description": "Reproducible synthetic multi-tier approval queueing dataset (seed=2026123022, 6,000 approval requests x 3 operating models = 18,000 simulations) quantifying Tier-1 to Tier-5 collapse (25.18h -> 189.44h), Serial OA (84.18h) & Copilot Surge (142.83h) vs NexusClaw HOTL (0.16h), 85.60% green lane, 3.80x span, and 797 irreducible human judgments.",
-      "version": "11.0.0",
+      "version": "12.0.0",
       "inLanguage": "zh-CN",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://nexusclaw.cn/reports/flg22-approval-collapse-benchmark-zh.html",
@@ -94,24 +96,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -122,23 +153,19 @@
         <li aria-current="page">FLG-22 中文完整报告</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (7)</div>
-      <ol class="toc-list">
-        <li><a href="#一-核心结论与客观适用边界">一、核心结论与客观适用边界</a></li>
-        <li><a href="#二-全量核心评测结果-6-000-审批流-3-模式-18-000-次标准仿真">二、全量核心评测结果（6,000 审批流 × 3 模式 = 18,000 次标准仿真）</a></li>
-        <li><a href="#三-1-2-3-5-级串行审批队列崩溃规律">三、1 / 2 / 3 / 5 级串行审批队列崩溃规律</a></li>
-        <li><a href="#四-收件箱疲劳-橡皮图章错误率与管理跨度扩展">四、收件箱疲劳、橡皮图章错误率与管理跨度扩展</a></li>
-        <li><a href="#五-五条行业赛道实测与不可替代人类判断边界">五、五条行业赛道实测与不可替代人类判断边界</a></li>
-        <li><a href="#六-可控信任底座-node-sqlite-sha-256-审批血缘与写前可回滚快照">六、可控信任底座：node:sqlite SHA-256 审批血缘与写前可回滚快照</a></li>
-        <li><a href="#七-一键复现命令">七、一键复现命令</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="flg-22-技术报告-多层级串行审批队列崩溃与管理者跨度基准评测">FLG-22 技术报告：多层级串行审批队列崩溃与管理者跨度基准评测</h1>
-<p>FLG-22 是一套零外部依赖的确定性合成离散事件排队仿真基准（<code>6,000</code> 条企业多层级审批工作流、横跨 <code>5</code> 条业务赛道与 <code>1/2/3/5</code> 级审批深度、共执行 <code>18,000</code> 次标准仿真，<code>seed = 2026123022</code>），用于量化评估多层级串行人工审批、管理者会议与休假排班以及个人 Copilot 起草激增如何引发审批队列崩溃与橡皮图章疲劳，并验证 <strong>NexusClaw AI 原生企业组织操作系统</strong> 如何通过 HOTL 绿灯通道与例外治理将审批均值周期压缩 <code>96.56%</code>、将保守有效管理跨度拓展至 <code>3.80×</code>。</p>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">FLG-22 合成实证报告</span>
+            <span class="meta-chip">预计阅读 18 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>FLG-22 是一套零外部依赖的确定性合成离散事件排队仿真基准（<code>6,000</code> 条企业多层级审批工作流、横跨 <code>5</code> 条业务赛道与 <code>1/2/3/5</code> 级审批深度、共执行 <code>18,000</code> 次标准仿真，<code>seed = 2026123022</code>），用于量化评估多层级串行人工审批、管理者会议与休假排班以及个人 Copilot 起草激增如何引发审批队列崩溃与橡皮图章疲劳，并验证 <strong>NexusClaw AI 原生企业组织操作系统</strong> 如何通过 HOTL 绿灯通道与例外治理将审批均值周期压缩 <code>96.56%</code>、将保守有效管理跨度拓展至 <code>3.80×</code>。</p>
 <p><strong>基准编号</strong>：<code>FLG-22</code> | <strong>合成语料规模</strong>：<code>6,000</code> 条审批流（<code>5 × 1,200</code>）| <strong>标准仿真次数</strong>：<code>18,000</code> 次（另含 <code>2,100</code> 条 Copilot 激增背景并发流）| <strong>随机种子</strong>：<code>2026123022</code> | <strong>语料 SHA-256</strong>：<code>9a51aca32e6ee4acac8dd7b2beb11c36cf5afbea12f1f02a5527bd55636c2273</code></p>
 <hr>
 <h2 id="一-核心结论与客观适用边界">一、核心结论与客观适用边界 <a class="heading-anchor" href="#一-核心结论与客观适用边界" aria-label="一、核心结论与客观适用边界">#</a></h2>
@@ -161,7 +188,7 @@
 <hr>
 <h2 id="二-全量核心评测结果-6-000-审批流-3-模式-18-000-次标准仿真">二、全量核心评测结果（<code>6,000</code> 审批流 × <code>3</code> 模式 = <code>18,000</code> 次标准仿真） <a class="heading-anchor" href="#二-全量核心评测结果-6-000-审批流-3-模式-18-000-次标准仿真" aria-label="二、全量核心评测结果（6,000 审批流 × 3 模式 = 18,000 次标准仿真）">#</a></h2>
 <p>为杜绝人为制造不稳定排队崩溃（$\rho \ge 1$），全部 <code>18</code> 个管理者服务池在三种模式下均经严格稳态验证（传统串行 OA 最大利用率 $\rho = 0.5210$、IM+Copilot 激增最大 $\rho = 0.8402$、NexusClaw 最大 $\rho = 0.4576$，全部满足 $\rho &lt; 0.95$）。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">全量核心指标（<code>6,000</code> 条企业审批请求汇总）</th><th class="align-right">传统串行 OA（泛微/致远式）</th><th class="align-right">IM 提醒 + Copilot 激增（<code>1.35×</code>）</th><th class="align-right">NexusClaw HOTL 组织操作系统</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">全量核心指标（<code>6,000</code> 条企业审批请求汇总）</th><th class="align-right">传统串行 OA（泛微/致远式）</th><th class="align-right">IM 提醒 + Copilot 激增（<code>1.35×</code>）</th><th class="align-right">NexusClaw HOTL 组织操作系统</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>审批端到端中位耗时（Median）</strong></td><td class="align-right"><code>84.18 h</code></td><td class="align-right"><code>142.83 h</code>（恶化 <code>+69.67%</code>）</td><td class="align-right"><strong><code>0.16 h</code></strong>（绿灯中位 <code>9.34</code> 分钟，较 OA 压缩 <code>-99.80%</code>）</td></tr>
 <tr><td class="align-left"><strong>审批端到端均值耗时（Mean）</strong></td><td class="align-right"><code>94.59 h</code></td><td class="align-right"><code>155.84 h</code>（恶化 <code>+64.75%</code>）</td><td class="align-right"><strong><code>3.25 h</code></strong>（较 OA 压缩 <code>-96.56%</code> / 较激增压缩 <code>-97.91%</code>）</td></tr>
 <tr><td class="align-left"><strong>P95 长尾审批耗时</strong></td><td class="align-right"><code>213.17 h</code></td><td class="align-right"><code>335.77 h</code></td><td class="align-right"><strong><code>21.83 h</code></strong> <em>（如实保留例外人类审批等待）</em></td></tr>
@@ -179,7 +206,7 @@
 <h2 id="三-1-2-3-5-级串行审批队列崩溃规律">三、<code>1 / 2 / 3 / 5</code> 级串行审批队列崩溃规律 <a class="heading-anchor" href="#三-1-2-3-5-级串行审批队列崩溃规律" aria-label="三、1 / 2 / 3 / 5 级串行审批队列崩溃规律">#</a></h2>
 <figure class="doc-figure"><img class="doc-img" src="./charts/flg22-tier-depth-collapse.svg" alt="FLG-22 多层级审批队列崩溃对比图" loading="lazy"><figcaption>FLG-22 多层级审批队列崩溃对比图</figcaption></figure>
 <p>每条请求均严格满足精确时间加和守恒：<code>totalLeadHours = activeReviewHours + queueContentionHours + meetingBlockWaitHours + ptoDeferralHours + offHoursWaitHours</code>。数据清晰呈现了串行层数增加如何引发审批周期非线性崩塌：</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">审批层级深度（样本量）</th><th class="align-right">传统串行 OA 中位 / 均值 / P95</th><th class="align-right">IM+Copilot 激增 中位 / 均值 / P95</th><th class="align-right">NexusClaw 中位 / 均值 / P95</th><th class="align-right">均值压缩（较 OA / 较激增）</th><th class="align-right">绿灯放行率</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">审批层级深度（样本量）</th><th class="align-right">传统串行 OA 中位 / 均值 / P95</th><th class="align-right">IM+Copilot 激增 中位 / 均值 / P95</th><th class="align-right">NexusClaw 中位 / 均值 / P95</th><th class="align-right">均值压缩（较 OA / 较激增）</th><th class="align-right">绿灯放行率</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>1 级审批（<code>1,365</code>）</strong></td><td class="align-right"><code>25.18h</code> / <code>34.25h</code> / <code>86.48h</code></td><td class="align-right"><code>48.35h</code> / <code>58.67h</code> / <code>96.22h</code></td><td class="align-right"><strong><code>0.16h</code> / <code>1.43h</code> / <code>5.33h</code></strong></td><td class="align-right"><strong><code>-95.83%</code> / <code>-97.56%</code></strong></td><td class="align-right"><code>93.19%</code></td></tr>
 <tr><td class="align-left"><strong>2 级审批（<code>1,727</code>）</strong></td><td class="align-right"><code>68.32h</code> / <code>69.55h</code> / <code>116.64h</code></td><td class="align-right"><code>124.61h</code> / <code>115.61h</code> / <code>145.41h</code></td><td class="align-right"><strong><code>0.16h</code> / <code>2.68h</code> / <code>21.04h</code></strong></td><td class="align-right"><strong><code>-96.15%</code> / <code>-97.69%</code></strong></td><td class="align-right"><code>88.13%</code></td></tr>
 <tr><td class="align-left"><strong>3 级审批（<code>1,665</code>）</strong></td><td class="align-right"><code>117.02h</code> / <code>104.57h</code> / <code>146.41h</code></td><td class="align-right"><code>175.51h</code> / <code>173.51h</code> / <code>236.95h</code></td><td class="align-right"><strong><code>0.17h</code> / <code>3.98h</code> / <code>22.90h</code></strong></td><td class="align-right"><strong><code>-96.20%</code> / <code>-97.71%</code></strong></td><td class="align-right"><code>83.42%</code></td></tr>
@@ -205,7 +232,7 @@
 <h2 id="五-五条行业赛道实测与不可替代人类判断边界">五、五条行业赛道实测与不可替代人类判断边界 <a class="heading-anchor" href="#五-五条行业赛道实测与不可替代人类判断边界" aria-label="五、五条行业赛道实测与不可替代人类判断边界">#</a></h2>
 <figure class="doc-figure"><img class="doc-img" src="./charts/flg22-green-lane-vs-exception-hitl.svg" alt="FLG-22 HOTL 绿灯通道与例外专属 HITL 分布图" loading="lazy"><figcaption>FLG-22 HOTL 绿灯通道与例外专属 HITL 分布图</figcaption></figure>
 <p>全部五条脱敏企业赛道（每条 <code>1,200</code> 笔请求）均实现超过 <code>96%</code> 的均值耗时压缩、低于 <code>0.8%</code> 的漏审错误率、超过 <code>91%</code> 的管理者工时节约以及 <code>100.00%</code> 的人类判断边界升级合规：</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">企业审批赛道（每赛道 <code>1,200</code> 笔）</th><th class="align-right">传统 OA 均值 / 错误率</th><th class="align-right">IM+Copilot 均值 / 错误率</th><th class="align-right">NexusClaw 均值 / P95 / 错误率</th><th class="align-right">较 OA 均值压缩</th><th class="align-right">HOTL 绿灯率</th><th class="align-right">不可替代人类判断</th><th class="align-right">有效跨度倍率</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">企业审批赛道（每赛道 <code>1,200</code> 笔）</th><th class="align-right">传统 OA 均值 / 错误率</th><th class="align-right">IM+Copilot 均值 / 错误率</th><th class="align-right">NexusClaw 均值 / P95 / 错误率</th><th class="align-right">较 OA 均值压缩</th><th class="align-right">HOTL 绿灯率</th><th class="align-right">不可替代人类判断</th><th class="align-right">有效跨度倍率</th></tr></thead><tbody>
 <tr><td class="align-left"><strong><code>A1_CUSTOM_HOME_DISCOUNT_CHANGE</code></strong>（某头部定制家居企业）</td><td class="align-right"><code>95.79h</code> / <code>11.08%</code></td><td class="align-right"><code>155.59h</code> / <code>17.75%</code></td><td class="align-right"><strong><code>3.55h</code> / <code>22.18h</code> / <code>0.08%</code></strong></td><td class="align-right"><code>-96.30%</code></td><td class="align-right"><code>84.67%</code>（<code>1,016</code>）</td><td class="align-right"><code>14.17%</code>（<code>170</code>）</td><td class="align-right"><code>3.77×</code></td></tr>
 <tr><td class="align-left"><strong><code>A2_MEDICAL_REGIONAL_PROMO_QUOTA</code></strong>（某医疗设备企业）</td><td class="align-right"><code>97.94h</code> / <code>12.08%</code></td><td class="align-right"><code>156.27h</code> / <code>17.58%</code></td><td class="align-right"><strong><code>3.15h</code> / <code>21.81h</code> / <code>0.58%</code></strong></td><td class="align-right"><code>-96.79%</code></td><td class="align-right"><code>85.42%</code>（<code>1,025</code>）</td><td class="align-right"><code>13.42%</code>（<code>161</code>）</td><td class="align-right"><code>3.78×</code></td></tr>
 <tr><td class="align-left"><strong><code>A3_MFG_ECN_URGENT_PROCUREMENT</code></strong>（离散制造 ECN 与急采）</td><td class="align-right"><code>91.22h</code> / <code>10.50%</code></td><td class="align-right"><code>154.87h</code> / <code>18.67%</code></td><td class="align-right"><strong><code>3.14h</code> / <code>22.26h</code> / <code>0.33%</code></strong></td><td class="align-right"><code>-96.56%</code></td><td class="align-right"><code>86.75%</code>（<code>1,041</code>）</td><td class="align-right"><code>12.75%</code>（<code>153</code>）</td><td class="align-right"><code>3.86×</code></td></tr>
@@ -214,7 +241,7 @@
 </tbody></table></div>
 <h3 id="不可替代人类判断边界审计-797-笔-13-28-0-越权自动结单">不可替代人类判断边界审计（<code>797</code> 笔 = <code>13.28%</code>，<code>0</code> 越权自动结单） <a class="heading-anchor" href="#不可替代人类判断边界审计-797-笔-13-28-0-越权自动结单" aria-label="不可替代人类判断边界审计（797 笔 = 13.28%，0 越权自动结单）">#</a></h3>
 <p>NexusClaw 明确拒绝在触碰不可替代人类判断边界（<code>797</code> 笔 = <code>13.28%</code>）或双控风控阈值（<code>67</code> 笔 = <code>1.12%</code>，合计 <code>864</code> 笔例外 HITL = <code>14.40%</code>）时擅自自动结单：</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">不可替代人类判断类别</th><th class="align-left">责任决策角色</th><th class="align-right">样本数（占比）</th><th class="align-right">升级合规率</th><th class="align-right">OA / 激增中位耗时</th><th class="align-right">NexusClaw 例外 HITL 中位（P95）</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">不可替代人类判断类别</th><th class="align-left">责任决策角色</th><th class="align-right">样本数（占比）</th><th class="align-right">升级合规率</th><th class="align-right">OA / 激增中位耗时</th><th class="align-right">NexusClaw 例外 HITL 中位（P95）</th></tr></thead><tbody>
 <tr><td class="align-left"><code>cross_region_policy_override</code>（跨区政策与配额特批）</td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>188</code>（<code>3.13%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>99.84 h</code> / <code>148.50 h</code></td><td class="align-right"><code>20.47 h</code>（<code>69.89 h</code>）</td></tr>
 <tr><td class="align-left"><code>strategic_pricing_floor_breach</code>（跌破毛利底线战略特价）</td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>177</code>（<code>2.95%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>115.58 h</code> / <code>175.56 h</code></td><td class="align-right"><code>21.08 h</code>（<code>69.21 h</code>）</td></tr>
 <tr><td class="align-left"><code>novel_liability_clause</code>（非标赔偿与新型法务条款）</td><td class="align-left"><code>legal_counsel</code></td><td class="align-right"><code>165</code>（<code>2.75%</code>）</td><td class="align-right"><code>100.00%</code>（<code>0</code> 自动）</td><td class="align-right"><code>120.44 h</code> / <code>167.34 h</code></td><td class="align-right"><code>19.69 h</code>（<code>67.73 h</code>）</td></tr>
@@ -235,9 +262,9 @@
 <h2 id="七-一键复现命令">七、一键复现命令 <a class="heading-anchor" href="#七-一键复现命令" aria-label="七、一键复现命令">#</a></h2>
 <div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># 重新生成 6,000 条确定性语料（seed=2026123022）、执行全部 18,000 次仿真与 SQLite 落盘复验、生成 3 张矢量图并运行全部 28 项测试：
 npm run all</code></pre></div>
-        </div>
-      </article>
-      <div class="chapter-nav">
+          </div>
+        </article>
+        <div class="chapter-nav">
         <a class="btn btn-subtle" href="./results/flg22-approval-benchmark-results.json">下载原始结果 JSON</a>
         <div class="chapter-nav-center">
           <a class="btn" href="./results/exception-governance-audit.json">下载人类边界审计 JSON</a>
@@ -246,12 +273,41 @@ npm run all</code></pre></div>
         </div>
         <a class="btn btn-primary" href="../tools-v12/approval-collapse-span-simulator.html">打开 Tool #27 审批塌方与管理跨度模拟器 &rarr;</a>
       </div>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#一-核心结论与客观适用边界">一、核心结论与客观适用边界</a></li>
+            <li><a class="rail-toc-link" href="#二-全量核心评测结果-6-000-审批流-3-模式-18-000-次标准仿真">二、全量核心评测结果（6,000 审批流 × 3 模式 = 18,000 次标准仿真）</a></li>
+            <li><a class="rail-toc-link" href="#三-1-2-3-5-级串行审批队列崩溃规律">三、1 / 2 / 3 / 5 级串行审批队列崩溃规律</a></li>
+            <li><a class="rail-toc-link" href="#四-收件箱疲劳-橡皮图章错误率与管理跨度扩展">四、收件箱疲劳、橡皮图章错误率与管理跨度扩展</a></li>
+            <li><a class="rail-toc-link" href="#五-五条行业赛道实测与不可替代人类判断边界">五、五条行业赛道实测与不可替代人类判断边界</a></li>
+            <li><a class="rail-toc-link" href="#六-可控信任底座-node-sqlite-sha-256-审批血缘与写前可回滚快照">六、可控信任底座：node:sqlite SHA-256 审批血缘与写前可回滚快照</a></li>
+            <li><a class="rail-toc-link" href="#七-一键复现命令">七、一键复现命令</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -278,8 +334,9 @@ npm run all</code></pre></div>
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

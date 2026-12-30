@@ -1,0 +1,252 @@
+/* NexusClaw Standalone App, Boardroom Demo, Verify Pack & Deck Brand Unification Layer (v12.0.0)
+ * Harmonizes Tools v10/v11/v12, 5-Act Boardroom Demos, 30s Verify Packs, 6 CxO Decks & 2 A4 Print Dossiers
+ * onto the official NexusClaw brand palette (#6B46C1 / #FCFBFF / #F7F4FF / #1D1B2A / #131024 / Manrope).
+ * Pure ASCII (0 CJK), zero external URLs, strict CSP compatible.
+ */
+
+:root {
+  --bg-page: #FCFBFF;
+  --bg: #FCFBFF;
+  --canvas: #F3F0FA;
+  --bg-surface: #FFFFFF;
+  --surface: #FFFFFF;
+  --paper: #FFFFFF;
+  --bg-subtle: #F7F4FF;
+  --bg-inset: #FCFBFF;
+  --surface-alt: #F7F4FF;
+  --surface-subtle: #F3F0FA;
+  --paper-alt: #F7F4FF;
+  --paper-subtle: #F3F0FA;
+  --bg-code: #131024;
+  --ink-primary: #1D1B2A;
+  --ink: #1D1B2A;
+  --ink-secondary: #4F4A67;
+  --ink-2: #4F4A67;
+  --ink-muted: #5E577A;
+  --ink-code: #EDE9FE;
+  --border: #D5CAE9;
+  --border-subtle: #E6E0F3;
+  --border-light: #E6E0F3;
+  --border-soft: #E6E0F3;
+
+  --accent: #6B46C1;
+  --accent-hover: #7C57D6;
+  --accent-soft: #F3EEFF;
+  --accent-border: #D9C9FA;
+
+  --indigo: #6B46C1;
+  --indigo-mid: #6B46C1;
+  --indigo-hover: #7C57D6;
+  --indigo-soft: #F3EEFF;
+  --indigo-border: #D9C9FA;
+
+  --navy: #131024;
+  --navy-mid: #1E1838;
+  --navy-2: #1E1838;
+  --navy-soft: #1E1838;
+  --slate: #1D1B2A;
+  --slate-hover: #131024;
+  --slate-soft: #F7F4FF;
+  --slate-border: #D5CAE9;
+
+  --teal: #0F766E;
+  --teal-hover: #115E59;
+  --teal-dark: #115E59;
+  --teal-soft: #F0FDFA;
+  --teal-border: #99F6E4;
+
+  --ok: #15803D;
+  --ok-soft: #F0FDF4;
+  --ok-border: #BBF7D0;
+
+  --emerald: #15803D;
+  --emerald-hover: #166534;
+  --emerald-soft: #F0FDF4;
+  --emerald-border: #BBF7D0;
+
+  --warn: #B45309;
+  --amber: #B45309;
+  --warn-soft: #FFFBEB;
+  --amber-soft: #FFFBEB;
+  --warn-border: #FDE68A;
+  --amber-border: #FDE68A;
+
+  --danger: #BE123C;
+  --rose: #BE123C;
+  --danger-soft: #FFF1F2;
+  --rose-soft: #FFF1F2;
+  --danger-border: #FECDD3;
+  --rose-border: #FECDD3;
+
+  --font-sans: var(--nc-font-sans);
+  --font-mono: var(--nc-font-mono);
+  --shadow-card: 0 2px 12px rgba(31, 23, 66, 0.05);
+}
+
+body {
+  font-family: var(--nc-font-sans);
+  color: var(--nc-ink);
+  background-color: var(--nc-canvas);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(107, 70, 193, 0.06), transparent 34%),
+    radial-gradient(circle at 88% 4%, rgba(83, 145, 255, 0.04), transparent 28%);
+}
+
+/* Official Vector Logo Sizing Across All Standalone Headers */
+.nc-app-logo {
+  display: block;
+  width: 30px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.nc-app-logo-sm {
+  width: 24px;
+  height: 20px;
+}
+
+/* Frosted-Glass Unified Header for Interactive Studios (Tools v10/v11/v12) */
+.site-header {
+  background: rgba(252, 251, 255, 0.88);
+  border-bottom: 1px solid rgba(107, 70, 193, 0.10);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.site-header .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--nc-ink);
+}
+
+.site-header .brand-sub {
+  padding: 0.16rem 0.54rem;
+  border-radius: 999px;
+  background: var(--nc-brand-soft);
+  border: 1px solid var(--nc-brand-border);
+  color: var(--nc-brand);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.site-header .nav-link {
+  border-radius: 6px;
+  color: var(--nc-ink-2);
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link[aria-current="page"] {
+  background: var(--nc-brand-soft);
+  color: var(--nc-brand);
+  text-decoration: none;
+}
+
+.nc-nav-cta-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 8px;
+  background: var(--nc-brand);
+  color: #FFFFFF !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(107, 70, 193, 0.20);
+}
+
+.nc-nav-cta-inline:hover {
+  background: var(--nc-brand-hover);
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+/* Deep Obsidian Unified Topbars for Boardroom Demo, Verify Pack, CxO Decks & A4 Print Dossiers */
+.boardroom-header,
+.vp-header,
+.deck-topbar,
+.wr-topbar {
+  background: var(--nc-obsidian);
+  border-bottom: 1px solid var(--nc-obsidian-border);
+  color: var(--nc-obsidian-ink);
+}
+
+.topbar-badge,
+.wr-badge {
+  background: var(--nc-brand);
+  color: #FFFFFF;
+}
+
+/* Harmonize Buttons, Cards & Eliminate One-Sided Left-Border Bars */
+.btn-primary,
+.btn-accent,
+.primary-btn {
+  background: var(--nc-brand);
+  border-color: var(--nc-brand);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-accent:hover,
+.primary-btn:hover {
+  background: var(--nc-brand-hover);
+  border-color: var(--nc-brand-hover);
+}
+
+.boundary-box,
+.boundary-banner,
+.boundary-card,
+.boundary-note,
+.alert-card,
+.alert-card-danger,
+.alert-card-teal,
+.alert-card-warn,
+.callout,
+.callout-warn,
+.notice-box,
+.vp-boundary,
+blockquote {
+  border-left-width: 1px !important;
+}
+
+.alert-card {
+  margin-top: 1rem;
+}
+
+.panel-title {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.nav-pill[aria-current="page"] {
+  background: var(--nc-brand) !important;
+  border-color: var(--nc-brand-border) !important;
+  color: #FFFFFF !important;
+}
+
+.card,
+.tool-card,
+.panel,
+.kpi-card,
+.metric-card {
+  border-color: var(--nc-hairline);
+  box-shadow: var(--nc-shadow-sm);
+}
+
+.kpi-val,
+.kpi-value,
+.metric-val,
+.metric-value,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+}

@@ -1,0 +1,165 @@
+/* NexusClaw Official Brand Design Tokens & Self-Hosted Manrope Typeface (v12.0.0)
+ * Strict CSP (style-src 'self'), zero external CDN, pure ASCII.
+ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/Manrope-variable.ttf') format('truetype');
+}
+
+:root {
+  color-scheme: light;
+  accent-color: #6B46C1;
+  caret-color: #6B46C1;
+
+  --nc-brand: #6B46C1;
+  --nc-brand-hover: #7C57D6;
+  --nc-brand-active: #5A38A8;
+  --nc-brand-soft: #F3EEFF;
+  --nc-brand-subtle: #E9DFFF;
+  --nc-brand-border: #D9C9FA;
+
+  --nc-canvas: #FCFBFF;
+  --nc-surface: #FFFFFF;
+  --nc-panel: #F7F4FF;
+  --nc-muted: #F3F0FA;
+
+  --nc-ink: #1D1B2A;
+  --nc-ink-2: #4F4A67;
+  --nc-ink-muted: #5E577A;
+
+  --nc-hairline: #E6E0F3;
+  --nc-hairline-strong: #D5CAE9;
+
+  --nc-obsidian: #131024;
+  --nc-obsidian-2: #1E1838;
+  --nc-obsidian-border: rgba(196, 181, 253, 0.16);
+  --nc-obsidian-ink: #EDE9FE;
+  --nc-obsidian-muted: #B8AED6;
+
+  --nc-ok: #15803D;
+  --nc-ok-soft: #F0FDF4;
+  --nc-ok-border: #BBF7D0;
+
+  --nc-teal: #0F766E;
+  --nc-teal-soft: #F0FDFA;
+  --nc-teal-border: #99F6E4;
+
+  --nc-warn: #B45309;
+  --nc-warn-soft: #FFFBEB;
+  --nc-warn-border: #FDE68A;
+
+  --nc-danger: #BE123C;
+  --nc-danger-soft: #FFF1F2;
+  --nc-danger-border: #FECDD3;
+
+  --nc-focus-ring: rgba(107, 70, 193, 0.32);
+
+  --nc-shadow-sm: 0 2px 12px rgba(31, 23, 66, 0.05);
+  --nc-shadow-md: 0 12px 32px rgba(31, 23, 66, 0.09);
+  --nc-shadow-brand: 0 10px 26px rgba(107, 70, 193, 0.18);
+
+  --nc-radius-xs: 6px;
+  --nc-radius-sm: 10px;
+  --nc-radius-md: 14px;
+  --nc-radius-lg: 18px;
+  --nc-radius-pill: 999px;
+
+  --nc-font-sans: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --nc-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --nc-scrollbar-thumb: #7B7497;
+  --nc-scrollbar-track: #F3F0FA;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--nc-scrollbar-thumb) var(--nc-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar,
+  .table-wrap::-webkit-scrollbar,
+  pre::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .table-wrap::-webkit-scrollbar-thumb,
+  pre::-webkit-scrollbar-thumb {
+    background: var(--nc-scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--nc-scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-track,
+  .table-wrap::-webkit-scrollbar-track,
+  pre::-webkit-scrollbar-track {
+    background: var(--nc-scrollbar-track);
+  }
+}
+
+::selection {
+  background: rgba(107, 70, 193, 0.18);
+  color: var(--nc-ink);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--nc-focus-ring);
+  outline-offset: 2px;
+}
+
+table,
+.kpi-value,
+.pentad-metric-val,
+.arch-metric-val {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  a,
+  button,
+  article,
+  .card,
+  .explore-popover,
+  .nav-link,
+  .nav-cta,
+  .rail-toc-link {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header,
+  .doc-shell,
+  .card,
+  .boundary-box,
+  .tier-banner,
+  .explore-popover,
+  .arch-terminal,
+  .rail-action-card,
+  .pentad-bar {
+    border: 1px solid CanvasText;
+  }
+  .nav-link[aria-current="page"],
+  .rail-toc-link.is-active {
+    outline: 2px solid Highlight;
+    font-weight: 700;
+  }
+  .nav-cta,
+  .btn-primary {
+    border: 1px solid ButtonText;
+  }
+}

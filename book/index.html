@@ -7,11 +7,13 @@
   <title>《AI 原生企业组织操作系统》全 12 章高管与架构师实战手册 | NexusClaw</title>
   <meta name="description" content="《AI 原生企业组织操作系统》是一部面向企业 CEO、COO、CIO 与业务架构师的 12 章系统性专著，聚焦解决“限制公司端到端流速的不是大模型而是人肉协同”这一根本组织难题，完整拆解从 HOTL 常规绿道、72×26 轻量本体行动系统（SoA）到 90 天无痛叠加落地的全套方法论与可复现仿真证据。全书超过 85% 篇幅...">
   <link rel="canonical" href="https://nexusclaw.cn/book/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="《AI 原生企业组织操作系统》全 12 章高管与架构师实战手册 | NexusClaw">
   <meta property="og:description" content="《AI 原生企业组织操作系统》是一部面向企业 CEO、COO、CIO 与业务架构师的 12 章系统性专著，聚焦解决“限制公司端到端流速的不是大模型而是人肉协同”这一根本组织难题，完整拆解从 HOTL 常规绿道、72×26 轻量本体行动系统（SoA）到 90 天无痛叠加落地的全套方法论与可复现仿真证据。全书超过 85% 篇幅...">
   <meta property="og:url" content="https://nexusclaw.cn/book/">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -206,24 +208,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -233,7 +264,6 @@
         <li aria-current="page">12 章组织 OS 专著</li>
       </ol>
     </nav>
-    
     <section class="search-panel" data-search-root data-search-index="../search-index.json" data-base-prefix="../" data-search-scope="book" data-lang="zh-CN">
       <div class="search-panel-head">
         <h2 class="search-panel-title">检索《AI 原生企业组织操作系统》全 12 章</h2>
@@ -248,13 +278,20 @@
       </div>
       <div class="search-status" data-search-status aria-live="polite"></div>
       <div class="search-results" data-search-results></div>
-    </section>
-    <article class="doc-shell">
-      
-      <div class="doc-content">
-        <h1 id="ai-原生企业组织操作系统-全-12-章高管与架构师实战手册">《AI 原生企业组织操作系统》全 12 章高管与架构师实战手册</h1>
-<p>《AI 原生企业组织操作系统》是一部面向企业 CEO、COO、CIO 与业务架构师的 12 章系统性专著，聚焦解决“限制公司端到端流速的不是大模型而是人肉协同”这一根本组织难题，完整拆解从 HOTL 常规绿道、72×26 轻量本体行动系统（SoA）到 90 天无痛叠加落地的全套方法论与可复现仿真证据。全书超过 85% 篇幅围绕跨岗位接力税、审批队列塌方、Copilot 协同悖论、离职记忆衰减与一线数仓行动化展开，仅第 11 章用不到 15% 的权重阐明让 CIO 敢于放权自主执行的底层可控信任底座。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">全书篇目</th><th class="align-center">章节范围</th><th class="align-left">核心解决的组织瓶颈</th><th class="align-left">关键实证 / 架构锚点</th></tr></thead><tbody>
+    </section><div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
+          <h1 id="ai-原生企业组织操作系统-全-12-章高管与架构师实战手册">《AI 原生企业组织操作系统》全 12 章高管与架构师实战手册</h1>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">12 章组织 OS 专著</span>
+            <span class="meta-chip">预计阅读 6 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>《AI 原生企业组织操作系统》是一部面向企业 CEO、COO、CIO 与业务架构师的 12 章系统性专著，聚焦解决“限制公司端到端流速的不是大模型而是人肉协同”这一根本组织难题，完整拆解从 HOTL 常规绿道、72×26 轻量本体行动系统（SoA）到 90 天无痛叠加落地的全套方法论与可复现仿真证据。全书超过 85% 篇幅围绕跨岗位接力税、审批队列塌方、Copilot 协同悖论、离职记忆衰减与一线数仓行动化展开，仅第 11 章用不到 15% 的权重阐明让 CIO 敢于放权自主执行的底层可控信任底座。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">全书篇目</th><th class="align-center">章节范围</th><th class="align-left">核心解决的组织瓶颈</th><th class="align-left">关键实证 / 架构锚点</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>第一篇：组织流速诊断</strong></td><td class="align-center">第 1–3 章</td><td class="align-left">人肉接力等待、多层串行审批塌方、个人 Copilot 协同悖论</td><td class="align-left"><code>FLG-21</code> <code>142.20 h -&gt; 1.46 h</code>（<code>97.41x</code>）、Track <code>O4</code> <code>+22.5%</code> 变慢；<code>FLG-22</code> <code>+69.67%</code> 恶化</td></tr>
 <tr><td class="align-left"><strong>第二篇：HOTL 与轻量本体架构</strong></td><td class="align-center">第 4–7 章</td><td class="align-left">从 HITL 刹车转向 HOTL 绿道、SoR 升级 SoA、72×26 本体建模</td><td class="align-left"><code>85.60%</code> 绿道自动放行、<code>3.80x</code>–<code>4.00x</code> 管理跨度、<code>72</code> 对象 × <code>26</code> 角色 × <code>161</code> 模板</td></tr>
 <tr><td class="align-left"><strong>第三篇：一线场景与无痛叠加</strong></td><td class="align-center">第 8–10 章</td><td class="align-left">离职知识断档、冷数仓滞后、飞书/钉钉/泛微/金蝶/SAP 共存</td><td class="align-left"><code>FLG-23</code> 36 个月 <code>95.17%</code> 留存、<code>7.89 d</code> 上手；<code>0.62 h</code> 区域商业诊断；无痛非侵入叠加</td></tr>
@@ -265,34 +302,34 @@
 </blockquote>
 <h2 id="全书-12-章目录导航">全书 12 章目录导航 <a class="heading-anchor" href="#全书-12-章目录导航" aria-label="全书 12 章目录导航">#</a></h2>
 <h3 id="第一篇-组织流速诊断-为什么慢的不是个人-而是队列">第一篇：组织流速诊断——为什么慢的不是个人，而是队列 <a class="heading-anchor" href="#第一篇-组织流速诊断-为什么慢的不是个人-而是队列" aria-label="第一篇：组织流速诊断——为什么慢的不是个人，而是队列">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
 <tr><td class="align-center">第 1 章</td><td class="align-left"><a href="./ch01-why-humans-limit-org-speed-zh.html">第 1 章：为什么限制公司流速的不是模型，而是人</a></td><td class="align-left">拆解 <code>95.25%</code> 端到端等待占比，建立组织流速而非单人打字速度的第一性度量框架</td></tr>
 <tr><td class="align-center">第 2 章</td><td class="align-left"><a href="./ch02-human-relay-tax-and-queue-collapse-zh.html">第 2 章：人肉接力税与多层审批队列塌方解剖</a></td><td class="align-left">依据 <code>FLG-22</code> 拆解 1/2/3/5 级串行审批如何把中位耗时推至 <code>84.18 h</code>（5 级达 <code>189.44 h</code>）并诱发 <code>10.72%</code> 橡皮图章疲劳</td></tr>
 <tr><td class="align-center">第 3 章</td><td class="align-left"><a href="./ch03-personal-copilot-coordination-paradox-zh.html">第 3 章：个人 Copilot 协同悖论的排队论证明</a></td><td class="align-left">用排队论与 <code>FLG-21</code> Track <code>O4</code>（<code>+22.5%</code> 变慢）、<code>FLG-22</code> 洪峰（<code>+69.67%</code> 恶化、<code>17.42%</code> 误批）证明孤立 Copilot 为何拖慢全局</td></tr>
 </tbody></table></div>
 <h3 id="第二篇-hotl-与轻量本体架构-构建-ai-原生行动系统">第二篇：HOTL 与轻量本体架构——构建 AI 原生行动系统 <a class="heading-anchor" href="#第二篇-hotl-与轻量本体架构-构建-ai-原生行动系统" aria-label="第二篇：HOTL 与轻量本体架构——构建 AI 原生行动系统">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
 <tr><td class="align-center">第 4 章</td><td class="align-left"><a href="./ch04-hotl-green-lanes-and-exception-hitl-zh.html">第 4 章：从 HITL 刹车到 HOTL 常规绿道跃迁</a></td><td class="align-left">对标 Klarna、Ramp、Sierra 运营范式，实现 <code>85.60%</code> 常规绿道放行、节省 <code>92.11%</code> 审批工时与 <code>3.80x</code>–<code>4.00x</code> 保守管理跨度</td></tr>
 <tr><td class="align-center">第 5 章</td><td class="align-left"><a href="./ch05-sor-to-soa-and-accessible-ontology-zh.html">第 5 章：从记录系统 SoR 到行动系统 SoA 与轻量本体</a></td><td class="align-left">将 Palantir 本体思想轻量化为中大型企业可用架构，在不替换 ERP/CRM/DW/IM 的前提下建立统一行动层</td></tr>
 <tr><td class="align-center">第 6 章</td><td class="align-left"><a href="./ch06-72-object-business-spine-modeling-zh.html">第 6 章：72 业务对象脊柱建模与非标归档实战</a></td><td class="align-left">详解 9 大域 <code>72</code> 个结构化业务对象（名词）及<code>某头部定制家居企业</code>导购大脑、户型首推、设计师 VR 与全链条归档实践</td></tr>
 <tr><td class="align-center">第 7 章</td><td class="align-left"><a href="./ch07-26-role-bound-digital-workforce-zh.html">第 7 章：26 岗位绑定数字员工契约与协同编排</a></td><td class="align-left">详解 <code>26</code> 类岗位绑定数字员工（动词）契约、<code>161</code> 套行业流程模板与 <code>72.40%</code> 远程视频售后避免上门的闭环编排</td></tr>
 </tbody></table></div>
 <h3 id="第三篇-一线场景与无痛叠加-让记忆留存-数仓开口-旧系统提速">第三篇：一线场景与无痛叠加——让记忆留存、数仓开口、旧系统提速 <a class="heading-anchor" href="#第三篇-一线场景与无痛叠加-让记忆留存-数仓开口-旧系统提速" aria-label="第三篇：一线场景与无痛叠加——让记忆留存、数仓开口、旧系统提速">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
 <tr><td class="align-center">第 8 章</td><td class="align-left"><a href="./ch08-ending-org-amnesia-and-turnover-decay-zh.html">第 8 章：终结老员工离职断档与群聊知识蒸发</a></td><td class="align-left">依据 <code>FLG-23</code> 36 个月纵向仿真，展示对象脊柱如何将知识留存从群聊 <code>21.69%</code> / CRM <code>46.61%</code> 提至 <code>95.17%</code>，新人 <code>7.89 d</code> 上手</td></tr>
 <tr><td class="align-center">第 9 章</td><td class="align-left"><a href="./ch09-frontline-dw-actionization-zh.html">第 9 章：阿里云数仓与多区域一线商业行动化</a></td><td class="align-left">剖析<code>某医疗设备企业</code>在阿里云数仓与多区域权限边界之上实现一线商业诊断，将洞察中位耗时压缩至 <code>0.62 h</code></td></tr>
 <tr><td class="align-center">第 10 章</td><td class="align-left"><a href="./ch10-noninvasive-overlay-big4-and-global-sor-zh.html">第 10 章：在飞书/钉钉/泛微/金蝶/SAP 上无痛叠加</a></td><td class="align-left">精准界定中国四大件与全球 SoR 的结构空白，给出事件监听、对象映射与受控回写的非侵入叠加工程模式</td></tr>
 </tbody></table></div>
 <h3 id="第四篇-可控信任底座与-90-天高管执行路线图">第四篇：可控信任底座与 90 天高管执行路线图 <a class="heading-anchor" href="#第四篇-可控信任底座与-90-天高管执行路线图" aria-label="第四篇：可控信任底座与 90 天高管执行路线图">#</a></h3>
-<div class="table-wrap"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-center">章号</th><th class="align-left">章节标题与链接</th><th class="align-left">核心论点与量化锚点</th></tr></thead><tbody>
 <tr><td class="align-center">第 11 章</td><td class="align-left"><a href="./ch11-controllable-trust-foundation-for-cios-zh.html">第 11 章：为什么 CIO 敢放手——底层可控信任底座</a></td><td class="align-left">全书占比严格低于 15%，聚焦写前可逆回滚快照、多区域隔离边界、SHA-256 血缘账本与不可替代人类拍板硬闸门</td></tr>
 <tr><td class="align-center">第 12 章</td><td class="align-left"><a href="./ch12-90-day-rollout-and-honest-boundaries-zh.html">第 12 章：90 天影子到 HOTL 路线图与 25 人以下诚实边界</a></td><td class="align-left">提供从影子观测、受控绿道到跨部门 HOTL 的 90 天推进手册，并坦诚说明 <code>25</code> 人以下团队或 <code>1–2</code> 周 POC 应直接选 Dify/Coze/n8n</td></tr>
 </tbody></table></div>
 <h2 id="证据纪律与阅读前提">证据纪律与阅读前提 <a class="heading-anchor" href="#证据纪律与阅读前提" aria-label="证据纪律与阅读前提">#</a></h2>
 <p>本书引用的所有 <code>FLG-21</code>（<code>5,000</code> 条流程，<code>seed=2026122911</code>）、<code>FLG-22</code>（<code>6,000</code> 笔审批，<code>seed=2026123022</code>）与 <code>FLG-23</code>（<code>4,800</code> 条 36 个月生命周期，<code>seed=2026123023</code>）指标均为开源可复现的<strong>合成离散事件仿真基准结果</strong>，而非未经核验的客户机密财务数据。<code>某头部定制家居企业</code>与<code>某医疗设备企业</code>均采用脱敏架构原型呈现，不披露真实客户身份，亦不虚构财务回报百分比。如果您的组织规模在 <code>25</code> 人以下，或仅需 <code>1–2</code> 周轻量级个人/单团队原型验证，建议直接使用 <strong>Dify、Coze 或 n8n</strong>，无需引入企业级组织操作系统。</p>
-      </div>
-    </article>
-    <div class="chapter-nav">
+          </div>
+        </article>
+        <div class="chapter-nav">
       <a class="btn btn-subtle" href="./book-zh-jsonld.json">下载 Schema.org Book JSON-LD</a>
       <div class="chapter-nav-center">
         <a class="btn" href="../book-en/index.html">切换纯英文版 (EN)</a>
@@ -300,12 +337,36 @@
       </div>
       <a class="btn btn-primary" href="./ch01-why-humans-limit-org-speed-zh.html">开始阅读第 1 章 &rarr;</a>
     </div>
-  
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#全书-12-章目录导航">全书 12 章目录导航</a></li>
+            <li><a class="rail-toc-link" href="#证据纪律与阅读前提">证据纪律与阅读前提</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -332,9 +393,10 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
   <script type="module" src="../assets/search.mjs"></script>
 </body>
 </html>

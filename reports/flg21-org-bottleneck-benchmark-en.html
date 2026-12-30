@@ -7,11 +7,13 @@
   <title>FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark | NexusClaw</title>
   <meta name="description" content="FLG-21 is a 100% synthetic, deterministic discrete-event multi-server queueing benchmark grounded in desensitized enterprise workflow topologies (a leading custom...">
   <link rel="canonical" href="https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark | NexusClaw">
   <meta property="og:description" content="FLG-21 is a 100% synthetic, deterministic discrete-event multi-server queueing benchmark grounded in desensitized enterprise workflow topologies (a leading custom...">
   <meta property="og:url" content="https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -39,7 +41,7 @@
       "@type": "Dataset",
       "name": "FLG-21 Organizational Workflow Latency & Human-Bottleneck Synthetic Benchmark Dataset",
       "description": "Reproducible synthetic discrete-event queueing dataset (seed=2026122911, 5,000 multi-department workflows x 3 operating models = 15,000 simulations) measuring cycle time (142.20h -> 1.46h), Copilot Paradox (+22.5% on O4), context loss (56.24% -> 0.26%), manager approvals (-88.09%), and 649 irreducible human-judgment escalations.",
-      "version": "11.0.0",
+      "version": "12.0.0",
       "inLanguage": "en",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://nexusclaw.cn/reports/flg21-org-bottleneck-benchmark-en.html",
@@ -94,24 +96,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI-Native Enterprise Org OS</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="../index.html">Org-OS Portal</a>
-        <a class="nav-link" href="../book-en/index.html">12-Ch Book</a>
-        <a class="nav-link" href="../research/org-velocity-preprint-en.html">Preprint</a>
-        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html" aria-current="page">FLG Pentad</a>
-        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">72x26 Ontology</a>
-        <a class="nav-link" href="../org-os/whitepaper-en.html">Whitepaper</a>
-        <a class="nav-link" href="../glossary/en-index.html">Glossary</a>
-        <a class="nav-link" href="../blueprints-en/index.html">20 Blueprints</a>
-        <a class="nav-link" href="../markets/index.html">10 Markets</a>
-        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo</a>
+        <a class="nav-link" href="../index.html">Portal</a>
+        <a class="nav-link" href="../org-os/whitepaper-en.html">Org-OS</a>
+        <a class="nav-link" href="../ontology/accessible-ontology-guide-en.html">Ontology</a>
+        <a class="nav-link" href="../blueprints-en/index.html">Blueprints</a>
+        <a class="nav-link" href="../book-en/index.html">Book</a>
+        <a class="nav-link" href="../reports/flg21-org-bottleneck-benchmark-en.html" aria-current="page">Benchmarks</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>Explore</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="Explore secondary sections">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">Architecture &amp; Knowledge</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/en-index.html"><span class="explore-item-title">30-Concept Glossary</span><span class="explore-item-sub">DefinedTermSet AI Citation Hub</span></a></li>
+              <li><a class="explore-item" href="../cases-en/index.html"><span class="explore-item-title">8 Case Studies (EN)</span><span class="explore-item-sub">Desensitized Org-Velocity Cases</span></a></li>
+              <li><a class="explore-item" href="../roles/ten-roles-en.html"><span class="explore-item-title">10 Core Roles (EN)</span><span class="explore-item-sub">Day-in-the-Life Theater</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 Global Markets</span><span class="explore-item-sub">APAC, EU, LATAM &amp; MENA Hubs</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">Academic Preprint</span><span class="explore-item-sub">101,400-Run Pentad Paper &amp; Data</span></a></li>
+              <li><a class="explore-item" href="../reports/index.html"><span class="explore-item-title">FLG-21..25 Hub</span><span class="explore-item-sub">All 5 Synthetic Benchmarks</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">Demos, Decks &amp; Trust</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo-en/index.html"><span class="explore-item-title">5-Act Live Demo</span><span class="explore-item-sub">Offline Boardroom Walkthrough</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 CxO Pitch Decks</span><span class="explore-item-sub">A4 Landscape Executive Briefs</span></a></li>
+              <li><a class="explore-item" href="../verify-pack-en/index.html"><span class="explore-item-title">30s Verify Pack</span><span class="explore-item-sub">Interactive HOTL Simulator</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/40-executive-objection-battlecards-en.html"><span class="explore-item-title">40 Battlecards (EN)</span><span class="explore-item-sub">Executive Objection Playbook</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/press-and-analyst-fact-sheet-en.html"><span class="explore-item-title">Analyst Fact Sheet</span><span class="explore-item-sub">Zero-Spin Technical Dossier</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">Trust Foundation</span><span class="explore-item-sub">Layer-0 CIO Rollback &amp; RBAC</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -122,24 +153,19 @@
         <li aria-current="page">FLG-21 Report (EN)</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="On This Page">
-      <div class="toc-title">On This Page (8)</div>
-      <ol class="toc-list">
-        <li><a href="#1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary</a></li>
-        <li><a href="#2-queueing-architecture-strict-stability-verification">2. Queueing Architecture &amp; Strict Stability Verification</a></li>
-        <li><a href="#3-end-to-end-cycle-time-compression-across-tracks-o1-o5">3. End-to-End Cycle Time Compression Across Tracks O1-O5</a></li>
-        <li><a href="#4-active-work-vs-human-queue-wait-empirical-proof-of-the-copilot-paradox">4. Active Work vs. Human Queue Wait &amp; Empirical Proof of the Copilot Paradox</a></li>
-        <li><a href="#5-production-grounded-track-deep-dives-governance-telemetry">5. Production-Grounded Track Deep Dives &amp; Governance Telemetry</a></li>
-        <li><a href="#6-live-node-sqlite-cryptographic-relational-integrity-audit">6. Live node:sqlite Cryptographic &amp; Relational Integrity Audit</a></li>
-        <li><a href="#7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98">7. Honest Audit of Irreducible Human-Judgment Boundaries (649 / 5,000 = 12.98%)</a></li>
-        <li><a href="#8-reproducibility-verification">8. Reproducibility &amp; Verification</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="flg-21-technical-report-organizational-workflow-latency-human-bottleneck-compression-benchmark">FLG-21 Technical Report: Organizational Workflow Latency &amp; Human-Bottleneck Compression Benchmark</h1>
-<p><strong>Benchmark ID</strong>: <code>FLG-21</code> | <strong>Corpus Size</strong>: <code>5,000</code> Multi-Department Workflows (<code>5 x 1,000</code>) | <strong>Total Simulations</strong>: <code>15,000</code> (<code>3</code> Operating Models) | <strong>Deterministic Seed</strong>: <code>2026122911</code> | <strong>Corpus SHA-256</strong>: <code>34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b</code></p>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">FLG-21 Benchmark (EN)</span>
+            <span class="meta-chip">~10 min read</span>
+            <a class="doc-telemetry-link" href="../verify-pack-en/index.html">30s HOTL Verify Pack &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p><strong>Benchmark ID</strong>: <code>FLG-21</code> | <strong>Corpus Size</strong>: <code>5,000</code> Multi-Department Workflows (<code>5 x 1,000</code>) | <strong>Total Simulations</strong>: <code>15,000</code> (<code>3</code> Operating Models) | <strong>Deterministic Seed</strong>: <code>2026122911</code> | <strong>Corpus SHA-256</strong>: <code>34303488f6001c61eb1332066ee5abdfd1c9d98c9871e15367101eef9857d08b</code></p>
 <hr>
 <h2 id="1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary <a class="heading-anchor" href="#1-executive-summary-objective-applicability-boundary" aria-label="1. Executive Summary &amp; Objective Applicability Boundary">#</a></h2>
 <h3 id="applicability-boundary-when-not-to-use-nexusclaw">Applicability Boundary (When NOT to Use NexusClaw) <a class="heading-anchor" href="#applicability-boundary-when-not-to-use-nexusclaw" aria-label="Applicability Boundary (When NOT to Use NexusClaw)">#</a></h3>
@@ -161,7 +187,7 @@
 <h2 id="2-queueing-architecture-strict-stability-verification">2. Queueing Architecture &amp; Strict Stability Verification <a class="heading-anchor" href="#2-queueing-architecture-strict-stability-verification" aria-label="2. Queueing Architecture &amp; Strict Stability Verification">#</a></h2>
 <p>Every simulation runs through a zero-dependency Node.js v24 binary min-heap discrete-event scheduler across a 20-business-day (<code>672</code> calendar hours, <code>160</code> business hours per worker) enterprise horizon with Mon-Fri <code>09:00-17:00</code> human shifts versus <code>24x7</code> event-driven digital workers.</p>
 <p>To eliminate any possibility of baseline inflation via unstable queues (<code>rho &gt;= 1</code>), all <code>28</code> human role pools are explicitly sized for strictly stable steady-state operation:</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">Operating Model</th><th class="align-left">Highest-Utilization Role Pool</th><th class="align-right">Measured Max Utilization (<code>rho</code>)</th><th class="align-left">Queue Stability (<code>rho &lt; 0.95</code>)</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">Operating Model</th><th class="align-left">Highest-Utilization Role Pool</th><th class="align-right">Measured Max Utilization (<code>rho</code>)</th><th class="align-left">Queue Stability (<code>rho &lt; 0.95</code>)</th></tr></thead><tbody>
 <tr><td class="align-left"><code>human_relay_oa_chat</code></td><td class="align-left"><code>delivery_coordinator</code></td><td class="align-right"><code>0.8622</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
 <tr><td class="align-left"><code>individual_copilot_silo</code></td><td class="align-left"><code>legal_reviewer</code> <em>(shifted bottleneck on O4)</em></td><td class="align-right"><code>0.9168</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
 <tr><td class="align-left"><code>nexusclaw_ai_native_org_os</code></td><td class="align-left"><code>vp_commercial</code> <em>(exception-only escalations)</em></td><td class="align-right"><code>0.4389</code></td><td class="align-left"><strong>Strictly Stable (<code>true</code>)</strong></td></tr>
@@ -170,7 +196,7 @@
 <hr>
 <h2 id="3-end-to-end-cycle-time-compression-across-tracks-o1-o5">3. End-to-End Cycle Time Compression Across Tracks O1-O5 <a class="heading-anchor" href="#3-end-to-end-cycle-time-compression-across-tracks-o1-o5" aria-label="3. End-to-End Cycle Time Compression Across Tracks O1-O5">#</a></h2>
 <figure class="doc-figure"><img class="doc-img" src="./charts/flg21-cycle-time-compression.svg" alt="FLG-21 Cycle Time Compression" loading="lazy"><figcaption>FLG-21 Cycle Time Compression</figcaption></figure>
-<div class="table-wrap"><table><thead><tr><th class="align-left">Track / Scope (<code>n</code>)</th><th class="align-right">Human Relay Med / P95 / Mean</th><th class="align-right">Copilot Silo Med / P95 / Mean</th><th class="align-right">NexusClaw Med / P95 / Mean</th><th class="align-right">Compression vs Human (Med / Mean)</th><th class="align-right">Compression vs Copilot (Med / Mean)</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">Track / Scope (<code>n</code>)</th><th class="align-right">Human Relay Med / P95 / Mean</th><th class="align-right">Copilot Silo Med / P95 / Mean</th><th class="align-right">NexusClaw Med / P95 / Mean</th><th class="align-right">Compression vs Human (Med / Mean)</th><th class="align-right">Compression vs Copilot (Med / Mean)</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>O1: Cross-Role Order-to-After-Sales</strong> (<code>1,000</code>)</td><td class="align-right"><code>190.25h</code> / <code>269.90h</code> / <code>180.37h</code></td><td class="align-right"><code>168.14h</code> / <code>247.20h</code> / <code>158.81h</code></td><td class="align-right"><strong><code>2.61h</code> / <code>66.07h</code> / <code>10.94h</code></strong></td><td class="align-right"><code>72.93x</code> / <code>16.48x</code></td><td class="align-right"><code>64.46x</code> / <code>14.51x</code></td></tr>
 <tr><td class="align-left"><strong>O2: Commercial Data-to-Action</strong> (<code>1,000</code>)</td><td class="align-right"><code>166.52h</code> / <code>286.08h</code> / <code>172.78h</code></td><td class="align-right"><code>145.07h</code> / <code>240.01h</code> / <code>150.73h</code></td><td class="align-right"><strong><code>0.73h</code> / <code>19.08h</code> / <code>2.51h</code></strong></td><td class="align-right"><code>227.50x</code> / <code>68.85x</code></td><td class="align-right"><code>198.20x</code> / <code>60.06x</code></td></tr>
 <tr><td class="align-left"><strong>O3: Approval Queue &amp; Exception Triage</strong> (<code>1,000</code>)</td><td class="align-right"><code>46.84h</code> / <code>112.68h</code> / <code>55.73h</code></td><td class="align-right"><code>45.56h</code> / <code>97.42h</code> / <code>52.43h</code></td><td class="align-right"><strong><code>0.32h</code> / <code>21.60h</code> / <code>3.85h</code></strong></td><td class="align-right"><code>145.35x</code> / <code>14.49x</code></td><td class="align-right"><code>141.38x</code> / <code>13.63x</code></td></tr>
@@ -239,7 +265,7 @@
 <hr>
 <h2 id="7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98">7. Honest Audit of Irreducible Human-Judgment Boundaries (<code>649</code> / <code>5,000</code> = <code>12.98%</code>) <a class="heading-anchor" href="#7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98" aria-label="7. Honest Audit of Irreducible Human-Judgment Boundaries (649 / 5,000 = 12.98%)">#</a></h2>
 <p>Enterprise AI governance fails when vendors imply that every organizational boundary can be automated away. FLG-21 explicitly audits all <code>649</code> workflows (<code>12.98%</code>) where NexusClaw <strong>must</strong> yield final authority to a named human role (plus <code>47</code> O3 dual-control policy escalations = <code>696</code> total human escalations, <code>13.92%</code>):</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">Boundary Class</th><th class="align-left">Authority Role</th><th class="align-right">Cases (<code>%</code>)</th><th class="align-right">Compliance</th><th class="align-right">Human Relay Med</th><th class="align-right">NexusClaw Med / P95</th><th class="align-right">Mean Residual Human Wait</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">Boundary Class</th><th class="align-left">Authority Role</th><th class="align-right">Cases (<code>%</code>)</th><th class="align-right">Compliance</th><th class="align-right">Human Relay Med</th><th class="align-right">NexusClaw Med / P95</th><th class="align-right">Mean Residual Human Wait</th></tr></thead><tbody>
 <tr><td class="align-left"><code>strategic_pricing_exception</code></td><td class="align-left"><code>vp_commercial</code></td><td class="align-right"><code>151</code> (<code>3.02%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>98.04 h</code></td><td class="align-right"><code>18.74 h</code> / <code>68.11 h</code></td><td class="align-right"><code>14.74 h</code></td></tr>
 <tr><td class="align-left"><code>ambiguous_cross_bu_resource_tradeoff</code></td><td class="align-left"><code>bu_general_manager</code></td><td class="align-right"><code>143</code> (<code>2.86%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>147.26 h</code></td><td class="align-right"><code>20.22 h</code> / <code>69.26 h</code></td><td class="align-right"><code>18.43 h</code></td></tr>
 <tr><td class="align-left"><code>high_emotion_customer_deescalation</code></td><td class="align-left"><code>customer_director</code></td><td class="align-right"><code>136</code> (<code>2.72%</code>)</td><td class="align-right"><code>100%</code> (<code>0</code> auto)</td><td class="align-right"><code>193.01 h</code></td><td class="align-right"><code>20.75 h</code> / <code>69.61 h</code></td><td class="align-right"><code>22.35 h</code></td></tr>
@@ -251,9 +277,9 @@
 <h2 id="8-reproducibility-verification">8. Reproducibility &amp; Verification <a class="heading-anchor" href="#8-reproducibility-verification" aria-label="8. Reproducibility &amp; Verification">#</a></h2>
 <p>All metrics, CSV tables, SQLite cryptographic hashes, and SVG figures are 100% deterministically reproducible from <code>seed = 2026122911</code> using Node.js 22+ with zero external npm dependencies:</p>
 <div class="code-block"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash">npm run all</code></pre></div>
-        </div>
-      </article>
-      <div class="chapter-nav">
+          </div>
+        </article>
+        <div class="chapter-nav">
         <a class="btn btn-subtle" href="./results/flg21-org-benchmark-results.json">Raw Results JSON</a>
         <div class="chapter-nav-center">
           <a class="btn" href="./results/human-judgment-boundary-audit.json">Boundary Audit JSON</a>
@@ -262,12 +288,42 @@
         </div>
         <a class="btn btn-primary" href="../verify-pack-en/index.html">Run 30s Interactive Verify Pack &rarr;</a>
       </div>
-    
+      </div>
+      <aside class="doc-rail" aria-label="Document outline and executive actions">
+        <nav class="rail-toc" aria-label="On This Page">
+          <div class="rail-toc-title">On This Page</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#1-executive-summary-objective-applicability-boundary">1. Executive Summary &amp; Objective Applicability Boundary</a></li>
+            <li><a class="rail-toc-link" href="#2-queueing-architecture-strict-stability-verification">2. Queueing Architecture &amp; Strict Stability Verification</a></li>
+            <li><a class="rail-toc-link" href="#3-end-to-end-cycle-time-compression-across-tracks-o1-o5">3. End-to-End Cycle Time Compression Across Tracks O1-O5</a></li>
+            <li><a class="rail-toc-link" href="#4-active-work-vs-human-queue-wait-empirical-proof-of-the-copilot-paradox">4. Active Work vs. Human Queue Wait &amp; Empirical Proof of the Copilot Paradox</a></li>
+            <li><a class="rail-toc-link" href="#5-production-grounded-track-deep-dives-governance-telemetry">5. Production-Grounded Track Deep Dives &amp; Governance Telemetry</a></li>
+            <li><a class="rail-toc-link" href="#6-live-node-sqlite-cryptographic-relational-integrity-audit">6. Live node:sqlite Cryptographic &amp; Relational Integrity Audit</a></li>
+            <li><a class="rail-toc-link" href="#7-honest-audit-of-irreducible-human-judgment-boundaries-649-5-000-12-98">7. Honest Audit of Irreducible Human-Judgment Boundaries (649 / 5,000 = 12.98%)</a></li>
+            <li><a class="rail-toc-link" href="#8-reproducibility-verification">8. Reproducibility &amp; Verification</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">Interactive Executive Studio</span>
+          </div>
+          <p class="rail-action-desc">Simulate HOTL autonomous lanes, 72x26 Ontology workflows, and approval collapse offline.</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../verify-pack-en/index.html">Launch 30s Verify Pack &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI-Native Enterprise Organizational Operating System</strong>
+        </div>
         <p>Accessible Enterprise Ontology (72 Business Objects x 26 Role-Bound Digital Workers x 161 Industry Templates), FLG-21..25 Synthetic Benchmark Pentad (101,400 deterministic runs), 12-Chapter Executive Book, Academic Web Preprint, and HOTL Autonomous Green Lanes + Exception-Only Human Governance over Existing ERP/CRM/OA/IM/DW Stacks. Objective Boundary: for 1&ndash;2 week POCs, personal drafting helpers, or flat teams under 25 staff, choose Dify, Coze, or n8n directly.</p>
       </div>
       <div class="footer-links">
@@ -301,8 +357,9 @@
         <a href="../llms-full.txt">llms-full.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">Strict CSP Static Bundle v11.0.0 (pure-org-os-v11) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
+      <div class="footer-meta">Strict CSP Static Bundle v12.0.0 (pure-org-os-v12) &middot; 220 Pure Org-OS Pages &middot; Zero External CDN &middot; Baseline 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

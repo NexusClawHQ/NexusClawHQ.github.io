@@ -7,11 +7,13 @@
   <title>NexusClaw 组织提速案例库（CS-01 至 CS-08） | NexusClaw</title>
   <meta name="description" content="本案例库聚焦中大型企业在跨部门协同中被人类交接、群聊传话、手工拉表和串行审批拖垮流转速度的真实痛点，系统拆解 NexusClaw 如何通过统一业务对象底座（SoA 轻量本体，72+ 业务对象）与 26+ 岗位数字员工，将组织从人肉接力赛升级为 HOTL（Human-on-the-Loop）主导、仅例外人工拍板的自主流转体系...">
   <link rel="canonical" href="https://nexusclaw.cn/cases/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NexusClaw 组织提速案例库（CS-01 至 CS-08） | NexusClaw">
   <meta property="og:description" content="本案例库聚焦中大型企业在跨部门协同中被人类交接、群聊传话、手工拉表和串行审批拖垮流转速度的真实痛点，系统拆解 NexusClaw 如何通过统一业务对象底座（SoA 轻量本体，72+ 业务对象）与 26+ 岗位数字员工，将组织从人肉接力赛升级为 HOTL（Human-on-the-Loop）主导、仅例外人工拍板的自主流转体系...">
   <meta property="og:url" content="https://nexusclaw.cn/cases/">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -51,24 +53,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -78,7 +109,6 @@
         <li aria-current="page">脱敏组织提速案例库</li>
       </ol>
     </nav>
-    
     <section class="search-panel" data-search-root data-search-index="../search-index.json" data-base-prefix="../" data-search-scope="cases" data-lang="zh-CN">
       <div class="search-panel-head">
         <h2 class="search-panel-title">在「脱敏组织提速案例库」内即时检索</h2>
@@ -93,13 +123,20 @@
       </div>
       <div class="search-status" data-search-status aria-live="polite"></div>
       <div class="search-results" data-search-results></div>
-    </section>
-    <article class="doc-shell">
-      
-      <div class="doc-content">
-        <h1 id="nexusclaw-组织提速案例库-cs-01-至-cs-08">NexusClaw 组织提速案例库（CS-01 至 CS-08）</h1>
-<p>本案例库聚焦中大型企业在跨部门协同中被人类交接、群聊传话、手工拉表和串行审批拖垮流转速度的真实痛点，系统拆解 NexusClaw 如何通过统一业务对象底座（SoA 轻量本体，72+ 业务对象）与 26+ 岗位数字员工，将组织从人肉接力赛升级为 HOTL（Human-on-the-Loop）主导、仅例外人工拍板的自主流转体系。其中 CS-01 与 CS-02 还原两套脱敏在产原型架构，CS-03 至 CS-08 为基于真实排队拓扑设计的脱敏参考架构，所有量化流转对比均严守口径边界并显式标注 FLG-21 合成基准来源。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">案例编号</th><th class="align-left">行业与企业原型</th><th class="align-left">性质与口径</th><th class="align-left">被彻底拆除的人肉瓶颈</th><th class="align-left">核心 SoA 对象与 HOTL 自主闭环</th><th class="align-left">详细文档</th></tr></thead><tbody>
+    </section><div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
+          <h1 id="nexusclaw-组织提速案例库-cs-01-至-cs-08">NexusClaw 组织提速案例库（CS-01 至 CS-08）</h1>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">脱敏组织提速案例库</span>
+            <span class="meta-chip">预计阅读 4 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>本案例库聚焦中大型企业在跨部门协同中被人类交接、群聊传话、手工拉表和串行审批拖垮流转速度的真实痛点，系统拆解 NexusClaw 如何通过统一业务对象底座（SoA 轻量本体，72+ 业务对象）与 26+ 岗位数字员工，将组织从人肉接力赛升级为 HOTL（Human-on-the-Loop）主导、仅例外人工拍板的自主流转体系。其中 CS-01 与 CS-02 还原两套脱敏在产原型架构，CS-03 至 CS-08 为基于真实排队拓扑设计的脱敏参考架构，所有量化流转对比均严守口径边界并显式标注 FLG-21 合成基准来源。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">案例编号</th><th class="align-left">行业与企业原型</th><th class="align-left">性质与口径</th><th class="align-left">被彻底拆除的人肉瓶颈</th><th class="align-left">核心 SoA 对象与 HOTL 自主闭环</th><th class="align-left">详细文档</th></tr></thead><tbody>
 <tr><td class="align-left">CS-01</td><td class="align-left">某头部定制家居企业</td><td class="align-left">脱敏在产原型</td><td class="align-left">导购等设计师答疑、跨群翻聊天记录、售后盲派上门排查</td><td class="align-left"><code>FloorplanVR</code> / <code>Customer</code> / <code>AfterSalesTicket</code> 贯穿导购大脑、户型初推、VR 微调与 AI 视频远程售后</td><td class="align-left"><a href="./CS-01-custom-furniture-org-flow.html">查看 CS-01 深度拆解</a></td></tr>
 <tr><td class="align-left">CS-02</td><td class="align-left">某医疗设备企业</td><td class="align-left">脱敏在产原型</td><td class="align-left">阿里云数仓不会说话、一线销售等总部运营排队拉 Excel 表</td><td class="align-left">不推倒现有数仓，按战区权限将冷指标直转为一线销售可读可执行的商业行动简报</td><td class="align-left"><a href="./CS-02-medical-device-commercial-action.html">查看 CS-02 深度拆解</a></td></tr>
 <tr><td class="align-left">CS-03</td><td class="align-left">工业成套装备制造</td><td class="align-left">脱敏参考架构</td><td class="align-left">现场报修后跨部门申领备件与四级串行 OA 审批耗时数天</td><td class="align-left"><code>EquipmentAsset</code> + <code>SparePartOrder</code> 触发 HOTL 自动调拨，仅超额特批进入主管例外台</td><td class="align-left"><a href="./CS-03-industrial-equipment-aftersales-speed.html">查看 CS-03 深度拆解</a></td></tr>
@@ -112,14 +149,33 @@
 <h2 id="阅读建议与适用边界说明">阅读建议与适用边界说明 <a class="heading-anchor" href="#阅读建议与适用边界说明" aria-label="阅读建议与适用边界说明">#</a></h2>
 <p>每一篇案例均按统一工程结构组织：先定位具体是哪几跳人工交接把端到端周期拖垮，再拆解 NexusClaw 的 SoA 对象脊柱（名词）与数字员工动作（动词）、HOTL 例外路由策略配置、真实落地中踩过的工程暗坑，以及明确必须保留给人类的核心拍板边界。</p>
 <p>如果贵司目前处于 <strong>25 人以下小微团队、单团队扁平协作，或仅需 1–2 周验证单点创意的 POC 阶段</strong>，请直接选用 <strong>Dify、Coze 或 n8n</strong>，无需引入企业级组织操作系统；只有当跨角色人肉传话、审批积压和老员工离职失忆已经实质拖累营收周转时，本案例库的架构才具备显著的工程投入回报。</p>
+          </div>
+        </article>
+        
       </div>
-    </article>
-  
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -146,9 +202,10 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
   <script type="module" src="../assets/search.mjs"></script>
 </body>
 </html>

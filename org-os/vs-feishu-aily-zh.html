@@ -7,11 +7,13 @@
   <title>NexusClaw vs. 飞书 / Aily：非标前台全链结构化业务对象归档 vs. 聊天协作文档生态 | NexusClaw</title>
   <meta name="description" content="飞书与飞书 Aily 在组织沟通、云文档协作、多维表格与轻量应用搭建方面体验出众，但本质仍是以「消息流和文档协作壳层」为核心的协同平台；当企业主营业务进入门店导购、设计改图、ERP 排产与视频售后跨多系统流转的非标长链路时，零散群消息和孤立表格难以守住全链对象真值，NexusClaw 以 72+ 共享业务对象脊柱和 26+...">
   <link rel="canonical" href="https://nexusclaw.cn/org-os/vs-feishu-aily-zh.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NexusClaw vs. 飞书 / Aily：非标前台全链结构化业务对象归档 vs. 聊天协作文档生态 | NexusClaw">
   <meta property="og:description" content="飞书与飞书 Aily 在组织沟通、云文档协作、多维表格与轻量应用搭建方面体验出众，但本质仍是以「消息流和文档协作壳层」为核心的协同平台；当企业主营业务进入门店导购、设计改图、ERP 排产与视频售后跨多系统流转的非标长链路时，零散群消息和孤立表格难以守住全链对象真值，NexusClaw 以 72+ 共享业务对象脊柱和 26+...">
   <meta property="og:url" content="https://nexusclaw.cn/org-os/vs-feishu-aily-zh.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -67,24 +69,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html" aria-current="page">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html" aria-current="page">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -95,21 +126,19 @@
         <li aria-current="page">NexusClaw vs 飞书 / 飞书 Aily（IM 协同与组织 OS 互补）</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (5)</div>
-      <ol class="toc-list">
-        <li><a href="#一-核心架构基因与飞书-aily-的真实优势">一、核心架构基因与飞书 / Aily 的真实优势</a></li>
-        <li><a href="#二-核心维度-1-对-1-深度拆解">二、核心维度 1 对 1 深度拆解</a></li>
-        <li><a href="#三-组织提速天花板-为什么-聊天-多维表格-aily-管不住非标前台全链归档">三、组织提速天花板：为什么「聊天 + 多维表格 + Aily」管不住非标前台全链归档</a></li>
-        <li><a href="#四-诚实的选型决策矩阵与-飞书-nexusclaw-黄金共存路径">四、诚实的选型决策矩阵与「飞书 + NexusClaw」黄金共存路径</a></li>
-        <li><a href="#五-客观适用边界与残余人工裁决底线">五、客观适用边界与残余人工裁决底线</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="nexusclaw-vs-飞书-aily-非标前台全链结构化业务对象归档-vs-聊天协作文档生态">NexusClaw vs. 飞书 / Aily：非标前台全链结构化业务对象归档 vs. 聊天协作文档生态</h1>
-<p>飞书与飞书 Aily 在组织沟通、云文档协作、多维表格与轻量应用搭建方面体验出众，但本质仍是以「消息流和文档协作壳层」为核心的协同平台；当企业主营业务进入门店导购、设计改图、ERP 排产与视频售后跨多系统流转的非标长链路时，零散群消息和孤立表格难以守住全链对象真值，NexusClaw 以 72+ 共享业务对象脊柱和 26+ 岗位数字员工叠加在飞书之上，把聊天入口直接升级为 HOTL 自主闭环中枢。</p>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">国内四巨头 1v1 · 飞书</span>
+            <span class="meta-chip">预计阅读 9 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>飞书与飞书 Aily 在组织沟通、云文档协作、多维表格与轻量应用搭建方面体验出众，但本质仍是以「消息流和文档协作壳层」为核心的协同平台；当企业主营业务进入门店导购、设计改图、ERP 排产与视频售后跨多系统流转的非标长链路时，零散群消息和孤立表格难以守住全链对象真值，NexusClaw 以 72+ 共享业务对象脊柱和 26+ 岗位数字员工叠加在飞书之上，把聊天入口直接升级为 HOTL 自主闭环中枢。</p>
 <blockquote>
 <p><strong>文档基线</strong>：2026-12-30 · <strong>对标维度</strong>：结构化业务对象连续性、跨系统 HOTL 自动闭环、多维表格边界、飞书原生叠加共存 · <strong>适用读者</strong>：CEO、COO、CIO、零售与制造运营负责人、企业协同架构师</p>
 </blockquote>
@@ -126,7 +155,7 @@
 <p>如果你的核心诉求是提升知识型团队的内部沟通、文档共创和部门级轻量信息整理，飞书 + Aily 已经是极佳的生产力底座。</p>
 <hr>
 <h2 id="二-核心维度-1-对-1-深度拆解">二、核心维度 1 对 1 深度拆解 <a class="heading-anchor" href="#二-核心维度-1-对-1-深度拆解" aria-label="二、核心维度 1 对 1 深度拆解">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th class="align-left">对比维度</th><th class="align-left">飞书 / Aily</th><th class="align-left">NexusClaw AI 原生企业组织操作系统</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">对比维度</th><th class="align-left">飞书 / Aily</th><th class="align-left">NexusClaw AI 原生企业组织操作系统</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>消除人肉接力路径</strong></td><td class="align-left">让“人在群里沟通与查文档”更快，但跨专业软件（CAD/VR、工厂 ERP、阿里云数仓、售后工单）流转时，仍需员工把群消息和表格截图手工搬运到下游系统</td><td class="align-left">以「对话即归档 + 跨系统状态机」消除部门接力；员工在飞书群里的一句业务变更自动写入结构化对象并唤醒下游数字员工</td></tr>
 <tr><td class="align-left"><strong>共享业务对象脊柱</strong></td><td class="align-left">以多维表格和文档为组织单元，表格间强关联状态机、长周期版本锁定与异构 ERP 主键映射容易随业务扩张退化为“几十张口径打架的表”</td><td class="align-left">预置 <strong>72+ 强类型可扩展业务对象</strong>、<strong>26+ 岗位数字员工</strong>与 <strong>161 套行业流程模板</strong>，把全公司跨系统交接锚定在同一份对象时间线上</td></tr>
 <tr><td class="align-left"><strong>HOTL vs. HITL 分工模式</strong></td><td class="align-left">偏重对话辅助、字段自动填充与群审批流通知，高复杂非标业务仍依赖人工在群里逐项核对拍板（HITL）</td><td class="align-left">原生 <strong>HOTL 常规绿道 + 例外才人工拍板</strong>；合规单据 24×7 自主跨系统闭环，超阈值例外自动汇总全链对象卡片推送到飞书请示</td></tr>
@@ -166,7 +195,7 @@
      [金蝶 / SAP / 专业设计软件]                  [阿里云数仓受控语义视图]</code></pre></div>
 <hr>
 <h2 id="四-诚实的选型决策矩阵与-飞书-nexusclaw-黄金共存路径">四、诚实的选型决策矩阵与「飞书 + NexusClaw」黄金共存路径 <a class="heading-anchor" href="#四-诚实的选型决策矩阵与-飞书-nexusclaw-黄金共存路径" aria-label="四、诚实的选型决策矩阵与「飞书 + NexusClaw」黄金共存路径">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th class="align-left">选型路径</th><th class="align-left">适用企业画像与关键触发条件</th><th class="align-left">典型架构选择</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">选型路径</th><th class="align-left">适用企业画像与关键触发条件</th><th class="align-left">典型架构选择</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>仅用飞书 / Aily 即可满足</strong></td><td class="align-left">以知识协同、内容生产、内部项目管理、文档问答和轻量部门台账为主的团队；跨外部 ERP、专业设计与多区域大型数仓的重型状态流转极少</td><td class="align-left">深度用好飞书云文档、多维表格与 Aily，保持工具栈极简</td></tr>
 <tr><td class="align-left"><strong>优先叠加 NexusClaw</strong></td><td class="align-left">已用飞书办公，但门店导购、设计师、审单、工厂、大区销售与售后之间仍陷在“翻群聊、传截图、等拉表、盲派上门”的实体与中大型企业</td><td class="align-left">保留飞书全部办公体验，在其背后挂载 NexusClaw 的 72+ 业务对象脊柱与 HOTL 数字员工</td></tr>
 <tr><td class="align-left"><strong>最佳实践：飞书（前端协作壳）+ NexusClaw（业务行动脊柱）</strong></td><td class="align-left">90% 已深度使用飞书的成长型与中大型企业都不应替换飞书，而应把飞书变成 NexusClaw 的零门槛前台交互面</td><td class="align-left"><strong>员工留在飞书说话与拍板例外卡片，NexusClaw 在后台把跨系统状态流转、对象归档与数仓诊断全部自动跑通</strong></td></tr>
@@ -177,19 +206,46 @@
 <li><strong>团队规模小于 25 人或仅需 1–2 周快速概念验证（POC）</strong>：请直接用 <strong>飞书多维表格 + Dify / Coze / n8n</strong>。小团队用轻量组合当天就能跑通原型，完全不必引入企业级组织操作系统。</li>
 <li><strong>不可约减的人类判断永远留给管理者</strong>：<code>FLG-21</code> 全量 <code>5,000</code> 条仿真流程中，<strong><code>649</code> 项（<code>12.98%</code>）</strong>属于不可约减的人类判断边界（战略破价、跨 BU 资源权衡、高情绪客诉安抚、高管新关系建立、新型法务条款谈判）。NexusClaw 对这 <code>649</code> 项执行 <strong><code>100%</code> 强制通过飞书卡片升级给有权管理者拍板</strong>，只把拍板前浪费掉的翻记录、等回复和催进度彻底清除。</li>
 </ul>
-        </div>
-      </article>
-      <div class="chapter-nav"><div class="endpoint-list">
+          </div>
+        </article>
+        <div class="chapter-nav"><div class="endpoint-list">
           <a class="btn btn-subtle" href="./index.html">返回白皮书与 17 对比中心</a>
           <a class="btn" href="../ontology/index.html">72×26 普惠本体中心</a>
           <a class="btn btn-primary" href="../tools-v11/index.html">打开高管工具工作室 v11</a>
         </div></div>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#一-核心架构基因与飞书-aily-的真实优势">一、核心架构基因与飞书 / Aily 的真实优势</a></li>
+            <li><a class="rail-toc-link" href="#二-核心维度-1-对-1-深度拆解">二、核心维度 1 对 1 深度拆解</a></li>
+            <li><a class="rail-toc-link" href="#三-组织提速天花板-为什么-聊天-多维表格-aily-管不住非标前台全链归档">三、组织提速天花板：为什么「聊天 + 多维表格 + Aily」管不住非标前台全链归档</a></li>
+            <li><a class="rail-toc-link" href="#四-诚实的选型决策矩阵与-飞书-nexusclaw-黄金共存路径">四、诚实的选型决策矩阵与「飞书 + NexusClaw」黄金共存路径</a></li>
+            <li><a class="rail-toc-link" href="#五-客观适用边界与残余人工裁决底线">五、客观适用边界与残余人工裁决底线</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -216,8 +272,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

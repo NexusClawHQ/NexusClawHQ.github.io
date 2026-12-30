@@ -7,11 +7,13 @@
   <title>ROLE-07｜供应链与排产运营的一天：订单变更对象自动触发交期重算，消灭跨部门群聊催单 | NexusClaw</title>
   <meta name="description" content="如果你的业务是纯标品电商直发（有现成 WMS/ERP 自动扣减库存，几乎没有定制变更单与多角色交期协同），或者只是想做个库存低于阈值自动发提醒的简单 Webhook，用 n8n、Dify 或 Coze 搭一套轻量告警脚本就足够了。只有当订单变更必须串联设计图纸版本、商务补差、售后质量拦截、ERP 排程可回滚写回时，才值得引...">
   <link rel="canonical" href="https://nexusclaw.cn/roles/role-07-supply-chain-ops-planner.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ROLE-07｜供应链与排产运营的一天：订单变更对象自动触发交期重算，消灭跨部门群聊催单 | NexusClaw">
   <meta property="og:description" content="如果你的业务是纯标品电商直发（有现成 WMS/ERP 自动扣减库存，几乎没有定制变更单与多角色交期协同），或者只是想做个库存低于阈值自动发提醒的简单 Webhook，用 n8n、Dify 或 Coze 搭一套轻量告警脚本就足够了。只有当订单变更必须串联设计图纸版本、商务补差、售后质量拦截、ERP 排程可回滚写回时，才值得引...">
   <meta property="og:url" content="https://nexusclaw.cn/roles/role-07-supply-chain-ops-planner.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -67,24 +69,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -95,22 +126,19 @@
         <li aria-current="page">ROLE-07｜供应链与排产运营的一天：订单变更对象自动触发交期重算，消灭跨部门群聊催单</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (6)</div>
-      <ol class="toc-list">
-        <li><a href="#一-核心病灶-为什么供应链计划员每天都在当-全公司群聊灭火队长">一、核心病灶：为什么供应链计划员每天都在当「全公司群聊灭火队长」？</a></li>
-        <li><a href="#二-09-00-18-00-小时级对照剧场-工作流设计推演模型">二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型）</a></li>
-        <li><a href="#三-核心技术契约-变更对象触发交期重算与冲突裁决载荷">三、核心技术契约：变更对象触发交期重算与冲突裁决载荷</a></li>
-        <li><a href="#四-真实生产踩坑与失效边界-failure-modes">四、真实生产踩坑与失效边界（Failure Modes）</a></li>
-        <li><a href="#五-哪些判断仍然必须由人来做">五、哪些判断仍然必须由人来做？</a></li>
-        <li><a href="#六-什么时候别用-nexusclaw">六、什么时候别用 NexusClaw？</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="role-07-供应链与排产运营的一天-订单变更对象自动触发交期重算-消灭跨部门群聊催单">ROLE-07｜供应链与排产运营的一天：订单变更对象自动触发交期重算，消灭跨部门群聊催单</h1>
-<blockquote>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">10 大核心岗位剧场</span>
+            <span class="meta-chip">预计阅读 8 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <blockquote>
 <p><strong>架构锚点</strong>：承接上游 ROLE-02 终版图纸变更、ROLE-06 商务放行订单、ROLE-05 售后批次质量反馈，打通产线排产与齐套履约的企业级组织蓝图。 <strong>口径说明</strong>：下表 <code>09:00 → 18:00</code> 对照为<strong>工作流设计推演模型</strong>，用于剖析「群聊改单 + 手工重算交期」引发的连锁延期病灶，不代表特定工厂的保密交付指标。</p>
 </blockquote>
 <hr>
@@ -122,7 +150,7 @@
 </ul>
 <hr>
 <h2 id="二-09-00-18-00-小时级对照剧场-工作流设计推演模型">二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型） <a class="heading-anchor" href="#二-09-00-18-00-小时级对照剧场-工作流设计推演模型" aria-label="二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型）">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th class="align-left">时间段</th><th class="align-left">传统人驱动低效组织（群聊催单 + 手工重算）</th><th class="align-left">NexusClaw AI 原生组织（变更对象驱动重算 + 冲突裁决）</th><th class="align-left">读写业务对象 / 治理动作</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">时间段</th><th class="align-left">传统人驱动低效组织（群聊催单 + 手工重算）</th><th class="align-left">NexusClaw AI 原生组织（变更对象驱动重算 + 冲突裁决）</th><th class="align-left">读写业务对象 / 治理动作</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>09:00</strong></td><td class="align-left">打开电脑发现昨晚遗留 18 条销售私聊与群 @：“急单插队”“板材改色”“问发货期”，计划员挨个复制订单号去 ERP 和排产 Excel 里翻查，半上午被拆得支离破碎</td><td class="align-left">排产工作台已由数字员工 <code>dw-mrp-scheduler</code> 监听昨夜所有获批的 <code>DealQuote__c</code> 与 <code>ChangeOrder__c</code>，自动完成齐套性校验与交期试算；无冲突订单直接落位，屏幕仅聚焦 4 条真正存在产能撞车或长周期缺料的 <code>FulfillmentAlert__c</code></td><td class="align-left">读取 <code>ProductionOrder__c</code>、<code>ChangeOrder__c</code>、<code>CapacitySlot__c</code></td></tr>
 <tr><td class="align-left"><strong>10:00</strong></td><td class="align-left">某定制大单设计师刚修改了门板材质，销售只在群里提了一句；计划员没注意，工厂下料工位仍在按旧 BOM 准备排期</td><td class="align-left">ROLE-02 在对象层提交 <code>DesignRevision__c (v2.4)</code> 并经 ROLE-06 补差确认后，系统自动生成 <code>ChangeOrder__c</code> 事件，即时冻结旧生产工单并触发交期重算：精确算出新进口板材需顺延 4 天，并自动同步至导购和设计师视图</td><td class="align-left">事件驱动创建 <code>ChangeOrder__c</code>，挂起旧 <code>ProductionOrder__c</code> 防错料下线</td></tr>
 <tr><td class="align-left"><strong>11:30</strong></td><td class="align-left">收到 ROLE-05 售后现场群里随口提的一句“最近一批阻尼滑轨手感发涩”，消息很快沉底，工厂仓库里同批次 600 套滑轨继续往新订单里装</td><td class="align-left">ROLE-05 录入的结构化缺陷码 <code>DEFECT_RAIL_BATCH_2026Q3</code> 达到阈值，自动触发 <code>FulfillmentAlert__c (Type = QUALITY_HOLD)</code> 锁死同批次在库物料，并列出受影响的 14 张待排产订单与可用替代库存方案</td><td class="align-left">跨岗位接收售后质量对象事件，自动触发在途/库存隔离预警</td></tr>
@@ -185,19 +213,47 @@
 <hr>
 <h2 id="六-什么时候别用-nexusclaw">六、什么时候别用 NexusClaw？ <a class="heading-anchor" href="#六-什么时候别用-nexusclaw" aria-label="六、什么时候别用 NexusClaw？">#</a></h2>
 <p>如果你的业务是纯标品电商直发（有现成 WMS/ERP 自动扣减库存，几乎没有定制变更单与多角色交期协同），或者只是想做个库存低于阈值自动发提醒的简单 Webhook，<strong>用 <code>n8n</code>、<code>Dify</code> 或 <code>Coze</code> 搭一套轻量告警脚本就足够了</strong>。只有当订单变更必须串联<strong>设计图纸版本、商务补差、售后质量拦截、ERP 排程可回滚写回</strong>时，才值得引入 NexusClaw。</p>
-        </div>
-      </article>
-      <nav class="chapter-nav" aria-label="上下篇导航">
+          </div>
+        </article>
+        <nav class="chapter-nav" aria-label="上下篇导航">
       <a class="btn btn-subtle" href="./role-06-finance-deal-desk.html">&larr; ROLE-06｜财务与商务审核（Deal Desk）</a>
       <div class="chapter-nav-center"><a class="btn" href="./index.html">返回10 大核心岗位剧场</a></div>
       <a class="btn btn-primary" href="./role-08-customer-success-manager.html">ROLE-08｜客户成功与大客交付经理的一天：跨导购 &rarr;</a>
     </nav>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#一-核心病灶-为什么供应链计划员每天都在当-全公司群聊灭火队长">一、核心病灶：为什么供应链计划员每天都在当「全公司群聊灭火队长」？</a></li>
+            <li><a class="rail-toc-link" href="#二-09-00-18-00-小时级对照剧场-工作流设计推演模型">二、09:00 → 18:00 小时级对照剧场（工作流设计推演模型）</a></li>
+            <li><a class="rail-toc-link" href="#三-核心技术契约-变更对象触发交期重算与冲突裁决载荷">三、核心技术契约：变更对象触发交期重算与冲突裁决载荷</a></li>
+            <li><a class="rail-toc-link" href="#四-真实生产踩坑与失效边界-failure-modes">四、真实生产踩坑与失效边界（Failure Modes）</a></li>
+            <li><a class="rail-toc-link" href="#五-哪些判断仍然必须由人来做">五、哪些判断仍然必须由人来做？</a></li>
+            <li><a class="rail-toc-link" href="#六-什么时候别用-nexusclaw">六、什么时候别用 NexusClaw？</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -224,8 +280,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

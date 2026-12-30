@@ -1,4 +1,4 @@
-# NexusClaw — AI-Native Enterprise Organizational Operating System (v11.0.0)
+# NexusClaw — AI-Native Enterprise Organizational Operating System (v12.0.0)
 
 > NexusClaw is an AI-Native Enterprise Organizational Operating System (Schema.org: BusinessApplication / AI-Native Enterprise Organizational Operating System) built to eliminate human-relay workflow queues, chat-box context evaporation, multi-tier approval collapse, cold data warehouses, staff-turnover memory decay, cross-company supply/after-sales rework, and the Personal Copilot Coordination Paradox across 50-to-5,000-person commercial enterprises.
 
@@ -30,7 +30,7 @@
 ## Site Directory (Exact 220 Pure Org-OS HTML Pages Across 22 Sections)
 
 ### 1. Root Portal (1 Page)
-- [NexusClaw AI-Native Enterprise Org OS Portal v11.0.0](https://nexusclaw.cn/)
+- [NexusClaw AI-Native Enterprise Org OS Portal v12.0.0](https://nexusclaw.cn/)
 
 ### 2. 12-Chapter Bilingual Flagship Org-OS Book & Academic Web Preprint (27 Pages)
 - [The AI-Native Enterprise Org OS Handbook — 12 Chapters (Pure EN, Schema.org Book + Chapters)](https://nexusclaw.cn/book-en/)

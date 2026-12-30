@@ -7,11 +7,13 @@
   <title>FLG-21..25 组织效能实证基准五部曲（101,400 次合成仿真）| NexusClaw</title>
   <meta name="description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准五部曲（33,800 条案例 × 3 模式 = 101,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h）、FLG-22 审批塌方（84.18h -&gt; 0.16h）、FLG-23 组织记忆（21.69% -&gt; 95.17%）、FLG-24 一线数仓行动化（115.16h -&gt; 1.36h / 1,800 RBAC 0 泄露）与 FLG-25 跨企业售后协同（121.02h -&gt; 7.84h / 65.91% 远程视频首解）。">
   <link rel="canonical" href="https://nexusclaw.cn/reports/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FLG-21..25 组织效能实证基准五部曲（101,400 次合成仿真）| NexusClaw">
   <meta property="og:description" content="零外部依赖可离线复现的 NexusClaw 组织效能合成基准五部曲（33,800 条案例 × 3 模式 = 101,400 次确定性离散事件仿真）：FLG-21 端到端流速（142.20h -&gt; 1.46h）、FLG-22 审批塌方（84.18h -&gt; 0.16h）、FLG-23 组织记忆（21.69% -&gt; 95.17%）、FLG-24 一线数仓行动化（115.16h -&gt; 1.36h / 1,800 RBAC 0 泄露）与 FLG-25 跨企业售后协同（121.02h -&gt; 7.84h / 65.91% 远程视频首解）。">
   <meta property="og:url" content="https://nexusclaw.cn/reports/">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -29,7 +31,7 @@
       "@type": "Dataset",
       "name": "NexusClaw FLG-21..25 Organizational Velocity Benchmark Pentad (101,400 Deterministic Runs)",
       "description": "Deterministic synthetic benchmark pentad (33,800 workflow cases x 3 models = 101,400 runs across FLG-21 workflow latency, FLG-22 approval collapse, FLG-23 memory decay, FLG-24 frontline DW actionization, and FLG-25 cross-company supply/after-sales coordination).",
-      "version": "11.0.0",
+      "version": "12.0.0",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://nexusclaw.cn/reports/",
       "sameAs": "https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark",
@@ -65,24 +67,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html" aria-current="page">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -93,9 +124,14 @@
       </ol>
     </nav>
     
-    <section class="hero-card">
-      <span class="hero-kicker">FLG-21..25 Pentad &middot; 101,400 Deterministic Synthetic Simulations &middot; 15 XML SVGs &middot; Apache-2.0</span>
+    <section class="hub-hero">
       <h1>FLG-21..25：AI 原生组织效能实证基准五部曲（101,400 次仿真）</h1>
+      <div class="hero-meta-strip">
+        <span class="meta-chip meta-chip-brand">FLG-21..25 Pentad</span>
+        <span class="meta-chip">101,400 次确定性仿真</span>
+        <span class="meta-chip">15 张 XML 矢量图</span>
+        <span class="meta-chip meta-chip-ok">Apache-2.0 开源复现</span>
+      </div>
       <p class="hero-lead">
         全部五套基准均为<strong>100% 确定性合成离散事件仿真</strong>（零真实客户隐私、零虚构财报 ROI），底层跨 20 张真实 <code>node:sqlite</code> 业务对象账本写入 <strong>276,754 行记录</strong>与 <strong>113,204 条 SHA-256 血缘链</strong>（<code>brokenLinks = 0</code>），并在 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer">GitHub 开源基准仓</a> 与 <a href="https://nexusclawhq.github.io/nexusclaw-org-flow-benchmark/" target="_blank" rel="noopener noreferrer">独立交互 Pentad Pages</a> 中零依赖一键复现。
       </p>
@@ -258,8 +294,10 @@
     </section>
 
     <section class="tier-banner">
-      <span class="tier-banner-kicker">Academic Preprint &amp; Independent Reproduction · 101,400 Synthetic Simulations</span>
-      <h2>需独立复现全部五部曲仿真、阅读学术预印本或审阅底层信任组件？</h2>
+      <div class="tier-banner-head">
+        <h2>需独立复现全部五部曲仿真、阅读学术预印本或审阅底层信任组件？</h2>
+        <span class="badge">Academic Preprint &amp; 101,400 Synthetic Runs</span>
+      </div>
       <p>
         请拉取开源基准仓 <a href="https://github.com/NexusClawHQ/nexusclaw-org-flow-benchmark" target="_blank" rel="noopener noreferrer"><strong>nexusclaw-org-flow-benchmark</strong></a> 离线一键运行全部 101,400 次仿真，阅读
         <a href="../research/org-velocity-preprint-en.html"><strong>英文学术预印本（ScholarlyArticle + Pentad Dataset）</strong></a>，或进入
@@ -271,7 +309,10 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -298,8 +339,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

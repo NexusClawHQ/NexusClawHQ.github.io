@@ -1,5 +1,5 @@
 /**
- * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v11.0.0 Pure Org-OS Edition)
+ * NexusClaw Offline Client-Side Full-Text Search (Strict CSP ES Module, v12.0.0 Pure Org-OS Edition)
  * Zero inline scripts, zero innerHTML injection, pure DOM node construction.
  */
 

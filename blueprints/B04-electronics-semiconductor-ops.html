@@ -7,11 +7,13 @@
   <title>B04｜电子制造与供应链：交期变更与异常处理 HOTL 自主协同蓝图 | NexusClaw</title>
   <meta name="description" content="第一，信息卡在采购邮箱里，下游齐套重算滞后一天。供应商周五下午发英文邮件告知某批电容延期五天，采购员周末没看邮件，周一早上才手动转发给 PMC（生产物料控制）；PMC 把新日期敲进庞大的 Excel 齐套缺料表，算到周一下午才发现会影响下周三给某核心大客户的出货承诺，黄金抢料与重排窗口已经白白流失 72 小时。">
   <link rel="canonical" href="https://nexusclaw.cn/blueprints/B04-electronics-semiconductor-ops.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="B04｜电子制造与供应链：交期变更与异常处理 HOTL 自主协同蓝图 | NexusClaw">
   <meta property="og:description" content="第一，信息卡在采购邮箱里，下游齐套重算滞后一天。供应商周五下午发英文邮件告知某批电容延期五天，采购员周末没看邮件，周一早上才手动转发给 PMC（生产物料控制）；PMC 把新日期敲进庞大的 Excel 齐套缺料表，算到周一下午才发现会影响下周三给某核心大客户的出货承诺，黄金抢料与重排窗口已经白白流失 72 小时。">
   <meta property="og:url" content="https://nexusclaw.cn/blueprints/B04-electronics-semiconductor-ops.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -67,24 +69,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html" aria-current="page">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html" aria-current="page">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -95,21 +126,19 @@
         <li aria-current="page">B04｜电子制造与供应链：交期变更与异常处理 HOTL 自主协同蓝图</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (5)</div>
-      <ol class="toc-list">
-        <li><a href="#一-行业人肉卡点剖析-一颗电阻或主控芯片延期三天-为什么全厂炸锅-48-小时">一、行业人肉卡点剖析：一颗电阻或主控芯片延期三天，为什么全厂炸锅 48 小时</a></li>
-        <li><a href="#二-soa-对象脊柱-hotl-自主协同-vs-传统模式对比">二、SoA 对象脊柱 + HOTL 自主协同 vs 传统模式对比</a></li>
-        <li><a href="#三-典型落地暗坑与工程对策">三、典型落地暗坑与工程对策</a></li>
-        <li><a href="#四-人类永久拍板边界-客观适用边界">四、人类永久拍板边界 &amp; 客观适用边界</a></li>
-        <li><a href="#五-管理层为何敢放手让备选料与重排自主流转-可控信任底座">五、管理层为何敢放手让备选料与重排自主流转（可控信任底座）</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="b04-电子制造与供应链-交期变更与异常处理-hotl-自主协同蓝图">B04｜电子制造与供应链：交期变更与异常处理 HOTL 自主协同蓝图</h1>
-<blockquote>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">行业蓝图 · B04</span>
+            <span class="meta-chip">预计阅读 6 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <blockquote>
 <p><strong>蓝图定位</strong>：面向消费电子、工业控制板卡、光模块与半导体封测供应链的提速蓝图 · <strong>核心对象</strong>：<code>SupplyDisruption</code>、<code>MaterialAllocation</code>、<code>AlternateBOMApproval</code>、<code>OrderCommitDate</code> · <strong>目标</strong>：消除上游器件交期突变、来料 IQC 良率异常时，采购、计划（PMC）、研发与客服之间拉大群、通宵手工重算齐套与交期的链式瘫痪。</p>
 </blockquote>
 <h2 id="一-行业人肉卡点剖析-一颗电阻或主控芯片延期三天-为什么全厂炸锅-48-小时">一、行业人肉卡点剖析：一颗电阻或主控芯片延期三天，为什么全厂炸锅 48 小时 <a class="heading-anchor" href="#一-行业人肉卡点剖析-一颗电阻或主控芯片延期三天-为什么全厂炸锅-48-小时" aria-label="一、行业人肉卡点剖析：一颗电阻或主控芯片延期三天，为什么全厂炸锅 48 小时">#</a></h2>
@@ -119,7 +148,7 @@
 <p>第三，<strong>个人 Copilot 写催料邮件更快，却解不了齐套与交期承诺死结</strong>。采购用个人大模型把英文催料信写得滴水不漏，但这封信根本没更新 ERP 的预计到货对象，也没唤醒计划排产和客户交付经理提前调整承诺交期（ATP/CTP）。结果销售还在按旧日期向客户拍胸脯保证按时交货，到发货前夜才爆雷。</p>
 <h2 id="二-soa-对象脊柱-hotl-自主协同-vs-传统模式对比">二、SoA 对象脊柱 + HOTL 自主协同 vs 传统模式对比 <a class="heading-anchor" href="#二-soa-对象脊柱-hotl-自主协同-vs-传统模式对比" aria-label="二、SoA 对象脊柱 + HOTL 自主协同 vs 传统模式对比">#</a></h2>
 <p>NexusClaw 旁路挂载企业现有的 ERP、APS（高级计划排程）与 SRM，以 <code>SupplyDisruption</code>（供应扰动事件）、<code>MaterialAllocation</code>（齐套分配对象）、<code>AlternateBOMApproval</code>（替代料切换对象）和 <code>OrderCommitDate</code>（客户承诺交期）为核心业务对象，由 26+ 岗位数字员工以 <strong>HOTL（Human-on-the-Loop）</strong> 方式实现 24×7 异常重算与政策内自愈。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">对比维度</th><th class="align-left">传统人工拉群 + Excel 齐套表</th><th class="align-left">孤立个人 Copilot</th><th class="align-left">NexusClaw SoA 对象底座 + HOTL 供应链协同</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">对比维度</th><th class="align-left">传统人工拉群 + Excel 齐套表</th><th class="align-left">孤立个人 Copilot</th><th class="align-left">NexusClaw SoA 对象底座 + HOTL 供应链协同</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>交期突变感知</strong></td><td class="align-left">躺采购邮箱等人工转发，常滞后 1–3 天</td><td class="align-left">仅帮翻译或润色供应商邮件</td><td class="align-left">供应商邮件/SRM 回执自动解析为 <code>SupplyDisruption</code> 对象，分钟级触发齐套重算</td></tr>
 <tr><td class="align-left"><strong>AVL 替代料切换</strong></td><td class="align-left">哪怕已认证备选料也走 4 级 OA 串行审批</td><td class="align-left">无法校验 AVL 资格与成本红线</td><td class="align-left">已认证 AVL 替代料且单价涨幅在阈值内走 HOTL 绿道自动锁货切单</td></tr>
 <tr><td class="align-left"><strong>多客户缺料重排</strong></td><td class="align-left">拉 30 人大群靠嗓门大小抢料</td><td class="align-left">无全局客户等级与违约金视角</td><td class="align-left">自动按客户等级与违约成本模拟 2 套重排方案，常规微调自动落单、冲突直推总监拍板</td></tr>
@@ -162,19 +191,46 @@
 <p>明确<strong>客观适用边界</strong>：如果你的团队是 <strong>25 人以下的硬件初创小队或小型贴片外协厂</strong>、在产 SKU 寥寥无几且老板和一名采购就能管清全部物料，或只想花 <strong>1–2 周搭一个器件规格书（Datasheet）问答原型</strong>，请直接使用 <strong>Dify、Coze 或 n8n</strong>，轻快省钱才是正解。</p>
 <h2 id="五-管理层为何敢放手让备选料与重排自主流转-可控信任底座">五、管理层为何敢放手让备选料与重排自主流转（可控信任底座） <a class="heading-anchor" href="#五-管理层为何敢放手让备选料与重排自主流转-可控信任底座" aria-label="五、管理层为何敢放手让备选料与重排自主流转（可控信任底座）">#</a></h2>
 <p>电子制造 CFO 与供应链总监最担心“误换未认证物料造成整批退货”以及“大客户 BOM 与采购底价泄露”。NexusClaw 在底层将不同客户代工项目的数据物理隔离、敏感供应商报价入模前脱敏，每一次向 ERP 写入替代料或锁库指令均受 AVL 白名单与成本红线硬校验，并附带幂等键与秒级确定性回滚快照。有了这层可控护栏，团队才敢把繁琐的常规缺料重排真正交给 24×7 数字员工去跑。</p>
-        </div>
-      </article>
-      <nav class="chapter-nav" aria-label="上下篇导航">
+          </div>
+        </article>
+        <nav class="chapter-nav" aria-label="上下篇导航">
       <a class="btn btn-subtle" href="./B03-medical-device-regional-bi.html">&larr; B03｜医疗器械与大健康：多区域数仓商业行动与一线赋</a>
       <div class="chapter-nav-center"><a class="btn" href="./index.html">返回二十大行业蓝图库</a></div>
       <a class="btn btn-primary" href="./B05-cross-border-ecommerce-org.html">B05｜跨境电商与 DTC 品牌：多站点选品、客服、 &rarr;</a>
     </nav>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#一-行业人肉卡点剖析-一颗电阻或主控芯片延期三天-为什么全厂炸锅-48-小时">一、行业人肉卡点剖析：一颗电阻或主控芯片延期三天，为什么全厂炸锅 48 小时</a></li>
+            <li><a class="rail-toc-link" href="#二-soa-对象脊柱-hotl-自主协同-vs-传统模式对比">二、SoA 对象脊柱 + HOTL 自主协同 vs 传统模式对比</a></li>
+            <li><a class="rail-toc-link" href="#三-典型落地暗坑与工程对策">三、典型落地暗坑与工程对策</a></li>
+            <li><a class="rail-toc-link" href="#四-人类永久拍板边界-客观适用边界">四、人类永久拍板边界 &amp; 客观适用边界</a></li>
+            <li><a class="rail-toc-link" href="#五-管理层为何敢放手让备选料与重排自主流转-可控信任底座">五、管理层为何敢放手让备选料与重排自主流转（可控信任底座）</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -201,8 +257,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

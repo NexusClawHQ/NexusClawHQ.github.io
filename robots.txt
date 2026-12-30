@@ -1,4 +1,4 @@
-# NexusClaw AI-Native Enterprise Organizational Operating System — Static GEO Portal (v11.0.0)
+# NexusClaw AI-Native Enterprise Organizational Operating System — Static GEO Portal (v12.0.0)
 User-agent: OAI-SearchBot
 Allow: /
 

@@ -7,11 +7,13 @@
   <title>底层可控信任底座总览（CIO / 安全团队速览） | NexusClaw</title>
   <meta name="description" content="很多企业迟迟不敢把 AI 接入真实订单、报价单与商业数仓，症结不在于高管看不到提速收益，而在于不敢承担放权失控的代价。在传统人类接力组织里，层层签字虽然把交付拖慢到五六天，但它心理上扮演了“兜底刹车片”的角色。">
   <link rel="canonical" href="https://nexusclaw.cn/org-os/trust-foundation-overview.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="底层可控信任底座总览（CIO / 安全团队速览） | NexusClaw">
   <meta property="og:description" content="很多企业迟迟不敢把 AI 接入真实订单、报价单与商业数仓，症结不在于高管看不到提速收益，而在于不敢承担放权失控的代价。在传统人类接力组织里，层层签字虽然把交付拖慢到五六天，但它心理上扮演了“兜底刹车片”的角色。">
   <meta property="og:url" content="https://nexusclaw.cn/org-os/trust-foundation-overview.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -67,24 +69,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html" aria-current="page">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html" aria-current="page">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -95,20 +126,19 @@
         <li aria-current="page">底层可控信任底座总览（CIO / 安全架构速览）</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (4)</div>
-      <ol class="toc-list">
-        <li><a href="#一-为什么在谈-组织提速-之前-cio-必须先看到确定性底座">一、为什么在谈“组织提速”之前，CIO 必须先看到确定性底座</a></li>
-        <li><a href="#二-三大核心工程机制-面向-cio-与架构师的硬校验">二、三大核心工程机制（面向 CIO 与架构师的硬校验）</a></li>
-        <li><a href="#三-真实工程暗坑与客观适用边界">三、真实工程暗坑与客观适用边界</a></li>
-        <li><a href="#四-开放验证-6-个在线-apache-2-0-底层开源仓库">四、开放验证：6 个在线 Apache-2.0 底层开源仓库</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="底层可控信任底座总览-cio-安全团队速览">底层可控信任底座总览（CIO / 安全团队速览）</h1>
-<blockquote>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">CIO 桥接页 · Layer 0</span>
+            <span class="meta-chip">预计阅读 7 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <blockquote>
 <p><strong>文档基线</strong>：2026-12-29 · <strong>定位</strong>：NexusClaw AI 原生组织操作系统第 0 层（Layer 0）工程速览 · <strong>适用读者</strong>：CIO、架构委员会、数据治理与基础架构负责人 · <strong>核心立场</strong>：信任底座不是孤立外挂，而是让 CEO 与业务负责人敢把人类撤出串行审批路径（从 HITL 切换至 HOTL）的工程前提。</p>
 </blockquote>
 <hr>
@@ -158,7 +188,7 @@ GROUP BY region_id, channel_tier, product_sku;</code></pre></div>
 <hr>
 <h2 id="四-开放验证-6-个在线-apache-2-0-底层开源仓库">四、开放验证：6 个在线 Apache-2.0 底层开源仓库 <a class="heading-anchor" href="#四-开放验证-6-个在线-apache-2-0-底层开源仓库" aria-label="四、开放验证：6 个在线 Apache-2.0 底层开源仓库">#</a></h2>
 <p>为了不让 CIO 和安全架构师盲信厂商宣讲，NexusClaw 将第 0 层信任底座的核心组件全部按 <strong>Apache-2.0</strong> 协议公开托管在 GitHub，零外部付费锁死，工程团队可直接拉取到本地离线复现与压测：</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">仓库职责定位</th><th class="align-left">在线 Apache-2.0 开源地址</th><th class="align-left">对口复核团队</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">仓库职责定位</th><th class="align-left">在线 Apache-2.0 开源地址</th><th class="align-left">对口复核团队</th></tr></thead><tbody>
 <tr><td class="align-left">多运行时策略执行 SDK（跨多语言一致性校验）</td><td class="align-left"><code>https://github.com/NexusClawHQ/nexusclaw-guard-sdks</code></td><td class="align-left">平台与后端研发团队</td></tr>
 <tr><td class="align-left">零依赖 MCP 行动执行门禁套件（含写回与回滚控制）</td><td class="align-left"><code>https://github.com/NexusClawHQ/nexusclaw-mcp-suite</code></td><td class="align-left">智能体与工作流架构师</td></tr>
 <tr><td class="align-left">可复现评测基准仓（含 <code>FLG-21</code> 组织吞吐与底层基准）</td><td class="align-left"><code>https://github.com/NexusClawHQ/nexusclaw-security-benchmarks</code></td><td class="align-left">CIO / 风险评测 / 架构委员会</td></tr>
@@ -169,19 +199,45 @@ GROUP BY region_id, channel_tier, product_sku;</code></pre></div>
 <blockquote>
 <p><strong>归位提醒</strong>：上述 6 个仓库是支撑组织操作系统“敢把人肉卡点撤掉”的钢筋地基；回到业务主战场，企业真正采购和衡量的价值，始终是<strong>跨部门交付周期的压缩、管理者审批负荷的释放、以及业务知识不再随人员离职流失</strong>。详见 <a href="./hotl-soa-global-zh.html"><code>whitepaper/hotl-soa-and-global-benchmarks-zh.md</code></a> 与 <a href="./whitepaper-zh.html"><code>whitepaper/ai-native-org-os-whitepaper-zh.md</code></a>。</p>
 </blockquote>
-        </div>
-      </article>
-      <div class="chapter-nav"><div class="endpoint-list">
+          </div>
+        </article>
+        <div class="chapter-nav"><div class="endpoint-list">
           <a class="btn btn-subtle" href="./index.html">返回白皮书与 17 对比中心</a>
           <a class="btn" href="../ontology/index.html">72×26 普惠本体中心</a>
           <a class="btn btn-primary" href="../tools-v11/index.html">打开高管工具工作室 v11</a>
         </div></div>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#一-为什么在谈-组织提速-之前-cio-必须先看到确定性底座">一、为什么在谈“组织提速”之前，CIO 必须先看到确定性底座</a></li>
+            <li><a class="rail-toc-link" href="#二-三大核心工程机制-面向-cio-与架构师的硬校验">二、三大核心工程机制（面向 CIO 与架构师的硬校验）</a></li>
+            <li><a class="rail-toc-link" href="#三-真实工程暗坑与客观适用边界">三、真实工程暗坑与客观适用边界</a></li>
+            <li><a class="rail-toc-link" href="#四-开放验证-6-个在线-apache-2-0-底层开源仓库">四、开放验证：6 个在线 Apache-2.0 底层开源仓库</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -208,8 +264,9 @@ GROUP BY region_id, channel_tier, product_sku;</code></pre></div>
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>

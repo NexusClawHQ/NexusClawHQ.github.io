@@ -1,13 +1,13 @@
 {
   "name": "nexusclaw-geo-static-bundle",
-  "version": "11.0.0",
-  "siteMode": "pure-org-os-v11",
+  "version": "12.0.0",
+  "siteMode": "pure-org-os-v12",
   "buildDate": "2026-12-30",
   "baseUrl": "https://nexusclaw.cn",
   "totalHtmlPages": 220,
-  "totalFiles": 303,
-  "totalFilesExcludingManifest": 302,
-  "totalBytesWithoutManifest": 8498737,
+  "totalFiles": 309,
+  "totalFilesExcludingManifest": 308,
+  "totalBytesWithoutManifest": 9744661,
   "sitemapUrlCount": 220,
   "searchIndexEntryCount": 220,
   "sectionHtmlPageCounts": {
@@ -35,5 +35,5 @@
     "verify-pack-en": 1,
     "launch-kit": 13
   },
-  "bundleSha256": "dfa4c7a08ccf95676d4f1bca63e365605a78536d19d983b1bf373533ab620343"
+  "bundleSha256": "1f2c01a1a4c097bb77766e6276837c2d6cf135eb83863d219fdcdc29bb9b5d33"
 }

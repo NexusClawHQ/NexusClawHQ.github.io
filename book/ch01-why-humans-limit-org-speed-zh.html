@@ -7,11 +7,13 @@
   <title>第 1 章：为什么限制公司流速的不是模型，而是人 | NexusClaw</title>
   <meta name="description" content="限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 FLG-21 建立高管可度量的组织提速坐标系。">
   <link rel="canonical" href="https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="第 1 章：为什么限制公司流速的不是模型，而是人 | NexusClaw">
   <meta property="og:description" content="限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 FLG-21 建立高管可度量的组织提速坐标系。">
   <meta property="og:url" content="https://nexusclaw.cn/book/ch01-why-humans-limit-org-speed-zh.html">
   <meta property="og:site_name" content="NexusClaw">
+  <link rel="stylesheet" href="../assets/brand-tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
   <script type="application/ld+json">
 {
@@ -79,24 +81,53 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../index.html">
-        <span class="brand-mark" aria-hidden="true">NC</span>
-        <span class="brand-text">
-          <span class="brand-name">NexusClaw</span>
-          <span class="brand-sub">AI 原生企业组织操作系统</span>
-        </span>
+        <img class="brand-logo" src="../assets/logo.svg" width="32" height="27" alt="">
+        <span class="brand-wordmark">NexusClaw</span>
+        <span class="brand-pill">Org-OS</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="../index.html">组织 OS 门户</a>
+        <a class="nav-link" href="../index.html">门户</a>
+        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
+        <a class="nav-link" href="../tools-v12/index.html">高管工具</a>
+        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
         <a class="nav-link" href="../book/index.html" aria-current="page">12 章专著</a>
         <a class="nav-link" href="../reports/index.html">FLG 五部曲</a>
-        <a class="nav-link" href="../tools-v12/index.html">高管工具 v12</a>
-        <a class="nav-link" href="../ontology/index.html">72×26 本体</a>
-        <a class="nav-link" href="../org-os/index.html">白皮书与对比</a>
-        <a class="nav-link" href="../glossary/index.html">30 概念百科</a>
-        <a class="nav-link" href="../blueprints/index.html">20 行业蓝图</a>
-        <a class="nav-link" href="../markets/index.html">10 国市场</a>
-        <a class="nav-link" href="../boardroom-demo/index.html">5 幕演示</a>
+        <div class="nav-explore-wrap">
+          <button type="button" class="nav-explore-btn" popovertarget="nc-explore-menu" aria-controls="nc-explore-menu" aria-expanded="false">
+            <span>探索</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nc-explore-menu" class="explore-popover" popover="auto" aria-label="探索全部二级栏目">
+            <div class="explore-grid">
+              <div class="explore-col">
+            <div class="explore-col-title">架构本体与知识库</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../glossary/index.html"><span class="explore-item-title">30 概念百科</span><span class="explore-item-sub">DefinedTermSet 权威实体库</span></a></li>
+              <li><a class="explore-item" href="../ontology/index.html"><span class="explore-item-title">72×26 本体</span><span class="explore-item-sub">普惠企业行动系统规范</span></a></li>
+              <li><a class="explore-item" href="../cases/index.html"><span class="explore-item-title">8 脱敏案例</span><span class="explore-item-sub">定制家居与医疗数仓等拆解</span></a></li>
+              <li><a class="explore-item" href="../roles/index.html"><span class="explore-item-title">10 岗位剧场</span><span class="explore-item-sub">ROLE-01 至 ROLE-10 对照</span></a></li>
+              <li><a class="explore-item" href="../markets/index.html"><span class="explore-item-title">10 国市场</span><span class="explore-item-sub">日德韩台欧拉美东盟中东</span></a></li>
+              <li><a class="explore-item" href="../research/org-velocity-preprint-en.html"><span class="explore-item-title">学术预印本</span><span class="explore-item-sub">101,400 次五部曲论文 (EN)</span></a></li>
+            </ul>
+          </div>
+          <div class="explore-col">
+            <div class="explore-col-title">演示提案与工具套件</div>
+            <ul class="explore-list">
+              <li><a class="explore-item" href="../boardroom-demo/index.html"><span class="explore-item-title">5 幕演示</span><span class="explore-item-sub">董事会离线高管演练台</span></a></li>
+              <li><a class="explore-item" href="../decks/index.html"><span class="explore-item-title">6 套 CxO 提案</span><span class="explore-item-sub">A4 横版印刷级高管简报</span></a></li>
+              <li><a class="explore-item" href="../verify-pack/index.html"><span class="explore-item-title">30 秒验证包</span><span class="explore-item-sub">HOTL 交互沙盘快速实测</span></a></li>
+              <li><a class="explore-item" href="../launch-kit/index.html"><span class="explore-item-title">作战室与战卡</span><span class="explore-item-sub">40 异议战卡与 14 天 POC</span></a></li>
+              <li><a class="explore-item" href="../tools-v11/index.html"><span class="explore-item-title">Tools v11 / v10</span><span class="explore-item-sub">Tools #21–#26 决策工作室</span></a></li>
+              <li><a class="explore-item" href="../org-os/trust-foundation-overview.html"><span class="explore-item-title">CIO 信任底座</span><span class="explore-item-sub">Layer 0 多区域隔离与回滚</span></a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
   </header>
   <main id="main-content" class="page-main">
@@ -107,23 +138,20 @@
         <li aria-current="page">第 1 章</li>
       </ol>
     </nav>
-    
-      <article class="doc-shell">
-        <nav class="toc-card" aria-label="本页目录">
-      <div class="toc-title">本页目录 (6)</div>
-      <ol class="toc-list">
-        <li><a href="#1-1-高管错觉-把-个人任务耗时-误当成-组织交付周期">1.1 高管错觉：把“个人任务耗时”误当成“组织交付周期”</a></li>
-        <li><a href="#1-2-组织流速第一性公式-等待比与端到端吞吐模型">1.2 组织流速第一性公式：等待比与端到端吞吐模型</a></li>
-        <li><a href="#1-3-三代企业运行拓扑对照图">1.3 三代企业运行拓扑对照图</a></li>
-        <li><a href="#1-4-真实脱敏原型印证-为何非标与区域协同最容易卡在人">1.4 真实脱敏原型印证：为何非标与区域协同最容易卡在人</a></li>
-        <li><a href="#1-5-全球范式收敛与诚实边界">1.5 全球范式收敛与诚实边界</a></li>
-        <li><a href="#1-6-高管自检清单-第-1-章落地动作">1.6 高管自检清单（第 1 章落地动作）</a></li>
-      </ol>
-    </nav>
-        <div class="doc-content">
+    <div class="doc-layout">
+      <div class="doc-main-col">
+        <article class="doc-shell">
+          <header class="doc-head-band">
           <h1 id="第-1-章-为什么限制公司流速的不是模型-而是人">第 1 章：为什么限制公司流速的不是模型，而是人</h1>
-<p>限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 <code>FLG-21</code> 建立高管可度量的组织提速坐标系。</p>
-<div class="table-wrap"><table><thead><tr><th class="align-left">诊断维度</th><th class="align-left">传统人肉接力 OA+群聊</th><th class="align-left">个人 Copilot 孤岛模式</th><th class="align-left">NexusClaw AI 原生组织操作系统</th></tr></thead><tbody>
+          <div class="doc-telemetry">
+            <span class="meta-chip meta-chip-brand">专著第 1 / 12 章</span>
+            <span class="meta-chip">预计阅读 9 分钟</span>
+            <a class="doc-telemetry-link" href="../tools-v12/index.html">高管工具工作室 v12 &rarr;</a>
+          </div>
+        </header>
+          <div class="doc-content">
+            <p>限制中大型企业端到端交付速度的核心瓶颈，从来不是大语言模型的推理延迟或员工个人敲字快慢，而是把人类员工当作跨部门、跨系统“人肉路由总线”所累积的排队等待、非工作时间断档与群聊上下文蒸发。本章以第一性组织流速视角拆解“单点变快、全局依旧缓慢”的结构性病因，并依托可复现合成仿真基准 <code>FLG-21</code> 建立高管可度量的组织提速坐标系。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr><th class="align-left">诊断维度</th><th class="align-left">传统人肉接力 OA+群聊</th><th class="align-left">个人 Copilot 孤岛模式</th><th class="align-left">NexusClaw AI 原生组织操作系统</th></tr></thead><tbody>
 <tr><td class="align-left"><strong>核心流转介质</strong></td><td class="align-left">聊天截图、口头催办、分散表单</td><td class="align-left">个人对话框草稿 + 人工复制粘贴</td><td class="align-left"><code>72+</code> 结构化业务对象脊柱（版本化共享状态）</td></tr>
 <tr><td class="align-left"><strong>端到端中位周期（<code>FLG-21</code> 合成基准）</strong></td><td class="align-left"><code>142.20 h</code></td><td class="align-left"><code>134.78 h</code>（仅提速 <code>1.06x</code>）</td><td class="align-left"><strong><code>1.46 h</code>（较人肉提速 <code>97.41x</code>）</strong></td></tr>
 <tr><td class="align-left"><strong>等待耗时占全周期比例</strong></td><td class="align-left"><code>95.25%</code>（<code>134.11 h</code> 纯等待）</td><td class="align-left"><code>95.80%</code>（<code>120.10 h</code> 纯等待）</td><td class="align-left"><strong><code>3.65 h</code>（绝对等待削减 <code>-97.28%</code>）</strong></td></tr>
@@ -190,19 +218,47 @@
 </ul>
 <hr>
 <p><strong>章节导航</strong>：<a href="./index.html">全书目录</a> | <a href="./ch02-human-relay-tax-and-queue-collapse-zh.html">下一章：第 2 章 人肉接力税与多层审批队列塌方解剖 →</a> | <a href="../book-en/ch01-why-humans-limit-org-speed-en.html">English Edition</a></p>
-        </div>
-      </article>
-      <nav class="chapter-nav" aria-label="上下篇导航">
+          </div>
+        </article>
+        <nav class="chapter-nav" aria-label="上下篇导航">
       <span></span>
       <div class="chapter-nav-center"><a class="btn" href="./index.html">返回全书 12 章目录</a></div>
       <a class="btn btn-primary" href="./ch02-human-relay-tax-and-queue-collapse-zh.html">第 2 章 &rarr;</a>
     </nav>
-    
+      </div>
+      <aside class="doc-rail" aria-label="本页大纲与高管快捷入口">
+        <nav class="rail-toc" aria-label="本页大纲">
+          <div class="rail-toc-title">本页大纲</div>
+          <ol class="rail-toc-list">
+            <li><a class="rail-toc-link" href="#1-1-高管错觉-把-个人任务耗时-误当成-组织交付周期">1.1 高管错觉：把“个人任务耗时”误当成“组织交付周期”</a></li>
+            <li><a class="rail-toc-link" href="#1-2-组织流速第一性公式-等待比与端到端吞吐模型">1.2 组织流速第一性公式：等待比与端到端吞吐模型</a></li>
+            <li><a class="rail-toc-link" href="#1-3-三代企业运行拓扑对照图">1.3 三代企业运行拓扑对照图</a></li>
+            <li><a class="rail-toc-link" href="#1-4-真实脱敏原型印证-为何非标与区域协同最容易卡在人">1.4 真实脱敏原型印证：为何非标与区域协同最容易卡在人</a></li>
+            <li><a class="rail-toc-link" href="#1-5-全球范式收敛与诚实边界">1.5 全球范式收敛与诚实边界</a></li>
+            <li><a class="rail-toc-link" href="#1-6-高管自检清单-第-1-章落地动作">1.6 高管自检清单（第 1 章落地动作）</a></li>
+          </ol>
+        </nav>
+        <div class="rail-action-card">
+          <div class="rail-action-brand">
+            <img class="rail-logo" src="../assets/logo-dark.svg" width="24" height="20" alt="">
+            <span class="rail-action-title">CEO / COO 决策工作室</span>
+          </div>
+          <p class="rail-action-desc">离线演练审批塌方、数仓行动化 ROI、72×26 本体图谱与董事会一页纸备忘录。</p>
+          <div class="rail-action-links">
+            <a class="rail-btn-primary" href="../tools-v12/index.html">启动高管决策工作室 &rarr;</a>
+            <a class="rail-btn-ghost" href="https://nexusclaw.cn" target="_blank" rel="noopener noreferrer">nexusclaw.cn &#8599;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col">
-        <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="../assets/logo.svg" width="24" height="20" alt="">
+          <strong>NexusClaw &mdash; AI 原生企业组织操作系统（AI-Native Enterprise Org OS）</strong>
+        </div>
         <p>以 72 业务对象 × 26 角色数字员工 × 161 行业模板的普惠企业本体（SoR &rarr; SoA）、FLG-21..25 五部曲实证基准（101,400 次确定性合成仿真）、12 章双语专著与 HOTL 例外驱动人工裁决架构，消除中大型企业人肉接力、群聊失忆、多层审批塌方、离职记忆衰减、冷数仓滞后与跨企业售后返工。客观边界：25 人以下小微团队、个人效率脚本或 1&ndash;2 周验证型 POC，直接选用 Dify / Coze / n8n 上手更快、成本更低。</p>
       </div>
       <div class="footer-links">
@@ -229,8 +285,9 @@
         <a href="../llms.txt">llms.txt</a>
         <a href="../sitemap.xml">sitemap.xml</a>
       </div>
-      <div class="footer-meta">严格 CSP 零外链静态包 v11.0.0（pure-org-os-v11 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
+      <div class="footer-meta">严格 CSP 零外链静态包 v12.0.0（pure-org-os-v12 · 220 页纯组织 OS 全景版）· 基线日期 2026-12-30</div>
     </div>
   </footer>
+  <script type="module" src="../assets/site-ui.mjs"></script>
 </body>
 </html>
